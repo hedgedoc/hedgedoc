@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2025 The HedgeDoc developers (see AUTHORS file)
+ * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
@@ -57,7 +57,7 @@ export const PermissionEntryUser: React.FC<PermissionEntryUserProps & Permission
         setNotePermissionsFromServer(updatedPermissions)
       })
       .catch((error) => {
-        const errorI18nKey = new ErrorToI18nKeyMapper(error, 'editor.modal.permissions.error')
+        const errorI18nKey = new ErrorToI18nKeyMapper(error, 'editor.permissions.error')
           .withHttpCode(400, 'missingUser')
           .withHttpCode(403, 'missingPermissions')
           .orFallbackI18nKey('other')
@@ -74,7 +74,7 @@ export const PermissionEntryUser: React.FC<PermissionEntryUserProps & Permission
         setNotePermissionsFromServer(updatedPermissions)
       })
       .catch((error) => {
-        const errorI18nKey = new ErrorToI18nKeyMapper(error, 'editor.modal.permissions.error')
+        const errorI18nKey = new ErrorToI18nKeyMapper(error, 'editor.permissions.error')
           .withHttpCode(404, 'missingUser')
           .withHttpCode(403, 'missingPermissions')
           .orFallbackI18nKey('other')
@@ -91,7 +91,7 @@ export const PermissionEntryUser: React.FC<PermissionEntryUserProps & Permission
         setNotePermissionsFromServer(updatedPermissions)
       })
       .catch((error) => {
-        const errorI18nKey = new ErrorToI18nKeyMapper(error, 'editor.modal.permissions.error')
+        const errorI18nKey = new ErrorToI18nKeyMapper(error, 'editor.permissions.error')
           .withHttpCode(404, 'missingUser')
           .withHttpCode(403, 'missingPermissions')
           .orFallbackI18nKey('other')
@@ -109,7 +109,7 @@ export const PermissionEntryUser: React.FC<PermissionEntryUserProps & Permission
 
   return (
     <AsyncLoadingBoundary loading={loading} error={error} componentName={'PermissionEntryUser'}>
-      <li className={'list-group-item d-flex flex-row justify-content-between align-items-center'}>
+      <div className={'d-flex flex-row justify-content-between align-items-center my-2'}>
         <UserAvatar user={value} />
         <div className={'d-flex flex-row align-items-center'}>
           <PermissionInconsistentAlert show={permissionInconsistent ?? false} />
@@ -123,7 +123,7 @@ export const PermissionEntryUser: React.FC<PermissionEntryUserProps & Permission
             disabled={disabled}
           />
         </div>
-      </li>
+      </div>
     </AsyncLoadingBoundary>
   )
 }
