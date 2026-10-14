@@ -1,12 +1,11 @@
+import type { RefObject } from 'react'
+import type { Icon } from 'react-bootstrap-icons'
+
 /*
  * SPDX-FileCopyrightText: 2023 The HedgeDoc developers (see AUTHORS file)
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-
-import type { RefObject } from 'react'
-import type { Icon } from 'react-bootstrap-icons'
-
 import type { PropsWithDataCypressId } from '../../../utils/cypress-attribute'
 
 export interface SpecificSidebarEntryProps {
@@ -37,6 +36,7 @@ export enum DocumentSidebarMenuSelection {
   MEDIA_BROWSER,
   IMPORT,
   EXPORT,
+  SHARE_NOTE,
 }
 
 export interface SpecificSidebarMenuProps {
