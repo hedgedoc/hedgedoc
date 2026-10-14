@@ -3,6 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { ALIAS_REGEX } from '@hedgedoc/commons'
+import React, { useCallback, useMemo, useState } from 'react'
+import { FormControl, InputGroup } from 'react-bootstrap'
+import { PlusLg as IconPlus } from 'react-bootstrap-icons'
+
 import { addAlias } from '../../../../../../api/alias'
 import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { useIsOwner } from '../../../../../../hooks/common/use-is-owner'
@@ -10,16 +16,10 @@ import { useOnInputChange } from '../../../../../../hooks/common/use-on-input-ch
 import { useTranslatedText } from '../../../../../../hooks/common/use-translated-text'
 import { updateMetadata } from '../../../../../../redux/note-details/methods'
 import { testId } from '../../../../../../utils/test-id'
-import { useUiNotifications } from '../../../../../notifications/ui-notification-boundary'
-import React, { useCallback, useMemo, useState } from 'react'
-import { FormControl, InputGroup } from 'react-bootstrap'
-import { PlusLg as IconPlus } from 'react-bootstrap-icons'
-import { ALIAS_REGEX } from '@hedgedoc/commons'
 import { IconButton } from '../../../../../common/icon-button/icon-button'
+import { useUiNotifications } from '../../../../../notifications/ui-notification-boundary'
 
-/**
- * Form for adding a new alias to a note.
- */
+/** Form for adding a new alias to a note. */
 export const AliasesAddForm: React.FC = () => {
   const { showErrorNotificationBuilder } = useUiNotifications()
   const noteAlias = useApplicationState((state) => state.noteDetails?.primaryAlias)

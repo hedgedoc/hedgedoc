@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
 import React, { Fragment, useCallback, useState } from 'react'
 import { Button, FormControl, FormGroup, FormText } from 'react-bootstrap'
 import type { Icon } from 'react-bootstrap-icons'
@@ -6,11 +12,6 @@ import { Trans } from 'react-i18next'
 import { useOnInputChange } from '../../../../../hooks/common/use-on-input-change'
 import { useTranslatedText } from '../../../../../hooks/common/use-translated-text'
 import { ExternalLink } from '../../../../common/links/external-link'
-/*
- * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
- *
- * SPDX-License-Identifier: AGPL-3.0-only
- */
 import { useUiNotifications } from '../../../../notifications/ui-notification-boundary'
 import { useChangeEditorContentCallback } from '../../../change-content-context/use-change-editor-content-callback'
 import { SidebarMenuInfoEntry } from '../../sidebar-menu-info-entry/sidebar-menu-info-entry'

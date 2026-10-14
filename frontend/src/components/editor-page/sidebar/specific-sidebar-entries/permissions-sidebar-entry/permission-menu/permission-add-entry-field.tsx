@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
 import React, { useCallback, useState } from 'react'
 import { FormControl, InputGroup } from 'react-bootstrap'
 import { PlusLg as IconPlus } from 'react-bootstrap-icons'
@@ -6,11 +12,6 @@ import { ErrorToI18nKeyMapper } from '../../../../../../api/common/error-to-i18n
 import { setUserPermission } from '../../../../../../api/permissions'
 import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { useOnInputChange } from '../../../../../../hooks/common/use-on-input-change'
-/*
- * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
- *
- * SPDX-License-Identifier: AGPL-3.0-only
- */
 import { useTranslatedText } from '../../../../../../hooks/common/use-translated-text'
 import { setNotePermissionsFromServer } from '../../../../../../redux/note-details/methods'
 import { IconButton } from '../../../../../common/icon-button/icon-button'

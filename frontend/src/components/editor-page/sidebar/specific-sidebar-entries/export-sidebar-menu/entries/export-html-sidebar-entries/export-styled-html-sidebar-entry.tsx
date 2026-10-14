@@ -9,6 +9,8 @@ import { FileEarmarkRichtext as IconFileEarmarkRichtext } from 'react-bootstrap-
 import { Trans } from 'react-i18next'
 
 import { SidebarButton } from '../../../../sidebar-button/sidebar-button'
+import type { ExportButtonProps } from '../../types'
+import { ExportMenuSelection } from '../../types'
 import { useHtmlExportRequest } from './use-html-export-request'
 
 /**
@@ -16,11 +18,12 @@ import { useHtmlExportRequest } from './use-html-export-request'
  * This works by sending a request to the iframe for retrieving and processing
  * the content and downloading the returned HTML.
  */
-export const ExportStyledHtmlSidebarEntry: React.FC = () => {
+export const ExportStyledHtmlSidebarEntry: React.FC<ExportButtonProps> = ({ selectedMenuId }) => {
   const { onClick } = useHtmlExportRequest(true)
+  const hide = selectedMenuId !== ExportMenuSelection.NONE
 
   return (
-    <SidebarButton onClick={onClick} icon={IconFileEarmarkRichtext}>
+    <SidebarButton hide={hide} onClick={onClick} icon={IconFileEarmarkRichtext}>
       <Trans i18nKey={'editor.importExport.service.styled-html'} />
     </SidebarButton>
   )

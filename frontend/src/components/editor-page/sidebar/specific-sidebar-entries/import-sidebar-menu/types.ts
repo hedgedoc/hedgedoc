@@ -6,7 +6,7 @@
 export enum ImportMenuSelection {
   NONE = '',
   GIST = 'gist',
-  SNIPPET = 'gitlab'
+  SNIPPET = 'gitlab',
 }
 
 export interface ImportMenuProps {

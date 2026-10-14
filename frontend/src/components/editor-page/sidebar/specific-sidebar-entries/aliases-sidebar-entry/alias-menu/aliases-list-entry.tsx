@@ -1,12 +1,13 @@
-import React, { useCallback } from 'react'
-import { Star as IconStar, StarFill as IconStarFill, X as IconX } from 'react-bootstrap-icons'
-import { useTranslation } from 'react-i18next'
-
 /*
  * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback } from 'react'
+import { Star as IconStar, StarFill as IconStarFill, X as IconX } from 'react-bootstrap-icons'
+import { useTranslation } from 'react-i18next'
+
 import { deleteAlias, markAliasAsPrimary } from '../../../../../../api/alias'
 import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { useIsOwner } from '../../../../../../hooks/common/use-is-owner'

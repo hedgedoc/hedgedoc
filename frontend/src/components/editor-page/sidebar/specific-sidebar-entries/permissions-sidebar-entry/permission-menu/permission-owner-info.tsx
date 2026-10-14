@@ -1,11 +1,12 @@
-import React, { Fragment } from 'react'
-import { Pencil as IconPencil } from 'react-bootstrap-icons'
-
 /*
  * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { Fragment } from 'react'
+import { Pencil as IconPencil } from 'react-bootstrap-icons'
+
 import { useTranslatedText } from '../../../../../../hooks/common/use-translated-text'
 import { IconButton } from '../../../../../common/icon-button/icon-button'
 import { GuestUserAvatar } from '../../../../../common/user-avatar/guest-user-avatar'
