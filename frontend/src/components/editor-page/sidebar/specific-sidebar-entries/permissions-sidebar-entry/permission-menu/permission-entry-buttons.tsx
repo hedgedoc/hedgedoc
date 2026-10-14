@@ -1,13 +1,14 @@
-import { PermissionLevel } from '@hedgedoc/commons'
-import React, { useMemo } from 'react'
-import { ToggleButtonGroup } from 'react-bootstrap'
-import { Eye as IconEye, Pencil as IconPencil, X as IconX } from 'react-bootstrap-icons'
-
 /*
  * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { PermissionLevel } from '@hedgedoc/commons'
+import React, { useMemo } from 'react'
+import { ToggleButtonGroup } from 'react-bootstrap'
+import { Eye as IconEye, Pencil as IconPencil, X as IconX } from 'react-bootstrap-icons'
+
 import { useTranslatedText } from '../../../../../../hooks/common/use-translated-text'
 import { IconButton } from '../../../../../common/icon-button/icon-button'
 import type { PermissionDisabledProps } from './permission-disabled.prop'

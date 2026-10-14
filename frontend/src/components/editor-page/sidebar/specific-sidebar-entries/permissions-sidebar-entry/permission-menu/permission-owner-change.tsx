@@ -1,12 +1,13 @@
-import React, { useCallback, useMemo, useState } from 'react'
-import { FormControl, InputGroup } from 'react-bootstrap'
-import { Check as IconCheck } from 'react-bootstrap-icons'
-
 /*
  * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback, useMemo, useState } from 'react'
+import { FormControl, InputGroup } from 'react-bootstrap'
+import { Check as IconCheck } from 'react-bootstrap-icons'
+
 import { useOnInputChange } from '../../../../../../hooks/common/use-on-input-change'
 import { useTranslatedText } from '../../../../../../hooks/common/use-translated-text'
 import { IconButton } from '../../../../../common/icon-button/icon-button'

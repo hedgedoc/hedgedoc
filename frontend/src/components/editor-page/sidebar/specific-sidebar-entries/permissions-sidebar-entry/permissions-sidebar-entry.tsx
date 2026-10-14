@@ -1,14 +1,15 @@
+/*
+ * SPDX-FileCopyrightText: 2023 The HedgeDoc developers (see AUTHORS file)
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
 import React, { Fragment, useCallback } from 'react'
 import { ArrowLeft as IconArrowLeft, Lock as IconLock } from 'react-bootstrap-icons'
 import { Trans } from 'react-i18next'
 
 import { useIsOwner } from '../../../../../hooks/common/use-is-owner'
 import { cypressId } from '../../../../../utils/cypress-attribute'
-/*
- * SPDX-FileCopyrightText: 2023 The HedgeDoc developers (see AUTHORS file)
- *
- * SPDX-License-Identifier: AGPL-3.0-only
- */
 import { SidebarButton } from '../../sidebar-button/sidebar-button'
 import { SidebarMenu } from '../../sidebar-menu/sidebar-menu'
 import { DocumentSidebarMenuSelection, type SpecificSidebarMenuProps } from '../../types'

@@ -1,13 +1,14 @@
-import React, { Fragment, useCallback } from 'react'
-import { Github as IconGithub } from 'react-bootstrap-icons'
-import { Trans, useTranslation } from 'react-i18next'
-
-import { cypressId } from '../../../../../../utils/cypress-attribute'
 /*
  * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { Fragment, useCallback } from 'react'
+import { Github as IconGithub } from 'react-bootstrap-icons'
+import { Trans, useTranslation } from 'react-i18next'
+
+import { cypressId } from '../../../../../../utils/cypress-attribute'
 import { SidebarButton } from '../../../sidebar-button/sidebar-button'
 import { SidebarMenu } from '../../../sidebar-menu/sidebar-menu'
 import { ImportFromRemoteMenu } from '../import-from-remote-menu'

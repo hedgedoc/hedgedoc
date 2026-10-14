@@ -1,12 +1,13 @@
-import React, { useMemo } from 'react'
-import { PersonFill as IconPersonFill } from 'react-bootstrap-icons'
-import { useTranslation } from 'react-i18next'
-
 /*
  * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useMemo } from 'react'
+import { PersonFill as IconPersonFill } from 'react-bootstrap-icons'
+import { useTranslation } from 'react-i18next'
+
 import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { SidebarMenuInfoEntry } from '../../../sidebar-menu-info-entry/sidebar-menu-info-entry'
 import { PermissionAddEntryField } from './permission-add-entry-field'

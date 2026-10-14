@@ -1,13 +1,14 @@
-import React, { useCallback, useMemo } from 'react'
-import { Button, FormControl, InputGroup } from 'react-bootstrap'
-import { Share as IconShare } from 'react-bootstrap-icons'
-import { useTranslation } from 'react-i18next'
-
 /*
  * SPDX-FileCopyrightText: 2023 The HedgeDoc developers (see AUTHORS file)
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback, useMemo } from 'react'
+import { Button, FormControl, InputGroup } from 'react-bootstrap'
+import { Share as IconShare } from 'react-bootstrap-icons'
+import { useTranslation } from 'react-i18next'
+
 import { Logger } from '../../../../utils/logger'
 import { UiIcon } from '../../icons/ui-icon'
 import { CopyToClipboardButton } from '../copy-to-clipboard-button/copy-to-clipboard-button'

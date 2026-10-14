@@ -4,9 +4,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import styles from './aliases-list-alias-entry.module.css'
-import { useCopyOverlay } from '../../../../../common/copyable/hooks/use-copy-overlay'
 import { Fragment, useRef } from 'react'
+
+import { useCopyOverlay } from '../../../../../common/copyable/hooks/use-copy-overlay'
+
+import styles from './aliases-list-alias-entry.module.css'
 
 export interface AliasesListAliasEntryInterface {
   alias: string

@@ -1,11 +1,12 @@
-import React, { useCallback, useState } from 'react'
-import { PersonBadge as IconPersonBadge } from 'react-bootstrap-icons'
-
 /*
  * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback, useState } from 'react'
+import { PersonBadge as IconPersonBadge } from 'react-bootstrap-icons'
+
 import { setNoteOwner } from '../../../../../../api/permissions'
 import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { setNotePermissionsFromServer } from '../../../../../../redux/note-details/methods'

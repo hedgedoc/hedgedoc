@@ -1,13 +1,14 @@
-import React, { Fragment, useCallback, useState } from 'react'
-import { ArrowLeft as IconArrowLeft, CloudUpload as IconCloudUpload } from 'react-bootstrap-icons'
-import { Trans, useTranslation } from 'react-i18next'
-
-import { concatCssClasses } from '../../../../../utils/concat-css-classes'
 /*
  * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { Fragment, useCallback, useState } from 'react'
+import { ArrowLeft as IconArrowLeft, CloudUpload as IconCloudUpload } from 'react-bootstrap-icons'
+import { Trans, useTranslation } from 'react-i18next'
+
+import { concatCssClasses } from '../../../../../utils/concat-css-classes'
 import { cypressId } from '../../../../../utils/cypress-attribute'
 import { SidebarButton } from '../../sidebar-button/sidebar-button'
 import { SidebarMenu } from '../../sidebar-menu/sidebar-menu'

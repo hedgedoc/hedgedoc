@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import React, { Fragment, useCallback } from 'react'
+import React, { Fragment, useCallback, useState } from 'react'
 import { ArrowLeft as IconArrowLeft, CloudDownload as IconCloudDownload } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
 
@@ -19,6 +19,7 @@ import { ExportGitlabSnippetSidebarEntry } from './entries/export-gitlab-snippet
 import { ExportHtmlSidebarEntries } from './entries/export-html-sidebar-entries/export-html-sidebar-entries'
 import { ExportMarkdownSidebarEntry } from './entries/export-markdown-sidebar-entry'
 import { ExportPrintSidebarEntry } from './entries/export-print-sidebar-entry'
+import { ExportMenuSelection } from './types'
 
 import styles from '../../sidebar-button/sidebar-button.module.scss'
 
@@ -43,6 +44,17 @@ export const ExportSidebarMenu: React.FC<SpecificSidebarMenuProps> = ({
   const onClickHandler = useCallback(() => {
     onClick(menuId)
   }, [menuId, onClick])
+
+  const [selectedSubMenu, setSelectedSubMenu] = useState<ExportMenuSelection>(ExportMenuSelection.NONE)
+
+  const toggleValue = useCallback(
+    (toggleValue: ExportMenuSelection): void => {
+      const newValue = selectedSubMenu === toggleValue ? ExportMenuSelection.NONE : toggleValue
+      setSelectedSubMenu(newValue)
+    },
+    [selectedSubMenu],
+  )
+
   return (
     <Fragment>
       <SidebarButton
@@ -50,15 +62,31 @@ export const ExportSidebarMenu: React.FC<SpecificSidebarMenuProps> = ({
         hide={hide}
         icon={expand ? IconArrowLeft : IconCloudDownload}
         className={concatCssClasses(className, { [styles.main]: expand })}
-        onClick={onClickHandler}>
+        onClick={
+          selectedSubMenu === ExportMenuSelection.NONE ? onClickHandler : () => toggleValue(ExportMenuSelection.NONE)
+        }>
         <Trans i18nKey={'editor.importExport.export.button'} />
+        {selectedSubMenu !== ExportMenuSelection.NONE && (
+          <Fragment>
+            <span className={'mx-1 d-block'}>/</span>
+            <Trans i18nKey={`editor.importExport.service.${selectedSubMenu}.name`} />
+          </Fragment>
+        )}
       </SidebarButton>
       <SidebarMenu expand={expand}>
-        <ExportPrintSidebarEntry />
-        <ExportMarkdownSidebarEntry />
-        <ExportHtmlSidebarEntries />
-        <ExportGistSidebarEntry />
-        <ExportGitlabSnippetSidebarEntry />
+        <ExportPrintSidebarEntry selectedMenuId={selectedSubMenu} />
+        <ExportMarkdownSidebarEntry selectedMenuId={selectedSubMenu} />
+        <ExportHtmlSidebarEntries selectedMenuId={selectedSubMenu} />
+        <ExportGistSidebarEntry
+          menuId={ExportMenuSelection.GIST}
+          selectedMenuId={selectedSubMenu}
+          onClick={toggleValue}
+        />
+        <ExportGitlabSnippetSidebarEntry
+          menuId={ExportMenuSelection.SNIPPET}
+          selectedMenuId={selectedSubMenu}
+          onClick={toggleValue}
+        />
       </SidebarMenu>
     </Fragment>
   )

@@ -10,10 +10,11 @@ import { useNoteFilename } from '../../../../../../../hooks/common/use-note-file
 import { download } from '../../../../../../common/download/download'
 import { useEditorReceiveHandler } from '../../../../../../render-page/window-post-message-communicator/hooks/use-editor-receive-handler'
 import { CommunicationMessageType } from '../../../../../../render-page/window-post-message-communicator/rendering-message'
+import type { ExportButtonProps } from '../../types'
 import { ExportStyledHtmlSidebarEntry } from './export-styled-html-sidebar-entry'
 import { ExportUnstyledHtmlSidebarEntry } from './export-unstyled-html-sidebar-entry'
 
-export const ExportHtmlSidebarEntries: React.FC = () => {
+export const ExportHtmlSidebarEntries: React.FC<ExportButtonProps> = ({ selectedMenuId }) => {
   const fileName = useNoteFilename('html')
 
   useEditorReceiveHandler(
@@ -28,8 +29,8 @@ export const ExportHtmlSidebarEntries: React.FC = () => {
   )
   return (
     <Fragment>
-      <ExportStyledHtmlSidebarEntry />
-      <ExportUnstyledHtmlSidebarEntry />
+      <ExportStyledHtmlSidebarEntry selectedMenuId={selectedMenuId} />
+      <ExportUnstyledHtmlSidebarEntry selectedMenuId={selectedMenuId} />
     </Fragment>
   )
 }

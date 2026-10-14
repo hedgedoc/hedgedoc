@@ -1,13 +1,14 @@
-import { PermissionLevel, SpecialGroup } from '@hedgedoc/commons'
-import React, { useMemo } from 'react'
-import { PeopleFill as IconPeopleFill } from 'react-bootstrap-icons'
-import { useTranslation } from 'react-i18next'
-
 /*
  * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { PermissionLevel, SpecialGroup } from '@hedgedoc/commons'
+import React, { useMemo } from 'react'
+import { PeopleFill as IconPeopleFill } from 'react-bootstrap-icons'
+import { useTranslation } from 'react-i18next'
+
 import { useIsOwner } from '../../../../../../hooks/common/use-is-owner'
 import { SidebarMenuInfoEntry } from '../../../sidebar-menu-info-entry/sidebar-menu-info-entry'
 import { useGetSpecialPermissions } from './hooks/use-get-special-permissions'
