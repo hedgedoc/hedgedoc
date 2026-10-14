@@ -1,14 +1,13 @@
-/*
- * SPDX-FileCopyrightText: 2023 The HedgeDoc developers (see AUTHORS file)
- *
- * SPDX-License-Identifier: AGPL-3.0-only
- */
-
 import React, { useCallback, useMemo } from 'react'
 import { Button, FormControl, InputGroup } from 'react-bootstrap'
 import { Share as IconShare } from 'react-bootstrap-icons'
 import { useTranslation } from 'react-i18next'
 
+/*
+ * SPDX-FileCopyrightText: 2023 The HedgeDoc developers (see AUTHORS file)
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
 import { Logger } from '../../../../utils/logger'
 import { UiIcon } from '../../icons/ui-icon'
 import { CopyToClipboardButton } from '../copy-to-clipboard-button/copy-to-clipboard-button'
@@ -16,6 +15,7 @@ import { CopyToClipboardButton } from '../copy-to-clipboard-button/copy-to-clipb
 export interface CopyableFieldProps {
   content: string
   shareOriginUrl?: string
+  className?: string
 }
 
 const log = new Logger('CopyableField')
@@ -26,8 +26,9 @@ const log = new Logger('CopyableField')
  * @param content The content to present.
  * @param shareOriginUrl The URL of the page to which the shared content should be linked. If this value is omitted then
  *   the share button won't be shown.
+ * @param className An optional className for the top {@Link InputGroup}
  */
-export const CopyableField: React.FC<CopyableFieldProps> = ({ content, shareOriginUrl }) => {
+export const CopyableField: React.FC<CopyableFieldProps> = ({ content, shareOriginUrl, className }) => {
   useTranslation()
 
   const sharingSupported = useMemo(
@@ -51,7 +52,7 @@ export const CopyableField: React.FC<CopyableFieldProps> = ({ content, shareOrig
   }, [content, shareOriginUrl, sharingSupported])
 
   return (
-    <InputGroup className='my-3'>
+    <InputGroup className={className}>
       <FormControl readOnly={true} className={'text-center'} value={content} />
       <InputGroup.Text>
         <CopyToClipboardButton variant={'outline-secondary'} content={content} />
