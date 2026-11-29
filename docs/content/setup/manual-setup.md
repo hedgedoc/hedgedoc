@@ -48,6 +48,8 @@
 8. Run the server as you like (node, forever, pm2, systemd, Init-Scripts).  
    See [below](#systemd-unit-example) for an example using systemd.
 
+To create or manage local accounts, see the [user management guide](../guides/manage-users.md).
+
 ## Upgrading
 
 !!! warning
