@@ -75,8 +75,14 @@
       "lastVisited": "Last visited {{timeAgo}}"
     },
     "loadingMore": "Loading entries...",
-    "noMoreNotesFound": "No more notes matching your search criteria were found.",
-    "errorLoadingEntries": "There was an error loading the explore page entries."
+    "errorLoadingEntries": "There was an error loading the explore page entries.",
+    "empty": {
+      "my": "You don't have any notes yet. Create your first note right now.",
+      "shared": "Here you'll find notes others have shared with you.",
+      "public": "Here you'll see notes that are publicly shared on this instance. To add a note here make it viewable by `Everyone` and set the `Show on the public explore page` flag.",
+      "visited": "You didn't visit any notes yet. When you do, you'll find them here.",
+      "filtered": "No notes matching your search criteria were found."
+    }
   },
   "renderer": {
     "highlightCode": {

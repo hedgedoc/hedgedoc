@@ -16,6 +16,7 @@ import { useApplicationState } from '../../../../hooks/common/use-application-st
 import equal from 'fast-deep-equal'
 import styles from './note-entry.module.css'
 import { RateLimitError } from '../../../../api/common/api-error'
+import { NewNoteButton } from '../../../common/new-note-button/new-note-button'
 
 export interface NotesListProps {
   mode: Mode
@@ -95,6 +96,31 @@ export const NotesList: React.FC<NotesListProps> = ({ mode, sort, searchFilter, 
     })
   }, [entries, mode, pinnedNotes, updateExplorePage])
 
+  const endMessage = useMemo(() => {
+    if (entries.length > 0) {
+      return null
+    }
+
+    if (searchFilter !== null || typeFilter !== null) {
+      return (
+        <div className={'text-center fs-4 mt-4'}>
+          <p>
+            <Trans i18nKey={'explore.empty.filtered'} />
+          </p>
+        </div>
+      )
+    }
+
+    return (
+      <div className={'text-center fs-4 mt-4'}>
+        <p>
+          <Trans i18nKey={`explore.empty.${mode}`} />
+        </p>
+        {mode === Mode.MY_NOTES ? <NewNoteButton /> : null}
+      </div>
+    )
+  }, [entries.length, mode, searchFilter, typeFilter])
+
   // Update entries when filters change
   useEffect(() => {
     if (!equal(lastFilters.current, { mode, sort, searchFilter, typeFilter })) {
@@ -113,13 +139,7 @@ export const NotesList: React.FC<NotesListProps> = ({ mode, sort, searchFilter, 
           <Trans i18nKey={'explore.loadingMore'} />
         </div>
       }
-      endMessage={
-        <div className={'text-center fs-4 mt-4'}>
-          <p>
-            <Trans i18nKey={'explore.noMoreNotesFound'} />
-          </p>
-        </div>
-      }>
+      endMessage={endMessage}>
       {noteEntries}
     </InfiniteScroll>
   )
