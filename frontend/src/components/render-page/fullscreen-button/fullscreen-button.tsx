@@ -16,7 +16,7 @@ import { UiIcon } from '../../common/icons/ui-icon'
 import { Button } from 'react-bootstrap'
 import { useNoteLinks } from '../../../hooks/common/use-note-links'
 import { useApplicationState } from '../../../hooks/common/use-application-state'
-import { NoteType } from '@hedgedoc/commons'
+import { NoteType, userCanEdit } from '@hedgedoc/commons'
 import { LinkType } from '../../editor-page/sidebar/specific-sidebar-entries/share-note-sidebar-entry/share-modal/note-url-field'
 import { concatCssClasses } from '../../../utils/concat-css-classes'
 
@@ -31,8 +31,10 @@ interface FullscreenButtonProps {
 export const FullscreenButton: React.FC<FullscreenButtonProps> = ({ linkToEditor }) => {
   const noteLinks = useNoteLinks()
   const noteType = useApplicationState((state) => state.noteDetails.frontmatter.type)
+  const permissions = useApplicationState((state) => state.noteDetails.permissions)
+  const username = useApplicationState((state) => state.user?.username)
 
-  if (!noteType) {
+  if (!noteType || (linkToEditor && !userCanEdit(permissions, username))) {
     return null
   }
 
