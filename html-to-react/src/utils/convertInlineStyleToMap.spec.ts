@@ -20,6 +20,22 @@ describe('convertInlineStyleToMap', () => {
     expect(Object.keys(styleObject)).toHaveLength(1)
     expect(styleObject.backgroundImage).toEqual("url('data:image/svg+xml;base64,...')")
   })
+  it('should not split on a ; in an unquoted url', () => {
+    const styleObject = convertInlineStyleToMap(
+      'background-image: url(data:image/png;base64,iVBORw0KGgo=); color: red',
+    )
+    expect(Object.keys(styleObject)).toHaveLength(2)
+    expect(styleObject.backgroundImage).toEqual('url(data:image/png;base64,iVBORw0KGgo=)')
+    expect(styleObject.color).toEqual('red')
+  })
+  it('should not split inside nested parentheses', () => {
+    const styleObject = convertInlineStyleToMap(
+      'background-image: image-set(url(data:image/png;base64,x) 1x); color: red',
+    )
+    expect(Object.keys(styleObject)).toHaveLength(2)
+    expect(styleObject.backgroundImage).toEqual('image-set(url(data:image/png;base64,x) 1x)')
+    expect(styleObject.color).toEqual('red')
+  })
   it('should not split on an escaped ;', () => {
     const styleObject = convertInlineStyleToMap('content: \\;;')
     expect(Object.keys(styleObject)).toHaveLength(1)

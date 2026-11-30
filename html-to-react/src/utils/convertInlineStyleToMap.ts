@@ -18,6 +18,7 @@ export function convertInlineStyleToMap(inlineStyle = ''): Record<string, string
   const statements: string[] = []
   let i = -1
   let offset = 0
+  let parenthesesDepth = 0
   do {
     i++
     let curr = inlineStyle[i]
@@ -33,7 +34,17 @@ export function convertInlineStyleToMap(inlineStyle = ''): Record<string, string
       continue
     }
 
-    if (curr === ';' && prev !== '\\') {
+    if (curr === '(' && prev !== '\\') {
+      parenthesesDepth++
+      continue
+    }
+
+    if (curr === ')' && prev !== '\\' && parenthesesDepth > 0) {
+      parenthesesDepth--
+      continue
+    }
+
+    if (curr === ';' && prev !== '\\' && parenthesesDepth === 0) {
       statements.push(inlineStyle.slice(offset, i))
       offset = i + 1
       continue
