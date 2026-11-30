@@ -122,6 +122,19 @@ Use this tar ball to test the following things:
 - [ ] Uploads fail for other data (e.g. binaries)
 - [ ] Opening uploads in new tab downloads them instead of displaying
 
+### Permissions
+
+- [ ] A `freely` note is editable from a non logged-in tab as well
+- [ ] An `editable` note is readable from a non logged-in tab, but not editable
+- [ ] An `editable` note is editable by another logged-in user
+- [ ] A `limited` note is not readable by non logged-in users
+- [ ] A `limited` note is editable by another logged-in user
+- [ ] A `locked` note is readable by non logged-in users, but not editable
+- [ ] A `locked` note is readable by another logged-in user, but not editable
+- [ ] A `limited` note is not readable by non-logged-in users
+- [ ] A `limited` note is not readable by another logged-in user
+- [ ] A `protected` note is not readable by another user
+
 ### Database
 
 #### Sqlite
