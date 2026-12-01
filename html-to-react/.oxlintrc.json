@@ -6,6 +6,9 @@
     "oxc"
   ],
   "rules": {
+    "jest/expect-expect": ["warn", {
+      "assertFunctionNames": ["expect", "expect*"]
+    }],
     "jest/no-disabled-tests": "warn",
     "jest/no-focused-tests": "error",
     "jest/no-identical-title": "error",
