@@ -116,7 +116,7 @@
     "vega-embed": "7.1.0",
     "vega-lite": "6.4.3",
     "words-count": "2.0.2",
-    "ws": "8.21.3",
+    "ws": "8.23.0",
     "yjs": "13.6.32"
   },
   "devDependencies": {
