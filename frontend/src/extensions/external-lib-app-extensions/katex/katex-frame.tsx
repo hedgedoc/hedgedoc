@@ -23,14 +23,12 @@ interface KatexFrameProps {
  */
 export const KatexFrame: React.FC<KatexFrameProps> = ({ expression, block = false }) => {
   const dom = useMemo(() => {
+    let katexHtml: string
     try {
-      const katexHtml = KaTeX.renderToString(expression, {
+      katexHtml = KaTeX.renderToString(expression, {
         displayMode: block,
         throwOnError: true
       })
-      return (
-        <HtmlToReact htmlCode={katexHtml} domPurifyConfig={{ ADD_TAGS: ['semantics', 'annotation'] }}></HtmlToReact>
-      )
     } catch (error) {
       return (
         <ApplicationErrorAlert className={block ? '' : 'd-inline-block'}>
@@ -38,6 +36,7 @@ export const KatexFrame: React.FC<KatexFrameProps> = ({ expression, block = fals
         </ApplicationErrorAlert>
       )
     }
+    return <HtmlToReact htmlCode={katexHtml} domPurifyConfig={{ ADD_TAGS: ['semantics', 'annotation'] }}></HtmlToReact>
   }, [block, expression])
 
   return block ? <p {...testId('katex-block')}>{dom}</p> : <span {...testId('katex-inline')}>{dom}</span>
