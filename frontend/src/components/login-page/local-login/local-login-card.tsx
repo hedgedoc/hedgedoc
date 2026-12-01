@@ -21,7 +21,7 @@ export const LocalLoginCard: React.FC = () => {
   const { t } = useTranslation()
   const frontendConfig = useFrontendConfig()
 
-  const performLocalLogin = useCallback(async (username: string, password: string, _: unknown) => {
+  const performLocalLogin = useCallback(async (username: string, password: string) => {
     await doLocalLogin(username, password)
     return { newUser: false }
   }, [])
