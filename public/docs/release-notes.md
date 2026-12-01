@@ -1,5 +1,11 @@
 # Release Notes
 
+## <i class="fa fa-tag"></i> UNRELEASED
+
+### Bugfixes
+
+- Fixed realtime clients not being able to request the missing operations starting at revision 0
+
 ## <i class="fa fa-tag"></i> 1.12.3 <i class="fa fa-calendar-o"></i> 2026-11-27
 
 This release should fix the bugs in the withdrawn releases 1.12.1 and 1.12.2 by repairing the database.
