@@ -44,7 +44,7 @@ export const GistFrame: React.FC<IdProps> = ({ id }) => {
         src={`https://gist.github.com/${id}.pibb`}
       />
       <span className={`${styles['gist-resizer-row']} d-print-none`}>
-        {/* oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
+        {/* oxlint-disable-next-line jsx_a11y/no-static-element-interactions, jsx_a11y/no-noninteractive-element-interactions */}
         <span
           role={'separator'}
           aria-orientation={'horizontal'}
