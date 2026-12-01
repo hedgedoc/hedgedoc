@@ -387,8 +387,8 @@ importers:
         specifier: 14.0.2
         version: 14.0.2
       ws:
-        specifier: 8.21.3
-        version: 8.21.3
+        specifier: 8.23.0
+        version: 8.23.0
       yjs:
         specifier: 13.6.32
         version: 13.6.32(patch_hash=6ca2e0e73158bc3d0a2421d1796b4191d6bbb9ef533a05c99b18605639963755)
@@ -496,8 +496,8 @@ importers:
         specifier: 5.2.1
         version: 5.2.1
       ws:
-        specifier: 8.21.3
-        version: 8.21.3
+        specifier: 8.23.0
+        version: 8.23.0
       yjs:
         specifier: 13.6.32
         version: 13.6.32(patch_hash=6ca2e0e73158bc3d0a2421d1796b4191d6bbb9ef533a05c99b18605639963755)
@@ -805,8 +805,8 @@ importers:
         specifier: 2.0.2
         version: 2.0.2
       ws:
-        specifier: 8.21.3
-        version: 8.21.3
+        specifier: 8.23.0
+        version: 8.23.0
       yjs:
         specifier: 13.6.32
         version: 13.6.32(patch_hash=6ca2e0e73158bc3d0a2421d1796b4191d6bbb9ef533a05c99b18605639963755)
@@ -8715,8 +8715,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.21.3:
-    resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
+  ws@8.23.0:
+    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -15124,7 +15124,7 @@ snapshots:
       whatwg-encoding: 3.1.1
       whatwg-mimetype: 4.0.0
       whatwg-url: 14.2.0
-      ws: 8.21.3
+      ws: 8.23.0
       xml-name-validator: 5.0.0
     transitivePeerDependencies:
       - bufferutil
@@ -17913,7 +17913,7 @@ snapshots:
 
   ws@8.18.0: {}
 
-  ws@8.21.3: {}
+  ws@8.23.0: {}
 
   xml-name-validator@5.0.0: {}
 
