@@ -75,6 +75,8 @@ export const NewUserCard: React.FC = () => {
     if (!value) {
       return
     }
+    // Initialize editable fields first when the API data is available.
+    // oxlint-disable-next-line react/set-state-in-effect
     setUsername(value.username ?? '')
     setDisplayName(value.displayName ?? '')
     if (value.photoUrl) {

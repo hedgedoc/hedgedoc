@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import type { Orama, Results } from '@orama/orama'
 import { create, insertMultiple, search } from '@orama/orama'
 
@@ -27,8 +27,6 @@ export const useCheatsheetSearch = (
   entries: CheatsheetSearchIndexEntry[],
   searchTerm: string
 ): CheatsheetSearchIndexEntry[] => {
-  const [results, setResults] = useState<CheatsheetSearchIndexEntry[]>([])
-
   const searchIndex = useMemo(() => {
     const db = create({
       schema: {
@@ -43,9 +41,9 @@ export const useCheatsheetSearch = (
     return db as Orama<CheatsheetSearchIndexEntry>
   }, [entries])
 
-  useEffect(() => {
+  return useMemo(() => {
     if (searchIndex === undefined || searchTerm === '') {
-      return setResults(entries)
+      return entries
     }
     const rawResults = search(searchIndex, {
       term: searchTerm,
@@ -58,9 +56,6 @@ export const useCheatsheetSearch = (
       },
       limit: entries.length
     }) as Results<CheatsheetSearchIndexEntry>
-    const results = rawResults.hits.map((entry) => entry.document)
-    setResults(results)
+    return rawResults.hits.map((entry) => entry.document)
   }, [entries, searchIndex, searchTerm])
-
-  return results
 }

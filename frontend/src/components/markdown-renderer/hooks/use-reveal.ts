@@ -59,6 +59,8 @@ export const useReveal = (
     if (revealStatus !== REVEAL_STATUS.NOT_INITIALISED) {
       return
     }
+    // Report loading before starting the import process of reveal.
+    // oxlint-disable-next-line react/set-state-in-effect
     setRevealStatus(REVEAL_STATUS.INITIALISING)
     log.debug('Initialize with slide options', slideOptions)
     const revealOptions: RevealOptions = printMode ? { ...slideOptions, view: 'print' } : (slideOptions ?? {})

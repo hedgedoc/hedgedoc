@@ -43,6 +43,8 @@ export const GraphvizFrame: React.FC<CodeProps> = ({ code }) => {
     }
 
     try {
+      // Reset the previous external-renderer error when starting a new render.
+      // oxlint-disable-next-line react/set-state-in-effect
       setError(undefined)
       graphvizImport
         .graphviz(container.current, {
