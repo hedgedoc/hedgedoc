@@ -39,13 +39,7 @@ export const PreferencesLayout: React.FC<PropsWithChildren> = ({ children }) => 
         <h1 className='h3 mb-3'>
           <Trans i18nKey='preferences.title' />
         </h1>
-        <Nav
-          as='nav'
-          role='navigation'
-          variant='tabs'
-          activeKey={pageParams.tab}
-          aria-label={navigationLabel}
-          className='mb-4'>
+        <Nav as='nav' variant='tabs' activeKey={pageParams.tab} aria-label={navigationLabel} className='mb-4'>
           {preferencesTabs.map((slug) => (
             <Nav.Item key={slug}>
               <Link href={`/preferences/${slug}`} passHref={true} legacyBehavior={true}>
