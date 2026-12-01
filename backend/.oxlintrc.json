@@ -8,6 +8,9 @@
   ],
   "rules": {
     "no-debugger": "warn",
+    "jest/expect-expect": ["warn", {
+      "assertFunctionNames": ["expect*", "**.expect"]
+    }],
     "hedgedoc-local/correct-logger-context": "error",
     "typescript/no-unused-vars": ["warn", { "argsIgnorePattern": "^_+$" }],
     "typescript/return-await": ["error", "always"],
