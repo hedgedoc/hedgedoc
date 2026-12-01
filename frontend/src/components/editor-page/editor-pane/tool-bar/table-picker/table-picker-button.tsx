@@ -74,7 +74,7 @@ export const TablePickerButton: React.FC = () => {
         buttonRef={button}
       />
       <Overlay
-        target={button.current}
+        target={button}
         onHide={onOverlayHide}
         show={pickerMode === PickerMode.GRID}
         placement={'auto'}

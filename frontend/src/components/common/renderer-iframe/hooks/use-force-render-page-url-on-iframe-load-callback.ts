@@ -15,11 +15,11 @@ const log = new Logger('IframeLoader')
 /**
  * Generates a callback for an iframe load handler, that enforces a given URL if frame navigates away.
  *
- * @param iFrameReference A reference to the iframe react dom element.
+ * @param iframeRef A reference to the iframe react dom element.
  * @param onNavigateAway An optional callback that is executed when the iframe leaves the enforced URL.
  */
 export const useForceRenderPageUrlOnIframeLoadCallback = (
-  iFrameReference: RefObject<HTMLIFrameElement>,
+  iframeRef: RefObject<HTMLIFrameElement>,
   onNavigateAway: () => void
 ): (() => void) => {
   const iframeCommunicator = useEditorToRendererCommunicator()
@@ -35,7 +35,7 @@ export const useForceRenderPageUrlOnIframeLoadCallback = (
   const loadedAtLeastOnce = useRef(false)
 
   const onIframeLoad = useCallback(() => {
-    const frame = iFrameReference.current
+    const frame = iframeRef.current
 
     if (!frame) {
       log.debug('No frame in reference')
@@ -53,7 +53,7 @@ export const useForceRenderPageUrlOnIframeLoadCallback = (
       redirectionInProgress.current = true
       frame.src = forcedUrl
     }
-  }, [iFrameReference, onNavigateAway, forcedUrl])
+  }, [iframeRef, onNavigateAway, forcedUrl])
 
   const [startForceTimer, stopForceTimer] = useTimeoutFn(
     500,

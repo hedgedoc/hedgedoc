@@ -17,6 +17,8 @@ import { useMemo, useRef } from 'react'
 export const useCursorActivityCallback = (): Extension => {
   const lastMainSelection = useRef<SelectionRange>()
 
+  // This builds a CodeMirror extension which should not be rebuilt on rerenders.
+  // oxlint-disable react/refs, react/preserve-manual-memoization
   return useMemo(
     () =>
       EditorView.updateListener.of((viewUpdate: ViewUpdate): void => {
@@ -32,4 +34,5 @@ export const useCursorActivityCallback = (): Extension => {
       }),
     []
   )
+  // oxlint-enable react/refs, react/preserve-manual-memoization
 }

@@ -48,9 +48,7 @@ export const DocumentMarkdownRenderer: React.FC<DocumentMarkdownRendererProps> =
 
   const internalDocumentRenderPaneRef = useRef<HTMLDivElement>(null)
   const [internalDocumentRenderPaneSize, setInternalDocumentRenderPaneSize] = useState<DOMRectReadOnly>()
-  useResizeObserver(internalDocumentRenderPaneRef.current, (entry) =>
-    setInternalDocumentRenderPaneSize(entry.contentRect)
-  )
+  useResizeObserver(internalDocumentRenderPaneRef, (entry) => setInternalDocumentRenderPaneSize(entry.contentRect))
 
   const contentLineCount = useMemo(() => markdownContentLines.length, [markdownContentLines])
   const [recalculateLineMarkers, onUserScroll] = useDocumentSyncScrolling(
@@ -67,8 +65,12 @@ export const DocumentMarkdownRenderer: React.FC<DocumentMarkdownRendererProps> =
   const extensions = useMarkdownExtensions(
     baseUrl,
     RendererType.DOCUMENT,
+    // We need memoization of the linemarker extension in this hook to avoid  it being rebuilt on each rerender.
+    // oxlint-disable-next-line react/refs, react/preserve-manual-memoization
     useMemo(() => [new LinemarkerMarkdownExtension((values) => (currentLineMarkers.current = values))], [])
   )
+  // Preserve the existing synchronous parser-to-scroll mapping without restructuring rendering.
+  // oxlint-disable-next-line react/refs
   useCalculateLineMarkerPosition(markdownBodyRef, currentLineMarkers.current, recalculateLineMarkers)
 
   useTransparentBodyBackground()
