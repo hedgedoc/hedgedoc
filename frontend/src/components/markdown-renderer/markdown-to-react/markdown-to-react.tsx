@@ -39,11 +39,15 @@ export const MarkdownToReact: React.FC<MarkdownToReactProps> = ({
   const lineNumberMapper = useMemo(() => new LineContentToLineIdMapper(), [])
   const nodeToReactTransformer = useMemo(() => new NodeToReactTransformer(), [])
 
+  // These legacy memo callbacks configure the stateful transformer before parsing.
+  // Keep their timing until the renderer's existing useMemo workaround is refactored separately.
+  // oxlint-disable-next-line react/void-use-memo
   useMemo(() => {
     nodeToReactTransformer.setReplacers(markdownRenderExtensions.flatMap((extension) => extension.buildReplacers()))
     return null //todo: replace usememo hack
   }, [nodeToReactTransformer, markdownRenderExtensions])
 
+  // oxlint-disable-next-line react/void-use-memo
   useMemo(() => {
     measurePerformance('markdown-to-react: update-line-mapping', () => {
       nodeToReactTransformer.setLineIds(lineNumberMapper.updateLineMapping(markdownContentLines))
