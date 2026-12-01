@@ -18,6 +18,8 @@ import { useMemo, useRef } from 'react'
 export const useSendScrollState = (scrollState: ScrollState | null, rendererReady: boolean): void => {
   const oldScrollState = useRef<ScrollState | undefined>(undefined)
 
+  // We want memoization inside a hook here to avoid duplicate messages.
+  // oxlint-disable react/refs
   useSendToRenderer(
     useMemo(() => {
       if (!scrollState || equal(scrollState, oldScrollState.current)) {
@@ -28,4 +30,5 @@ export const useSendScrollState = (scrollState: ScrollState | null, rendererRead
     }, [scrollState]),
     rendererReady
   )
+  // oxlint-enable react/refs
 }

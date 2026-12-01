@@ -5,7 +5,7 @@
  */
 import equal from 'fast-deep-equal'
 import { useRouter } from 'next/navigation'
-import React, { type FormEvent, useCallback, useMemo, useRef, useState } from 'react'
+import React, { type FormEvent, useCallback, useMemo, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { fetchAndSetUser } from './utils/fetch-and-set-user'
 import { useOnInputChange } from '../../hooks/common/use-on-input-change'
@@ -41,7 +41,7 @@ export const UsernamePasswordLogin: React.FC<UsernamePasswordLoginProps> = ({
   const router = useRouter()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  const lastUsernamePassword = useRef<[string, string]>(['', ''])
+  const [lastUsernamePassword, setLastUsernamePassword] = useState<[string, string]>(['', ''])
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
@@ -56,14 +56,14 @@ export const UsernamePasswordLogin: React.FC<UsernamePasswordLoginProps> = ({
     if (error === null) {
       return false
     }
-    return equal(lastUsernamePassword.current, [username, password])
-  }, [error, username, password])
+    return equal(lastUsernamePassword, [username, password])
+  }, [error, username, password, lastUsernamePassword])
 
   const onLoginSubmit = useCallback(
     (event: FormEvent) => {
       setError(null)
       setLoading(true)
-      lastUsernamePassword.current = [username, password]
+      setLastUsernamePassword([username, password])
       doLogin(username, password, authProviderIdentifier)
         .then((response) => {
           if (response.newUser) {

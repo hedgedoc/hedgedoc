@@ -29,31 +29,34 @@ export const useRealtimeConnection = (): MessageTransporter => {
 
   const reconnectCount = useRef(0)
   const disconnectReason = useRef<DisconnectReasonCode | undefined>(undefined)
-  const establishWebsocketConnection = useCallback(() => {
-    if (isMockMode) {
-      logger.debug('Creating Loopback connection...')
-      messageTransporter.setAdapter(
-        new MockedBackendTransportAdapter(getGlobalState().noteDetails?.markdownContent.plain ?? '')
-      )
-    } else if (websocketUrl) {
-      logger.debug(`Connecting to ${websocketUrl.toString()}`)
-
-      const socket = new WebSocket(websocketUrl.toString())
-      socket.addEventListener('error', () => {
-        const timeout = WEBSOCKET_RECONNECT_INTERVAL + reconnectCount.current * 1000 + Math.random() * 1000
-        setTimeout(
-          () => {
-            reconnectCount.current += 1
-            establishWebsocketConnection()
-          },
-          Math.min(timeout, WEBSOCKET_RECONNECT_MAX_DURATION)
+  const establishWebsocketConnection = useCallback(
+    function connect() {
+      if (isMockMode) {
+        logger.debug('Creating Loopback connection...')
+        messageTransporter.setAdapter(
+          new MockedBackendTransportAdapter(getGlobalState().noteDetails?.markdownContent.plain ?? '')
         )
-      })
-      socket.addEventListener('open', () => {
-        messageTransporter.setAdapter(new FrontendWebsocketAdapter(socket))
-      })
-    }
-  }, [messageTransporter, websocketUrl])
+      } else if (websocketUrl) {
+        logger.debug(`Connecting to ${websocketUrl.toString()}`)
+
+        const socket = new WebSocket(websocketUrl.toString())
+        socket.addEventListener('error', () => {
+          const timeout = WEBSOCKET_RECONNECT_INTERVAL + reconnectCount.current * 1000 + Math.random() * 1000
+          setTimeout(
+            () => {
+              reconnectCount.current += 1
+              connect()
+            },
+            Math.min(timeout, WEBSOCKET_RECONNECT_MAX_DURATION)
+          )
+        })
+        socket.addEventListener('open', () => {
+          messageTransporter.setAdapter(new FrontendWebsocketAdapter(socket))
+        })
+      }
+    },
+    [messageTransporter, websocketUrl]
+  )
 
   const isConnected = useApplicationState((state) => state.realtimeStatus.isConnected)
 

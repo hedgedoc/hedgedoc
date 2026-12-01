@@ -34,18 +34,15 @@ export const useUrlParamState = <T extends string | null = string>(
   defaultValue: T | (() => T)
 ): [T, Dispatch<SetStateAction<T>>] => {
   const searchParamsReact = useSearchParams()
-  const lastSetValue = useRef<T>()
   const [value, setValue] = useState<T>(() => {
     const paramValue = extractSearchParam(paramName)
     if (paramValue !== null) {
-      lastSetValue.current = paramValue as T
       return paramValue as T
     } else {
-      const initialValue = typeof defaultValue === 'function' ? defaultValue() : defaultValue
-      lastSetValue.current = initialValue
-      return initialValue
+      return typeof defaultValue === 'function' ? defaultValue() : defaultValue
     }
   })
+  const lastSetValue = useRef<T>(value)
 
   const onUpdate = useCallback(
     (newValue: T | ((oldValue: T) => T)) => {

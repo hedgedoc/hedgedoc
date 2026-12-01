@@ -49,7 +49,7 @@ export const EmojiPickerButton: React.FC = () => {
         onHide={hidePicker}
         placement={'auto'}
         flip={true}
-        target={buttonRef.current}
+        target={buttonRef}
         rootClose={true}
         offset={[0, 0]}>
         {createPopoverElement}
