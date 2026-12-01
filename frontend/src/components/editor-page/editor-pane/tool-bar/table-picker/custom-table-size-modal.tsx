@@ -37,6 +37,8 @@ export const CustomTableSizeModal: React.FC<CustomTableSizeModalProps> = ({ show
 
   useEffect(() => {
     if (showModal) {
+      // Reset always on opening.
+      // oxlint-disable-next-line react/set-state-in-effect
       setTableSize(initialTableSize)
     }
   }, [showModal])

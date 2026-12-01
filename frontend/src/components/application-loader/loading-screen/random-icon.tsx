@@ -50,6 +50,9 @@ export const RandomIcon: React.FC = () => {
 
   useEffect(() => {
     const index = Math.floor(Math.random() * elements.length)
+    // The useEffect is the client/server boundary here, and this needs to happen client-side,
+    // otherwise rehydration will fail with differences.
+    // oxlint-disable-next-line react/set-state-in-effect
     setIcon(React.createElement(elements[index], { className: styles.particle }))
   }, [])
 

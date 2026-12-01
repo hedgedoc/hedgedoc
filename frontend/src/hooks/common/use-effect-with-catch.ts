@@ -21,6 +21,8 @@ export const useEffectWithCatch = (effect: EffectCallback, deps: DependencyList 
     try {
       return effect()
     } catch (error) {
+      // An effect's error can only by set after executing it.
+      // oxlint-disable-next-line react/set-state-in-effect
       setError(error as Error)
     }
     // oxlint-disable-next-line exhaustive-deps

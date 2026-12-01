@@ -41,6 +41,8 @@ export const CheatsheetEntryPane: React.FC<CheatsheetRendererProps> = ({ entry, 
   )
 
   useEffect(() => {
+    // Reset the translated default when switching entries while keeping the prefix.
+    // oxlint-disable-next-line react/set-state-in-effect
     setContent(t(`${i18nPrefix}example`) ?? '')
   }, [entry, i18nPrefix, t])
 

@@ -57,6 +57,8 @@ export const FlowChart: React.FC<CodeProps> = ({ code }) => {
         'font-color': darkModeActivated ? '#ffffff' : '#000000',
         'font-family': fontStyles['font-family-base']
       })
+      // Rendering success is only known after the external renderer updates the mounted DOM.
+      // oxlint-disable-next-line react/set-state-in-effect
       setSyntaxError(false)
     } catch (error) {
       log.error('Error while rendering flowchart', error)
