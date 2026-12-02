@@ -25,6 +25,13 @@ import {
 import { saveAs } from 'file-saver'
 import List from 'list.js'
 import { unescapeHtml } from './utils'
+import {
+  bindFolderMove,
+  bindSidebar,
+  folderMatches,
+  openFolderMove,
+  renderFolderTree
+} from './lib/folder-tree'
 
 require('./locale')
 
@@ -35,7 +42,7 @@ require('./fix-aria-hidden-for-modals')
 
 const options = {
   valueNames: ['id', 'text', 'timestamp', 'fromNow', 'time', 'tags', 'pinned'],
-  item: `<li class="col-xs-12 col-sm-6 col-md-6 col-lg-4">
+  item: `<li>
           <span class="id" style="display:none;"></span>
           <a href="#">
             <div class="item">
@@ -43,13 +50,13 @@ const options = {
               <div class="ui-history-close fa fa-close fa-fw" data-toggle="modal" data-target=".delete-history-modal"></div>
               <div class="content">
                 <h4 class="text"></h4>
-                <p>
-                  <i><i class="fa fa-clock-o"></i> visited </i><i class="fromNow"></i>
-                  <br>
+                <p class="tags"></p>
+                <div class="history-card-foot">
+                  <button type="button" class="ui-history-move"><i class="fa fa-folder-o"></i> <span class="ui-history-folder"></span></button>
+                  <span class="fromNow"></span>
                   <i class="timestamp" style="display:none;"></i>
                   <i class="time"></i>
-                </p>
-                <p class="tags"></p>
+                </div>
               </div>
             </div>
           </a>
@@ -60,6 +67,18 @@ const options = {
   }]
 }
 const historyList = new List('history', options)
+let historyItems = []
+let selectedFolder = null
+const folderById = {}
+const treeOptions = {
+  serverurl,
+  selected: null,
+  onSelect (path) {
+    selectedFolder = path
+    treeOptions.selected = path
+    applyHistoryFilter()
+  }
+}
 
 setloginStateChangeEvent(pageInit)
 
@@ -71,8 +90,14 @@ function pageInit () {
       $('.ui-signin').hide()
       $('.ui-or').hide()
       $('.ui-welcome').show()
-      if (data.photo) $('.ui-avatar').prop('src', data.photo).show()
-      else $('.ui-avatar').prop('src', '').hide()
+      if (data.photo) {
+        $('.ui-avatar').prop('src', data.photo).addClass('is-on')
+        $('.ui-avatar-fallback').removeClass('is-on')
+      } else {
+        $('.ui-avatar').prop('src', '').removeClass('is-on')
+        const initial = (data.name || '?').trim().charAt(0).toUpperCase()
+        $('.ui-avatar-fallback').text(initial).addClass('is-on')
+      }
       $('.ui-name').html(data.name)
       $('.ui-signout').show()
       $('.ui-history').click()
@@ -82,7 +107,8 @@ function pageInit () {
       $('.ui-signin').show()
       $('.ui-or').show()
       $('.ui-welcome').hide()
-      $('.ui-avatar').prop('src', '').hide()
+      $('.ui-avatar').prop('src', '').removeClass('is-on')
+      $('.ui-avatar-fallback').removeClass('is-on')
       $('.ui-name').html('')
       $('.ui-signout').hide()
       parseStorageToHistory(historyList, parseHistoryCallback)
@@ -110,17 +136,34 @@ $('.ui-home').click(function (e) {
 $('.ui-history').click(() => {
   if (!$('#history').is(':visible')) {
     $('.section:visible').hide()
-    $('#history').fadeIn()
+    $('#history').css('display', 'flex').hide().fadeIn()
   }
 })
 
+$('.masthead-mark').click(function (e) {
+  e.preventDefault()
+  e.stopPropagation()
+  $('.ui-home').trigger('click')
+})
+
+$('.intro-open-history').click(function (e) {
+  e.preventDefault()
+  $('.ui-history').trigger('click')
+})
+
+function syncHistoryPagination () {
+  const pageSize = historyList.page || 18
+  const matched = historyList.matchingItems ? historyList.matchingItems.length : historyList.items.length
+  $('#history .pagination').toggleClass('is-hidden', matched <= pageSize)
+}
+
 function checkHistoryList () {
   if ($('#history-list').children().length > 0) {
-    $('.pagination').show()
+    syncHistoryPagination()
     $('.ui-nohistory').hide()
     $('.ui-import-from-browser').hide()
   } else if ($('#history-list').children().length === 0) {
-    $('.pagination').hide()
+    $('#history .pagination').addClass('is-hidden')
     $('.ui-nohistory').slideDown()
     getStorageHistory(data => {
       if (data && data.length > 0 && getLoginState() && historyList.items.length === 0) {
@@ -166,6 +209,9 @@ function parseHistoryCallback (list, notehistory) {
     }
   }
   buildTagsFilter(filtertags)
+  syncFolderMap(notehistory)
+  renderHomeTree()
+  applyHistoryFilter()
 }
 
 // update items whenever list updated
@@ -180,6 +226,11 @@ historyList.on('updated', e => {
       const tagsEl = itemEl.find('.tags')
       // parse link to element a
       a.attr('href', `${serverurl}/${values.id}`)
+      itemEl.find('.fromNow').attr('title', values.time || '')
+      const folderPath = folderById[values.id] || ''
+      const folderLabel = folderPath ? folderPath.split('/').pop() : ($('#home-folder-sidebar').data('ungrouped') || '')
+      itemEl.find('.ui-history-folder').text(folderLabel)
+      itemEl.find('.text').toggleClass('is-untitled', values.text === 'Untitled')
       // parse pinned
       if (values.pinned) {
         pin.addClass('active')
@@ -202,6 +253,15 @@ historyList.on('updated', e => {
   $('.ui-history-close').on('click', historyCloseClick)
   $('.ui-history-pin').off('click')
   $('.ui-history-pin').on('click', historyPinClick)
+  $('.ui-history-move').off('click').on('click', function (e) {
+    e.preventDefault()
+    e.stopPropagation()
+    const id = $(this).closest('a').siblings('span').html()
+    openFolderMove(id, historyItems)
+  })
+  if (!getLoginState()) $('.ui-history-move').hide()
+  else $('.ui-history-move').attr('title', $('#home-folder-sidebar').data('move') || '')
+  syncHistoryPagination()
 })
 
 function historyCloseClick (e) {
@@ -356,7 +416,7 @@ $('.ui-refresh-history').click(() => {
   $('.search').val('')
   historyList.search()
   $('#history-list').slideUp('fast')
-  $('.pagination').hide()
+  $('#history .pagination').addClass('is-hidden')
 
   resetCheckAuth()
   historyList.clear()
@@ -403,26 +463,7 @@ function buildTagsFilter (tags) {
   filtertags = tags
 }
 $('.ui-use-tags').on('change', function () {
-  const tags = []
-  const data = $(this).select2('data')
-  for (let i = 0; i < data.length; i++) { tags.push(data[i].text) }
-  if (tags.length > 0) {
-    historyList.filter(item => {
-      const values = item.values()
-      if (!values.tags) return false
-      let found = false
-      for (let i = 0; i < tags.length; i++) {
-        if (values.tags.includes(tags[i])) {
-          found = true
-          break
-        }
-      }
-      return found
-    })
-  } else {
-    historyList.filter()
-  }
-  checkHistoryList()
+  applyHistoryFilter()
 })
 
 $('.search').keyup(() => {
@@ -442,3 +483,60 @@ $('.signin-modal').on('shown.bs.modal', function () {
     fieldOpenID.focus()
   }
 })
+
+function syncFolderMap (items) {
+  if ((!items || !items.length) && historyList.items.length > 0) return
+  historyItems = items || []
+  Object.keys(folderById).forEach(key => { delete folderById[key] })
+  historyItems.forEach(item => {
+    folderById[item.id] = item.folderPath || ''
+  })
+}
+
+function renderHomeTree () {
+  const root = $('#home-folder-sidebar .folder-tree-root')
+  if (root.length) renderFolderTree(root, historyItems, treeOptions)
+}
+
+function selectedTags () {
+  const el = $('.ui-use-tags')
+  if (!el.data('select2')) return []
+  const data = el.select2('data') || []
+  const tags = []
+  for (let i = 0; i < data.length; i++) tags.push(data[i].text)
+  return tags
+}
+
+function applyHistoryFilter () {
+  const tags = selectedTags()
+  historyList.filter(item => {
+    const values = item.values()
+    if (selectedFolder !== null && !folderMatches(folderById[values.id] || '', selectedFolder)) return false
+    if (tags.length > 0) {
+      if (!values.tags) return false
+      let found = false
+      for (let i = 0; i < tags.length; i++) {
+        if (values.tags.includes(tags[i])) found = true
+      }
+      if (!found) return false
+    }
+    return true
+  })
+  checkHistoryList()
+}
+
+const homeSidebar = $('#home-folder-sidebar')
+if (homeSidebar.length) {
+  bindSidebar(homeSidebar, 'hedgedoc.folderTree.collapsed.home', false)
+  bindFolderMove({
+    serverurl,
+    onMoved (id, folderPath) {
+      folderById[id] = folderPath
+      historyItems.forEach(item => {
+        if (item.id === id) item.folderPath = folderPath
+      })
+      renderHomeTree()
+      applyHistoryFilter()
+    }
+  })
+}

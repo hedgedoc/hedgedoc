@@ -126,5 +126,14 @@
     "Protected - Only owner can edit (forbid guests)": "保護 - オーナーのみ編集可能・ゲスト閲覧不可",
     "Private - Only owner can view & edit": "プライベート - オーナーのみが閲覧・編集可能",
     "changed": "変更されました",
-    "created": "作成されました"
+    "created": "作成されました",
+    "All notes": "All notes",
+    "Ungrouped": "Ungrouped",
+    "Move to folder": "Move to folder",
+    "Folders": "Folders",
+    "Folder saved.": "Folder saved.",
+    "Could not move the note.": "Could not move the note.",
+    "Existing folder": "Existing folder",
+    "New folder path": "New folder path",
+    "Example folder path": "Example folder path"
 }

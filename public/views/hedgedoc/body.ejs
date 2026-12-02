@@ -1,4 +1,15 @@
-<div class="row ui-content" style="display: none;">
+<div class="ui-content" style="display: none;">
+    <div class="editor-with-folders">
+    <aside id="editor-folder-sidebar" class="folder-sidebar is-collapsed"
+        data-all="<%= __('All notes') %>"
+        data-ungrouped="<%= __('Ungrouped') %>">
+        <button type="button" class="folder-sidebar-toggle" title="<%= __('Folders') %>">
+            <i class="fa fa-folder-o"></i>
+            <span class="folder-sidebar-label"><%= __('Folders') %></span>
+        </button>
+        <div class="folder-tree-root"></div>
+    </aside>
+    <div class="editor-panes row">
     <div class="ui-edit-area unselectable">
         <textarea id="textit"></textarea>
     </div>
@@ -12,6 +23,7 @@
                     <span class="text-uppercase ui-status-lastchange created"><%= __('created') %></span>
                     <span class="ui-lastchange text-uppercase"></span>
                 </span>
+                <button type="button" class="btn btn-xs btn-default ui-move-folder pull-right" style="display:none;" title="<%= __('Move to folder') %>"><i class="fa fa-folder-open-o"></i></button>
                 <span class="ui-permission dropdown pull-right">
                     <a id="permissionLabel" class="ui-permission-label text-uppercase" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
                     </a>
@@ -45,7 +57,9 @@
                 </ul>
             </div>
         </div>
-        <div id="ui-toc-affix" class="ui-affix-toc ui-toc-dropdown unselectable hidden-print" data-spy="affix" style="top:51px;display:none;"></div>
+        <div id="ui-toc-affix" class="ui-affix-toc ui-toc-dropdown unselectable hidden-print" data-spy="affix" style="top:48px;display:none;"></div>
+    </div>
+    </div>
     </div>
 </div>
 <!-- clipboard modal -->
@@ -292,5 +306,6 @@
 <%- include('../shared/refresh-modal') %>
 <%- include('../shared/out-of-sync-modal') %>
 <%- include('../shared/signin-modal') %>
+<%- include('../shared/folder-modal') %>
 <%- include('../shared/help-modal') %>
 <%- include('../shared/revision-modal') %>

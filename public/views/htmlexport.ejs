@@ -13,11 +13,10 @@
         {{title}}
     </title>
     <link rel="apple-touch-icon" sizes="180x180" href="{{{url}}}/icons/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{{url}}}/icons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{{url}}}/icons/favicon-16x16.png">
+    <link rel="icon" type="image/svg+xml" href="{{{url}}}/icons/note-logo.svg">
     <link rel="manifest" href="{{{url}}}/icons/site.webmanifest">
     <link rel="mask-icon" href="{{{url}}}/icons/safari-pinned-tab.svg" color="#b51f08">
-    <link rel="shortcut icon" href="{{{url}}}/icons/favicon.ico">
+    <link rel="shortcut icon" href="{{{url}}}/icons/note-logo.svg">
 
     <% _.forEach(htmlWebpackPlugin.files.css, function(cssFile) { %><style><%= compilation.assets[cssFile.substr(htmlWebpackPlugin.files.publicPath.length)].source() %></style><% }); %>
 </head>

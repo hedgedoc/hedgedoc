@@ -14,8 +14,20 @@
             </ul>
         </div>
         <a class="navbar-brand pull-left header-brand" href="<%- serverURL %>/" title="HedgeDoc">
-            <img src="<%- serverURL %>/banner/banner_h_bw.svg" alt="HedgeDoc" class="h-100 no-night">
-            <img src="<%- serverURL %>/banner/banner_h_wb.svg" alt="HedgeDoc" class="h-100 night">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="26" height="26" fill="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="note-bg-editor" x1="8" y1="6" x2="72" y2="74" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+                    <linearGradient id="note-paper-editor" x1="21" y1="18" x2="58" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e0edff"/></linearGradient>
+                </defs>
+                <rect x="4" y="4" width="72" height="72" rx="18" fill="url(#note-bg-editor)"/>
+                <rect x="4.75" y="4.75" width="70.5" height="70.5" rx="17.25" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                <path d="M25 18H45L58 31V58C58 60.2091 56.2091 62 54 62H25C22.7909 62 21 60.2091 21 58V22C21 19.7909 22.7909 18 25 18Z" fill="url(#note-paper-editor)"/>
+                <path d="M45 18V27.5C45 29.433 46.567 31 48.5 31H58L45 18Z" fill="#93c5fd"/>
+                <rect x="28" y="36" width="16" height="3.5" rx="1.75" fill="#2563eb"/>
+                <rect x="28" y="44" width="23" height="3" rx="1.5" fill="#93c5fd"/>
+                <rect x="28" y="51" width="14" height="3" rx="1.5" fill="#93c5fd"/>
+                <rect x="44.5" y="49" width="2.5" height="7" rx="1.25" fill="#2563eb"/>
+            </svg>
         </a>
         <div class="nav-mobile pull-right visible-xs">
             <a data-toggle="dropdown" class="btn btn-link">
@@ -84,7 +96,10 @@
     </div>
     <div class="collapse navbar-collapse">
         <ul class="nav navbar-nav navbar-form navbar-left" style="padding:0;">
-            <div class="btn-group" data-toggle="buttons">
+            <button type="button" class="btn btn-default ui-toggle-folders" title="<%= __('Folders') %>" aria-label="<%= __('Folders') %>">
+                <i class="fa fa-folder-o"></i>
+            </button>
+            <div class="btn-group ui-mode-switch" data-toggle="buttons">
                 <label class="btn btn-default ui-view" for="view-mode-toggle-view" title="<%= __('View') %> (Ctrl+Alt+V)" aria-label="<%= __('View') %> (Ctrl+Alt+V)">
                     <input type="radio" name="mode" id="view-mode-toggle-view" autocomplete="off"><i class="fa fa-eye"></i>
                 </label>

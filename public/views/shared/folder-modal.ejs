@@ -1,0 +1,28 @@
+<div class="modal fade" id="folderMoveModal" tabindex="-1" role="dialog" aria-hidden="true"
+    data-ungrouped="<%= __('Ungrouped') %>"
+    data-saved="<%= __('Folder saved.') %>"
+    data-failed="<%= __('Could not move the note.') %>">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title"><%= __('Move to folder') %></h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="folderMoveSelect"><%= __('Existing folder') %></label>
+                    <select id="folderMoveSelect" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                    <label for="folderMoveInput"><%= __('New folder path') %></label>
+                    <input id="folderMoveInput" class="form-control" type="text" maxlength="255" placeholder="<%= __('Example folder path') %>">
+                </div>
+                <p class="help-block" id="folderMoveStatus"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal"><%= __('Cancel') %></button>
+                <button type="button" class="btn btn-primary" id="folderMoveSave"><%= __('Move to folder') %></button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -84,6 +84,7 @@ import Editor from './lib/editor'
 import { attachMobileToolbar } from './lib/editor/mobile-toolbar'
 import { attachPasteMarkdown } from './lib/editor/paste-markdown'
 import { attachSlashMenu } from './lib/editor/slash-menu'
+import { bindFolderMove, bindSidebar, openFolderMove, renderFolderTree } from './lib/folder-tree'
 import getUIElements from './lib/editor/ui-elements'
 import modeType from './lib/modeType'
 import appState from './lib/appState'
@@ -91,6 +92,7 @@ import appState from './lib/appState'
 require('../vendor/showup/showup')
 
 require('../css/index.css')
+require('../css/ui/editor-theme.css')
 require('../css/extra.css')
 require('../css/slide-preview.css')
 require('../css/site.css')
@@ -510,8 +512,58 @@ if (!textit) {
 
 const editorInstance = new Editor()
 const editor = editorInstance.init(textit)
+let editorHistory = []
+const editorTreeOptions = {
+  serverurl,
+  selected: null,
+  currentId: noteid
+}
+
+function refreshEditorFolders () {
+  const root = $('#editor-folder-sidebar .folder-tree-root')
+  if (!root.length) return
+  getHistory(function (items) {
+    if ((!items || !items.length) && editorHistory.length && !personalInfo.login) return
+    editorHistory = items || []
+    renderFolderTree(root, editorHistory, editorTreeOptions)
+  })
+}
+
+function setupEditorFolders () {
+  const sidebar = $('#editor-folder-sidebar')
+  if (!sidebar.length) return
+  const setEditorFoldersCollapsed = bindSidebar(sidebar, 'hedgedoc.folderTree.collapsed.editor', true, function () {
+    $('.ui-toggle-folders').toggleClass('active', !sidebar.hasClass('is-collapsed'))
+    window.requestAnimationFrame(function () {
+      if (editor && editor.refresh) editor.refresh()
+    })
+  })
+  $('.ui-toggle-folders').on('click', function () {
+    setEditorFoldersCollapsed(!sidebar.hasClass('is-collapsed'))
+  })
+  bindFolderMove({
+    serverurl,
+    onMoved (id, folderPath) {
+      let found = false
+      editorHistory.forEach(function (item) {
+        if (item.id === id) {
+          item.folderPath = folderPath
+          found = true
+        }
+      })
+      if (!found) editorHistory.push({ id, text: id, folderPath })
+      renderFolderTree($('#editor-folder-sidebar .folder-tree-root'), editorHistory, editorTreeOptions)
+    }
+  })
+  $('.ui-move-folder').on('click', function () {
+    openFolderMove(noteid, editorHistory)
+  })
+  refreshEditorFolders()
+}
+
 attachSlashMenu(editor)
 const mobileToolbar = attachMobileToolbar(editor)
+setupEditorFolders()
 
 // FIXME: global referncing in jquery-textcomplete patch
 window.editor = editor
@@ -679,8 +731,8 @@ $(document).ready(function () {
     Cookies.remove('nightMode')
   }
 
-  // Re-enable nightmode
-  if (store.get('nightMode') === true) {
+  // Dark is the default. An explicit false keeps the light theme.
+  if (store.get('nightMode') !== false) {
     $body.addClass('night')
     ui.toolbar.night.addClass('active')
   }
@@ -1106,13 +1158,10 @@ function changeMode (type) {
     editor.setOption('foldGutter', true)
   }
   if (appState.currentMode !== modeType.edit) {
-    $(document.body).css('background-color', 'white')
+    $(document.body).css('background-color', '')
     refreshView()
   } else {
-    $(document.body).css(
-      'background-color',
-      ui.area.codemirror.css('background-color')
-    )
+    $(document.body).css('background-color', '')
   }
   // check resizable editor style
   if (appState.currentMode === modeType.both) {
@@ -2402,6 +2451,7 @@ socket.on('disconnect', function (data) {
   }
 })
 socket.on('connect', function (data) {
+  refreshEditorFolders()
   if (socket.recovered) {
     console.debug('Reconnected client')
     if (cmClient.state.name !== 'Synchronized') {
@@ -2879,6 +2929,7 @@ socket.on('online users', function (data) {
       buildCursor(user)
     } else {
       personalInfo = user
+      if (personalInfo.login) $('.ui-move-folder').show()
     }
   }
 })

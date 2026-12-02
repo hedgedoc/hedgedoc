@@ -1,0 +1,504 @@
+body {
+    padding-top: 48px;
+    background: #111317;
+    color: #e5e7eb;
+}
+
+.navbar-fixed-top {
+    min-height: 48px;
+    height: 48px;
+    border-width: 0 0 1px;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 14px;
+}
+
+.header-brand svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+}
+
+.navbar-nav.navbar-form {
+    margin-top: 8px;
+    margin-bottom: 0;
+    padding-top: 0;
+}
+
+.ui-toggle-folders {
+    height: 32px;
+    margin-right: 8px;
+    padding: 0 10px;
+    border-radius: 8px;
+}
+
+.ui-mode-switch {
+    padding: 2px;
+    border-radius: 8px;
+    vertical-align: middle;
+}
+
+.ui-mode-switch > .btn {
+    border: 0;
+    border-radius: 6px;
+    box-shadow: none;
+    height: 28px;
+    padding: 0 10px;
+    line-height: 28px;
+}
+
+.ui-mode-switch > .btn.active,
+.ui-mode-switch > .btn.active:hover,
+.ui-mode-switch > .btn.active:focus {
+    box-shadow: none;
+}
+
+body.night {
+    background: #111317 !important;
+    color: #e5e7eb;
+}
+
+body.night .navbar-default {
+    background: #16181d !important;
+    background-image: none !important;
+    border-color: #262a34;
+    box-shadow: none;
+}
+
+body.night .navbar-default .navbar-nav > li > a,
+body.night .navbar-default .navbar-brand,
+body.night .navbar-default .btn-link {
+    color: #e5e7eb;
+}
+
+body.night .navbar-default .navbar-nav > li > a:hover,
+body.night .navbar-default .navbar-nav > li > a:focus,
+body.night .navbar-default .navbar-nav > .open > a,
+body.night .navbar-default .navbar-nav > .open > a:hover,
+body.night .navbar-default .navbar-nav > .open > a:focus {
+    color: #f9fafb;
+    background: transparent;
+}
+
+body.night .ui-toggle-folders,
+body.night .navbar .btn-default {
+    background: #1b1e24;
+    border: 1px solid #262a34;
+    color: #9ca3af;
+}
+
+body.night .ui-mode-switch {
+    background: #1b1e24;
+    border: 1px solid #262a34;
+}
+
+body.night .ui-mode-switch > .btn {
+    background: transparent;
+    color: #9ca3af;
+}
+
+body.night .ui-mode-switch > .btn.active,
+body.night .ui-mode-switch > .btn.active:hover,
+body.night .ui-mode-switch > .btn.active:focus,
+body.night .ui-toggle-folders.active {
+    background: #262b36;
+    color: #f9fafb;
+    border-color: #3b82f6;
+}
+
+body.night .ui-status .label {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px solid #262a34;
+    background: #1b1e24;
+    color: #9ca3af;
+    font-weight: 500;
+    padding: 4px 10px;
+}
+
+body.night .ui-status .label-primary {
+    background: rgba(59, 130, 246, 0.18);
+    border-color: rgba(59, 130, 246, 0.4);
+    color: #93c5fd;
+}
+
+body.night .ui-status .label-primary::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+body.night .dropdown-menu {
+    background: #1b1e24;
+    border: 1px solid #262a34;
+    border-radius: 10px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+body.night .dropdown-menu > li > a,
+body.night .dropdown-header {
+    color: #e5e7eb;
+}
+
+body.night .dropdown-menu > li > a:hover,
+body.night .dropdown-menu > li > a:focus {
+    background: rgba(59, 130, 246, 0.16);
+    color: #f9fafb;
+}
+
+body.night .dropdown-menu .divider {
+    background: #262a34;
+}
+
+body.night .ui-content,
+body.night .ui-edit-area {
+    background: #111317;
+}
+
+body.night .toolbar {
+    background: #181b21;
+    border: 0;
+    border-bottom: 1px solid #262a34;
+}
+
+body.night .toolbar > .btn-toolbar > .btn-group > .btn,
+body.night .toolbar > .btn-toolbar > .btn-group > .btn:hover,
+body.night .toolbar > .btn-toolbar > .btn-group > .btn:focus {
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    color: #9ca3af;
+    box-shadow: none;
+}
+
+body.night .toolbar > .btn-toolbar > .btn-group > .btn:hover,
+body.night .toolbar > .btn-toolbar > .btn-group > .btn:focus {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e5e7eb;
+}
+
+body.night .toolbar .btn-group > .btn:nth-child(6),
+body.night .toolbar .btn-group > .btn:nth-child(9) {
+    position: relative;
+    margin-right: 12px;
+}
+
+body.night .toolbar .btn-group > .btn:nth-child(6)::after,
+body.night .toolbar .btn-group > .btn:nth-child(9)::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: -7px;
+    bottom: 6px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+body.night .CodeMirror {
+    background: #111317;
+    color: #e5e7eb;
+    line-height: 1.7;
+}
+
+body.night .CodeMirror-gutters {
+    background: #14161b;
+    border-right: 1px solid #262a34;
+}
+
+body.night .CodeMirror-linenumber {
+    color: #9ca3af;
+}
+
+body.night .CodeMirror-cursor {
+    border-left: 2px solid #e5e7eb !important;
+}
+
+body.night .CodeMirror-activeline-background,
+body.night .CodeMirror-activeline .CodeMirror-linebackground {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+body.night .CodeMirror-selected {
+    background: rgba(59, 130, 246, 0.22);
+}
+
+body.night .CodeMirror-lines {
+    padding: 8px 0;
+}
+
+body.night .status-bar {
+    background: #16181d;
+    border-top: 1px solid #262a34;
+    color: #9ca3af;
+}
+
+body.night .status-bar .status-info,
+body.night .status-bar .status-indicators > div,
+body.night .status-bar a {
+    color: #9ca3af;
+}
+
+body.night .ui-edit-area .ui-resizable-handle.ui-resizable-e {
+    background: #262a34;
+    box-shadow: none;
+}
+
+body.night .ui-view-area {
+    background: #15181e;
+    color: #e5e7eb;
+}
+
+body.night .ui-infobar {
+    max-width: 820px;
+    margin: 18px auto 0;
+    color: #9ca3af;
+}
+
+body.night .ui-infobar small {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+body.night .ui-infobar br {
+    display: none;
+}
+
+body.night .ui-infobar .pull-right {
+    float: none;
+    margin-left: auto;
+}
+
+body.night .ui-permission-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 10px;
+    border: 1px solid #262a34;
+    border-radius: 999px;
+    background: #1b1e24;
+    color: #9ca3af;
+    text-decoration: none;
+}
+
+body.night #doc.markdown-body {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 12px 32px 72px;
+    color: #e5e7eb;
+    background: transparent;
+}
+
+body.night .markdown-body h1,
+body.night .markdown-body h2,
+body.night .markdown-body h3,
+body.night .markdown-body h4 {
+    color: #f9fafb;
+    border-bottom-color: #262a34;
+}
+
+body.night .markdown-body blockquote {
+    border-left: 3px solid #3b82f6;
+    background: rgba(59, 130, 246, 0.08);
+    color: #9ca3af;
+}
+
+body.night .markdown-body code {
+    background: #1b1e24;
+    color: #93c5fd;
+}
+
+body.night .markdown-body pre {
+    background: #111317;
+    border: 1px solid #262a34;
+    border-radius: 8px;
+    color: #e5e7eb;
+    filter: none;
+}
+
+body.night .markdown-body pre code,
+body.night .markdown-body pre .code {
+    color: #e5e7eb !important;
+    filter: none;
+}
+
+body.night .markdown-body table th,
+body.night .markdown-body table td {
+    border-color: #262a34;
+}
+
+body.night .markdown-body table tr {
+    background: transparent;
+    border-top-color: #262a34;
+}
+
+body.night .ui-toc-label,
+body.night .ui-toc-label:hover,
+body.night .ui-toc-label:focus,
+body.night .ui-toc .open .ui-toc-label {
+    opacity: 1;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    line-height: 34px;
+    border-radius: 10px;
+    background: #1b1e24;
+    border: 1px solid #262a34;
+    color: #e5e7eb;
+}
+
+body.night .ui-toc-dropdown {
+    background: #1b1e24;
+    border: 1px solid #262a34;
+    border-radius: 12px;
+    color: #e5e7eb;
+}
+
+body.night .ui-toc-dropdown a {
+    color: #e5e7eb;
+}
+
+#editor-folder-sidebar,
+#editor-folder-sidebar .folder-tree,
+#editor-folder-sidebar .folder-tree ul,
+#editor-folder-sidebar .folder-tree-row {
+    box-sizing: border-box;
+}
+
+#editor-folder-sidebar {
+    overflow-x: hidden;
+}
+
+#editor-folder-sidebar .folder-sidebar-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 4px 8px;
+    border: 0;
+    background: transparent;
+    font-weight: 500;
+    text-align: left;
+}
+
+#editor-folder-sidebar .folder-tree-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    margin: 0;
+    padding: 6px 12px 6px 4px;
+    gap: 4px;
+}
+
+#editor-folder-sidebar .folder-tree-name {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#editor-folder-sidebar .folder-tree-count {
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding-right: 0;
+}
+
+#editor-folder-sidebar .folder-tree-note.is-current {
+    border-radius: 6px;
+    background: rgba(59, 130, 246, 0.16);
+    color: #60a5fa;
+}
+
+body.night #editor-folder-sidebar {
+    background: #14161b;
+    border: 0;
+    border-right: 1px solid #262a34;
+    color: #e5e7eb;
+}
+
+body.night #editor-folder-sidebar,
+body.night #editor-folder-sidebar a,
+body.night #editor-folder-sidebar button {
+    color: #e5e7eb;
+    text-shadow: none;
+}
+
+body.night #editor-folder-sidebar .folder-sidebar-toggle {
+    color: #9ca3af;
+}
+
+body.night #editor-folder-sidebar .folder-tree-row:hover,
+body.night #editor-folder-sidebar .folder-tree-name:hover,
+body.night #editor-folder-sidebar .folder-tree-note:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+body.night #editor-folder-sidebar .folder-tree-count {
+    color: #9ca3af;
+}
+
+body:not(.night) {
+    background: #f6f7f9;
+    color: #1f2937;
+}
+
+body:not(.night) .navbar-default {
+    background: #fff;
+    border-color: #e5e7eb;
+}
+
+body:not(.night) .ui-content,
+body:not(.night) .ui-edit-area,
+body:not(.night) .CodeMirror,
+body:not(.night) .ui-view-area {
+    background: #fff;
+    color: #1f2937;
+}
+
+body:not(.night) .toolbar {
+    background: #f8fafc;
+    border-color: #e5e7eb;
+}
+
+body:not(.night) .status-bar {
+    background: #f8fafc;
+    border-top: 1px solid #e5e7eb;
+    color: #4b5563;
+}
+
+body:not(.night) .status-bar .status-info,
+body:not(.night) .status-bar a {
+    color: #4b5563;
+}
+
+body:not(.night) #editor-folder-sidebar {
+    background: #fff;
+    border-right: 1px solid #e5e7eb;
+    color: #1f2937;
+}
+
+body:not(.night) .ui-mode-switch {
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+}
+
+body:not(.night) .ui-mode-switch > .btn {
+    background: transparent;
+    border: 0;
+    color: #4b5563;
+}
+
+body:not(.night) .ui-mode-switch > .btn.active {
+    background: #fff;
+    color: #111827;
+}

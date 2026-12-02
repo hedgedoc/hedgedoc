@@ -1,0 +1,299 @@
+.folder-sidebar {
+  width: 240px;
+  flex: 0 0 240px;
+  max-height: calc(100vh - 80px);
+  overflow: auto;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+  padding: 8px;
+  color: #333;
+  text-align: left;
+  text-shadow: none;
+}
+
+.folder-sidebar a,
+.folder-sidebar a:hover,
+.folder-sidebar a:focus,
+.folder-sidebar button {
+  color: #333;
+  text-shadow: none;
+}
+
+.folder-sidebar.is-collapsed {
+  width: 42px;
+  flex-basis: 42px;
+  overflow: hidden;
+}
+
+.folder-sidebar.is-collapsed .folder-tree-root {
+  display: none;
+}
+
+.folder-sidebar-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-weight: 600;
+}
+
+.folder-sidebar.is-collapsed .folder-sidebar-label {
+  display: none;
+}
+
+#home-folder-sidebar .folder-sidebar-toggle {
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+#home-folder-sidebar .folder-tree-caret.is-leaf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+#home-folder-sidebar.folder-sidebar {
+  background: #1b1e24;
+  border: 1px solid #2b303b;
+  color: #f3f4f6;
+}
+
+#home-folder-sidebar.folder-sidebar:not(.is-collapsed) {
+  min-height: 0;
+}
+
+#home-folder-sidebar .folder-tree-root {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3b4250 transparent;
+}
+
+#home-folder-sidebar .folder-tree-root::-webkit-scrollbar {
+  width: 8px;
+}
+
+#home-folder-sidebar .folder-tree-root::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#home-folder-sidebar .folder-tree-root::-webkit-scrollbar-thumb {
+  background: #3b4250;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+#home-folder-sidebar .folder-tree-root::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+#home-folder-sidebar button,
+#home-folder-sidebar button:hover,
+#home-folder-sidebar button:focus,
+#home-folder-sidebar button:active {
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#home-folder-sidebar .folder-tree-caret,
+#home-folder-sidebar .folder-tree-caret:hover,
+#home-folder-sidebar .folder-tree-caret:focus,
+#home-folder-sidebar .folder-tree-caret:active,
+#home-folder-sidebar .folder-tree-name,
+#home-folder-sidebar .folder-tree-name:hover,
+#home-folder-sidebar .folder-tree-name:focus,
+#home-folder-sidebar .folder-tree-name:active {
+  background: transparent;
+  background-image: none;
+  border: 0;
+  color: inherit;
+}
+
+#home-folder-sidebar .folder-tree-note-item {
+  display: none;
+}
+
+#home-folder-sidebar .folder-tree-row,
+#home-folder-sidebar .folder-tree-row:hover,
+#home-folder-sidebar .folder-tree-row:focus,
+#home-folder-sidebar .folder-tree-row:active {
+  width: 100%;
+  margin: 2px 0;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  background-image: none;
+  color: #f3f4f6;
+  box-sizing: border-box;
+}
+
+#home-folder-sidebar .folder-tree-row:hover,
+#home-folder-sidebar .folder-tree-row:focus,
+#home-folder-sidebar .folder-tree-row:active {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+#home-folder-sidebar .folder-tree-row.is-selected,
+#home-folder-sidebar .folder-tree-row.is-selected:hover,
+#home-folder-sidebar .folder-tree-row.is-selected:focus,
+#home-folder-sidebar .folder-tree-row.is-selected:active,
+#home-folder-sidebar .folder-tree-row.is-selected .folder-tree-name,
+#home-folder-sidebar .folder-tree-row.is-selected .folder-tree-caret {
+  background: rgba(59, 130, 246, 0.16);
+  color: #60a5fa;
+}
+
+#home-folder-sidebar .folder-tree-row.is-selected .folder-tree-name,
+#home-folder-sidebar .folder-tree-row.is-selected .folder-tree-caret {
+  background: transparent;
+}
+
+#home-folder-sidebar .folder-tree-count {
+  min-width: 18px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #262b36;
+  color: #9ca3af;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.folder-tree,
+.folder-tree ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 14px;
+}
+
+.folder-tree {
+  padding-left: 0;
+}
+
+.folder-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 3px 4px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.folder-tree-row.is-selected {
+  background: #e7f3ff;
+}
+
+.folder-tree-name,
+.folder-tree-caret {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+}
+
+.folder-tree-caret {
+  width: 14px;
+  flex: 0 0 14px;
+}
+
+.folder-tree-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-tree-count {
+  margin-left: auto;
+  color: #888;
+}
+
+.folder-tree-note {
+  display: block;
+  padding: 2px 4px 2px 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.folder-tree-note:hover,
+.folder-tree-name:hover {
+  background: #f3f7fb;
+  text-decoration: none;
+}
+
+.history-layout .folder-sidebar {
+  align-self: flex-start;
+  border-radius: 5px;
+}
+
+.history-layout,
+.editor-with-folders {
+  display: flex;
+  align-items: stretch;
+}
+
+.history-main,
+.editor-panes {
+  flex: 1;
+  min-width: 0;
+}
+
+.editor-with-folders {
+  height: 100%;
+}
+
+.editor-panes {
+  height: 100%;
+}
+
+.editor-with-folders .folder-sidebar {
+  max-height: none;
+  height: 100%;
+}
+
+body.night .folder-sidebar {
+  background: #2b2b2b;
+  border-color: #444;
+}
+
+body.night .folder-sidebar,
+body.night .folder-sidebar a,
+body.night .folder-sidebar a:hover,
+body.night .folder-sidebar a:focus,
+body.night .folder-sidebar button {
+  color: #ddd;
+  text-shadow: none;
+}
+
+body.night .folder-tree-row.is-selected,
+body.night .folder-tree-note:hover,
+body.night .folder-tree-name:hover {
+  background: #3a3a3a;
+}
+
+body.night .folder-tree-note {
+  color: #ddd;
+}

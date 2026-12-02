@@ -161,5 +161,22 @@
     "Password saved.": "密码已保存。",
     "Password removed.": "密码已清除。",
     "Link copied.": "链接已复制。",
-    "Could not update sharing settings.": "分享设置更新失败。"
+    "Could not update sharing settings.": "分享设置更新失败。",
+    "All notes": "全部",
+    "Ungrouped": "未分组",
+    "Move to folder": "移动到文件夹",
+    "Folders": "目录",
+    "Existing folder": "已有目录",
+    "New folder path": "新目录路径",
+    "Example folder path": "研发/后端",
+    "Folder saved.": "已移动到该目录。",
+    "Could not move the note.": "移动失败。",
+    "Ideas grow better together": "想法，在一起会更好",
+    "Browse history notes": "浏览历史笔记",
+    "Live collaboration": "实时协作",
+    "Live collaboration detail": "多人同屏流畅编辑 Markdown，光标与修改毫秒级同步。",
+    "Charts and formulas": "图表与公式",
+    "Charts and formulas detail": "原生支持 Mermaid 流程图、时序图与 MathJax 数学公式渲染。",
+    "Slides and archive": "幻灯与归档",
+    "Slides and archive detail": "一键切换演示幻灯片模式，配合多级目录轻松管理所有笔记。"
 }

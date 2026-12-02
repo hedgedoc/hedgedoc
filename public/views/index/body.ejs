@@ -7,11 +7,29 @@
                     <h3 class="masthead-brand"></h3>
                     <nav>
                         <ul class="nav masthead-nav">
+                            <li class="masthead-mark-item">
+                                <button type="button" class="masthead-mark" aria-label="<%= __('Intro') %>">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="24" height="24" fill="none" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="note-bg-mark" x1="8" y1="6" x2="72" y2="74" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+                                            <linearGradient id="note-paper-mark" x1="21" y1="18" x2="58" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e0edff"/></linearGradient>
+                                        </defs>
+                                        <rect x="4" y="4" width="72" height="72" rx="18" fill="url(#note-bg-mark)"/>
+                                        <rect x="4.75" y="4.75" width="70.5" height="70.5" rx="17.25" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                                        <path d="M25 18H45L58 31V58C58 60.2091 56.2091 62 54 62H25C22.7909 62 21 60.2091 21 58V22C21 19.7909 22.7909 18 25 18Z" fill="url(#note-paper-mark)"/>
+                                        <path d="M45 18V27.5C45 29.433 46.567 31 48.5 31H58L45 18Z" fill="#93c5fd"/>
+                                        <rect x="28" y="36" width="16" height="3.5" rx="1.75" fill="#2563eb"/>
+                                        <rect x="28" y="44" width="23" height="3" rx="1.5" fill="#93c5fd"/>
+                                        <rect x="28" y="51" width="14" height="3" rx="1.5" fill="#93c5fd"/>
+                                        <rect x="44.5" y="49" width="2.5" height="7" rx="1.25" fill="#2563eb"/>
+                                    </svg>
+                                </button>
+                            </li>
                             <li class="ui-home<% if(!signin) { %> active<% } %>"><a href="#"><%= __('Intro') %></a>
                             </li>
                             <li class="ui-history<% if(signin) { %> active<% } %>"><a href="#"><%= __('History') %></a>
                             </li>
-                            <div class="ui-signin" style="float: right; margin-top: 8px;<% if(signin) { %> display: none;<% } %>">
+                            <div class="ui-signin"<% if(signin) { %> style="display: none;"<% } %>>
                                 <% if (allowAnonymous && !disableNoteCreation) { %>
                                 <a type="button" href="<%- serverURL %>/new" class="btn btn-sm btn-primary"><i class="fa fa-plus"></i> <%= __('New guest note') %></a>
                                 <% } %>
@@ -21,13 +39,16 @@
                                 <button class="btn btn-sm btn-success ui-signin" data-toggle="modal" data-target=".signin-modal"><%= __('Sign In') %></button>
                                 <% } %>
                             </div>
-                            <div class="ui-signout" style="float: right; margin-top: 8px;<% if(!signin) { %> display: none;<% } %>">
+                            <div class="ui-signout"<% if(!signin) { %> style="display: none;"<% } %>>
                                 <% if (!disableNoteCreation) { %>
                                 <a type="button" href="<%- serverURL %>/new" class="btn btn-sm btn-primary"><i class="fa fa-plus"></i> <%= __('New note') %></a>
                                 <% } %>
                                 <span class="ui-profile dropdown pull-right">
-                                    <button id="profileLabel" class="btn btn-sm btn-link ui-profile-label" style="padding-right: 0;" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        <img class="ui-avatar" width="20" height="20"><span class="hidden-xs hidden-sm">&ensp;<span class="ui-name"></span></span>&ensp;<i class="fa fa-caret-down"></i>
+                                    <button id="profileLabel" class="btn btn-sm btn-link ui-profile-label" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <img class="ui-avatar" width="28" height="28" alt="">
+                                        <span class="ui-avatar-fallback" aria-hidden="true"></span>
+                                        <span class="hidden-xs hidden-sm ui-name"></span>
+                                        <i class="fa fa-caret-down"></i>
                                     </button>
                                     <ul class="dropdown-menu" aria-labelledby="profileLabel">
                                         <li><a href="<%- serverURL %>/features"><i class="fa fa-dot-circle-o fa-fw"></i> <%= __('Features') %></a></li>
@@ -43,55 +64,59 @@
             </div>
 
             <div id="home" class="section"<% if(signin) { %> style="display:none;"<% } %>>
-                <div class="inner cover">
-                    <h1 class="cover-heading"><img src="<%- serverURL %>/banner/banner_vertical_color.svg" width="400" alt="HedgeDoc logo"></h1>
-                    <p class="lead">
-                        Ideas grow better together
-                    </p>
-                    <% if (infoMessage && infoMessage.length > 0) { %>
-                    <div class="alert alert-info" style="max-width: 400px; margin: 0 auto;"><%= infoMessage %></div>
-                    <% } %>
-                    <% if (errorMessage && errorMessage.length > 0) { %>
-                    <div class="alert alert-danger" style="max-width: 400px; margin: 0 auto;"><%= errorMessage %></div>
-                    <% } %>
-                    <% if (authProviders.autoLoginProvider) { %>
-                    <span class="ui-signin">
-                        <br>
-                        <a type="button" href="<%- serverURL %>/auth/<%- authProviders.autoLoginProvider %>" class="btn btn-lg btn-success ui-signin" style="min-width: 200px;"><%= __('Sign In') %></a>
-                    </span>
-                    <span class="ui-or"><%= __('or') %></span>
-                    <% } else if (authProviders.facebook || authProviders.twitter || authProviders.github || authProviders.gitlab || authProviders.mattermost || authProviders.dropbox || authProviders.google || authProviders.ldap || authProviders.saml || authProviders.oauth2 || authProviders.email) { %>
-                    <span class="ui-signin">
-                        <br>
-                        <a type="button" class="btn btn-lg btn-success ui-signin" data-toggle="modal" data-target=".signin-modal" style="min-width: 200px;"><%= __('Sign In') %></a>
-                    </span>
-                    <span class="ui-or"><%= __('or') %></span>
-                    <% } %>
-                    <span class="ui-signin">
-                        <a type="button" href="<%- serverURL %>/features" class="btn btn-lg btn-primary" style="min-width: 200px;"><%= __('Explore all features') %></a>
-                        <br>
-                        <br>
-                        <img src="<%- serverURL %>/screenshot.png" class="screenshot ui-signin">
-                    </span>
-                    <div class="lead row" style="width: 90%; margin: 0 auto;">
-                        <div class="col-md-4 inner">
-                            <a href="<%- serverURL %>/features#Share-Notes">
-                                <i class="fa fa-bolt fa-3x"></i>
-                                <h4><%= __('Collaborate with URL') %></h4>
-                            </a>
+                <div class="inner cover intro">
+                    <div class="intro-hero">
+                        <svg class="intro-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="76" height="76" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="note-bg-hero" x1="8" y1="6" x2="72" y2="74" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+                                <linearGradient id="note-paper-hero" x1="21" y1="18" x2="58" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e0edff"/></linearGradient>
+                            </defs>
+                            <rect x="4" y="4" width="72" height="72" rx="18" fill="url(#note-bg-hero)"/>
+                            <rect x="4.75" y="4.75" width="70.5" height="70.5" rx="17.25" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                            <path d="M25 18H45L58 31V58C58 60.2091 56.2091 62 54 62H25C22.7909 62 21 60.2091 21 58V22C21 19.7909 22.7909 18 25 18Z" fill="url(#note-paper-hero)"/>
+                            <path d="M45 18V27.5C45 29.433 46.567 31 48.5 31H58L45 18Z" fill="#93c5fd"/>
+                            <rect x="28" y="36" width="16" height="3.5" rx="1.75" fill="#2563eb"/>
+                            <rect x="28" y="44" width="23" height="3" rx="1.5" fill="#93c5fd"/>
+                            <rect x="28" y="51" width="14" height="3" rx="1.5" fill="#93c5fd"/>
+                            <rect x="44.5" y="49" width="2.5" height="7" rx="1.25" fill="#2563eb"/>
+                        </svg>
+                        <h1 class="intro-title"><%= __('Ideas grow better together') %></h1>
+                        <p class="intro-subtitle"><%= __('Realtime collaborative markdown notes on all platforms.') %></p>
+                        <% if (infoMessage && infoMessage.length > 0) { %>
+                        <div class="alert alert-info intro-alert"><%= infoMessage %></div>
+                        <% } %>
+                        <% if (errorMessage && errorMessage.length > 0) { %>
+                        <div class="alert alert-danger intro-alert"><%= errorMessage %></div>
+                        <% } %>
+                        <div class="intro-actions">
+                            <% if (!disableNoteCreation) { %>
+                            <a class="intro-btn intro-btn-primary" href="<%- serverURL %>/new"><i class="fa fa-plus"></i><%= __('New note') %></a>
+                            <% } %>
+                            <button type="button" class="intro-btn intro-btn-secondary intro-open-history"><%= __('Browse history notes') %></button>
                         </div>
-                        <div class="col-md-4 inner">
-                            <a href="<%- serverURL %>/features#MathJax">
-                                <i class="fa fa-bar-chart fa-3x"></i>
-                                <h4><%= __('Support charts and MathJax') %></h4>
-                            </a>
-                        </div>
-                        <div class="col-md-4 inner">
-                            <a href="<%- serverURL %>/features#Slide-Mode">
-                                <i class="fa fa-tv fa-3x"></i>
-                                <h4><%= __('Support slide mode') %></h4>
-                            </a>
-                        </div>
+                    </div>
+                    <div class="intro-features">
+                        <article class="intro-card">
+                            <span class="intro-card-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1.2a3.2 3.2 0 0 0-3.2-3.2H7.2A3.2 3.2 0 0 0 4 18.8V20"/><circle cx="10" cy="8" r="3"/><path d="M20 20v-1.2a3.2 3.2 0 0 0-2.4-3.1"/><path d="M16 5.1a3 3 0 0 1 0 5.8"/></svg>
+                            </span>
+                            <h2><%= __('Live collaboration') %></h2>
+                            <p><%= __('Live collaboration detail') %></p>
+                        </article>
+                        <article class="intro-card">
+                            <span class="intro-card-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/></svg>
+                            </span>
+                            <h2><%= __('Charts and formulas') %></h2>
+                            <p><%= __('Charts and formulas detail') %></p>
+                        </article>
+                        <article class="intro-card">
+                            <span class="intro-card-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="10" rx="1.5"/><path d="M8 19h8"/><path d="M16 9l5-2v8l-5-2"/></svg>
+                            </span>
+                            <h2><%= __('Slides and archive') %></h2>
+                            <p><%= __('Slides and archive detail') %></p>
+                        </article>
                     </div>
                 </div>
             </div>
@@ -100,28 +125,43 @@
                 <div class="ui-signin"<% if(signin) { %> style="display:none;"<% } %>>
                     <p><%= __('Below is the history from browser') %></p>
                 </div>
-                <br>
-                <form class="form-inline">
-                    <div class="form-group" style="vertical-align: bottom;">
-                        <input class="form-control ui-use-tags" placeholder="<%= __('Select tags...') %>" />
+                <div class="history-layout">
+                <aside id="home-folder-sidebar" class="folder-sidebar"
+                    data-all="<%= __('All notes') %>"
+                    data-ungrouped="<%= __('Ungrouped') %>"
+                    data-move="<%= __('Move to folder') %>">
+                    <button type="button" class="folder-sidebar-toggle" title="<%= __('Folders') %>">
+                        <i class="fa fa-folder-o"></i>
+                        <span class="folder-sidebar-label"><%= __('Folders') %></span>
+                    </button>
+                    <div class="folder-tree-root"></div>
+                </aside>
+                <div class="history-main">
+                <form class="history-toolbar">
+                    <div class="history-toolbar-filters">
+                        <div class="form-group">
+                            <input class="form-control ui-use-tags" placeholder="<%= __('Select tags...') %>" />
+                        </div>
+                        <div class="form-group">
+                            <input class="search form-control" placeholder="<%= __('Search keyword...') %>" />
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <input class="search form-control" placeholder="<%= __('Search keyword...') %>" />
-                    </div>
-                    <a href="#" class="sort btn btn-default" data-sort="text" title="<%= __('Sort by title') %>">
-                    <%= __('Title') %>
-                    </a>
-                    <a href="#" class="sort btn btn-default" data-sort="timestamp" title="<%= __('Sort by time') %>">
-                    <%= __('Time') %>
-                    </a>
-                    <span class="hidden-xs hidden-sm">
-                        <a href="#" class="btn btn-default ui-save-history" title="<%= __('Export history') %>"><i class="fa fa-save"></i></a>
-                        <span class="btn btn-default btn-file ui-open-history" title="<%= __('Import history') %>">
-                            <i class="fa fa-folder-open-o"></i><input type="file" />
+                    <div class="history-toolbar-actions">
+                        <a href="#" class="sort btn btn-default" data-sort="text" title="<%= __('Sort by title') %>">
+                        <%= __('Title') %>
+                        </a>
+                        <a href="#" class="sort btn btn-default" data-sort="timestamp" title="<%= __('Sort by time') %>">
+                        <%= __('Time') %>
+                        </a>
+                        <span class="history-toolbar-icons">
+                            <a href="#" class="btn btn-default ui-save-history" title="<%= __('Export history') %>"><i class="fa fa-save"></i></a>
+                            <span class="btn btn-default btn-file ui-open-history" title="<%= __('Import history') %>">
+                                <i class="fa fa-folder-open-o"></i><input type="file" />
+                            </span>
+                            <a href="#" class="btn btn-default ui-clear-history" title="<%= __('Clear history') %>" data-toggle="modal" data-target=".delete-history-modal"><i class="fa fa-trash-o"></i></a>
                         </span>
-                    <a href="#" class="btn btn-default ui-clear-history" title="<%= __('Clear history') %>" data-toggle="modal" data-target=".delete-history-modal"><i class="fa fa-trash-o"></i></a>
-                    </span>
-                    <a href="#" class="btn btn-default ui-refresh-history" title="<%= __('Refresh history') %>"><i class="fa fa-refresh"></i></a>
+                        <a href="#" class="btn btn-default ui-refresh-history" title="<%= __('Refresh history') %>"><i class="fa fa-refresh"></i></a>
+                    </div>
                 </form>
                 <h4 class="ui-nohistory" style="display:none;">
                     <%= __('No history') %>
@@ -130,17 +170,21 @@
                 <ul id="history-list" class="list">
                 </ul>
                 <ul class="pagination"></ul>
+                </div>
+                </div>
             </div>
 
             <div class="mastfoot">
                 <div class="inner">
-                    <select class="ui-locale"></select>
+                    <div class="mastfoot-copy">
                     <p>
                         <%- __('Powered by %s', '<a href="https://hedgedoc.org">HedgeDoc</a>') %> | <a href="<%- serverURL %>/s/release-notes" target="_blank" rel="noopener"><%= __('Releases') %></a> | <a href="<%- sourceURL %>" target="_blank" rel="noopener"><%= __('Source Code') %></a><% if(imprint) { %> | <a href="<%- serverURL %>/s/imprint" target="_blank" rel="noopener"><%= __('Imprint') %></a><% } %><% if(privacyStatement) { %> | <a href="<%- serverURL %>/s/privacy" target="_blank" rel="noopener"><%= __('Privacy') %></a><% } %><% if(termsOfUse) { %> | <a href="<%- serverURL %>/s/terms-of-use" target="_blank" rel="noopener"><%= __('Terms of Use') %></a><% } %>
                     </p>
                     <h6 class="social-foot">
                         <%- __('Follow us on %s and %s.', '<a href="https://github.com/hedgedoc/hedgedoc" target="_blank" rel="noopener"><i class="fa fa-github"></i> GitHub</a>, <a href="https://community.hedgedoc.org" target="_blank" rel="noopener"><i class="fa fa-users" aria-hidden="true"></i> Discourse</a>, <a href="https://chat.hedgedoc.org" target="_blank" rel="noopener"><i class="fa fa-comments"></i> Matrix</a>, <a href="https://social.hedgedoc.org/mastodon" target="_blank" rel="noopener"><i class="fa fa-mastodon"></i> Mastodon</a>', '<a href="https://translate.hedgedoc.org" target="_blank" rel="noopener"><i class="fa fa-globe"></i> POEditor</a>') %>
                     </h6>
+                    </div>
+                    <select class="ui-locale"></select>
                 </div>
             </div>
         </div>
@@ -187,3 +231,4 @@
     </div>
 </div>
 <%- include('../shared/signin-modal') %>
+<%- include('../shared/folder-modal') %>

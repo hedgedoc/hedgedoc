@@ -5,7 +5,21 @@
     <%- include('hedgedoc/head') %>
 </head>
 
-<body translate="no">
+<body translate="no" class="night">
+    <script>
+    (function () {
+        var light = false
+        try {
+            var cookie = document.cookie.match(/(?:^|; )nightMode=([^;]*)/)
+            if (cookie) light = decodeURIComponent(cookie[1]) !== 'true'
+            else light = localStorage.getItem('nightMode') === 'false'
+        } catch (e) {}
+        if (light) {
+            document.body.classList.remove('night')
+            document.documentElement.style.background = '#f6f7f9'
+        }
+    })()
+    </script>
     <%- include('hedgedoc/header') %>
     <%- include('hedgedoc/body') %>
     <%- include('hedgedoc/footer') %>
