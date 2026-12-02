@@ -8,76 +8,84 @@ SPDX-PackageSupplier = "The HedgeDoc developers <license@hedgedoc.org>"
 SPDX-PackageDownloadLocation = "https://github.com/hedgedoc/hedgedoc"
 
 [[annotations]]
-path = ".idea/**"
+path = [
+    "backend/**/__snapshots__/**.snap",
+    "frontend/**/__snapshots__/**.snap"
+]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "2022 The HedgeDoc developers (see AUTHORS file)"
+SPDX-License-Identifier = "AGPL-3.0-only"
 
 [[annotations]]
-path = ".github/ISSUE_TEMPLATE/**.md"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC-BY-SA-4.0"
-
-[[annotations]]
-path = ".github/ISSUE_TEMPLATE/**.yml"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC-BY-SA-4.0"
-
-[[annotations]]
-path = ".github/pull_request_template.md"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC-BY-SA-4.0"
-
-[[annotations]]
-path = "docs/**/**.md"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC-BY-SA-4.0"
-
-[[annotations]]
-path = "docs/mkdocs.yml"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "docs/requirements.txt"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "docs/**/**.png"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC-BY-SA-4.0"
-
-[[annotations]]
-path = "docs/content/old/dev/db-schema.plantuml"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC-BY-SA-4.0"
-
-[[annotations]]
-path = "docs/content/old/dev/**api.yml"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC-BY-SA-4.0"
-
-[[annotations]]
-path = "docs/content/images/logo.svg"
+path = [
+    "docs/content/images/hedgedoc_logo_**.svg",
+    "docs/content/images/logo.svg",
+    "frontend/public/icons/**"
+]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
 SPDX-License-Identifier = "LicenseRef-HedgeDoc-Icon-Usage-Guidelines"
 
 [[annotations]]
-path = "docs/content/images/hedgedoc_logo_**.svg"
+path = [
+    ".github/ISSUE_TEMPLATE/**.md",
+    ".github/ISSUE_TEMPLATE/**.yml",
+    ".github/pull_request_template.md",
+    "backend/src/database/**.md",
+    "docs/**/**.md",
+    "docs/**/**.png",
+    "docs/content/old/dev/**api.yml",
+    "docs/content/old/dev/db-schema.plantuml",
+    "frontend/locales/**",
+]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "LicenseRef-HedgeDoc-Icon-Usage-Guidelines"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = [
+    "**/.gitattributes",
+    "**/.npmignore",
+    "**/.oxfmtrc.json",
+    "**/.oxlintrc.json",
+    "**/jest.config.json",
+    "**/package.json",
+    "**/tsconfig.json",
+    ".idea/**",
+    ".mailmap",
+    ".nvmrc",
+    ".turbo/config.json",
+    "backend/jest-e2e.json",
+    "backend/jest.tsconfig.json",
+    "backend/nest-cli.json",
+    "backend/public/**.md",
+    "backend/tsconfig.build.json",
+    "commons/tsconfig.test.json",
+    "database/tsconfig.*.json",
+    "docker/.env",
+    "docs/.markdownlint.json",
+    "docs/.netlify/**",
+    "docs/content/files/setup-docker/Caddyfile",
+    "docs/content/files/setup-docker/config.env",
+    "docs/content/files/setup-docker/docker-compose.yml",
+    "docs/mkdocs.yml",
+    "docs/netlify.toml",
+    "docs/requirements.txt",
+    "frontend/.env.test",
+    "frontend/.gitattributes",
+    "frontend/next-env.d.ts",
+    "frontend/public/public/**",
+    "frontend/public/public/img/highres.jpg",
+    "frontend/public/robots.txt",
+    "html-to-react/tsconfig.test.json",
+    "markdown-it-plugins/tsconfig.*.json",
+    "pnpm-lock.yaml",
+    "renovate.json",
+    "turbo.json",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2023 The HedgeDoc developers (see AUTHORS file)"
+SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
 path = "docs/content/theme/styles/Roboto/**"
@@ -85,110 +93,9 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2011 Christian Robertson"
 SPDX-License-Identifier = "Apache-2.0"
 
-[[annotations]]
-path = "docs/content/files/setup-docker/config.env"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2023 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
-path = "docs/content/files/setup-docker/docker-compose.yml"
+path = "developer-certificate-of-origin.txt"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2023 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "docs/content/files/setup-docker/Caddyfile"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2023 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "docs/netlify.toml"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "docs/.netlify/**"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "backend/public/**.md"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "frontend/public/public/**"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "frontend/public/icons/**"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "LicenseRef-HedgeDoc-Icon-Usage-Guidelines"
-
-[[annotations]]
-path = "frontend/locales/**"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC-BY-SA-4.0"
-
-[[annotations]]
-path = "frontend/public/public/img/highres.jpg"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "Vincent van Gogh"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "frontend/public/robots.txt"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = ".turbo/config.json"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "frontend/.gitattributes"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "frontend/netlify.toml"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "frontend/.netlify/**"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2021 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "frontend/**/__snapshots__/**.snap"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2022 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "AGPL-3.0-only"
-
-[[annotations]]
-path = "backend/**/__snapshots__/**.snap"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2024 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "AGPL-3.0-only"
-
-[[annotations]]
-path = "backend/src/database/**.md"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2024 The HedgeDoc developers (see AUTHORS file)"
-SPDX-License-Identifier = "CC-BY-SA-4.0"
+SPDX-FileCopyrightText = "2004, 2006 The Linux Foundation and its contributors."
+SPDX-License-Identifier = "LicenseRef-DCO"
