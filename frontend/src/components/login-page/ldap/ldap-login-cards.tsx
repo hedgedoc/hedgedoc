@@ -36,7 +36,7 @@ export const LdapLoginCards: React.FC = () => {
     if (!identifier) {
       throw new Error('LDAP identifier is missing')
     }
-    return doLdapLogin(identifier, username, password)
+    return await doLdapLogin(identifier, username, password)
   }, [])
 
   const ldapProviders = useMemo(() => {

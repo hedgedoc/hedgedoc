@@ -6,7 +6,7 @@
 
 import { AuthProviderType } from '@hedgedoc/commons'
 import { FieldNameIdentity, FieldNameUser, TableIdentity, TableUser } from '@hedgedoc/database'
-import { Knex } from 'knex'
+import type { Knex } from 'knex'
 
 import { dateTimeToDB, getCurrentDateTime } from '../../utils/datetime'
 import { hashPassword } from '../../utils/password'

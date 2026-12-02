@@ -5,12 +5,13 @@
  */
 
 import { describe, test, expect, beforeEach, afterEach } from '@jest/globals'
-import request from 'supertest'
+import type request from 'supertest'
 
 import { PRIVATE_API_PREFIX } from '../../src/app.module'
 import { createDefaultMockNoteConfig } from '../../src/config/mock/note.config.mock'
-import { NoteConfig } from '../../src/config/note.config'
-import { TestSetup, TestSetupBuilder } from '../test-setup'
+import type { NoteConfig } from '../../src/config/note.config'
+import type { TestSetup } from '../test-setup'
+import { TestSetupBuilder } from '../test-setup'
 import { setupAgent } from './utils/setup-agent'
 
 describe('Groups', () => {

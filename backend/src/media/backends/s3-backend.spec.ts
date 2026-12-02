@@ -7,11 +7,11 @@
 import { MediaBackendType } from '@hedgedoc/commons'
 import { describe, it, expect, beforeEach, jest } from '@jest/globals'
 import * as MinioModule from 'minio'
-import { Client, ClientOptions } from 'minio'
+import type { Client, ClientOptions } from 'minio'
 import { Mock } from 'ts-mockery'
 
-import { MediaConfig } from '../../config/media.config'
-import { ConsoleLoggerService } from '../../logger/console-logger.service'
+import type { MediaConfig } from '../../config/media.config'
+import type { ConsoleLoggerService } from '../../logger/console-logger.service'
 import { S3Backend } from './s3-backend'
 
 jest.mock('minio')
@@ -152,7 +152,6 @@ describe('s3 backend', () => {
       })
 
       expect(saveSpy).toHaveBeenCalledWith(mockedS3Bucket, mockedUuid, mockedBuffer, mockedBuffer.length, {
-        // oxlint-disable-next-line @typescript-eslint/naming-convention
         'Content-Type': 'image/png',
       })
     })
@@ -174,7 +173,6 @@ describe('s3 backend', () => {
       ).rejects.toThrow('Could not save file cbe87987-8e70-4092-a879-878e70b09245')
 
       expect(saveSpy).toHaveBeenCalledWith(mockedS3Bucket, mockedUuid, mockedBuffer, mockedBuffer.length, {
-        // oxlint-disable-next-line @typescript-eslint/naming-convention
         'Content-Type': 'image/png',
       })
     })

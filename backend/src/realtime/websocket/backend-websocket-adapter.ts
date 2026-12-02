@@ -4,9 +4,10 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { ConnectionState, DisconnectReasonCode, Message, MessageType } from '@hedgedoc/commons'
-import type { TransportAdapter } from '@hedgedoc/commons'
-import WebSocket, { CloseEvent, MessageEvent } from 'ws'
+import { ConnectionState } from '@hedgedoc/commons'
+import type { TransportAdapter, DisconnectReasonCode, Message, MessageType } from '@hedgedoc/commons'
+import type { CloseEvent, MessageEvent } from 'ws'
+import WebSocket from 'ws'
 
 /** Implements a transport adapter that communicates using a nodejs socket. */
 export class BackendWebsocketAdapter implements TransportAdapter {

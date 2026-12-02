@@ -5,37 +5,35 @@
  */
 
 import { MediaBackendType, PermissionLevel, extractFileType } from '@hedgedoc/commons'
+import type { FieldNameNote, MediaUpload, Note, User } from '@hedgedoc/database'
 import {
   FieldNameMediaUpload,
   FieldNameMediaUploadNote,
-  FieldNameNote,
   FieldNameUser,
-  MediaUpload,
-  Note,
   TableMediaUpload,
   TableMediaUploadNote,
   TableUser,
-  User,
 } from '@hedgedoc/database'
 import { Inject, Injectable } from '@nestjs/common'
-import { ModuleRef } from '@nestjs/core'
-import { Knex } from 'knex'
+import type { ModuleRef } from '@nestjs/core'
+import type { Knex } from 'knex'
 import { InjectConnection } from 'nest-knexjs'
 import { v7 as uuidV7, validate as validateUuid } from 'uuid'
 
-import mediaConfiguration, { MediaConfig } from '../config/media.config'
+import type { MediaConfig } from '../config/media.config'
+import mediaConfiguration from '../config/media.config'
 import { MediaUploadDto } from '../dtos/media-upload.dto'
 import { ClientError, NotInDBError } from '../errors/errors'
-import { ConsoleLoggerService } from '../logger/console-logger.service'
-import { PermissionService } from '../permissions/permission.service'
+import type { ConsoleLoggerService } from '../logger/console-logger.service'
+import type { PermissionService } from '../permissions/permission.service'
 import { dateTimeToDB, dateTimeToISOString, dbToDateTime, getCurrentDateTime } from '../utils/datetime'
 import { AzureBackend } from './backends/azure-backend'
 import { FilesystemBackend } from './backends/filesystem-backend'
 import { ImgurBackend } from './backends/imgur-backend'
 import { S3Backend } from './backends/s3-backend'
 import { WebdavBackend } from './backends/webdav-backend'
-import { MediaBackend } from './media-backend.interface'
-import { MediaResponse } from './media-response.interface'
+import type { MediaBackend } from './media-backend.interface'
+import type { MediaResponse } from './media-response.interface'
 
 @Injectable()
 export class MediaService {

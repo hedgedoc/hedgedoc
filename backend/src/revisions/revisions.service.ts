@@ -4,35 +4,31 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import type { AuthorshipInfo, FieldNameNote, Note, Revision, RevisionTag, User } from '@hedgedoc/database'
 import {
-  AuthorshipInfo,
   FieldNameAuthorshipInfo,
-  FieldNameNote,
   FieldNameRevision,
   FieldNameRevisionTag,
   FieldNameUser,
-  Note,
-  Revision,
-  RevisionTag,
   TableAuthorshipInfo,
   TableRevision,
   TableRevisionTag,
   TableUser,
-  User,
 } from '@hedgedoc/database'
 import { Inject, Injectable } from '@nestjs/common'
 import { Cron, Timeout } from '@nestjs/schedule'
 import { createPatch } from 'diff'
-import { Knex } from 'knex'
+import type { Knex } from 'knex'
 import { InjectConnection } from 'nest-knexjs'
 import { v7 as uuidv7 } from 'uuid'
 
-import { AliasService } from '../alias/alias.service'
-import noteConfiguration, { NoteConfig } from '../config/note.config'
+import type { AliasService } from '../alias/alias.service'
+import type { NoteConfig } from '../config/note.config'
+import noteConfiguration from '../config/note.config'
 import { RevisionMetadataDto } from '../dtos/revision-metadata.dto'
 import { RevisionDto } from '../dtos/revision.dto'
 import { GenericDBError, NotInDBError } from '../errors/errors'
-import { ConsoleLoggerService } from '../logger/console-logger.service'
+import type { ConsoleLoggerService } from '../logger/console-logger.service'
 import { dateTimeToDB, dateTimeToISOString, dbToDateTime, getCurrentDateTime } from '../utils/datetime'
 import { extractRevisionMetadataFromContent } from './utils/extract-revision-metadata-from-content'
 

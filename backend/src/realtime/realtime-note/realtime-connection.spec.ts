@@ -4,15 +4,17 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { MessageTransporter, MockedBackendTransportAdapter, YDocSyncServerAdapter } from '@hedgedoc/commons'
+import type { YDocSyncServerAdapter } from '@hedgedoc/commons'
+import { MessageTransporter, MockedBackendTransportAdapter } from '@hedgedoc/commons'
 import * as HedgeDocCommonsModule from '@hedgedoc/commons'
-import { FieldNameUser, User } from '@hedgedoc/database'
+import type { User } from '@hedgedoc/database'
+import { FieldNameUser } from '@hedgedoc/database'
 import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals'
 import { Mock } from 'ts-mockery'
 
 import { RealtimeConnection } from './realtime-connection'
 import { RealtimeNote } from './realtime-note'
-import { OtherAdapterCollector, RealtimeUserStatusAdapter } from './realtime-user-status-adapter'
+import type { OtherAdapterCollector, RealtimeUserStatusAdapter } from './realtime-user-status-adapter'
 import * as RealtimeUserStatusModule from './realtime-user-status-adapter'
 
 jest.mock('../../users/random-word-lists/name-randomizer')
@@ -22,7 +24,7 @@ jest.mock(
   () =>
     ({
       ...jest.requireActual('@hedgedoc/commons'),
-      // oxlint-disable-next-line @typescript-eslint/naming-convention
+
       YDocSyncServerAdapter: jest.fn(() => Mock.of<YDocSyncServerAdapter>({})),
     }) as Record<string, unknown>,
 )

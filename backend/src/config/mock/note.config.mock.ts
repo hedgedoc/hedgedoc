@@ -5,10 +5,11 @@
  */
 
 import { PermissionLevel } from '@hedgedoc/commons'
-import { ConfigFactoryKeyHost, registerAs } from '@nestjs/config'
-import { ConfigFactory } from '@nestjs/config/dist/interfaces'
+import type { ConfigFactoryKeyHost } from '@nestjs/config'
+import { registerAs } from '@nestjs/config'
+import type { ConfigFactory } from '@nestjs/config/dist/interfaces'
 
-import { NoteConfig } from '../note.config'
+import type { NoteConfig } from '../note.config'
 
 export function createDefaultMockNoteConfig(): NoteConfig {
   return {

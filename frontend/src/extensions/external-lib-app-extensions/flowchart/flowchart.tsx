@@ -37,7 +37,7 @@ export const FlowChart: React.FC<CodeProps> = ({ code }) => {
     value: flowchartLib,
     loading,
     error: libLoadingError,
-  } = useAsync(async () => import(/* webpackChunkName: "flowchart.js" */ 'flowchart.js'), [])
+  } = useAsync(async () => await import(/* webpackChunkName: "flowchart.js" */ 'flowchart.js'), [])
 
   useEffect(() => {
     if (libLoadingError) {

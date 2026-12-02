@@ -20,15 +20,15 @@ import {
 } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 
-import { IdentityService } from '../../../auth/identity.service'
-import { OidcService } from '../../../auth/oidc/oidc.service'
+import type { IdentityService } from '../../../auth/identity.service'
+import type { OidcService } from '../../../auth/oidc/oidc.service'
 import { SessionGuard } from '../../../auth/session.guard'
 import { LogoutResponseDto } from '../../../dtos/logout-response.dto'
-import { PendingUserConfirmationDto } from '../../../dtos/pending-user-confirmation.dto'
+import type { PendingUserConfirmationDto } from '../../../dtos/pending-user-confirmation.dto'
 import { PendingUserInfoDto } from '../../../dtos/pending-user-info.dto'
-import { ConsoleLoggerService } from '../../../logger/console-logger.service'
+import type { ConsoleLoggerService } from '../../../logger/console-logger.service'
 import { OpenApi } from '../../utils/decorators/openapi.decorator'
-import { RequestWithSession } from '../../utils/request.type'
+import type { RequestWithSession } from '../../utils/request.type'
 
 @ApiTags('auth')
 @Controller('auth')

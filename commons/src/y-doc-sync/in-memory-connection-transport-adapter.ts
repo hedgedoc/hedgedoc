@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { TransportAdapter } from '../message-transporters/index.js'
+import type { TransportAdapter } from '../message-transporters/index.js'
 import { ConnectionState } from '../message-transporters/index.js'
-import { Message, MessageType } from '../message-transporters/message.js'
+import type { Message, MessageType } from '../message-transporters/message.js'
 
 /**
  * Message transporter for testing purposes that redirects message to another in memory connection message transporter

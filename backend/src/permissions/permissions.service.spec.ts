@@ -5,6 +5,7 @@
  */
 
 import { PermissionLevel } from '@hedgedoc/commons'
+import type { Group } from '@hedgedoc/database'
 import {
   FieldNameGroup,
   FieldNameMediaUpload,
@@ -13,7 +14,6 @@ import {
   FieldNameNoteGroupPermission,
   FieldNameNoteUserPermission,
   FieldNameUser,
-  Group,
   TableGroup,
   TableMediaUpload,
   TableMediaUploadNote,
@@ -24,10 +24,11 @@ import {
   TableVisitedNote,
 } from '@hedgedoc/database'
 import { describe, it, expect, beforeAll, beforeEach, afterEach, jest } from '@jest/globals'
-import { Provider } from '@nestjs/common'
+import type { Provider } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
 import { EventEmitter2 } from '@nestjs/event-emitter'
-import { Test, TestingModule } from '@nestjs/testing'
+import type { TestingModule } from '@nestjs/testing'
+import { Test } from '@nestjs/testing'
 import type { Tracker } from 'knex-mock-client'
 import { Mock } from 'ts-mockery'
 
@@ -36,12 +37,12 @@ import appConfigMock from '../config/mock/app.config.mock'
 import authConfigMock from '../config/mock/auth.config.mock'
 import databaseConfigMock from '../config/mock/database.config.mock'
 import { createDefaultMockNoteConfig, registerNoteConfig } from '../config/mock/note.config.mock'
-import { NoteConfig } from '../config/note.config'
+import type { NoteConfig } from '../config/note.config'
 import { expectBindings, IS_FIRST } from '../database/mock/expect-bindings'
 import { mockDelete, mockInsert, mockSelect, mockUpdate } from '../database/mock/mock-queries'
 import { mockKnexDb } from '../database/mock/provider'
 import { GenericDBError, NotInDBError, PermissionError } from '../errors/errors'
-import { NoteEventMap } from '../events'
+import type { NoteEventMap } from '../events'
 import { GroupsService } from '../groups/groups.service'
 import { LoggerModule } from '../logger/logger.module'
 import { NoteService } from '../notes/note.service'

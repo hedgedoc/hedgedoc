@@ -5,7 +5,8 @@
  */
 
 import EventEmitter2, { type EventMap } from 'eventemitter2'
-import { applyUpdate, Doc, encodeStateAsUpdate, encodeStateVector, Text as YText } from 'yjs'
+import type { Text as YText } from 'yjs'
+import { applyUpdate, Doc, encodeStateAsUpdate, encodeStateVector } from 'yjs'
 
 const MARKDOWN_CONTENT_CHANNEL_NAME = 'markdownContent'
 

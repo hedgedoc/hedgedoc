@@ -23,5 +23,5 @@ export const getConfig = async (baseUrl?: string): Promise<FrontendConfigInterfa
   const response = await new GetApiRequestBuilder<FrontendConfigInterface>('config', baseUrl)
     .withCustomOptions({ next: { revalidate: 60 }, cache: undefined })
     .sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }

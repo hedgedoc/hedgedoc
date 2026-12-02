@@ -12,7 +12,7 @@ import { describe, it, expect, beforeEach, afterEach } from '@jest/globals'
 import type request from 'supertest'
 
 import { PRIVATE_API_PREFIX } from '../../src/app.module'
-import { MediaUploadDto } from '../../src/dtos/media-upload.dto'
+import type { MediaUploadDto } from '../../src/dtos/media-upload.dto'
 import type { TestSetup } from '../test-setup'
 import { noteAlias1, TestSetupBuilder } from '../test-setup'
 import { ensureDeleted } from '../utils'

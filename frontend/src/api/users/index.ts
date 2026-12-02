@@ -19,5 +19,5 @@ import { GetApiRequestBuilder } from '../common/api-request-builder/get-api-requ
  */
 export const getUserInfo = async (username: string): Promise<UserInfoInterface> => {
   const response = await new GetApiRequestBuilder<UserInfoInterface>(`users/profile/${username}`).sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }

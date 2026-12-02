@@ -33,7 +33,7 @@ export const setNoteOwner = async (noteId: string, newOwner: string): Promise<No
       owner: newOwner,
     })
     .sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -52,7 +52,7 @@ export const setNotePublic = async (noteId: string, publiclyVisible: boolean): P
       publiclyVisible: publiclyVisible,
     })
     .sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -79,7 +79,7 @@ export const setUserPermission = async (
       canEdit,
     })
     .sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -106,7 +106,7 @@ export const setGroupPermission = async (
       canEdit,
     })
     .sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -123,7 +123,7 @@ export const removeUserPermission = async (noteId: string, username: string): Pr
   const response = await new DeleteApiRequestBuilder<NotePermissionsInterface>(
     `notes/${noteId}/metadata/permissions/users/${username}`,
   ).sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -140,5 +140,5 @@ export const removeGroupPermission = async (noteId: string, groupName: string): 
   const response = await new DeleteApiRequestBuilder<NotePermissionsInterface>(
     `notes/${noteId}/metadata/permissions/groups/${groupName}`,
   ).sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }

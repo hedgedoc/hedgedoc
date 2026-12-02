@@ -6,13 +6,13 @@
 
 import { Controller, Get, Param, Res } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
-import { FastifyReply } from 'fastify'
+import type { FastifyReply } from 'fastify'
 
 import { OpenApi } from '../api/utils/decorators/openapi.decorator'
 import { RequestUserId } from '../api/utils/decorators/request-user-id.decorator'
 import { PermissionError } from '../errors/errors'
-import { ConsoleLoggerService } from '../logger/console-logger.service'
-import { MediaService } from '../media/media.service'
+import type { ConsoleLoggerService } from '../logger/console-logger.service'
+import type { MediaService } from '../media/media.service'
 
 @OpenApi()
 @ApiTags('media-redirect')

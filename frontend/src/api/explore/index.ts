@@ -20,7 +20,7 @@ import { createURLSearchParams } from './utils'
  */
 export const getPinnedNotes = async (): Promise<NoteExploreEntryInterface[]> => {
   const response = await new GetApiRequestBuilder<NoteExploreEntryInterface[]>('explore/pinned').sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -44,7 +44,7 @@ export const setPinnedState = async (
       isPinned,
     })
     .sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -68,5 +68,5 @@ export const getExplorePageEntries = async (
   const response = await new GetApiRequestBuilder<NoteExploreEntryInterface[]>(
     `explore/${mode}?${params}`,
   ).sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }

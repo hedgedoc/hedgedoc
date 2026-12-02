@@ -6,8 +6,8 @@
 
 import { encode as htmlencode } from 'html-entities'
 
-import { TocAst } from './toc-ast.js'
-import { TocOptions } from './toc-options.js'
+import type { TocAst } from './toc-ast.js'
+import type { TocOptions } from './toc-options.js'
 
 /**
  * Renders an HTML listing of the given tree.

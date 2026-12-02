@@ -8,7 +8,7 @@
  */
 import { Injectable } from '@nestjs/common'
 
-import { ConsoleLoggerService } from './console-logger.service'
+import type { ConsoleLoggerService } from './console-logger.service'
 
 interface KnexData {
   method: 'first' | 'select'
@@ -17,7 +17,7 @@ interface KnexData {
   cancelOnTimeout: boolean
   bindings: (number | string)[]
   sql: string
-  // oxlint-disable-next-line @typescript-eslint/naming-convention
+
   __knexQueryUid: string
 }
 

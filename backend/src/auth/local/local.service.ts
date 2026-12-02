@@ -6,20 +6,23 @@
 
 import { AuthProviderType } from '@hedgedoc/commons'
 import { MIN_PASSWORD_LENGTH } from '@hedgedoc/commons'
-import { FieldNameIdentity, Identity, TableIdentity } from '@hedgedoc/database'
+import type { Identity } from '@hedgedoc/database'
+import { FieldNameIdentity, TableIdentity } from '@hedgedoc/database'
 import { Inject, Injectable } from '@nestjs/common'
-import { OptionsGraph, OptionsType, ZxcvbnFactory } from '@zxcvbn-ts/core'
+import type { OptionsGraph, OptionsType } from '@zxcvbn-ts/core'
+import { ZxcvbnFactory } from '@zxcvbn-ts/core'
 import { adjacencyGraphs, dictionary as zxcvbnCommonDictionary } from '@zxcvbn-ts/language-common'
 import { dictionary as zxcvbnEnDictionary, translations as zxcvbnEnTranslations } from '@zxcvbn-ts/language-en'
-import { Knex } from 'knex'
+import type { Knex } from 'knex'
 import { InjectConnection } from 'nest-knexjs'
 
-import authConfiguration, { AuthConfig } from '../../config/auth.config'
+import type { AuthConfig } from '../../config/auth.config'
+import authConfiguration from '../../config/auth.config'
 import { InvalidCredentialsError, PasswordTooWeakError } from '../../errors/errors'
-import { ConsoleLoggerService } from '../../logger/console-logger.service'
+import type { ConsoleLoggerService } from '../../logger/console-logger.service'
 import { dateTimeToDB, getCurrentDateTime } from '../../utils/datetime'
 import { checkPassword, hashPassword } from '../../utils/password'
-import { IdentityService } from '../identity.service'
+import type { IdentityService } from '../identity.service'
 
 @Injectable()
 export class LocalService {

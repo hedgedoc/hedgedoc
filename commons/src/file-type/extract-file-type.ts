@@ -19,7 +19,7 @@ export interface FileTypeResult {
  */
 export const extractFileType = async (imageBuffer: ArrayBuffer | Uint8Array): Promise<FileTypeResult | undefined> => {
   const [{ fileTypeFromBuffer }, { detectXml }] = await Promise.all([import('file-type'), import('@file-type/xml')])
-  return fileTypeFromBuffer(imageBuffer, {
+  return await fileTypeFromBuffer(imageBuffer, {
     customDetectors: [detectXml],
   })
 }

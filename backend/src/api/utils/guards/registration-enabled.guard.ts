@@ -4,11 +4,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { CanActivate, Inject, Injectable } from '@nestjs/common'
+import type { CanActivate } from '@nestjs/common'
+import { Inject, Injectable } from '@nestjs/common'
 
-import authConfiguration, { AuthConfig } from '../../../config/auth.config'
+import type { AuthConfig } from '../../../config/auth.config'
+import authConfiguration from '../../../config/auth.config'
 import { FeatureDisabledError } from '../../../errors/errors'
-import { ConsoleLoggerService } from '../../../logger/console-logger.service'
+import type { ConsoleLoggerService } from '../../../logger/console-logger.service'
 
 @Injectable()
 export class RegistrationEnabledGuard implements CanActivate {

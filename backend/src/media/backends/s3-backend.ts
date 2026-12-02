@@ -10,10 +10,11 @@ import { MediaBackendType, type FileTypeResult } from '@hedgedoc/commons'
 import { Inject, Injectable } from '@nestjs/common'
 import { Client } from 'minio'
 
-import mediaConfiguration, { MediaConfig, S3MediaConfig } from '../../config/media.config'
+import type { MediaConfig, S3MediaConfig } from '../../config/media.config'
+import mediaConfiguration from '../../config/media.config'
 import { MediaBackendError } from '../../errors/errors'
-import { ConsoleLoggerService } from '../../logger/console-logger.service'
-import { MediaBackend } from '../media-backend.interface'
+import type { ConsoleLoggerService } from '../../logger/console-logger.service'
+import type { MediaBackend } from '../media-backend.interface'
 
 @Injectable()
 export class S3Backend implements MediaBackend {
@@ -52,7 +53,6 @@ export class S3Backend implements MediaBackend {
   async saveFile(uuid: string, buffer: Buffer, fileType: FileTypeResult): Promise<null> {
     try {
       await this.client.putObject(this.config.bucket, uuid, buffer, buffer.length, {
-        // oxlint-disable-next-line @typescript-eslint/naming-convention
         'Content-Type': fileType.mime,
       })
       this.logger.log(`Uploaded file ${uuid}`, 'saveFile')

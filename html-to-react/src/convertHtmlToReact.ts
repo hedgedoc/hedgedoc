@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { Document } from 'domhandler'
+import type { Document } from 'domhandler'
 import { parseDocument } from 'htmlparser2'
-import { ReactElement } from 'react'
+import type { ReactElement } from 'react'
 
-import { NodeToReactElementTransformer } from './NodeToReactElementTransformer.js'
+import type { NodeToReactElementTransformer } from './NodeToReactElementTransformer.js'
 import { processNodes } from './processNodes.js'
 
 export interface ParserOptions {

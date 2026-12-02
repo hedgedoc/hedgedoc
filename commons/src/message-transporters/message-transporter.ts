@@ -6,9 +6,10 @@
 
 import EventEmitter2, { type Listener } from 'eventemitter2'
 
-import { DisconnectReasonCode } from './disconnect_reason.js'
-import { ConnectionStateEvent, Message, MessagePayloads, MessageType } from './message.js'
-import { TransportAdapter } from './transport-adapter.js'
+import type { DisconnectReasonCode } from './disconnect_reason.js'
+import type { Message, MessagePayloads } from './message.js'
+import { ConnectionStateEvent, MessageType } from './message.js'
+import type { TransportAdapter } from './transport-adapter.js'
 
 export type AllEvents = MessageType | ConnectionStateEvent
 

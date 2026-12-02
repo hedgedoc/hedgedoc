@@ -4,7 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { Element, isTag, isText, Node, NodeWithChildren } from 'domhandler'
+import type { Element, Node, NodeWithChildren } from 'domhandler'
+import { isTag, isText } from 'domhandler'
 
 const headlineTagRegex = /^h[1-6]$/gi
 

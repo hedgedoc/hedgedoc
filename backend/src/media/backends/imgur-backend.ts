@@ -9,10 +9,11 @@ import { URLSearchParams } from 'url'
 import { MediaBackendType } from '@hedgedoc/commons'
 import { Inject, Injectable } from '@nestjs/common'
 
-import mediaConfiguration, { ImgurMediaConfig, MediaConfig } from '../../config/media.config'
+import type { ImgurMediaConfig, MediaConfig } from '../../config/media.config'
+import mediaConfiguration from '../../config/media.config'
 import { MediaBackendError } from '../../errors/errors'
-import { ConsoleLoggerService } from '../../logger/console-logger.service'
-import { MediaBackend } from '../media-backend.interface'
+import type { ConsoleLoggerService } from '../../logger/console-logger.service'
+import type { MediaBackend } from '../media-backend.interface'
 
 type UploadResult = {
   data: {
@@ -51,7 +52,7 @@ export class ImgurBackend implements MediaBackend {
       const result = (await fetch('https://api.imgur.com/3/image', {
         method: 'POST',
         body: params,
-        // oxlint-disable-next-line @typescript-eslint/naming-convention
+
         headers: { Authorization: `Client-ID ${this.config.clientId}` },
       })
         .then((res) => ImgurBackend.checkStatus(res))
@@ -79,11 +80,10 @@ export class ImgurBackend implements MediaBackend {
     try {
       const result = await fetch(`https://api.imgur.com/3/image/${backendData.deleteHash}`, {
         method: 'DELETE',
-        // oxlint-disable-next-line @typescript-eslint/naming-convention
+
         headers: { Authorization: `Client-ID ${this.config.clientId}` },
       })
       ImgurBackend.checkStatus(result)
-      // oxlint-disable-next-line @typescript-eslint/no-base-to-string
       this.logger.log(`Deleted file ${uuid}`, 'deleteFile')
       return
     } catch (e) {

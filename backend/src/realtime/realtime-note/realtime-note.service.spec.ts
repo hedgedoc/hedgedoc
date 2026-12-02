@@ -5,18 +5,19 @@
  */
 
 import { PermissionLevel } from '@hedgedoc/commons'
-import { FieldNameRevision, Revision } from '@hedgedoc/database'
+import type { Revision } from '@hedgedoc/database'
+import { FieldNameRevision } from '@hedgedoc/database'
 import { describe, it, expect, beforeAll, beforeEach, afterAll, jest } from '@jest/globals'
-import { SchedulerRegistry } from '@nestjs/schedule'
+import type { SchedulerRegistry } from '@nestjs/schedule'
 import { Mock } from 'ts-mockery'
 
-import { NoteConfig } from '../../config/note.config'
-import { ConsoleLoggerService } from '../../logger/console-logger.service'
-import { PermissionService } from '../../permissions/permission.service'
-import { RevisionsService } from '../../revisions/revisions.service'
-import { RealtimeConnection } from './realtime-connection'
+import type { NoteConfig } from '../../config/note.config'
+import type { ConsoleLoggerService } from '../../logger/console-logger.service'
+import type { PermissionService } from '../../permissions/permission.service'
+import type { RevisionsService } from '../../revisions/revisions.service'
+import type { RealtimeConnection } from './realtime-connection'
 import { RealtimeNote } from './realtime-note'
-import { RealtimeNoteStore } from './realtime-note-store'
+import type { RealtimeNoteStore } from './realtime-note-store'
 import { RealtimeNoteService } from './realtime-note.service'
 import { MockConnectionBuilder } from './test-utils/mock-connection'
 

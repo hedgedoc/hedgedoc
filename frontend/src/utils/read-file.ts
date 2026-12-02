@@ -20,7 +20,7 @@ export enum FileContentFormat {
  * @throws {Error} If an invalid read mode was given or if the file couldn't be read.
  */
 export const readFile = async (file: Blob, fileReaderMode: FileContentFormat): Promise<string> => {
-  return new Promise<string>((resolve, reject) => {
+  return await new Promise<string>((resolve, reject) => {
     const fileReader = new FileReader()
     fileReader.addEventListener('load', () => {
       resolve(fileReader.result as string)

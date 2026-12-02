@@ -5,11 +5,13 @@
  */
 
 import { PermissionLevel } from '@hedgedoc/commons'
-import { CanActivate, Inject, Injectable } from '@nestjs/common'
+import type { CanActivate } from '@nestjs/common'
+import { Inject, Injectable } from '@nestjs/common'
 
-import noteConfiguration, { NoteConfig } from '../../../config/note.config'
+import type { NoteConfig } from '../../../config/note.config'
+import noteConfiguration from '../../../config/note.config'
 import { FeatureDisabledError } from '../../../errors/errors'
-import { ConsoleLoggerService } from '../../../logger/console-logger.service'
+import type { ConsoleLoggerService } from '../../../logger/console-logger.service'
 
 @Injectable()
 export class GuestsEnabledGuard implements CanActivate {

@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { Note } from '@hedgedoc/database'
+import type { Note } from '@hedgedoc/database'
 import { describe, it, expect, beforeEach } from '@jest/globals'
 import { Mock } from 'ts-mockery'
 
-import { NoteService } from '../../notes/note.service'
+import type { NoteService } from '../../notes/note.service'
 import { extractNoteIdFromRequest } from './extract-note-id-from-request'
-import { CompleteRequest } from './request.type'
+import type { CompleteRequest } from './request.type'
 
 describe('extract note from request', () => {
   const mockNoteIdOrAlias1 = 'mockNoteIdOrAlias1'
@@ -47,7 +47,6 @@ describe('extract note from request', () => {
         : {},
       headers: headerValue
         ? {
-            // oxlint-disable-next-line @typescript-eslint/naming-convention
             'hedgedoc-note': headerValue,
           }
         : {},

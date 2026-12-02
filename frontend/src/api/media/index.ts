@@ -25,7 +25,7 @@ export const getProxiedUrl = async (imageUrl: string): Promise<ImageProxyRespons
       url: imageUrl,
     })
     .sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**

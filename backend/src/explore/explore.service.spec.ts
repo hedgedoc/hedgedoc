@@ -16,12 +16,13 @@ import {
   TableUserPinnedNote,
 } from '@hedgedoc/database'
 import { describe, it, expect, beforeAll, beforeEach, afterEach, jest } from '@jest/globals'
-import { Provider } from '@nestjs/common'
+import type { Provider } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
 import { EventEmitter2 } from '@nestjs/event-emitter'
-import { Test, TestingModule } from '@nestjs/testing'
-import { Tracker } from 'knex-mock-client'
-import { DateTime } from 'luxon'
+import type { TestingModule } from '@nestjs/testing'
+import { Test } from '@nestjs/testing'
+import type { Tracker } from 'knex-mock-client'
+import type { DateTime } from 'luxon'
 
 import { AliasService } from '../alias/alias.service'
 import appConfigMock from '../config/mock/app.config.mock'
@@ -30,7 +31,7 @@ import noteConfigMock from '../config/mock/note.config.mock'
 import { expectBindings, IS_FIRST } from '../database/mock/expect-bindings'
 import { mockDelete, mockQuery, mockSelect } from '../database/mock/mock-queries'
 import { mockKnexDb } from '../database/mock/provider'
-import { NoteEventMap } from '../events'
+import type { NoteEventMap } from '../events'
 import { GroupsService } from '../groups/groups.service'
 import { LoggerModule } from '../logger/logger.module'
 import { NoteService } from '../notes/note.service'
@@ -39,7 +40,8 @@ import { RealtimeNoteStore } from '../realtime/realtime-note/realtime-note-store
 import { RevisionsService } from '../revisions/revisions.service'
 import { UsersService } from '../users/users.service'
 import { dateTimeToDB, dateTimeToISOString, getCurrentDateTime } from '../utils/datetime'
-import { ENTRIES_PER_PAGE_LIMIT, ExploreService, QueryResult } from './explore.service'
+import type { QueryResult } from './explore.service'
+import { ENTRIES_PER_PAGE_LIMIT, ExploreService } from './explore.service'
 
 describe('ExploreService', () => {
   let service: ExploreService

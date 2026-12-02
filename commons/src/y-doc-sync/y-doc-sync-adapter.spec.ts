@@ -7,7 +7,8 @@
 import { describe, expect, it, beforeAll, jest, afterAll } from '@jest/globals'
 
 import { MessageTransporter } from '../message-transporters/index.js'
-import { Message, MessageType } from '../message-transporters/message.js'
+import type { Message } from '../message-transporters/message.js'
+import { MessageType } from '../message-transporters/message.js'
 import { InMemoryConnectionTransportAdapter } from './in-memory-connection-transport-adapter.js'
 import { RealtimeDoc } from './realtime-doc.js'
 import { YDocSyncClientAdapter } from './y-doc-sync-client-adapter.js'

@@ -4,20 +4,21 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { IncomingMessage } from 'http'
+import type { IncomingMessage } from 'http'
 
 import { DisconnectReason, DisconnectReasonCode, MessageTransporter, PermissionLevel } from '@hedgedoc/commons'
 import { FieldNameUser } from '@hedgedoc/database'
-import { OnGatewayConnection, WebSocketGateway } from '@nestjs/websockets'
-import WebSocket from 'ws'
+import type { OnGatewayConnection } from '@nestjs/websockets'
+import { WebSocketGateway } from '@nestjs/websockets'
+import type WebSocket from 'ws'
 
-import { ConsoleLoggerService } from '../../logger/console-logger.service'
-import { NoteService } from '../../notes/note.service'
-import { PermissionService } from '../../permissions/permission.service'
-import { SessionService } from '../../sessions/session.service'
-import { UsersService } from '../../users/users.service'
+import type { ConsoleLoggerService } from '../../logger/console-logger.service'
+import type { NoteService } from '../../notes/note.service'
+import type { PermissionService } from '../../permissions/permission.service'
+import type { SessionService } from '../../sessions/session.service'
+import type { UsersService } from '../../users/users.service'
 import { RealtimeConnection } from '../realtime-note/realtime-connection'
-import { RealtimeNoteService } from '../realtime-note/realtime-note.service'
+import type { RealtimeNoteService } from '../realtime-note/realtime-note.service'
 import { BackendWebsocketAdapter } from './backend-websocket-adapter'
 import { extractNoteAliasFromRequestUrl } from './utils/extract-note-id-from-request-url'
 

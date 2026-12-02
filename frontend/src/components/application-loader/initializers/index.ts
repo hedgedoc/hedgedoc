@@ -19,9 +19,9 @@ const logger = new Logger('Application Loader')
 /** Create a custom delay in the loading of the application. */
 const customDelay: () => Promise<void> = async () => {
   if ((isDevMode || isTestMode) && (window.location.search.startsWith('?customDelay=') || isCustomDelayActive())) {
-    return new Promise((resolve) => setTimeout(resolve, 500000000))
+    return await new Promise((resolve) => setTimeout(resolve, 500000000))
   } else {
-    return Promise.resolve()
+    return await Promise.resolve()
   }
 }
 

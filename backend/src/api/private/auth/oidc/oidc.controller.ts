@@ -22,14 +22,14 @@ import { HttpException } from '@nestjs/common/exceptions/http.exception'
 import { ApiTags } from '@nestjs/swagger'
 import { errors as oidcErrors } from 'openid-client'
 
-import { IdentityService } from '../../../../auth/identity.service'
-import { OidcService } from '../../../../auth/oidc/oidc.service'
-import { BackchannelLogoutDto } from '../../../../dtos/backchannel-logout.dto'
-import { ConsoleLoggerService } from '../../../../logger/console-logger.service'
-import { UsersService } from '../../../../users/users.service'
+import type { IdentityService } from '../../../../auth/identity.service'
+import type { OidcService } from '../../../../auth/oidc/oidc.service'
+import type { BackchannelLogoutDto } from '../../../../dtos/backchannel-logout.dto'
+import type { ConsoleLoggerService } from '../../../../logger/console-logger.service'
+import type { UsersService } from '../../../../users/users.service'
 import { CsrfExempt } from '../../../utils/decorators/csrf-exempt.decorator'
 import { OpenApi } from '../../../utils/decorators/openapi.decorator'
-import { RequestWithSession } from '../../../utils/request.type'
+import type { RequestWithSession } from '../../../utils/request.type'
 
 @ApiTags('auth')
 @Controller('/auth/oidc')

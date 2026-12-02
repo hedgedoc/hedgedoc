@@ -8,9 +8,9 @@ import { Controller, Get, Param, UseGuards } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 
 import { SessionGuard } from '../../../auth/session.guard'
-import { GroupInfoDto } from '../../../dtos/group-info.dto'
-import { GroupsService } from '../../../groups/groups.service'
-import { ConsoleLoggerService } from '../../../logger/console-logger.service'
+import type { GroupInfoDto } from '../../../dtos/group-info.dto'
+import type { GroupsService } from '../../../groups/groups.service'
+import type { ConsoleLoggerService } from '../../../logger/console-logger.service'
 import { OpenApi } from '../../utils/decorators/openapi.decorator'
 
 @UseGuards(SessionGuard)

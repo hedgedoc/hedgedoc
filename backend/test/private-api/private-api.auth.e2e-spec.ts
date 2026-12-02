@@ -4,21 +4,18 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-/* oxlint-disable
-@typescript-eslint/no-unsafe-assignment,
-@typescript-eslint/no-unsafe-member-access
-*/
 import { AuthProviderType, FieldNameIdentity, FieldNameUser } from '@hedgedoc/database'
 import { describe, it, expect, beforeEach, afterEach } from '@jest/globals'
 import request from 'supertest'
 
 import { PRIVATE_API_PREFIX } from '../../src/app.module'
-import { LoginDto } from '../../src/dtos/login.dto'
-import { RegisterDto } from '../../src/dtos/register.dto'
-import { UpdatePasswordDto } from '../../src/dtos/update-password.dto'
+import type { LoginDto } from '../../src/dtos/login.dto'
+import type { RegisterDto } from '../../src/dtos/register.dto'
+import type { UpdatePasswordDto } from '../../src/dtos/update-password.dto'
 import { NotInDBError } from '../../src/errors/errors'
 import { checkPassword } from '../../src/utils/password'
-import { TestSetup, TestSetupBuilder } from '../test-setup'
+import type { TestSetup } from '../test-setup'
+import { TestSetupBuilder } from '../test-setup'
 import { extractCookieValue } from './utils/cookie'
 import { extendAgentWithCsrf } from './utils/setup-agent'
 

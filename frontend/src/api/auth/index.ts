@@ -16,7 +16,7 @@ import { PostApiRequestBuilder } from '../common/api-request-builder/post-api-re
  */
 export const doLogout = async (): Promise<LogoutResponseInterface> => {
   const response = await new DeleteApiRequestBuilder<LogoutResponseInterface>('auth/logout').sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**

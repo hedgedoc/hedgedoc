@@ -10,13 +10,13 @@ import { ALIAS_REGEX } from '@hedgedoc/commons'
 import type { Alias } from '@hedgedoc/database'
 import { FieldNameAlias, TableAlias } from '@hedgedoc/database'
 import { Inject, Injectable } from '@nestjs/common'
-import { EventEmitter2 } from '@nestjs/event-emitter'
+import type { EventEmitter2 } from '@nestjs/event-emitter'
 import base32Encode from 'base32-encode'
-import { Knex } from 'knex'
+import type { Knex } from 'knex'
 import { InjectConnection } from 'nest-knexjs'
 
 import noteConfiguration from '../config/note.config'
-import { NoteConfig } from '../config/note.config'
+import type { NoteConfig } from '../config/note.config'
 import { AliasDto } from '../dtos/alias.dto'
 import type { NoteAliasesDto } from '../dtos/note-aliases.dto'
 import {
@@ -26,9 +26,9 @@ import {
   NotInDBError,
   PrimaryAliasDeletionForbiddenError,
 } from '../errors/errors'
-import { NoteEventMap } from '../events'
+import type { NoteEventMap } from '../events'
 import { NoteEvent } from '../events'
-import { ConsoleLoggerService } from '../logger/console-logger.service'
+import type { ConsoleLoggerService } from '../logger/console-logger.service'
 
 type AliasAndIsPrimary = Pick<Alias, FieldNameAlias.alias | FieldNameAlias.isPrimary>
 

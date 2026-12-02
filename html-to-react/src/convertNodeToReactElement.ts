@@ -5,13 +5,13 @@
  */
 
 import { ElementType } from 'domelementtype'
-import { Node } from 'domhandler'
-import { ReactElement } from 'react'
+import type { Node } from 'domhandler'
+import type { ReactElement } from 'react'
 
 import { processStyleNode } from './elementTypes/ProcessStyleNode.js'
 import { processTagNode } from './elementTypes/ProcessTagNode.js'
 import { processTextNode } from './elementTypes/ProcessTextNode.js'
-import { NodeToReactElementTransformer } from './NodeToReactElementTransformer.js'
+import type { NodeToReactElementTransformer } from './NodeToReactElementTransformer.js'
 
 /**
  * Converts a htmlparser2 node to a React element.

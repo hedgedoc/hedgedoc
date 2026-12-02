@@ -5,6 +5,7 @@
  */
 
 import { PermissionLevel } from '@hedgedoc/commons'
+import type { Note, User } from '@hedgedoc/database'
 import {
   FieldNameGroup,
   FieldNameMediaUpload,
@@ -14,7 +15,6 @@ import {
   FieldNameNoteUserPermission,
   FieldNameUser,
   FieldNameVisitedNote,
-  Note,
   TableGroup,
   TableMediaUpload,
   TableMediaUploadNote,
@@ -23,20 +23,21 @@ import {
   TableNoteUserPermission,
   TableUser,
   TableVisitedNote,
-  User,
 } from '@hedgedoc/database'
 import { Inject, Injectable } from '@nestjs/common'
-import { EventEmitter2 } from '@nestjs/event-emitter'
-import { Knex } from 'knex'
+import type { EventEmitter2 } from '@nestjs/event-emitter'
+import type { Knex } from 'knex'
 import { InjectConnection } from 'nest-knexjs'
 
-import noteConfiguration, { NoteConfig } from '../config/note.config'
+import type { NoteConfig } from '../config/note.config'
+import noteConfiguration from '../config/note.config'
 import { NotePermissionsDto } from '../dtos/note-permissions.dto'
 import { GenericDBError, NotInDBError, PermissionError } from '../errors/errors'
-import { NoteEvent, NoteEventMap } from '../events'
-import { GroupsService } from '../groups/groups.service'
-import { ConsoleLoggerService } from '../logger/console-logger.service'
-import { UsersService } from '../users/users.service'
+import type { NoteEventMap } from '../events'
+import { NoteEvent } from '../events'
+import type { GroupsService } from '../groups/groups.service'
+import type { ConsoleLoggerService } from '../logger/console-logger.service'
+import type { UsersService } from '../users/users.service'
 import { convertEditabilityToPermissionLevel } from './utils/convert-editability-to-permission-level'
 
 @Injectable()

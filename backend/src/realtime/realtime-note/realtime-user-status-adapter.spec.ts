@@ -4,7 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { Message, MessageTransporter, MessageType, MockedBackendTransportAdapter } from '@hedgedoc/commons'
+import type { Message } from '@hedgedoc/commons'
+import { MessageTransporter, MessageType, MockedBackendTransportAdapter } from '@hedgedoc/commons'
 import { describe, it, expect, beforeAll, beforeEach, afterAll, afterEach, jest } from '@jest/globals'
 
 import { RealtimeUserStatusAdapter } from './realtime-user-status-adapter'

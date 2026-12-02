@@ -4,15 +4,16 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { FieldNameGroup, FieldNameGroupUser, Group, SpecialGroup, TableGroup, TableGroupUser } from '@hedgedoc/database'
+import type { Group } from '@hedgedoc/database'
+import { FieldNameGroup, FieldNameGroupUser, SpecialGroup, TableGroup, TableGroupUser } from '@hedgedoc/database'
 import { Injectable } from '@nestjs/common'
-import { Knex } from 'knex'
+import type { Knex } from 'knex'
 import { InjectConnection } from 'nest-knexjs'
 
 import { GroupInfoDto } from '../dtos/group-info.dto'
 import { AlreadyInDBError, NotInDBError } from '../errors/errors'
-import { ConsoleLoggerService } from '../logger/console-logger.service'
-import { UsersService } from '../users/users.service'
+import type { ConsoleLoggerService } from '../logger/console-logger.service'
+import type { UsersService } from '../users/users.service'
 
 @Injectable()
 export class GroupsService {
