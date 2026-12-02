@@ -3,17 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import equal from 'fast-deep-equal'
+import { useMemo, useRef } from 'react'
+
 import type { ScrollState } from '../../../editor-page/synced-scroll/scroll-props'
 import { useSendToRenderer } from '../../../render-page/window-post-message-communicator/hooks/use-send-to-renderer'
 import { CommunicationMessageType } from '../../../render-page/window-post-message-communicator/rendering-message'
-import equal from 'fast-deep-equal'
-import { useMemo, useRef } from 'react'
 
 /**
  * Sends the given {@link ScrollState scroll state} to the renderer if the content changed.
  *
- * @param scrollState The scroll state to send
- * @param rendererReady Defines if the target renderer is ready
+ * @param scrollState The scroll state to send.
+ * @param rendererReady Defines if the target renderer is ready.
  */
 export const useSendScrollState = (scrollState: ScrollState | null, rendererReady: boolean): void => {
   const oldScrollState = useRef<ScrollState | undefined>(undefined)
@@ -28,7 +30,7 @@ export const useSendScrollState = (scrollState: ScrollState | null, rendererRead
       oldScrollState.current = scrollState
       return { type: CommunicationMessageType.SET_SCROLL_STATE, scrollState }
     }, [scrollState]),
-    rendererReady
+    rendererReady,
   )
   // oxlint-enable react/refs
 }

@@ -3,15 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { applyPatch, parsePatch } from 'diff'
+import React, { Fragment, useMemo } from 'react'
+import ReactDiffViewer, { DiffMethod } from 'react-diff-viewer'
+import { useAsync } from 'react-use'
+
 import { getRevision } from '../../../../../../api/revisions'
 import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { useDarkModeState } from '../../../../../../hooks/dark-mode/use-dark-mode-state'
 import { AsyncLoadingBoundary } from '../../../../../common/async-loading-boundary/async-loading-boundary'
 import { invertUnifiedPatch } from './invert-unified-patch'
-import { applyPatch, parsePatch } from 'diff'
-import React, { Fragment, useMemo } from 'react'
-import ReactDiffViewer, { DiffMethod } from 'react-diff-viewer'
-import { useAsync } from 'react-use'
 
 export interface RevisionViewerProps {
   selectedRevisionId?: string
@@ -30,7 +32,7 @@ export const RevisionViewer: React.FC<RevisionViewerProps> = ({ selectedRevision
   const {
     value: revision,
     error,
-    loading
+    loading,
   } = useAsync(async () => {
     if (noteAlias && selectedRevisionId !== undefined) {
       return await getRevision(noteAlias, selectedRevisionId)

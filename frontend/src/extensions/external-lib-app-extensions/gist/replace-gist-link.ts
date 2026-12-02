@@ -8,9 +8,7 @@ import { GistMarkdownExtension } from './gist-markdown-extension'
 
 const linkRegex = /^(?:https?:\/\/)?gist\.github\.com\/(\w+\/\w+)(?:[./?#].*)?$/i
 
-/**
- * Replacer for gist links.
- */
+/** Replacer for gist links. */
 export const replaceGistLink: RegexOptions = {
   name: 'gist-link',
   regex: linkRegex,
@@ -18,5 +16,5 @@ export const replaceGistLink: RegexOptions = {
     // ESLint wants to collapse this tag, but then the tag won't be valid html anymore.
     // noinspection CheckTagEmptyBody
     return `<${GistMarkdownExtension.tagName} id='${match}'></${GistMarkdownExtension.tagName}>`
-  }
+  },
 }

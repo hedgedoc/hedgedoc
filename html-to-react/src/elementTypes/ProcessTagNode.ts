@@ -4,20 +4,22 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { isTag, Node } from 'domhandler'
 import React, { ReactElement } from 'react'
+
+import { VOID_ELEMENTS } from '../dom/elements/VoidElements.js'
+import { NodeToReactElementTransformer } from '../NodeToReactElementTransformer.js'
 import { processNodes } from '../processNodes.js'
 import { generatePropsFromAttributes } from '../utils/generatePropsFromAttributes.js'
 import { isValidTagOrAttributeName } from '../utils/isValidTagOrAttributeName.js'
-import { isTag, Node } from 'domhandler'
-import { VOID_ELEMENTS } from '../dom/elements/VoidElements.js'
-import { NodeToReactElementTransformer } from '../NodeToReactElementTransformer.js'
 
 /**
  * Converts any element (excluding style - see StyleElementType - and script) to a react element.
  *
- * @param {Object} node The tag node
- * @param {String} index The index of the React element relative to it's parent
- * @param {Function} transform The transform function to apply to all children
+ * @param {Object} node The tag node.
+ * @param {String} index The index of the React element relative to it's parent.
+ * @param {Function} transform The transform function to apply to all children.
+ *
  * @returns {React.Element} The React tag element
  */
 export function processTagNode(

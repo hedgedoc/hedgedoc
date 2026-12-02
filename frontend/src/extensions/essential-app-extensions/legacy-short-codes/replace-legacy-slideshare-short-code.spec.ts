@@ -3,8 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { legacySlideshareShortCode } from './replace-legacy-slideshare-short-code'
+
 import MarkdownIt from 'markdown-it'
+
+import { legacySlideshareShortCode } from './replace-legacy-slideshare-short-code'
 
 describe('Legacy slideshare short code', () => {
   it('replaces with link', () => {
@@ -12,11 +14,11 @@ describe('Legacy slideshare short code', () => {
       html: false,
       breaks: true,
       langPrefix: '',
-      typographer: true
+      typographer: true,
     })
     markdownIt.use(legacySlideshareShortCode)
     expect(markdownIt.renderInline('{%slideshare example/123456789 %}')).toEqual(
-      "<a href='https://www.slideshare.net/example/123456789'>https://www.slideshare.net/example/123456789</a>"
+      "<a href='https://www.slideshare.net/example/123456789'>https://www.slideshare.net/example/123456789</a>",
     )
   })
 })

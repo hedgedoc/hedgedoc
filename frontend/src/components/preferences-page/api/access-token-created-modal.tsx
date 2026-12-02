@@ -3,14 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { ApiTokenWithSecretInterface } from '@hedgedoc/commons'
+import React from 'react'
+import { Button, Modal } from 'react-bootstrap'
+import { Trans } from 'react-i18next'
+
 import { cypressId } from '../../../utils/cypress-attribute'
 import { CopyableField } from '../../common/copyable/copyable-field/copyable-field'
 import type { ModalVisibilityProps } from '../../common/modals/common-modal'
 import { CommonModal } from '../../common/modals/common-modal'
-import React from 'react'
-import { Button, Modal } from 'react-bootstrap'
-import { Trans } from 'react-i18next'
-import type { ApiTokenWithSecretInterface } from '@hedgedoc/commons'
 
 export interface AccessTokenCreatedModalProps extends ModalVisibilityProps {
   tokenWithSecret?: ApiTokenWithSecretInterface
@@ -38,7 +40,7 @@ export const AccessTokenCreatedModal: React.FC<AccessTokenCreatedModalProps> = (
         <Trans
           i18nKey='preferences.api.accessTokens.addedAccessToken.message'
           values={{
-            label: tokenWithSecret.label
+            label: tokenWithSecret.label,
           }}
         />
         <br />

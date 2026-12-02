@@ -3,8 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { PayloadAction } from '@reduxjs/toolkit'
 import { createSlice } from '@reduxjs/toolkit'
+
 import { initialState } from './initial-state'
 
 const csrfTokenSlice = createSlice({
@@ -18,8 +20,8 @@ const csrfTokenSlice = createSlice({
     clearCsrfToken: (state) => {
       state.token = null
       state.lastUpdatedAt = 0
-    }
-  }
+    },
+  },
 })
 
 export const csrfTokenActionsCreator = csrfTokenSlice.actions

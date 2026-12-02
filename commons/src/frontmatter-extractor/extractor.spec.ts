@@ -3,8 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { extractFrontmatter } from './extractor.js'
+
 import { describe, expect, it } from '@jest/globals'
+
+import { extractFrontmatter } from './extractor.js'
 
 describe('frontmatter extraction', () => {
   describe('isPresent property', () => {

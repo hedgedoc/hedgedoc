@@ -7,14 +7,14 @@ import type { CursorSelection } from '../types/cursor-selection'
 import {
   changeCursorsToWholeLineIfNoToCursor,
   searchForEndOfLine,
-  searchForStartOfLine
+  searchForStartOfLine,
 } from './change-cursors-to-whole-line-if-no-to-cursor'
 
 describe('changeCursorsToWholeLineIfNoToCursor', () => {
   it(`returns the given selection if to cursor is present`, () => {
     const givenSelection = {
       from: 0,
-      to: 0
+      to: 0,
     }
 
     expect(changeCursorsToWholeLineIfNoToCursor('', givenSelection)).toEqual(givenSelection)
@@ -22,31 +22,31 @@ describe('changeCursorsToWholeLineIfNoToCursor', () => {
 
   it(`returns the corrected selection if cursor is in a line`, () => {
     const givenSelection = {
-      from: 9
+      from: 9,
     }
 
     const expectedSelection: CursorSelection = {
       from: 6,
-      to: 14
+      to: 14,
     }
 
     expect(changeCursorsToWholeLineIfNoToCursor(`I'm a\nfriendly\ntest string!`, givenSelection)).toEqual(
-      expectedSelection
+      expectedSelection,
     )
   })
 
   it(`returns the corrected selection if cursor is out of bounds`, () => {
     const givenSelection = {
-      from: 123
+      from: 123,
     }
 
     const expectedSelection: CursorSelection = {
       from: 0,
-      to: 27
+      to: 27,
     }
 
     expect(changeCursorsToWholeLineIfNoToCursor(`I'm a friendly test string!`, givenSelection)).toEqual(
-      expectedSelection
+      expectedSelection,
     )
   })
 })

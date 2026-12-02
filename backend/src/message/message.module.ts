@@ -3,10 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Module } from '@nestjs/common';
 
-import { LoggerModule } from '../logger/logger.module';
-import MessageService from './message.service';
+import { Module } from '@nestjs/common'
+
+import { LoggerModule } from '../logger/logger.module'
+import MessageService from './message.service'
 
 @Module({
   imports: [LoggerModule],

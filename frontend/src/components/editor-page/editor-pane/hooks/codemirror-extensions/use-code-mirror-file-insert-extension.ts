@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useHandleUpload } from '../use-handle-upload'
+
 import type { Extension } from '@codemirror/state'
 import { EditorView } from '@codemirror/view'
 import { Optional } from '@mrdrogdrog/optional'
 import { useMemo } from 'react'
+
+import { useHandleUpload } from '../use-handle-upload'
 
 const calculateCursorPositionInEditor = (view: EditorView, event: MouseEvent): number => {
   return Optional.ofNullable(event.pageX)
@@ -26,9 +28,9 @@ const extractFirstFile = (fileList?: FileList): Optional<File> => {
 }
 
 /**
- * Creates a callback that is used to process file drops and pastes on the code mirror editor
+ * Creates a callback that is used to process file drops and pastes on the code mirror editor.
  *
- * @return the code mirror callback
+ * @returns The code mirror callback
  */
 export const useCodeMirrorFileInsertExtension = (): Extension => {
   const handleUpload = useHandleUpload()
@@ -46,7 +48,7 @@ export const useCodeMirrorFileInsertExtension = (): Extension => {
           handleUpload(view, file)
           event.preventDefault()
         })
-      }
+      },
     })
   }, [handleUpload])
 }

@@ -3,15 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { Fragment, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useAsync } from 'react-use'
+
+import { ApplicationErrorAlert } from '../../../components/common/application-error-alert/application-error-alert'
 import type { CodeProps } from '../../../components/markdown-renderer/replace-components/code-block-component-replacer'
 import { useDarkModeState } from '../../../hooks/dark-mode/use-dark-mode-state'
 import { cypressId } from '../../../utils/cypress-attribute'
 import { Logger } from '../../../utils/logger'
+
 import styles from './mermaid.module.scss'
-import React, { Fragment, useRef } from 'react'
-import { useTranslation } from 'react-i18next'
-import { useAsync } from 'react-use'
-import { ApplicationErrorAlert } from '../../../components/common/application-error-alert/application-error-alert'
 
 const log = new Logger('MermaidChart')
 
@@ -30,6 +33,7 @@ const loadMermaid = async (): Promise<(typeof import('mermaid'))['default']> => 
  * Renders a mermaid diagram.
  *
  * @param code The code for the diagram.
+ *
  * @see https://mermaid-js.github.io/mermaid/#/
  */
 export const MermaidChart: React.FC<CodeProps> = ({ code }) => {
@@ -48,7 +52,7 @@ export const MermaidChart: React.FC<CodeProps> = ({ code }) => {
         startOnLoad: false,
         securityLevel: 'antiscript',
         theme: darkModeEnabled ? 'dark' : 'default',
-        darkMode: darkModeEnabled
+        darkMode: darkModeEnabled,
       })
       mermaidInitializedDarkMode = darkModeEnabled
     }
@@ -61,7 +65,7 @@ export const MermaidChart: React.FC<CodeProps> = ({ code }) => {
       delete diagramContainer.current.dataset.processed
       diagramContainer.current.textContent = code
       await mermaid.run({
-        nodes: [diagramContainer.current]
+        nodes: [diagramContainer.current],
       })
     } catch (error) {
       const message = (error as Error).message

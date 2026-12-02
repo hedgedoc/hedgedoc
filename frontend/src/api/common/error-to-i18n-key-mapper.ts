@@ -5,15 +5,13 @@
  */
 import { ApiError } from './api-error'
 
-/**
- * Maps an error to an i18n key.
- */
+/** Maps an error to an i18n key. */
 export class ErrorToI18nKeyMapper {
   private foundI18nKey: string | undefined = undefined
 
   constructor(
     private apiError: Error,
-    private i18nNamespace?: string
+    private i18nNamespace?: string,
   ) {}
 
   public withHttpCode(code: number, i18nKey: string, treatAsAbsoluteKey?: boolean): this {
@@ -43,7 +41,7 @@ export class ErrorToI18nKeyMapper {
 
   public orFallbackI18nKey<T extends string | undefined = string>(
     fallback: T,
-    treatAsAbsoluteKey?: boolean
+    treatAsAbsoluteKey?: boolean,
   ): string | T {
     if (this.foundI18nKey) {
       return this.foundI18nKey

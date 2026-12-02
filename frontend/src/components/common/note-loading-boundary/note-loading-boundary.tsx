@@ -4,17 +4,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { PropsWithChildren } from 'react'
+import React, { useEffect, useMemo } from 'react'
+
 import { ApiError } from '../../../api/common/api-error'
 import { ErrorToI18nKeyMapper } from '../../../api/common/error-to-i18n-key-mapper'
+import { unloadNote } from '../../../redux/note-details/methods'
 import { Logger } from '../../../utils/logger'
 import { LoadingScreen } from '../../application-loader/loading-screen/loading-screen'
 import { CommonErrorPage } from '../../error-pages/common-error-page'
 import { CustomAsyncLoadingBoundary } from '../async-loading-boundary/custom-async-loading-boundary'
 import { CreateNonExistingNoteHint } from './create-non-existing-note-hint'
 import { useLoadNoteFromServer } from './hooks/use-load-note-from-server'
-import type { PropsWithChildren } from 'react'
-import React, { useEffect, useMemo } from 'react'
-import { unloadNote } from '../../../redux/note-details/methods'
 
 const logger = new Logger('NoteLoadingBoundary')
 
@@ -27,8 +29,8 @@ export interface NoteIdProps {
  * During the loading a {@link LoadingScreen loading screen} will be rendered instead of the child elements.
  * The boundary also shows errors that occur during the loading process.
  *
- * @param children The react elements that will be shown when the loading was successful
- * @param noteId the id of the note to load
+ * @param children The react elements that will be shown when the loading was successful.
+ * @param noteId The id of the note to load.
  */
 export const NoteLoadingBoundary: React.FC<PropsWithChildren<NoteIdProps>> = ({ children, noteId }) => {
   const [{ error, loading, value }, loadNoteFromServer] = useLoadNoteFromServer(noteId)
@@ -41,7 +43,7 @@ export const NoteLoadingBoundary: React.FC<PropsWithChildren<NoteIdProps>> = ({ 
     () => () => {
       unloadNote()
     },
-    []
+    [],
   )
 
   const errorComponent = useMemo(() => {

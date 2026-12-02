@@ -3,6 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+
 import { concatCssClasses } from '../../../utils/concat-css-classes'
 import { cypressAttribute, cypressId } from '../../../utils/cypress-attribute'
 import { Logger } from '../../../utils/logger'
@@ -21,8 +24,8 @@ import { useSendAdditionalConfigurationToRenderer } from './hooks/use-send-addit
 import { useSendFragmentToRenderer } from './hooks/use-send-fragment-to-renderer'
 import { useSendMarkdownToRenderer } from './hooks/use-send-markdown-to-renderer'
 import { useSendScrollState } from './hooks/use-send-scroll-state'
+
 import styles from './style.module.scss'
-import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 export interface RendererIframeProps extends Omit<CommonMarkdownRendererProps & ScrollProps, 'baseUrl'> {
   rendererType: RendererType
@@ -37,16 +40,17 @@ export interface RendererIframeProps extends Omit<CommonMarkdownRendererProps & 
  * The iframe is enhanced by the {@link useEditorToRendererCommunicator iframe communicator} which is used for
  * passing data from the parent frame into the iframe as well as receiving status messages and data from the iframe.
  *
- * @param markdownContentLines Array of lines of the markdown content
- * @param onTaskCheckedChange Callback that is fired when a task-list item in the iframe is checked
+ * @param markdownContentLines Array of lines of the markdown content.
+ * @param onTaskCheckedChange Callback that is fired when a task-list item in the iframe is checked.
  * @param scrollState The current {@link ScrollState}
- * @param onScroll Callback that is fired when the user scrolls in the iframe
- * @param onMakeScrollSource Callback that is fired when the renderer requests to be set as the current scroll source
- * @param frameClasses CSS classes that should be applied to the iframe
+ * @param onScroll Callback that is fired when the user scrolls in the iframe.
+ * @param onMakeScrollSource Callback that is fired when the renderer requests to be set as the current scroll source.
+ * @param frameClasses CSS classes that should be applied to the iframe.
  * @param rendererType The {@link RendererType type} of the renderer to use.
- * @param adaptFrameHeightToContent If set, the iframe height will be adjusted to the content height
- * @param onRendererStatusChange Callback that is fired when the renderer in the iframe is ready
- * @param showWaitSpinner Defines if the page loading should be indicated by a wait spinner instead of the page loading animation.
+ * @param adaptFrameHeightToContent If set, the iframe height will be adjusted to the content height.
+ * @param onRendererStatusChange Callback that is fired when the renderer in the iframe is ready.
+ * @param showWaitSpinner Defines if the page loading should be indicated by a wait spinner instead of the page loading
+ *   animation.
  */
 export const RendererIframe: React.FC<RendererIframeProps> = ({
   markdownContentLines,
@@ -57,7 +61,7 @@ export const RendererIframe: React.FC<RendererIframeProps> = ({
   rendererType,
   adaptFrameHeightToContent,
   onRendererStatusChange,
-  showWaitSpinner = false
+  showWaitSpinner = false,
 }) => {
   const [rendererReady, setRendererReady] = useState<boolean>(false)
   const frameReference = useRef<HTMLIFrameElement>(null)
@@ -89,7 +93,7 @@ export const RendererIframe: React.FC<RendererIframeProps> = ({
       iframeCommunicator.unsetMessageTarget()
       onRendererStatusChange?.(false)
     },
-    [iframeCommunicator, log, onRendererStatusChange]
+    [iframeCommunicator, log, onRendererStatusChange],
   )
 
   useEffect(() => {
@@ -108,7 +112,7 @@ export const RendererIframe: React.FC<RendererIframeProps> = ({
     CommunicationMessageType.EXTENSION_EVENT,
     useMemo(() => {
       return eventEmitter === undefined ? null : ({ eventName, payload }) => eventEmitter.emit(eventName, payload)
-    }, [eventEmitter])
+    }, [eventEmitter]),
   )
 
   useEditorReceiveHandler(
@@ -119,7 +123,7 @@ export const RendererIframe: React.FC<RendererIframeProps> = ({
           setFrameHeight?.(height)
         }
       }
-    }, [adaptFrameHeightToContent])
+    }, [adaptFrameHeightToContent]),
   )
 
   useEditorReceiveHandler(
@@ -141,11 +145,11 @@ export const RendererIframe: React.FC<RendererIframeProps> = ({
         type: CommunicationMessageType.SET_BASE_CONFIGURATION,
         baseConfiguration: {
           baseUrl: window.location.toString(),
-          rendererType
-        }
+          rendererType,
+        },
       })
       setRendererReady(true)
-    }, [iframeCommunicator, log, rendererType])
+    }, [iframeCommunicator, log, rendererType]),
   )
 
   useEffectOnRenderTypeChange(rendererType, onIframeLoad)
@@ -158,22 +162,22 @@ export const RendererIframe: React.FC<RendererIframeProps> = ({
     CommunicationMessageType.SET_SCROLL_STATE,
     useMemo(() => {
       return ({ scrollState }) => onScroll?.(scrollState)
-    }, [onScroll])
+    }, [onScroll]),
   )
   useEditorReceiveHandler(
     CommunicationMessageType.ENABLE_RENDERER_SCROLL_SOURCE,
-    useCallback(() => onMakeScrollSource?.(), [onMakeScrollSource])
+    useCallback(() => onMakeScrollSource?.(), [onMakeScrollSource]),
   )
   useEditorReceiveHandler(
     CommunicationMessageType.SET_URL_HASH,
     useMemo(() => {
       return ({ hash }) => (window.location.hash = hash)
-    }, [])
+    }, []),
   )
 
   const frameClassNames = useMemo(
     () => concatCssClasses({ 'd-none': !rendererReady && showWaitSpinner }, 'border-0', styles.frame, frameClasses),
-    [frameClasses, rendererReady, showWaitSpinner]
+    [frameClasses, rendererReady, showWaitSpinner],
   )
 
   return (
@@ -189,7 +193,7 @@ export const RendererIframe: React.FC<RendererIframeProps> = ({
           ? {}
           : {
               sandbox:
-                'allow-downloads allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals'
+                'allow-downloads allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals',
             })}
         allowFullScreen={true}
         ref={frameReference}

@@ -4,17 +4,16 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { ExternalLink } from '../common/links/external-link'
-import links from '../../links.json'
-import { Trans, useTranslation } from 'react-i18next'
 import { Card, ListGroup } from 'react-bootstrap'
+import { Mastodon as IconMastodon } from 'react-bootstrap-icons'
+import { Trans, useTranslation } from 'react-i18next'
+
+import links from '../../links.json'
 import { IconDiscourse } from '../common/icons/additional/icon-discourse'
 import { IconMatrixOrg } from '../common/icons/additional/icon-matrix-org'
-import { Mastodon as IconMastodon } from 'react-bootstrap-icons'
+import { ExternalLink } from '../common/links/external-link'
 
-/**
- * The card used in the about page, that shows the social links.
- */
+/** The card used in the about page, that shows the social links. */
 export const SocialLinks = () => {
   const { t } = useTranslation()
   return (

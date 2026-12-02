@@ -3,23 +3,25 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { defaultConfig } from '../../default-config'
-import { clearCsrfToken } from '../../../../redux/csrf-token/methods'
+
 import { Mock } from 'ts-mockery'
+
+import { clearCsrfToken } from '../../../../redux/csrf-token/methods'
+import { defaultConfig } from '../../default-config'
 
 /**
  * Mock fetch api for tests.
  * Check that the given url and options are present in the request and return the given status code.
  *
- * @param expectedUrl the url that should be requested
- * @param requestStatusCode the status code the mocked request should return
- * @param expectedOptions additional options
+ * @param expectedUrl The url that should be requested.
+ * @param requestStatusCode The status code the mocked request should return.
+ * @param expectedOptions Additional options.
  */
 export const expectFetch = (
   expectedUrl: string,
   requestStatusCode: number,
   expectedOptions: RequestInit,
-  responseBody?: unknown
+  responseBody?: unknown,
 ): void => {
   clearCsrfToken()
 
@@ -31,8 +33,8 @@ export const expectFetch = (
           ok: true,
           status: 200,
           statusText: 'OK',
-          json: jest.fn(() => Promise.resolve({ token: 'mock-csrf-token' }))
-        })
+          json: jest.fn(() => Promise.resolve({ token: 'mock-csrf-token' })),
+        }),
       )
     }
 
@@ -48,14 +50,14 @@ export const expectFetch = (
       ...defaultConfig,
       body: undefined,
       ...expectedOptions,
-      headers: expectedHeaders
+      headers: expectedHeaders,
     })
     return Promise.resolve(
       Mock.of<Response>({
         status: requestStatusCode,
         statusText: mapCodeToText(requestStatusCode),
-        json: jest.fn(() => (responseBody ? Promise.resolve(responseBody) : Promise.reject(new Error())))
-      })
+        json: jest.fn(() => (responseBody ? Promise.resolve(responseBody) : Promise.reject(new Error()))),
+      }),
     )
   }) as typeof global.fetch
 }

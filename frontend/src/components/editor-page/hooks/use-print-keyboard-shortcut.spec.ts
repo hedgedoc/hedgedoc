@@ -3,7 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { fireEvent, renderHook } from '@testing-library/react'
+
 import { usePrintIframeKeyboardShortcut, usePrintSelfKeyboardShortcut } from './use-print-keyboard-shortcut'
 
 const printIframe = jest.fn()
@@ -11,7 +13,7 @@ const printSelf = jest.fn()
 
 jest.mock('../utils/print-iframe', () => ({
   usePrintIframe: () => printIframe,
-  usePrintSelf: () => printSelf
+  usePrintSelf: () => printSelf,
 }))
 
 describe('usePrintKeyboardShortcut', () => {

@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { TestMarkdownRenderer } from '../../../components/markdown-renderer/test-utils/test-markdown-renderer'
-import { KatexMarkdownExtension } from './katex-markdown-extension'
+
 import { render, screen } from '@testing-library/react'
 import type { KatexOptions } from 'katex'
 import { default as KatexDefault } from 'katex'
 import type { PropsWithChildren } from 'react'
 import React, { Suspense } from 'react'
+
+import { TestMarkdownRenderer } from '../../../components/markdown-renderer/test-utils/test-markdown-renderer'
+import { KatexMarkdownExtension } from './katex-markdown-extension'
 
 jest.mock('katex')
 jest.mock('../../../components/common/application-error-alert/application-error-alert', () => ({
@@ -20,7 +22,7 @@ jest.mock('../../../components/common/application-error-alert/application-error-
       Children:
       <div>{children}</div>
     </div>
-  )
+  ),
 }))
 
 describe('KaTeX markdown extensions', () => {
@@ -35,7 +37,7 @@ describe('KaTeX markdown extensions', () => {
 <span>
   <span>tex: ${tex}</span>
   <span>block: ${String(options?.displayMode)}</span>
-</span>`
+</span>`,
     )
   })
 
@@ -43,7 +45,7 @@ describe('KaTeX markdown extensions', () => {
     const view = render(
       <Suspense fallback={null}>
         <TestMarkdownRenderer extensions={[new KatexMarkdownExtension()]} content={'$\\alpha$'} />
-      </Suspense>
+      </Suspense>,
     )
     expect(await screen.findByTestId('katex-inline')).toBeInTheDocument()
     expect(view.container).toMatchSnapshot()
@@ -53,7 +55,7 @@ describe('KaTeX markdown extensions', () => {
     const view = render(
       <Suspense fallback={null}>
         <TestMarkdownRenderer extensions={[new KatexMarkdownExtension()]} content={'$$$\\alpha$$$'} />
-      </Suspense>
+      </Suspense>,
     )
     expect(await screen.findByTestId('katex-block')).toBeInTheDocument()
     expect(view.container).toMatchSnapshot()
@@ -63,7 +65,7 @@ describe('KaTeX markdown extensions', () => {
     const view = render(
       <Suspense fallback={null}>
         <TestMarkdownRenderer extensions={[new KatexMarkdownExtension()]} content={'$$$\n\\alpha\n$$$'} />
-      </Suspense>
+      </Suspense>,
     )
     expect(await screen.findByTestId('katex-block')).toBeInTheDocument()
     expect(view.container).toMatchSnapshot()
@@ -77,7 +79,7 @@ describe('KaTeX markdown extensions', () => {
     const view = render(
       <Suspense fallback={null}>
         <TestMarkdownRenderer extensions={[new KatexMarkdownExtension()]} content={'$\\a$'} />
-      </Suspense>
+      </Suspense>,
     )
     expect(await screen.findByTestId('katex-inline')).toBeInTheDocument()
     expect(view.container).toMatchSnapshot()

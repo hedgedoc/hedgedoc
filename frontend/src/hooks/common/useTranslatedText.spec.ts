@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useTranslatedText } from './use-translated-text'
+
 import { renderHook } from '@testing-library/react'
 import * as ReactI18NextModule from 'react-i18next'
-import { Mock } from 'ts-mockery'
 import type { UseTranslationResponse } from 'react-i18next'
+import { Mock } from 'ts-mockery'
+
+import { useTranslatedText } from './use-translated-text'
 
 jest.mock('react-i18next')
 
@@ -18,7 +20,7 @@ describe('useTranslatedText', () => {
 
   beforeEach(() => {
     const useTranslateMock = Mock.of({
-      t: translateFunction
+      t: translateFunction,
     }) as unknown as UseTranslationResponse<never, never>
     jest.spyOn(ReactI18NextModule, 'useTranslation').mockReturnValue(useTranslateMock)
   })

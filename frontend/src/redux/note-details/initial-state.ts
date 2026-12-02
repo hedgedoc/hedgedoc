@@ -3,8 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { NoteDetails } from './types'
+
 import { defaultNoteFrontmatter } from '@hedgedoc/commons'
+
+import type { NoteDetails } from './types'
 
 export const initialState: NoteDetails = {
   lastUpdatedBy: null,
@@ -12,7 +14,7 @@ export const initialState: NoteDetails = {
   markdownContent: {
     plain: '',
     lines: [],
-    lineStartIndexes: []
+    lineStartIndexes: [],
   },
   selection: { from: 0 },
   rawFrontmatter: '',
@@ -25,10 +27,10 @@ export const initialState: NoteDetails = {
     owner: null,
     publiclyVisible: false,
     sharedToGroups: [],
-    sharedToUsers: []
+    sharedToUsers: [],
   },
   editedBy: [],
   title: '',
   firstHeading: '',
-  frontmatter: defaultNoteFrontmatter
+  frontmatter: defaultNoteFrontmatter,
 }

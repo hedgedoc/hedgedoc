@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { extractSelectedText } from './extract-selected-text'
+
 import type { EditorState, SelectionRange } from '@codemirror/state'
 import { Mock } from 'ts-mockery'
+
+import { extractSelectedText } from './extract-selected-text'
 
 describe('extract selected text', () => {
   const mockContent = "I'm a mock content!"
@@ -13,16 +15,16 @@ describe('extract selected text', () => {
   const mockState = (selection: SelectionRange | undefined): EditorState => {
     return Mock.of<EditorState>({
       selection: {
-        main: selection
+        main: selection,
       },
-      sliceDoc: (from, to) => mockContent.slice(from, to)
+      sliceDoc: (from, to) => mockContent.slice(from, to),
     })
   }
 
   it('extracts the correct text', () => {
     const selection = Mock.of<SelectionRange>({
       from: 2,
-      to: 5
+      to: 5,
     })
     const state = mockState(selection)
     expect(extractSelectedText(state)).toBe('m a')
@@ -31,7 +33,7 @@ describe('extract selected text', () => {
   it("doesn't extract if from and to are the same", () => {
     const selection = Mock.of<SelectionRange>({
       from: 2,
-      to: 2
+      to: 2,
     })
     const state = mockState(selection)
     expect(extractSelectedText(state)).toBeUndefined()

@@ -3,16 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import fontStyles from '../../../../global-styles/variables.module.scss'
+
+import React, { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useAsync } from 'react-use'
+
+import { TranslatedApplicationErrorAlert } from '../../../components/common/application-error-alert/translated-application-error-alert'
 import { AsyncLoadingBoundary } from '../../../components/common/async-loading-boundary/async-loading-boundary'
 import type { CodeProps } from '../../../components/markdown-renderer/replace-components/code-block-component-replacer'
 import { useDarkModeState } from '../../../hooks/dark-mode/use-dark-mode-state'
 import { Logger } from '../../../utils/logger'
 import { testId } from '../../../utils/test-id'
-import React, { useEffect, useRef, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { useAsync } from 'react-use'
-import { TranslatedApplicationErrorAlert } from '../../../components/common/application-error-alert/translated-application-error-alert'
+
+import fontStyles from '../../../../global-styles/variables.module.scss'
 
 const log = new Logger('FlowChart')
 
@@ -20,6 +23,7 @@ const log = new Logger('FlowChart')
  * Renders a flowchart.
  *
  * @param code The code to render the flowchart.
+ *
  * @see https://flowchart.js.org/
  */
 export const FlowChart: React.FC<CodeProps> = ({ code }) => {
@@ -32,7 +36,7 @@ export const FlowChart: React.FC<CodeProps> = ({ code }) => {
   const {
     value: flowchartLib,
     loading,
-    error: libLoadingError
+    error: libLoadingError,
   } = useAsync(async () => import(/* webpackChunkName: "flowchart.js" */ 'flowchart.js'), [])
 
   useEffect(() => {
@@ -55,7 +59,7 @@ export const FlowChart: React.FC<CodeProps> = ({ code }) => {
         'line-color': darkModeActivated ? '#ffffff' : '#000000',
         'element-color': darkModeActivated ? '#ffffff' : '#000000',
         'font-color': darkModeActivated ? '#ffffff' : '#000000',
-        'font-family': fontStyles['font-family-base']
+        'font-family': fontStyles['font-family-base'],
       })
       // Rendering success is only known after the external renderer updates the mounted DOM.
       // oxlint-disable-next-line react/set-state-in-effect

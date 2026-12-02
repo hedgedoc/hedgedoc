@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Logger } from './logger'
-import { LocalStorageKey } from './local-storage-key'
+
 import { Settings } from 'luxon'
 import { Mock } from 'ts-mockery'
+
+import { LocalStorageKey } from './local-storage-key'
+import { Logger } from './logger'
 
 let testMode = false
 let devMode = false
@@ -16,7 +18,7 @@ jest.mock('./test-modes', () => ({
   },
   get isDevMode() {
     return devMode
-  }
+  },
 }))
 
 describe('Logger', () => {
@@ -41,10 +43,10 @@ describe('Logger', () => {
         }
       },
       setItem: (key: string, value: string) => storage.set(key, value),
-      removeItem: (key: string) => storage.delete(key)
+      removeItem: (key: string) => storage.delete(key),
     })
     Object.defineProperty(window, 'localStorage', {
-      value: localStorageMock
+      value: localStorageMock,
     })
   }
 
@@ -98,7 +100,7 @@ describe('Logger', () => {
         '%c[2021-10-25 01:02:03] %c(prefix)',
         'color: yellow',
         'color: green',
-        'muffin'
+        'muffin',
       )
       expect(defaultLogMock).not.toHaveBeenCalled()
     })
@@ -131,7 +133,7 @@ describe('Logger', () => {
         '%c[2021-10-25 03:04:05] %c(prefix)',
         'color: yellow',
         'color: green',
-        'muffin'
+        'muffin',
       )
       expect(defaultLogMock).not.toHaveBeenCalled()
     })
@@ -150,7 +152,7 @@ describe('Logger', () => {
         '%c[2021-10-25 04:05:06] %c(prefix)',
         'color: yellow',
         'color: green',
-        'muffin'
+        'muffin',
       )
       expect(defaultLogMock).not.toHaveBeenCalled()
     })
@@ -165,7 +167,7 @@ describe('Logger', () => {
       '%c[2021-10-25 05:06:07] %c(prefix)',
       'color: yellow',
       'color: green',
-      'toast'
+      'toast',
     )
     expect(warnLogMock).not.toHaveBeenCalled()
     expect(errorLogMock).not.toHaveBeenCalled()
@@ -184,7 +186,7 @@ describe('Logger', () => {
       '%c[2021-10-25 06:07:08] %c(prefix)',
       'color: yellow',
       'color: green',
-      'eggs'
+      'eggs',
     )
     expect(errorLogMock).not.toHaveBeenCalled()
     expect(debugLogMock).not.toHaveBeenCalled()
@@ -202,7 +204,7 @@ describe('Logger', () => {
       '%c[2021-10-25 07:08:09] %c(prefix)',
       'color: yellow',
       'color: green',
-      'bacon'
+      'bacon',
     )
     expect(debugLogMock).not.toHaveBeenCalled()
     expect(defaultLogMock).not.toHaveBeenCalled()

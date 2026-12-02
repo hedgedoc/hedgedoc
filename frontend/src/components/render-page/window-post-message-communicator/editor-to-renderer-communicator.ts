@@ -7,13 +7,11 @@ import { Logger } from '../../../utils/logger'
 import type {
   CommunicationMessages,
   EditorToRendererMessageType,
-  RendererToEditorMessageType
+  RendererToEditorMessageType,
 } from './rendering-message'
 import { WindowPostMessageCommunicator } from './window-post-message-communicator'
 
-/**
- * The communicator that is used to send messages from the editor to the renderer.
- */
+/** The communicator that is used to send messages from the editor to the renderer. */
 export class EditorToRendererCommunicator extends WindowPostMessageCommunicator<
   RendererToEditorMessageType,
   EditorToRendererMessageType,

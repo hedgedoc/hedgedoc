@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { RealtimeUser, RemoteCursor } from './realtime-user.js'
 
 export enum MessageType {

@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { describe, expect, it } from '@jest/globals'
+
 import type { NoteFrontmatter } from '../note-frontmatter/note-frontmatter.js'
+import { NoteTextDirection } from '../note-frontmatter/note-text-direction.js'
 import { NoteType } from '../note-frontmatter/note-type.js'
 import { generateNoteTitle } from './generate-note-title.js'
-import { NoteTextDirection } from '../note-frontmatter/note-text-direction.js'
 
 const testFrontmatter: NoteFrontmatter = {
   title: '',
@@ -43,10 +45,7 @@ describe('generate note title', () => {
   })
 
   it('will choose the opengraph title second', () => {
-    const actual = generateNoteTitle(
-      { ...testFrontmatter, opengraph: { title: 'opengraph' } },
-      () => 'first-heading',
-    )
+    const actual = generateNoteTitle({ ...testFrontmatter, opengraph: { title: 'opengraph' } }, () => 'first-heading')
     expect(actual).toEqual('opengraph')
   })
 

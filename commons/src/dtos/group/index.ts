@@ -3,5 +3,6 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 export * from './group-info.dto.js'
 export * from './special-group.enum.js'

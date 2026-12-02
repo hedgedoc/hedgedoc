@@ -3,12 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { PropsWithChildren } from 'react'
 import React from 'react'
-import styles from './style.module.scss'
 import { Alert } from 'react-bootstrap'
+
 import { concatCssClasses } from '../../../utils/concat-css-classes'
 import { AlertIcon } from './alert-icon'
+
+import styles from './style.module.scss'
 
 export interface ApplicationErrorAlertProps extends PropsWithChildren {
   className?: string

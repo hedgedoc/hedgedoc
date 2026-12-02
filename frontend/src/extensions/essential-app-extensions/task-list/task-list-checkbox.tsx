@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React, { useCallback } from 'react'
 
 export type TaskCheckedChangeHandler = (lineInMarkdown: number, checked: boolean) => void
@@ -17,15 +18,17 @@ export interface TaskListProps {
 /**
  * Renders a task list checkbox.
  *
- * @param onTaskCheckedChange A callback that is executed if the checkbox was clicked. If this prop is omitted then the checkbox will be disabled.
- * @param checked Determines if the checkbox should be rendered as checked
- * @param lineInMarkdown Defines the line in the markdown code this checkbox is mapped to. The information is send with the onTaskCheckedChange callback.
+ * @param onTaskCheckedChange A callback that is executed if the checkbox was clicked. If this prop is omitted then the
+ *   checkbox will be disabled.
+ * @param checked Determines if the checkbox should be rendered as checked.
+ * @param lineInMarkdown Defines the line in the markdown code this checkbox is mapped to. The information is send with
+ *   the onTaskCheckedChange callback.
  */
 export const TaskListCheckbox: React.FC<TaskListProps> = ({
   onTaskCheckedChange,
   checked,
   lineInMarkdown,
-  disabled
+  disabled,
 }) => {
   const onChange = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>): void => {
@@ -33,7 +36,7 @@ export const TaskListCheckbox: React.FC<TaskListProps> = ({
         onTaskCheckedChange(lineInMarkdown, event.currentTarget.checked)
       }
     },
-    [disabled, lineInMarkdown, onTaskCheckedChange]
+    [disabled, lineInMarkdown, onTaskCheckedChange],
   )
 
   return (

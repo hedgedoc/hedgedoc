@@ -15,16 +15,16 @@ export enum SpecialGroup {
  * registered users, as well as all unauthenticated users.
  */
 export interface Group {
-  /** The unique id for internal referencing */
+  /** The unique id for internal referencing. */
   [FieldNameGroup.id]: number
 
   /** The public identifier of the group (username for the group) */
   [FieldNameGroup.name]: string
 
-  /** The display name of the group */
+  /** The display name of the group. */
   [FieldNameGroup.displayName]: string
 
-  /** Whether the group is one of the special groups */
+  /** Whether the group is one of the special groups. */
   [FieldNameGroup.isSpecial]: boolean
 }
 

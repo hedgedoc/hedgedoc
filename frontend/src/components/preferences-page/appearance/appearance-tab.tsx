@@ -5,15 +5,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { SettingLine } from '../utils/setting-line'
-import { DarkModeSettingButtonGroup } from './dark-mode-setting-button-group'
-import { LanguagePicker } from './language-picker'
+
 import React from 'react'
 import { ListGroup } from 'react-bootstrap'
 
-/**
- * Contains appearance preferences that influence every page of the app.
- */
+import { SettingLine } from '../utils/setting-line'
+import { DarkModeSettingButtonGroup } from './dark-mode-setting-button-group'
+import { LanguagePicker } from './language-picker'
+
+/** Contains appearance preferences that influence every page of the app. */
 export const AppearanceTab: React.FC = () => {
   return (
     <ListGroup>

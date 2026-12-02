@@ -3,8 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { CsvTable } from './csv-table'
+
 import { render } from '@testing-library/react'
+
+import { CsvTable } from './csv-table'
 
 describe('CSV Table', () => {
   it('renders correctly with header', () => {

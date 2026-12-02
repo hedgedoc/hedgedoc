@@ -3,14 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useEffect, useRef } from 'react'
+
 import { useBooleanState } from '../../../../hooks/common/use-boolean-state'
 import { useNoteMarkdownContent } from '../../../../hooks/common/use-note-markdown-content'
 import { useFrontendConfig } from '../../../common/frontend-config-context/use-frontend-config'
 import { MaxLengthWarningModal } from './max-length-warning-modal'
-import React, { useEffect, useRef } from 'react'
 
 /**
- * Watches the length of the document and shows a warning modal to the user if the document length exceeds the configured value.
+ * Watches the length of the document and shows a warning modal to the user if the document length exceeds the
+ * configured value.
  */
 export const MaxLengthWarning: React.FC = () => {
   const [modalVisibility, showModal, closeModal] = useBooleanState()

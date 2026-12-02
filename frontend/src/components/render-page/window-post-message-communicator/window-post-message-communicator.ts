@@ -3,17 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { Logger } from '../../../utils/logger'
+
 import { Optional } from '@mrdrogdrog/optional'
 import { EventEmitter2 } from 'eventemitter2'
 
-/**
- * Error that will be thrown if a message couldn't be sent.
- */
+import type { Logger } from '../../../utils/logger'
+
+/** Error that will be thrown if a message couldn't be sent. */
 export class IframeCommunicatorSendingError extends Error {}
 
 export type Handler<MESSAGES, MESSAGE_TYPE extends string> = (
-  values: Extract<MESSAGES, MessagePayload<MESSAGE_TYPE>>
+  values: Extract<MESSAGES, MessagePayload<MESSAGE_TYPE>>,
 ) => void
 
 export interface MessagePayloadWithUuid<MESSAGE_TYPE extends string> {
@@ -25,13 +25,11 @@ export interface MessagePayload<MESSAGE_TYPE extends string> {
   type: MESSAGE_TYPE
 }
 
-/**
- * Base class for communication between renderer and editor.
- */
+/** Base class for communication between renderer and editor. */
 export abstract class WindowPostMessageCommunicator<
   RECEIVE_TYPE extends string,
   SEND_TYPE extends string,
-  MESSAGES extends MessagePayload<RECEIVE_TYPE | SEND_TYPE>
+  MESSAGES extends MessagePayload<RECEIVE_TYPE | SEND_TYPE>,
 > {
   private messageTarget?: Window
   private communicationEnabled: boolean
@@ -41,7 +39,7 @@ export abstract class WindowPostMessageCommunicator<
 
   public constructor(
     private readonly uuid: string,
-    private readonly targetOrigin: string
+    private readonly targetOrigin: string,
   ) {
     this.boundListener = this.handleEvent.bind(this)
     this.communicationEnabled = false
@@ -54,16 +52,12 @@ export abstract class WindowPostMessageCommunicator<
 
   protected abstract createLogger(uuid: string): Logger
 
-  /**
-   * Registers the event listener on the current global {@link window}.
-   */
+  /** Registers the event listener on the current global {@link window}. */
   public registerEventListener(): void {
     window.addEventListener('message', this.boundListener, { passive: true })
   }
 
-  /**
-   * Removes the message event listener from the {@link window}.
-   */
+  /** Removes the message event listener from the {@link window}. */
   public unregisterEventListener(): void {
     window.removeEventListener('message', this.boundListener)
   }
@@ -73,6 +67,7 @@ export abstract class WindowPostMessageCommunicator<
    * Messages can be sent as soon as the communication is enabled.
    *
    * @param otherSide The target {@link Window} that should receive the messages.
+   *
    * @see enableCommunication
    */
   public setMessageTarget(otherSide: Window): void {
@@ -80,9 +75,7 @@ export abstract class WindowPostMessageCommunicator<
     this.communicationEnabled = false
   }
 
-  /**
-   * Unsets the message target. Should be used if the old target isn't available anymore.
-   */
+  /** Unsets the message target. Should be used if the old target isn't available anymore. */
   public unsetMessageTarget(): void {
     this.messageTarget = undefined
     this.communicationEnabled = false
@@ -111,23 +104,23 @@ export abstract class WindowPostMessageCommunicator<
     }
     if (!this.communicationEnabled) {
       throw new IframeCommunicatorSendingError(
-        `Communication isn't enabled. Maybe the other side is not ready?\nMessage was: ${JSON.stringify(message)}`
+        `Communication isn't enabled. Maybe the other side is not ready?\nMessage was: ${JSON.stringify(message)}`,
       )
     }
     this.log.debug('Sent event', message)
     this.messageTarget.postMessage(
       {
         uuid: this.uuid,
-        payload: message
+        payload: message,
       } as MessagePayloadWithUuid<SEND_TYPE>,
-      this.targetOrigin
+      this.targetOrigin,
     )
   }
 
   /**
    * Registers a handler for the given message type.
    *
-   * @param messageType The message type for which the handler should be called
+   * @param messageType The message type for which the handler should be called.
    * @param handler The handler that processes messages with the given message type.
    */
   public on<R extends RECEIVE_TYPE>(messageType: R, handler: Handler<MESSAGES, R>): void {
@@ -138,7 +131,7 @@ export abstract class WindowPostMessageCommunicator<
   /**
    * Deletes a handler for the given message type.
    *
-   * @param messageType The message type for which the handler should be removed
+   * @param messageType The message type for which the handler should be removed.
    * @param handler The handler that should be removed.
    */
   public off<R extends RECEIVE_TYPE>(messageType: R, handler: Handler<MESSAGES, R>): void {
@@ -149,14 +142,15 @@ export abstract class WindowPostMessageCommunicator<
   /**
    * Receives the message events and calls the handler that is mapped to the correct type.
    *
-   * @param event The received event
-   * @return {@link true} if the event was processed.
+   * @param event The received event.
+   *
+   * @returns {@link true} If the event was processed.
    */
   protected handleEvent(event: MessageEvent<MessagePayloadWithUuid<RECEIVE_TYPE>>): void {
     if (event.origin !== this.targetOrigin) {
       this.log.error(
         `message declined. origin was "${event.origin}" but expected "${String(this.targetOrigin)}"`,
-        event.data
+        event.data,
       )
       return
     }

@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { render } from '@testing-library/react'
+import React from 'react'
+
+import { mockAppState } from '../../../../../../test-utils/mock-app-state'
 import { mockI18n } from '../../../../../../test-utils/mock-i18n'
 import { AliasesList } from './aliases-list'
 import type { AliasesListEntryProps } from './aliases-list-entry'
 import * as AliasesListEntryModule from './aliases-list-entry'
-import { render } from '@testing-library/react'
-import React from 'react'
-import { mockAppState } from '../../../../../../test-utils/mock-app-state'
 
 jest.mock('../../../../../../hooks/common/use-application-state')
 jest.mock('./aliases-list-entry')
@@ -21,8 +23,8 @@ describe('AliasesList', () => {
     mockAppState({
       noteDetails: {
         aliases: ['a-test', 'b-test', 'z-test'],
-        primaryAlias: primaryAlias
-      }
+        primaryAlias: primaryAlias,
+      },
     })
     jest.spyOn(AliasesListEntryModule, 'AliasesListEntry').mockImplementation((({ alias }) => {
       return (

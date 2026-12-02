@@ -7,9 +7,7 @@ import { CodeBlockMarkdownRendererExtension } from '../../../components/markdown
 import { CodeBlockComponentReplacer } from '../../../components/markdown-renderer/replace-components/code-block-component-replacer'
 import { SequenceDiagram } from './sequence-diagram'
 
-/**
- * Adds legacy support for sequence diagram to the markdown rendering using code fences with "sequence" as language.
- */
+/** Adds legacy support for sequence diagram to the markdown rendering using code fences with "sequence" as language. */
 export class LegacySequenceDiagramMarkdownExtension extends CodeBlockMarkdownRendererExtension {
   public buildReplacers(): CodeBlockComponentReplacer[] {
     return [new CodeBlockComponentReplacer(SequenceDiagram, 'sequence')]

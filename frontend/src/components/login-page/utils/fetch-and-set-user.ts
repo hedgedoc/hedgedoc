@@ -7,9 +7,7 @@
 import { getMe } from '../../../api/me'
 import { setUser } from '../../../redux/user/methods'
 
-/**
- * Fetches metadata about the currently signed-in user from the API and stores it into the redux.
- */
+/** Fetches metadata about the currently signed-in user from the API and stores it into the redux. */
 export const fetchAndSetUser: () => Promise<void> = async () => {
   const me = await getMe()
   setUser({
@@ -17,6 +15,6 @@ export const fetchAndSetUser: () => Promise<void> = async () => {
     displayName: me.displayName,
     photoUrl: me.photoUrl,
     authProvider: me.authProvider,
-    email: me.email
+    email: me.email,
   })
 }

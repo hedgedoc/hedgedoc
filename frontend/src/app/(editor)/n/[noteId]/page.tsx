@@ -4,20 +4,20 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { NextPage } from 'next'
+import React from 'react'
+
 import type { NoteIdProps } from '../../../../components/common/note-loading-boundary/note-loading-boundary'
 import { NoteLoadingBoundary } from '../../../../components/common/note-loading-boundary/note-loading-boundary'
 import { EditorPageContent } from '../../../../components/editor-page/editor-page-content'
 import { EditorToRendererCommunicatorContextProvider } from '../../../../components/editor-page/render-context/editor-to-renderer-communicator-context-provider'
-import type { NextPage } from 'next'
-import React from 'react'
 
 interface PageParams {
   params: NoteIdProps
 }
 
-/**
- * Renders a page that is used by the user to edit markdown notes. It contains the editor and a renderer.
- */
+/** Renders a page that is used by the user to edit markdown notes. It contains the editor and a renderer. */
 const EditorPage: NextPage<PageParams> = ({ params }) => {
   return (
     <NoteLoadingBoundary noteId={params.noteId}>

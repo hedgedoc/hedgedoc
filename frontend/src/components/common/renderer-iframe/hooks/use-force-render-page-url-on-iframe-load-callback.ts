@@ -3,12 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ORIGIN, useBaseUrl } from '../../../../hooks/common/use-base-url'
-import { Logger } from '../../../../utils/logger'
-import { useEditorToRendererCommunicator } from '../../../editor-page/render-context/editor-to-renderer-communicator-context-provider'
+
 import type { RefObject } from 'react'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
+
+import { ORIGIN, useBaseUrl } from '../../../../hooks/common/use-base-url'
 import { useTimeoutFn } from '../../../../hooks/common/use-timeout-fn'
+import { Logger } from '../../../../utils/logger'
+import { useEditorToRendererCommunicator } from '../../../editor-page/render-context/editor-to-renderer-communicator-context-provider'
 
 const log = new Logger('IframeLoader')
 
@@ -20,7 +22,7 @@ const log = new Logger('IframeLoader')
  */
 export const useForceRenderPageUrlOnIframeLoadCallback = (
   iframeRef: RefObject<HTMLIFrameElement>,
-  onNavigateAway: () => void
+  onNavigateAway: () => void,
 ): (() => void) => {
   const iframeCommunicator = useEditorToRendererCommunicator()
   const rendererBaseUrl = useBaseUrl(ORIGIN.RENDERER)
@@ -63,7 +65,7 @@ export const useForceRenderPageUrlOnIframeLoadCallback = (
       }
       log.debug('Forced load of iframe')
       onIframeLoad()
-    }, [onIframeLoad])
+    }, [onIframeLoad]),
   )
 
   useEffect(() => {

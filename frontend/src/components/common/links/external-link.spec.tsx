@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ExternalLink } from './external-link'
+
 import { render } from '@testing-library/react'
 import { Heart as IconHeart } from 'react-bootstrap-icons'
+
+import { ExternalLink } from './external-link'
 
 describe('ExternalLink', () => {
   const href = 'https://example.com'

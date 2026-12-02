@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { buildAppendContentFormatter } from './build-append-content-formatter'
 
 describe('buildAppendContentFormatter', () => {
@@ -11,7 +12,7 @@ describe('buildAppendContentFormatter', () => {
 
     expect(formatter({ markdownContent: 'existing', currentSelection: { from: 0, to: 0 } })).toEqual([
       [{ from: 8, to: 8, insert: '\nimported' }],
-      undefined
+      undefined,
     ])
   })
 
@@ -20,7 +21,7 @@ describe('buildAppendContentFormatter', () => {
 
     expect(formatter({ markdownContent: '', currentSelection: { from: 0, to: 0 } })).toEqual([
       [{ from: 0, to: 0, insert: 'imported' }],
-      undefined
+      undefined,
     ])
   })
 })

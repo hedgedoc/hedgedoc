@@ -3,14 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { CopyableField } from '../../../../../common/copyable/copyable-field/copyable-field'
+
 import React from 'react'
+
 import { useNoteLinks } from '../../../../../../hooks/common/use-note-links'
+import { CopyableField } from '../../../../../common/copyable/copyable-field/copyable-field'
 
 export enum LinkType {
   EDITOR = 'n',
   SLIDESHOW = 'p',
-  DOCUMENT = 's'
+  DOCUMENT = 's',
 }
 
 export interface LinkFieldProps {
@@ -19,7 +21,8 @@ export interface LinkFieldProps {
 
 /**
  * Renders a specific URL to the current note.
- * @param type defines the URL type. (editor, read only document, slideshow, etc.)
+ *
+ * @param type Defines the URL type. (editor, read only document, slideshow, etc.)
  */
 export const NoteUrlField: React.FC<LinkFieldProps> = ({ type }) => {
   const noteLinks = useNoteLinks()

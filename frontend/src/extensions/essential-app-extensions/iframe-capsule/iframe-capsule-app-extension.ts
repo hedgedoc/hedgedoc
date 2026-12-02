@@ -17,8 +17,8 @@ export class IframeCapsuleAppExtension extends AppExtension {
     return [
       {
         i18nKey: 'iframeCapsule',
-        categoryI18nKey: 'embedding'
-      }
+        categoryI18nKey: 'embedding',
+      },
     ]
   }
 }

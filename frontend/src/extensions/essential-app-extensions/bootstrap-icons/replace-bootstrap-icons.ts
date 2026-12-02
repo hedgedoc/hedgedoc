@@ -3,17 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { isBootstrapIconName } from '../../../components/common/icons/bootstrap-icons'
-import type { RegexOptions } from '../../../external-types/markdown-it-regex/interface'
-import { BootstrapIconMarkdownExtension } from './bootstrap-icon-markdown-extension'
+
 import type MarkdownIt from 'markdown-it'
 import markdownItRegex from 'markdown-it-regex'
 
+import { isBootstrapIconName } from '../../../components/common/icons/bootstrap-icons'
+import type { RegexOptions } from '../../../external-types/markdown-it-regex/interface'
+import { BootstrapIconMarkdownExtension } from './bootstrap-icon-markdown-extension'
+
 const biRegex = /:bi-([\w-]+):/i
 
-/**
- * Replacer for bootstrap icon via the :bi-$name: syntax.
- */
+/** Replacer for bootstrap icon via the :bi-$name: syntax. */
 export const replaceBootstrapIconsMarkdownItPlugin: MarkdownIt.PluginSimple = (markdownIt: MarkdownIt) =>
   markdownItRegex(markdownIt, {
     name: 'bootstrap-icons',
@@ -26,5 +26,5 @@ export const replaceBootstrapIconsMarkdownItPlugin: MarkdownIt.PluginSimple = (m
       } else {
         return `:bi-${match}:`
       }
-    }
+    },
   } as RegexOptions)

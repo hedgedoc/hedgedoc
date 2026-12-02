@@ -4,9 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-/**
- * Class that represents the response of an {@link ApiRequestBuilder}.
- */
+/** Class that represents the response of an {@link ApiRequestBuilder}. */
 export class ApiResponse<ResponseType> {
   private readonly response: Response
 
@@ -22,7 +20,7 @@ export class ApiResponse<ResponseType> {
   /**
    * Returns the raw response from the fetch call.
    *
-   * @return The response from the fetch call.
+   * @returns The response from the fetch call.
    */
   getResponse(): Response {
     return this.response
@@ -31,8 +29,9 @@ export class ApiResponse<ResponseType> {
   /**
    * Returns the response as parsed JSON. An error will be thrown if the response is not JSON encoded.
    *
-   * @return The parsed JSON response.
-   * @throws {Error} if the response is not JSON encoded.
+   * @returns The parsed JSON response.
+   *
+   * @throws {Error} If the response is not JSON encoded.
    */
   async asParsedJsonObject(): Promise<ResponseType> {
     if (!this.response.headers.get('Content-Type')?.startsWith('application/json')) {

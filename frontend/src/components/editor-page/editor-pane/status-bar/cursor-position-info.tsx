@@ -3,22 +3,22 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useLineBasedFromPosition } from '../hooks/use-line-based-position'
+
 import React, { useMemo } from 'react'
 import { Trans } from 'react-i18next'
 
-/**
- * Renders a translated text that shows the given cursor position.
- */
+import { useLineBasedFromPosition } from '../hooks/use-line-based-position'
+
+/** Renders a translated text that shows the given cursor position. */
 export const CursorPositionInfo: React.FC = () => {
   const lineBasedPosition = useLineBasedFromPosition()
 
   const translationOptions = useMemo(
     () => ({
       line: lineBasedPosition.line + 1,
-      columns: lineBasedPosition.character + 1
+      columns: lineBasedPosition.character + 1,
     }),
-    [lineBasedPosition]
+    [lineBasedPosition],
   )
 
   return translationOptions === undefined ? null : (

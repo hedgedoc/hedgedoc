@@ -3,11 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { MediaBackendType } from '@hedgedoc/commons';
-import { ConfigFactoryKeyHost, registerAs } from '@nestjs/config';
-import { ConfigFactory } from '@nestjs/config/dist/interfaces';
 
-import { MediaConfig } from '../media.config';
+import { MediaBackendType } from '@hedgedoc/commons'
+import { ConfigFactoryKeyHost, registerAs } from '@nestjs/config'
+import { ConfigFactory } from '@nestjs/config/dist/interfaces'
+
+import { MediaConfig } from '../media.config'
 
 export function createDefaultMockMediaConfig(): MediaConfig {
   return {
@@ -18,13 +19,13 @@ export function createDefaultMockMediaConfig(): MediaConfig {
       },
     },
     maxUploadSize: 20 * 1024 * 1024, // 20 MB
-  };
+  }
 }
 
 export function registerMediaConfig(
   mediaConfig: MediaConfig,
 ): ConfigFactory<MediaConfig> & ConfigFactoryKeyHost<MediaConfig> {
-  return registerAs('mediaConfig', (): MediaConfig => mediaConfig);
+  return registerAs('mediaConfig', (): MediaConfig => mediaConfig)
 }
 
-export default registerMediaConfig(createDefaultMockMediaConfig());
+export default registerMediaConfig(createDefaultMockMediaConfig())

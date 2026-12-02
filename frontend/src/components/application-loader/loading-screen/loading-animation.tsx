@@ -3,13 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useMemo } from 'react'
+import { Pencil as IconPencil, PencilFill as IconPencilFill } from 'react-bootstrap-icons'
+
 import { concatCssClasses } from '../../../utils/concat-css-classes'
 import { UiIcon } from '../../common/icons/ui-icon'
 import { createNumberRangeArray } from '../../common/number-range/number-range'
-import styles from './animations.module.scss'
 import { IconRow } from './icon-row'
-import React, { useMemo } from 'react'
-import { Pencil as IconPencil, PencilFill as IconPencilFill } from 'react-bootstrap-icons'
+
+import styles from './animations.module.scss'
 
 export interface HedgeDocLogoProps {
   error: boolean
@@ -18,7 +21,7 @@ export interface HedgeDocLogoProps {
 /**
  * Shows a loading animation.
  *
- * @param error Defines if the error animation should be shown instead
+ * @param error Defines if the error animation should be shown instead.
  */
 export const LoadingAnimation: React.FC<HedgeDocLogoProps> = ({ error }) => {
   const iconRows = useMemo(() => createNumberRangeArray(12).map((index) => <IconRow key={index} />), [])

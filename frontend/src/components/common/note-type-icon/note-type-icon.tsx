@@ -3,12 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { NoteType } from '@hedgedoc/commons'
 import React, { useMemo } from 'react'
 import {
   FileEarmarkSlidesFill as IconFileEarmarkSlidesFill,
-  FileEarmarkTextFill as IconFileEarmarkTextFill
+  FileEarmarkTextFill as IconFileEarmarkTextFill,
 } from 'react-bootstrap-icons'
-import { NoteType } from '@hedgedoc/commons'
+
 import { UiIcon } from '../icons/ui-icon'
 import type { UiIconProps } from '../icons/ui-icon'
 

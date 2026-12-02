@@ -3,6 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback, useEffect, useState } from 'react'
+import { AlignStart as IconAlignStart } from 'react-bootstrap-icons'
+import { Trans, useTranslation } from 'react-i18next'
+
 import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { cypressId } from '../../../../../../utils/cypress-attribute'
 import { useEditorReceiveHandler } from '../../../../../render-page/window-post-message-communicator/hooks/use-editor-receive-handler'
@@ -10,9 +15,6 @@ import type { OnWordCountCalculatedMessage } from '../../../../../render-page/wi
 import { CommunicationMessageType } from '../../../../../render-page/window-post-message-communicator/rendering-message'
 import { useEditorToRendererCommunicator } from '../../../../render-context/editor-to-renderer-communicator-context-provider'
 import { SidebarMenuInfoEntry } from '../../../sidebar-menu-info-entry/sidebar-menu-info-entry'
-import React, { useCallback, useEffect, useState } from 'react'
-import { AlignStart as IconAlignStart } from 'react-bootstrap-icons'
-import { Trans, useTranslation } from 'react-i18next'
 
 interface NoteInfoLineWordCountProps {
   visible: boolean
@@ -29,7 +31,7 @@ export const NoteInfoLineWordCount: React.FC<NoteInfoLineWordCountProps> = ({ vi
 
   useEditorReceiveHandler(
     CommunicationMessageType.ON_WORD_COUNT_CALCULATED,
-    useCallback((values: OnWordCountCalculatedMessage) => setWordCount(values.words), [setWordCount])
+    useCallback((values: OnWordCountCalculatedMessage) => setWordCount(values.words), [setWordCount]),
   )
 
   const rendererReady = useApplicationState((state) => state.rendererStatus.rendererReady)

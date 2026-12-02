@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { RevealOptions } from 'reveal.js'
+
 import type { DarkModePreference } from '../../../redux/dark-mode/types'
 import type { ScrollState } from '../../editor-page/synced-scroll/scroll-props'
-import type { RevealOptions } from 'reveal.js'
 
 export enum CommunicationMessageType {
   SET_MARKDOWN_CONTENT = 'SET_MARKDOWN_CONTENT',
@@ -25,7 +27,7 @@ export enum CommunicationMessageType {
   SCROLL_TO_ELEMENT = 'SCROLL_TO_ELEMENT',
   SET_URL_HASH = 'SET_URL_HASH',
   EXPORT_HTML_REQUEST = 'EXPORT_HTML_REQUEST',
-  EXPORT_HTML_RESPONSE = 'EXPORT_HTML_RESPONSE'
+  EXPORT_HTML_RESPONSE = 'EXPORT_HTML_RESPONSE',
 }
 
 export interface NoPayloadMessage<TYPE extends CommunicationMessageType> {
@@ -165,7 +167,7 @@ export type RendererToEditorMessageType =
 export enum RendererType {
   DOCUMENT = 'document',
   SIMPLE = 'simple',
-  SLIDESHOW = 'slideshow'
+  SLIDESHOW = 'slideshow',
 }
 
 export interface BaseConfiguration {

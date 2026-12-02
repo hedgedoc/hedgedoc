@@ -3,35 +3,38 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { Fragment, useCallback } from 'react'
+import { ArrowLeft as IconArrowLeft, CloudDownload as IconCloudDownload } from 'react-bootstrap-icons'
+import { Trans, useTranslation } from 'react-i18next'
+
+import { concatCssClasses } from '../../../../../utils/concat-css-classes'
 import { cypressId } from '../../../../../utils/cypress-attribute'
 import { SidebarButton } from '../../sidebar-button/sidebar-button'
 import { SidebarMenu } from '../../sidebar-menu/sidebar-menu'
 import type { SpecificSidebarMenuProps } from '../../types'
 import { DocumentSidebarMenuSelection } from '../../types'
-import { ExportMarkdownSidebarEntry } from './entries/export-markdown-sidebar-entry'
-import React, { Fragment, useCallback } from 'react'
-import { ArrowLeft as IconArrowLeft, CloudDownload as IconCloudDownload } from 'react-bootstrap-icons'
-import { Trans, useTranslation } from 'react-i18next'
-import { concatCssClasses } from '../../../../../utils/concat-css-classes'
-import styles from '../../sidebar-button/sidebar-button.module.scss'
 import { ExportGistSidebarEntry } from './entries/export-gist-sidebar-entry/export-gist-sidebar-entry'
 import { ExportGitlabSnippetSidebarEntry } from './entries/export-gitlab-snippet-sidebar-entry/export-gitlab-snippet-sidebar-entry'
-import { ExportPrintSidebarEntry } from './entries/export-print-sidebar-entry'
 import { ExportHtmlSidebarEntries } from './entries/export-html-sidebar-entries/export-html-sidebar-entries'
+import { ExportMarkdownSidebarEntry } from './entries/export-markdown-sidebar-entry'
+import { ExportPrintSidebarEntry } from './entries/export-print-sidebar-entry'
+
+import styles from '../../sidebar-button/sidebar-button.module.scss'
 
 /**
  * Renders the export menu for the sidebar.
  *
- * @param className Additional class names given to the menu button
- * @param menuId The id of the menu
- * @param onClick The callback, that should be called when the menu button is pressed
- * @param selectedMenuId The currently selected menu id
+ * @param className Additional class names given to the menu button.
+ * @param menuId The id of the menu.
+ * @param onClick The callback, that should be called when the menu button is pressed.
+ * @param selectedMenuId The currently selected menu id.
  */
 export const ExportSidebarMenu: React.FC<SpecificSidebarMenuProps> = ({
   className,
   menuId,
   onClick,
-  selectedMenuId
+  selectedMenuId,
 }) => {
   useTranslation()
 

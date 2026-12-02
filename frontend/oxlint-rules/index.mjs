@@ -9,11 +9,11 @@ import { translationKeysRule } from './translation-keys.mjs'
 const plugin = {
   meta: {
     name: 'hedgedoc-frontend',
-    version: '1.0.0'
+    version: '1.0.0',
   },
   rules: {
-    'translation-keys': translationKeysRule
-  }
+    'translation-keys': translationKeysRule,
+  },
 }
 
 export default plugin

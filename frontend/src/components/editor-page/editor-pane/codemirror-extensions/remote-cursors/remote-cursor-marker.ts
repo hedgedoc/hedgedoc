@@ -3,16 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { concatCssClasses } from '../../../../../utils/concat-css-classes'
-import { createCursorCssClass } from './create-cursor-css-class'
-import styles from './style.module.scss'
+
 import type { SelectionRange } from '@codemirror/state'
 import type { EditorView, LayerMarker, Rect } from '@codemirror/view'
 import { Direction } from '@codemirror/view'
 
-/**
- * Renders a blinking cursor to indicate the cursor of another user.
- */
+import { concatCssClasses } from '../../../../../utils/concat-css-classes'
+import { createCursorCssClass } from './create-cursor-css-class'
+
+import styles from './style.module.scss'
+
+/** Renders a blinking cursor to indicate the cursor of another user. */
 export class RemoteCursorMarker implements LayerMarker {
   constructor(
     private left: number,
@@ -20,7 +21,7 @@ export class RemoteCursorMarker implements LayerMarker {
     private height: number,
     private name: string,
     private styleIndex: number,
-    private viewWidth: number
+    private viewWidth: number,
   ) {}
 
   draw(): HTMLElement {
@@ -43,7 +44,7 @@ export class RemoteCursorMarker implements LayerMarker {
     const cursorOnDownSide = this.top < 20
     element.className = concatCssClasses(styles.cursor, createCursorCssClass(this.styleIndex), {
       [styles.right]: cursorOnRightSide,
-      [styles.down]: cursorOnDownSide
+      [styles.down]: cursorOnDownSide,
     })
   }
 
@@ -57,7 +58,7 @@ export class RemoteCursorMarker implements LayerMarker {
     view: EditorView,
     position: SelectionRange,
     displayName: string,
-    styleIndex: number
+    styleIndex: number,
   ): RemoteCursorMarker[] {
     const absolutePosition = this.calculateAbsoluteCursorPosition(position, view)
     if (!absolutePosition || styleIndex < 0) {
@@ -74,8 +75,8 @@ export class RemoteCursorMarker implements LayerMarker {
         absolutePosition.bottom - absolutePosition.top,
         displayName,
         styleIndex,
-        rect.width
-      )
+        rect.width,
+      ),
     ]
   }
 

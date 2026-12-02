@@ -3,10 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { EventEmitter2 } from 'eventemitter2'
+import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import type { RevealOptions } from 'reveal.js'
+
+import { useApplicationState } from '../../hooks/common/use-application-state'
 import { setDarkModePreference } from '../../redux/dark-mode/methods'
+import { setPrintMode } from '../../redux/print-mode/methods'
+import { usePrintSelfKeyboardShortcut } from '../editor-page/hooks/use-print-keyboard-shortcut'
 import { useRendererToEditorCommunicator } from '../editor-page/render-context/renderer-to-editor-communicator-context-provider'
 import type { ScrollState } from '../editor-page/synced-scroll/scroll-props'
 import { eventEmitterContext } from '../markdown-renderer/hooks/use-extension-event-emitter'
+import { useOnHtmlExportRequest } from './hooks/use-on-html-export-request'
 import { DocumentMarkdownRenderer } from './renderers/document/document-markdown-renderer'
 import { SimpleMarkdownRenderer } from './renderers/simple/simple-markdown-renderer'
 import { SlideshowMarkdownRenderer } from './renderers/slideshow/slideshow-markdown-renderer'
@@ -14,17 +23,8 @@ import { useRendererReceiveHandler } from './window-post-message-communicator/ho
 import type { BaseConfiguration } from './window-post-message-communicator/rendering-message'
 import { CommunicationMessageType, RendererType } from './window-post-message-communicator/rendering-message'
 import { countWords } from './word-counter'
-import type { RevealOptions } from 'reveal.js'
-import { EventEmitter2 } from 'eventemitter2'
-import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { setPrintMode } from '../../redux/print-mode/methods'
-import { usePrintSelfKeyboardShortcut } from '../editor-page/hooks/use-print-keyboard-shortcut'
-import { useApplicationState } from '../../hooks/common/use-application-state'
-import { useOnHtmlExportRequest } from './hooks/use-on-html-export-request'
 
-/**
- * Wraps the markdown rendering in an iframe.
- */
+/** Wraps the markdown rendering in an iframe. */
 export const RenderPageContent: React.FC = () => {
   const [wantedMarkdownContentLines, setWantedMarkdownContentLines] = useState<string[]>([])
   const deferredMarkdownContentLines = useDeferredValue(wantedMarkdownContentLines)
@@ -41,24 +41,24 @@ export const RenderPageContent: React.FC = () => {
 
   useRendererReceiveHandler(
     CommunicationMessageType.SET_SLIDE_OPTIONS,
-    useCallback((values) => setSlideOptions(values.slideOptions), [])
+    useCallback((values) => setSlideOptions(values.slideOptions), []),
   )
 
   useRendererReceiveHandler(
     CommunicationMessageType.DISABLE_RENDERER_SCROLL_SOURCE,
     useCallback(() => {
       sendScrolling.current = false
-    }, [])
+    }, []),
   )
 
   useRendererReceiveHandler(
     CommunicationMessageType.SET_BASE_CONFIGURATION,
-    useCallback((values) => setBaseConfiguration(values.baseConfiguration), [])
+    useCallback((values) => setBaseConfiguration(values.baseConfiguration), []),
   )
 
   useRendererReceiveHandler(
     CommunicationMessageType.SET_MARKDOWN_CONTENT,
-    useCallback((values) => setWantedMarkdownContentLines(values.content), [])
+    useCallback((values) => setWantedMarkdownContentLines(values.content), []),
   )
 
   useRendererReceiveHandler(
@@ -66,12 +66,12 @@ export const RenderPageContent: React.FC = () => {
     useCallback((values) => {
       setNewLinesAreBreaks(values.newLinesAreBreaks)
       setDarkModePreference(values.darkModePreference)
-    }, [])
+    }, []),
   )
 
   useRendererReceiveHandler(
     CommunicationMessageType.SET_SCROLL_STATE,
-    useCallback((values) => setScrollState(values.scrollState), [])
+    useCallback((values) => setScrollState(values.scrollState), []),
   )
 
   useRendererReceiveHandler(
@@ -80,9 +80,9 @@ export const RenderPageContent: React.FC = () => {
       const documentContainer = document.querySelector('[data-word-count-target]')
       communicator.sendMessageToOtherSide({
         type: CommunicationMessageType.ON_WORD_COUNT_CALCULATED,
-        words: documentContainer ? countWords(documentContainer) : 0
+        words: documentContainer ? countWords(documentContainer) : 0,
       })
-    }, [communicator])
+    }, [communicator]),
   )
 
   useOnHtmlExportRequest(communicator)
@@ -91,7 +91,7 @@ export const RenderPageContent: React.FC = () => {
     CommunicationMessageType.SET_PRINT_MODE,
     useCallback(({ printMode }) => {
       setPrintMode(printMode)
-    }, [])
+    }, []),
   )
 
   useRendererReceiveHandler(
@@ -111,7 +111,7 @@ export const RenderPageContent: React.FC = () => {
             top = targetElement.parentElement.offsetTop
           }
           communicator.sendMessageToOtherSide({
-            type: CommunicationMessageType.ENABLE_RENDERER_SCROLL_SOURCE
+            type: CommunicationMessageType.ENABLE_RENDERER_SCROLL_SOURCE,
           })
           scrollElement.scrollTo({ behavior: 'smooth', top: top })
           return true
@@ -130,8 +130,8 @@ export const RenderPageContent: React.FC = () => {
           setTimeout(() => observer.disconnect(), 5000)
         }
       },
-      [communicator]
-    )
+      [communicator],
+    ),
   )
 
   usePrintSelfKeyboardShortcut()
@@ -139,7 +139,7 @@ export const RenderPageContent: React.FC = () => {
   const onMakeScrollSource = useCallback(() => {
     sendScrolling.current = true
     communicator.sendMessageToOtherSide({
-      type: CommunicationMessageType.ENABLE_RENDERER_SCROLL_SOURCE
+      type: CommunicationMessageType.ENABLE_RENDERER_SCROLL_SOURCE,
     })
   }, [communicator])
 
@@ -150,20 +150,20 @@ export const RenderPageContent: React.FC = () => {
       }
       communicator.sendMessageToOtherSide({
         type: CommunicationMessageType.SET_SCROLL_STATE,
-        scrollState
+        scrollState,
       })
     },
-    [communicator]
+    [communicator],
   )
 
   const onHeightChange = useCallback(
     (height: number) => {
       communicator.sendMessageToOtherSide({
         type: CommunicationMessageType.ON_HEIGHT_CHANGE,
-        height
+        height,
       })
     },
-    [communicator]
+    [communicator],
   )
 
   const renderer = useMemo(() => {
@@ -222,7 +222,7 @@ export const RenderPageContent: React.FC = () => {
     printMode,
     resetPrintMode,
     scrollState,
-    slideOptions
+    slideOptions,
   ])
 
   const extensionEventEmitter = useMemo(() => new EventEmitter2({ wildcard: true }), [])
@@ -232,7 +232,7 @@ export const RenderPageContent: React.FC = () => {
       communicator.sendMessageToOtherSide({
         type: CommunicationMessageType.EXTENSION_EVENT,
         eventName: event,
-        payload: values
+        payload: values,
       })
     })
   }, [communicator, extensionEventEmitter])

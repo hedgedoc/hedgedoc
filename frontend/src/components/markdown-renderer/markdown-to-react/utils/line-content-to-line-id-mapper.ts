@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { LineWithId } from '../../extensions/linemarker/types'
+
 import type { ArrayChange } from 'diff'
 import { diffArrays } from 'diff'
+
+import type { LineWithId } from '../../extensions/linemarker/types'
 
 type NewLine = string
 type LineChange = ArrayChange<NewLine | LineWithId>
@@ -22,8 +24,9 @@ export class LineContentToLineIdMapper {
    * Calculates a line id mapping for the given line based text by creating a diff
    * with the last lines code.
    *
-   * @param newMarkdownContentLines The markdown content for which the line ids should be calculated
-   * @return the calculated {@link LineWithId lines with unique ids}
+   * @param newMarkdownContentLines The markdown content for which the line ids should be calculated.
+   *
+   * @returns The calculated {@link LineWithId lines with unique ids}
    */
   public updateLineMapping(newMarkdownContentLines: string[]): LineWithId[] {
     const lineDifferences = this.diffNewLinesWithLastLineKeys(newMarkdownContentLines)
@@ -37,7 +40,10 @@ export class LineContentToLineIdMapper {
    * The diff is based on the line content.
    *
    * @param lines The plain lines that describe the new state.
-   * @return {@link LineChange line changes} that describe the difference between the given and the old lines. Because of the way the used diff-lib works, the ADDED lines will be tagged as "removed", because if two lines are the same the lib takes the line from the NEW lines, which results in a loss of the unique id.
+   *
+   * @returns {@link LineChange line changes} That describe the difference between the given and the old lines. Because
+   *   of the way the used diff-lib works, the ADDED lines will be tagged as "removed", because if two lines are the
+   *   same the lib takes the line from the NEW lines, which results in a loss of the unique id.
    */
   private diffNewLinesWithLastLineKeys(lines: string[]): LineChange[] {
     return diffArrays<NewLine | LineWithId>(lines, this.lastLines, {
@@ -45,7 +51,7 @@ export class LineContentToLineIdMapper {
         const leftLine = (left as LineWithId).line ?? (left as NewLine)
         const rightLine = (right as LineWithId).line ?? (right as NewLine)
         return leftLine === rightLine
-      }
+      },
     })
   }
 
@@ -54,14 +60,15 @@ export class LineContentToLineIdMapper {
    * Only not changed or added lines will be processed.
    *
    * @param changes The {@link LineChange changes} whose lines should be converted.
-   * @return The created or reused {@link LineWithId lines with ids}
+   *
+   * @returns The created or reused {@link LineWithId lines with ids}
    */
   private convertChangesToLinesWithIds(changes: LineChange[]): LineWithId[] {
     return changes
       .filter(
         (change) =>
           LineContentToLineIdMapper.changeIsNotChangingLines(change) ||
-          LineContentToLineIdMapper.changeIsAddingLines(change)
+          LineContentToLineIdMapper.changeIsAddingLines(change),
       )
       .flatMap((currentChange) => this.convertChangeToLinesWithIds(currentChange))
   }
@@ -70,7 +77,8 @@ export class LineContentToLineIdMapper {
    * Defines if the given {@link LineChange change} is neither adding or removing lines.
    *
    * @param change The {@link LineChange change} to check.
-   * @return {@link true} if the given change is neither adding nor removing lines.
+   *
+   * @returns {@link true} If the given change is neither adding nor removing lines.
    */
   private static changeIsNotChangingLines(change: LineChange): boolean {
     return change.added === false && change.removed === false
@@ -80,19 +88,21 @@ export class LineContentToLineIdMapper {
    * Defines if the given {@link LineChange change} contains new, not existing lines.
    *
    * @param change The {@link LineChange change} to check.
-   * @return {@link true} if the given change contains {@link NewLine new lines}
+   *
+   * @returns {@link true} If the given change contains {@link NewLine new lines}
    */
   private static changeIsAddingLines(change: LineChange): change is ArrayChange<NewLine> {
     return change.removed === true
   }
 
   /**
-   * Converts the given {@link LineChange change} into {@link LineWithId lines with unique ids} by inspecting the contained lines.
-   * This is done by either reusing the existing ids (if the line wasn't added),
-   * or by assigning new, unused line ids.
+   * Converts the given {@link LineChange change} into {@link LineWithId lines with unique ids} by inspecting the
+   * contained lines. This is done by either reusing the existing ids (if the line wasn't added), or by assigning new,
+   * unused line ids.
    *
    * @param change The {@link LineChange change} whose lines should be converted.
-   * @return The created or reused {@link LineWithId lines with ids}
+   *
+   * @returns The created or reused {@link LineWithId lines with ids}
    */
   private convertChangeToLinesWithIds(change: LineChange): LineWithId[] {
     if (LineContentToLineIdMapper.changeIsAddingLines(change)) {

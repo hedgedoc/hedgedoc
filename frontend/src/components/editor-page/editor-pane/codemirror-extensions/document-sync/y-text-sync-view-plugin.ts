@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { ChangeSpec, Transaction } from '@codemirror/state'
 import { Annotation } from '@codemirror/state'
 import type { EditorView, PluginValue, ViewUpdate } from '@codemirror/view'
@@ -24,7 +25,7 @@ export class YTextSyncViewPlugin implements PluginValue {
   constructor(
     private view: EditorView,
     private readonly yText: YText,
-    pluginLoaded: () => void
+    pluginLoaded: () => void,
   ) {
     this.observer = this.onYTextUpdate.bind(this)
     this.yText.observe(this.observer)
@@ -54,7 +55,7 @@ export class YTextSyncViewPlugin implements PluginValue {
           return [changes, position]
         }
       },
-      [[], 0]
+      [[], 0],
     )
     return changes
   }

@@ -3,17 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { UiIcon } from '../../../common/icons/ui-icon'
+
 import type { PropsWithChildren } from 'react'
 import React, { useCallback, useState } from 'react'
 import { Dropdown } from 'react-bootstrap'
 import { CaretDownFill as IconCaretDown } from 'react-bootstrap-icons'
-import styles from './toolbar-menu.module.scss'
-import { useTranslatedText } from '../../../../hooks/common/use-translated-text'
 
-/**
- * Renders additional editor toolbar actions in a compact dropdown menu.
- */
+import { useTranslatedText } from '../../../../hooks/common/use-translated-text'
+import { UiIcon } from '../../../common/icons/ui-icon'
+
+import styles from './toolbar-menu.module.scss'
+
+/** Renders additional editor toolbar actions in a compact dropdown menu. */
 export const ToolbarMenu: React.FC<PropsWithChildren> = ({ children }) => {
   const title = useTranslatedText('editor.editorToolbar.more')
   const [show, setShow] = useState(false)

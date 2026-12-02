@@ -3,12 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { mockI18n } from '../../../../test-utils/mock-i18n'
-import { render } from '@testing-library/react'
-import { FrontendConfigContextProvider } from '../../../common/frontend-config-context/frontend-config-context-provider'
-import { RegisterInfos } from './register-infos'
+
 import type { FrontendConfigInterface } from '@hedgedoc/commons'
 import { PermissionLevel } from '@hedgedoc/commons'
+import { render } from '@testing-library/react'
+
+import { mockI18n } from '../../../../test-utils/mock-i18n'
+import { FrontendConfigContextProvider } from '../../../common/frontend-config-context/frontend-config-context-provider'
+import { RegisterInfos } from './register-infos'
 
 describe('Register Infos', () => {
   let mockFrontendConfig: FrontendConfigInterface
@@ -21,7 +23,7 @@ describe('Register Infos', () => {
         patch: 0,
         fullString: '',
         preRelease: undefined,
-        commit: undefined
+        commit: undefined,
       },
       guestAccess: PermissionLevel.DENY,
       allowRegister: false,
@@ -30,16 +32,16 @@ describe('Register Infos', () => {
       authProviders: [],
       branding: {
         name: null,
-        logo: null
+        logo: null,
       },
       useImageProxy: false,
       specialUrls: {
         privacy: null,
         termsOfUse: null,
-        imprint: null
+        imprint: null,
       },
       plantUmlServer: null,
-      maxDocumentLength: 0
+      maxDocumentLength: 0,
     }
   })
 
@@ -47,7 +49,7 @@ describe('Register Infos', () => {
     const view = render(
       <FrontendConfigContextProvider config={mockFrontendConfig}>
         <RegisterInfos />
-      </FrontendConfigContextProvider>
+      </FrontendConfigContextProvider>,
     )
     expect(view.container).toMatchSnapshot('no links')
   })
@@ -57,7 +59,7 @@ describe('Register Infos', () => {
     const view = render(
       <FrontendConfigContextProvider config={mockFrontendConfig}>
         <RegisterInfos />
-      </FrontendConfigContextProvider>
+      </FrontendConfigContextProvider>,
     )
     expect(view.container).toMatchSnapshot('termsOfUse link')
   })
@@ -67,7 +69,7 @@ describe('Register Infos', () => {
     const view = render(
       <FrontendConfigContextProvider config={mockFrontendConfig}>
         <RegisterInfos />
-      </FrontendConfigContextProvider>
+      </FrontendConfigContextProvider>,
     )
     expect(view.container).toMatchSnapshot('privacy link')
   })
@@ -78,7 +80,7 @@ describe('Register Infos', () => {
     const view = render(
       <FrontendConfigContextProvider config={mockFrontendConfig}>
         <RegisterInfos />
-      </FrontendConfigContextProvider>
+      </FrontendConfigContextProvider>,
     )
     expect(view.container).toMatchSnapshot('privacy and termsOfUse link')
   })

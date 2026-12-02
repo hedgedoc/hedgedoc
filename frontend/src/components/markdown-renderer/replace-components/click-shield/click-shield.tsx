@@ -3,18 +3,21 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { PropsWithDataCypressId } from '../../../../utils/cypress-attribute'
-import { cypressId } from '../../../../utils/cypress-attribute'
-import { Logger } from '../../../../utils/logger'
-import { ProxyImageFrame } from '../../extensions/image/proxy-image-frame'
-import styles from './click-shield.module.scss'
+
 import type { Property } from 'csstype'
 import type { PropsWithChildren } from 'react'
 import { Fragment } from 'react'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Icon } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
+
+import type { PropsWithDataCypressId } from '../../../../utils/cypress-attribute'
+import { cypressId } from '../../../../utils/cypress-attribute'
+import { Logger } from '../../../../utils/logger'
+import { ProxyImageFrame } from '../../extensions/image/proxy-image-frame'
 import { PrintLink } from './print-link'
+
+import styles from './click-shield.module.scss'
 
 const log = new Logger('OneClickEmbedding')
 
@@ -31,11 +34,12 @@ export interface ClickShieldProps extends PropsWithChildren<PropsWithDataCypress
 /**
  * Prevents loading of the children elements until the user unlocks the content by e.g. clicking.
  *
- * @param containerClassName Additional CSS classes for the complete component
- * @param onImageFetch A callback that is used to get an URL for the preview image
- * @param fallbackPreviewImageUrl The URL for an image that should be shown. If onImageFetch is defined then this image will be shown until onImageFetch provides another URL.
- * @param targetDescription The name of the target service
- * @param hoverIcon The name of an icon that should be shown in the preview
+ * @param containerClassName Additional CSS classes for the complete component.
+ * @param onImageFetch A callback that is used to get an URL for the preview image.
+ * @param fallbackPreviewImageUrl The URL for an image that should be shown. If onImageFetch is defined then this image
+ *   will be shown until onImageFetch provides another URL.
+ * @param targetDescription The name of the target service.
+ * @param hoverIcon The name of an icon that should be shown in the preview.
  * @param fallbackBackgroundColor A color that should be used if no background image was provided or could be loaded.
  * @param fallbackLink The link that should be shown in the print preview.
  * @param children The children element that should be shielded.
@@ -77,9 +81,9 @@ export const ClickShield: React.FC<ClickShieldProps> = ({
       !fallbackBackgroundColor
         ? {}
         : {
-            backgroundColor: fallbackBackgroundColor
+            backgroundColor: fallbackBackgroundColor,
           },
-    [fallbackBackgroundColor]
+    [fallbackBackgroundColor],
   )
 
   const previewHoverText = useMemo(() => {
@@ -112,9 +116,9 @@ export const ClickShield: React.FC<ClickShieldProps> = ({
       React.createElement(hoverIcon, {
         width: '5em',
         height: '5em',
-        className: 'mb-2'
+        className: 'mb-2',
       }),
-    [hoverIcon]
+    [hoverIcon],
   )
 
   if (showChildren) {

@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type React from 'react'
+
 import { useExtensionEventEmitterHandler } from '../../../components/markdown-renderer/hooks/use-extension-event-emitter'
 import { updateNoteTitleByFirstHeading } from '../../../redux/note-details/methods'
 import { ExtractFirstHeadlineNodeProcessor } from './extract-first-headline-node-processor'
-import type React from 'react'
 
 /**
  * Receives the {@link ExtractFirstHeadlineNodeProcessor.EVENT_NAME first heading extraction event}

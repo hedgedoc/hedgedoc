@@ -3,18 +3,20 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useMemo } from 'react'
+
 import { createAvatar } from '@dicebear/core'
 import * as identicon from '@dicebear/identicon'
 import type { UserInfoInterface } from '@hedgedoc/commons'
+import { useMemo } from 'react'
 
 /**
  * Returns the correct avatar url for a user.
  * When the user has no photoUrl, a random avatar is generated from the display name.
  *
- * @param user The user for which to get the avatar URL
- * @param forceFallback Whether to force the fallback avatar even if the user has a photoUrl
- * @return The correct avatar url for the user
+ * @param user The user for which to get the avatar URL.
+ * @param forceFallback Whether to force the fallback avatar even if the user has a photoUrl.
+ *
+ * @returns The correct avatar url for the user
  */
 export const useAvatarUrl = (user: UserInfoInterface, forceFallback = false): string => {
   const { photoUrl, displayName } = user
@@ -24,7 +26,7 @@ export const useAvatarUrl = (user: UserInfoInterface, forceFallback = false): st
       return photoUrl
     }
     const avatar = createAvatar(identicon, {
-      seed: displayName
+      seed: displayName,
     })
     return avatar.toDataUri()
   }, [photoUrl, displayName, forceFallback])

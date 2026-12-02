@@ -3,20 +3,24 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useChangeEditorContentCallback } from '../../../change-content-context/use-change-editor-content-callback'
-import { replaceSelection } from '../formatters/replace-selection'
-import { ToolbarButton } from '../toolbar-button'
-import { EmojiPickerPopover } from './emoji-picker-popover'
-import styles from './emoji-picker.module.scss'
-import { extractEmojiShortCode } from './extract-emoji-short-code'
+
 import type { EmojiClickEventDetail } from 'emoji-picker-element/shared'
 import React, { Fragment, useCallback, useRef, useState } from 'react'
 import { Overlay } from 'react-bootstrap'
 import { EmojiSmile as IconEmojiSmile } from 'react-bootstrap-icons'
 import type { OverlayInjectedProps } from 'react-bootstrap/Overlay'
 
+import { useChangeEditorContentCallback } from '../../../change-content-context/use-change-editor-content-callback'
+import { replaceSelection } from '../formatters/replace-selection'
+import { ToolbarButton } from '../toolbar-button'
+import { EmojiPickerPopover } from './emoji-picker-popover'
+import { extractEmojiShortCode } from './extract-emoji-short-code'
+
+import styles from './emoji-picker.module.scss'
+
 /**
  * Renders a button to open the emoji picker.
+ *
  * @see EmojiPickerPopover
  */
 export const EmojiPickerButton: React.FC = () => {
@@ -32,14 +36,14 @@ export const EmojiPickerButton: React.FC = () => {
         changeEditorContent?.(({ currentSelection }) => replaceSelection(currentSelection, shortCode, false))
       }
     },
-    [changeEditorContent]
+    [changeEditorContent],
   )
   const hidePicker = useCallback(() => setShowEmojiPicker(false), [])
   const showPicker = useCallback(() => setShowEmojiPicker(true), [])
 
   const createPopoverElement = useCallback<(props: OverlayInjectedProps) => React.ReactElement>(
     (props) => <EmojiPickerPopover {...props} className={styles.tooltip} onEmojiSelected={onEmojiSelected} />,
-    [onEmojiSelected]
+    [onEmojiSelected],
   )
 
   return (

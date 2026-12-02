@@ -3,6 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { useApplicationState } from '../../hooks/common/use-application-state'
 import { useTrimmedNoteMarkdownContentWithoutFrontmatter } from '../../hooks/common/use-trimmed-note-markdown-content-without-frontmatter'
 import { setRendererStatus } from '../../redux/renderer-status/methods'
@@ -10,14 +14,10 @@ import { RendererIframe } from '../common/renderer-iframe/renderer-iframe'
 import { useSendToRenderer } from '../render-page/window-post-message-communicator/hooks/use-send-to-renderer'
 import {
   CommunicationMessageType,
-  RendererType
+  RendererType,
 } from '../render-page/window-post-message-communicator/rendering-message'
-import React, { useMemo } from 'react'
-import { useTranslation } from 'react-i18next'
 
-/**
- * Renders the current markdown content as a slideshow.
- */
+/** Renders the current markdown content as a slideshow. */
 export const SlideShowPageContent: React.FC = () => {
   const markdownContentLines = useTrimmedNoteMarkdownContentWithoutFrontmatter()
   useTranslation()
@@ -30,10 +30,10 @@ export const SlideShowPageContent: React.FC = () => {
         ? null
         : {
             type: CommunicationMessageType.SET_SLIDE_OPTIONS,
-            slideOptions
+            slideOptions,
           }
     }, [slideOptions]),
-    rendererReady
+    rendererReady,
   )
 
   return (

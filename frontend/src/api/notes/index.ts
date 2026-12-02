@@ -3,23 +3,27 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { DeleteApiRequestBuilder } from '../common/api-request-builder/delete-api-request-builder'
-import { GetApiRequestBuilder } from '../common/api-request-builder/get-api-request-builder'
-import { PostApiRequestBuilder } from '../common/api-request-builder/post-api-request-builder'
+
 import type {
   MediaUploadInterface,
   NoteInterface,
   NoteMediaDeletionInterface,
   NoteMetadataInterface,
-  NotePermissionsInterface
+  NotePermissionsInterface,
 } from '@hedgedoc/commons'
+
+import { DeleteApiRequestBuilder } from '../common/api-request-builder/delete-api-request-builder'
+import { GetApiRequestBuilder } from '../common/api-request-builder/get-api-request-builder'
+import { PostApiRequestBuilder } from '../common/api-request-builder/post-api-request-builder'
 
 /**
  * Retrieves the content and metadata about the specified note.
  *
  * @param noteAlias The id or alias of the note.
- * @return Content and metadata of the specified note.
- * @throws {Error} when the api request wasn't successful.
+ *
+ * @returns Content and metadata of the specified note.
+ *
+ * @throws {Error} When the api request wasn't successful.
  */
 export const getNote = async (noteAlias: string, baseUrl?: string): Promise<NoteInterface> => {
   const response = await new GetApiRequestBuilder<NoteInterface>('notes/' + noteAlias, baseUrl).sendRequest()
@@ -30,7 +34,8 @@ export const getNote = async (noteAlias: string, baseUrl?: string): Promise<Note
  * Retrieves the metadata of the specified note.
  *
  * @param noteAlias The id or alias of the note.
- * @return Metadata of the specified note.
+ *
+ * @returns Metadata of the specified note.
  */
 export const getNoteMetadata = async (noteAlias: string): Promise<NoteMetadataInterface> => {
   const response = await new GetApiRequestBuilder<NoteMetadataInterface>(`notes/${noteAlias}/metadata`).sendRequest()
@@ -41,11 +46,12 @@ export const getNoteMetadata = async (noteAlias: string): Promise<NoteMetadataIn
  * Retrieves the permissions of the specified note.
  *
  * @param noteAlias The id or alias of the note.
- * @return Permissions of the specified note.
+ *
+ * @returns Permissions of the specified note.
  */
 export const getNotePermissions = async (noteAlias: string): Promise<NotePermissionsInterface> => {
   const response = await new GetApiRequestBuilder<NotePermissionsInterface>(
-    `notes/${noteAlias}/metadata/permissions`
+    `notes/${noteAlias}/metadata/permissions`,
   ).sendRequest()
   return response.asParsedJsonObject()
 }
@@ -54,8 +60,10 @@ export const getNotePermissions = async (noteAlias: string): Promise<NotePermiss
  * Returns a list of media objects associated with the specified note.
  *
  * @param noteAlias The id or alias of the note.
- * @return List of media object metadata associated with specified note.
- * @throws {Error} when the api request wasn't successful.
+ *
+ * @returns List of media object metadata associated with specified note.
+ *
+ * @throws {Error} When the api request wasn't successful.
  */
 export const getMediaForNote = async (noteAlias: string): Promise<MediaUploadInterface[]> => {
   const response = await new GetApiRequestBuilder<MediaUploadInterface[]>(`notes/${noteAlias}/media`).sendRequest()
@@ -66,8 +74,10 @@ export const getMediaForNote = async (noteAlias: string): Promise<MediaUploadInt
  * Creates a new note with a given markdown content.
  *
  * @param markdown The content of the new note.
- * @return Content and metadata of the new note.
- * @throws {Error} when the api request wasn't successful.
+ *
+ * @returns Content and metadata of the new note.
+ *
+ * @throws {Error} When the api request wasn't successful.
  */
 export const createNote = async (markdown: string): Promise<NoteInterface> => {
   const response = await new PostApiRequestBuilder<NoteInterface, void>('notes')
@@ -82,8 +92,10 @@ export const createNote = async (markdown: string): Promise<NoteInterface> => {
  *
  * @param markdown The content of the new note.
  * @param primaryAlias The primary alias of the new note.
- * @return Content and metadata of the new note.
- * @throws {Error} when the api request wasn't successful.
+ *
+ * @returns Content and metadata of the new note.
+ *
+ * @throws {Error} When the api request wasn't successful.
  */
 export const createNoteWithPrimaryAlias = async (markdown: string, primaryAlias: string): Promise<NoteInterface> => {
   const response = await new PostApiRequestBuilder<NoteInterface, void>('notes/' + primaryAlias)
@@ -98,12 +110,13 @@ export const createNoteWithPrimaryAlias = async (markdown: string, primaryAlias:
  *
  * @param noteAlias The id or alias of the note to delete.
  * @param keepMedia Whether to keep the uploaded media associated with the note.
- * @throws {Error} when the api request wasn't successful.
+ *
+ * @throws {Error} When the api request wasn't successful.
  */
 export const deleteNote = async (noteAlias: string, keepMedia: boolean): Promise<void> => {
   await new DeleteApiRequestBuilder<void, NoteMediaDeletionInterface>('notes/' + noteAlias)
     .withJsonBody({
-      keepMedia
+      keepMedia,
     })
     .sendRequest()
 }

@@ -3,14 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { setNoteContent } from '../../../../../redux/note-details/methods'
+
 import type { RealtimeDoc } from '@hedgedoc/commons'
 import { useEffect } from 'react'
 
+import { setNoteContent } from '../../../../../redux/note-details/methods'
+
 /**
- * One-Way-synchronizes the text of the markdown content channel from the given {@link RealtimeDoc realtime doc} into the global application state.
+ * One-Way-synchronizes the text of the markdown content channel from the given {@link RealtimeDoc realtime doc} into the
+ * global application state.
  *
- * @param realtimeDoc The {@link RealtimeDoc realtime doc} that contains the markdown content
+ * @param realtimeDoc The {@link RealtimeDoc realtime doc} that contains the markdown content.
  */
 export const useBindYTextToRedux = (realtimeDoc: RealtimeDoc): void => {
   useEffect(() => {

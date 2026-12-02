@@ -8,7 +8,7 @@ import { useApplicationState } from './use-application-state'
 /**
  * Extracts the markdown content of the current note from the global application state.
  *
- * @return The markdown content of the note
+ * @returns The markdown content of the note
  */
 export const useNoteMarkdownContent = (): string => {
   return useApplicationState((state) => state.noteDetails?.markdownContent.plain ?? '')

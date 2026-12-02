@@ -8,9 +8,7 @@ import type { MarkdownRendererExtension } from '../../../components/markdown-ren
 import { AppExtension } from '../../_base-classes/app-extension'
 import { GistMarkdownExtension } from './gist-markdown-extension'
 
-/**
- * Adds support for embeddings of GitHub Gists to the markdown renderer.
- */
+/** Adds support for embeddings of GitHub Gists to the markdown renderer. */
 export class GistAppExtension extends AppExtension {
   buildMarkdownRendererExtensions(): MarkdownRendererExtension[] {
     return [new GistMarkdownExtension()]

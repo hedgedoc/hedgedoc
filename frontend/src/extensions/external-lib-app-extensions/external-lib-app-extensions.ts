@@ -16,9 +16,7 @@ import { VegaLiteAppExtension } from './vega-lite/vega-lite-app-extension'
 import { VimeoAppExtension } from './vimeo/vimeo-app-extension'
 import { YoutubeAppExtension } from './youtube/youtube-app-extension'
 
-/**
- * Contains all app extensions that add third party libraries.
- */
+/** Contains all app extensions that add third party libraries. */
 export const externalLibAppExtensions: AppExtension[] = [
   new AbcjsAppExtension(),
   new FlowchartAppExtension(),
@@ -30,5 +28,5 @@ export const externalLibAppExtensions: AppExtension[] = [
   new PlantumlAppExtension(),
   new VegaLiteAppExtension(),
   new VimeoAppExtension(),
-  new YoutubeAppExtension()
+  new YoutubeAppExtension(),
 ]

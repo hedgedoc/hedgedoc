@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { Element, isTag, isText, Node, NodeWithChildren } from 'domhandler'
 
 const headlineTagRegex = /^h[1-6]$/gi
@@ -10,8 +11,9 @@ const headlineTagRegex = /^h[1-6]$/gi
 /**
  * Extracts the text content of the first top level headline tag.
  *
- * @param nodes The node whose children should be checked for the headline
- * @return the plain text representation of the first headline. {@code undefined} if no headline has been found.
+ * @param nodes The node whose children should be checked for the headline.
+ *
+ * @returns The plain text representation of the first headline. {@code undefined} if no headline has been found.
  */
 export function extractFirstHeading(nodes: NodeWithChildren): string | undefined {
   const foundHeadlineNode = checkNodesForHeadline(nodes.children)
@@ -36,10 +38,7 @@ function extractInnerTextFromNode(node: Node): string {
 }
 
 function extractInnerTextFromTag(node: Element): string {
-  if (
-    node.name === 'a' &&
-    findAttribute(node, 'class')?.value.split(' ').includes('heading-anchor')
-  ) {
+  if (node.name === 'a' && findAttribute(node, 'class')?.value.split(' ').includes('heading-anchor')) {
     return ''
   } else if (node.name === 'img') {
     return findAttribute(node, 'alt')?.value ?? ''

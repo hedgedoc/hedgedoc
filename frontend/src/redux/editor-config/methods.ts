@@ -3,13 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { store } from '..'
+import { LocalStorageKey } from '../../utils/local-storage-key'
+import { Logger } from '../../utils/logger'
+import { updateObject } from '../../utils/update-object'
+import { initialState } from './initial-state'
 import { editorConfigActionsCreator } from './slice'
 import type { EditorConfig } from './types'
-import { initialState } from './initial-state'
-import { updateObject } from '../../utils/update-object'
-import { Logger } from '../../utils/logger'
-import { LocalStorageKey } from '../../utils/local-storage-key'
 
 const log = new Logger('Redux > EditorConfig')
 

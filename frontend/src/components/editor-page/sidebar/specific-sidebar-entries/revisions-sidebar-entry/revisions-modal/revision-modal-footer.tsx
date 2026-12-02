@@ -3,6 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback } from 'react'
+import { Button, Modal } from 'react-bootstrap'
+import { Trans, useTranslation } from 'react-i18next'
+
 import { getRevision } from '../../../../../../api/revisions'
 import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { cypressId } from '../../../../../../utils/cypress-attribute'
@@ -10,9 +15,6 @@ import type { ModalVisibilityProps } from '../../../../../common/modals/common-m
 import { useUiNotifications } from '../../../../../notifications/ui-notification-boundary'
 import type { RevisionModalProps } from './revision-modal'
 import { downloadRevision } from './utils'
-import React, { useCallback } from 'react'
-import { Button, Modal } from 'react-bootstrap'
-import { Trans, useTranslation } from 'react-i18next'
 
 interface RevisionModalFooter {
   selectedRevisionId?: string
@@ -34,7 +36,7 @@ export const RevisionModalFooter: React.FC<RevisionModalFooterProps> = ({
   selectedRevisionId,
   onHide,
   onShowDeleteModal,
-  disableDeleteRevisions
+  disableDeleteRevisions,
 }) => {
   useTranslation()
   const noteAlias = useApplicationState((state) => state.noteDetails?.primaryAlias)

@@ -4,17 +4,16 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { PermissionLevel } from '@hedgedoc/commons'
 import React from 'react'
 import { Card } from 'react-bootstrap'
+import { Trans, useTranslation } from 'react-i18next'
+
+import { useFrontendConfig } from '../../common/frontend-config-context/use-frontend-config'
 import { NewNoteButton } from '../../common/new-note-button/new-note-button'
 import { ExploreButton } from './explore-button'
-import { useFrontendConfig } from '../../common/frontend-config-context/use-frontend-config'
-import { Trans, useTranslation } from 'react-i18next'
-import { PermissionLevel } from '@hedgedoc/commons'
 
-/**
- * Renders the card with the options for not logged-in users.
- */
+/** Renders the card with the options for not logged-in users. */
 export const GuestCard: React.FC = () => {
   const guestAccessLevel = useFrontendConfig().guestAccess
 

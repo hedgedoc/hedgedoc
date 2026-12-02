@@ -3,9 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-/**
- * All {@link RevisionTag Tags} that are associated with a {@link Revision}.
- */
+
+/** All {@link RevisionTag Tags} that are associated with a {@link Revision}. */
 export interface RevisionTag {
   /** The id of {@link Revision} the {@link RevisionTag Tags} are asspcoated with. */
   [FieldNameRevisionTag.revisionUuid]: string

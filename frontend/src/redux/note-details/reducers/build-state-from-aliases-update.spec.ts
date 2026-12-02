@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { NoteAliasesInterface } from '@hedgedoc/commons'
+
 import { initialState } from '../initial-state'
 import type { NoteDetails } from '../types'
-import type { NoteAliasesInterface } from '@hedgedoc/commons'
 import { buildStateFromAliasesUpdate } from './build-state-from-aliases-update'
 
 describe('build state from alias update', () => {
@@ -13,12 +15,12 @@ describe('build state from alias update', () => {
     const state: NoteDetails = { ...initialState }
     const noteAliasesDto: NoteAliasesInterface = {
       primaryAlias: 'this-is-primary',
-      aliases: ['this-is-primary', 'another-one']
+      aliases: ['this-is-primary', 'another-one'],
     }
     expect(buildStateFromAliasesUpdate(state, noteAliasesDto)).toStrictEqual({
       ...state,
       primaryAlias: 'this-is-primary',
-      aliases: ['this-is-primary', 'another-one']
+      aliases: ['this-is-primary', 'another-one'],
     })
   })
 })

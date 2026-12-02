@@ -32,5 +32,5 @@ export const languages: string[] = [
   'Tiếng Việt',
   'العربية',
   'Česky',
-  'Slovensky'
+  'Slovensky',
 ]

@@ -3,9 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { MarkdownRendererExtension } from '../../../components/markdown-renderer/extensions/_base-classes/markdown-renderer-extension'
-import type { ComponentReplacer } from '../../../components/markdown-renderer/replace-components/component-replacer'
-import { PlantumlNotConfiguredComponentReplacer } from './plantuml-not-configured-component-replacer'
+
 import { Optional } from '@mrdrogdrog/optional'
 import type MarkdownIt from 'markdown-it'
 import plantuml from 'markdown-it-plantuml'
@@ -13,8 +11,13 @@ import type { Options } from 'markdown-it/lib'
 import type Renderer from 'markdown-it/lib/renderer'
 import type Token from 'markdown-it/lib/token'
 
+import { MarkdownRendererExtension } from '../../../components/markdown-renderer/extensions/_base-classes/markdown-renderer-extension'
+import type { ComponentReplacer } from '../../../components/markdown-renderer/replace-components/component-replacer'
+import { PlantumlNotConfiguredComponentReplacer } from './plantuml-not-configured-component-replacer'
+
 /**
- * Adds support for chart rendering using plantuml to the markdown rendering using code fences with "plantuml" as language.
+ * Adds support for chart rendering using plantuml to the markdown rendering using code fences with "plantuml" as
+ * language.
  *
  * @see https://plantuml.com
  */
@@ -38,8 +41,8 @@ export class PlantumlMarkdownExtension extends MarkdownRendererExtension {
         plantuml(markdownIt, {
           openMarker: '```plantuml',
           closeMarker: '```',
-          server: plantumlServer
-        })
+          server: plantumlServer,
+        }),
       )
       .orElseGet(() => this.plantumlError(markdownIt))
   }

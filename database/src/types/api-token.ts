@@ -10,25 +10,25 @@
  * A token has the following format: hd2.<id>.<secret>
  */
 export interface ApiToken {
-  /** The id of the token, a short random ASCII string. Is unique */
+  /** The id of the token, a short random ASCII string. Is unique. */
   [FieldNameApiToken.id]: string
 
-  /** The {@link User} whose permissions the token has */
+  /** The {@link User} whose permissions the token has. */
   [FieldNameApiToken.userId]: number
 
   /** The user-defined label for the token, such as "CLI" */
   [FieldNameApiToken.label]: string
 
-  /** Hashed version of the token's secret */
+  /** Hashed version of the token's secret. */
   [FieldNameApiToken.secretHash]: string
 
-  /** Expiry date of the token */
+  /** Expiry date of the token. */
   [FieldNameApiToken.validUntil]: string
 
-  /** Date when the API token was created */
+  /** Date when the API token was created. */
   [FieldNameApiToken.createdAt]: string
 
-  /** When the token was last used. When it was never used yet, this field is null */
+  /** When the token was last used. When it was never used yet, this field is null. */
   [FieldNameApiToken.lastUsedAt]: string | null
 }
 

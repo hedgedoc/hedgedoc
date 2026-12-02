@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { LinemarkerMarkdownExtension } from './linemarker-markdown-extension'
+
 import type MarkdownIt from 'markdown-it/lib'
 import Token from 'markdown-it/lib/token'
+
+import { LinemarkerMarkdownExtension } from './linemarker-markdown-extension'
 
 export interface LineMarkers {
   startLine: number
@@ -17,7 +19,7 @@ const insertNewLineMarker = (
   endLineNumber: number,
   tokenPosition: number,
   level: number,
-  tokens: Token[]
+  tokens: Token[],
 ) => {
   const startToken = new Token('app_linemarker', LinemarkerMarkdownExtension.tagName, 0)
   startToken.level = level
@@ -54,7 +56,7 @@ const tagTokens = (tokens: Token[], lineMarkers: LineMarkers[]) => {
  */
 export const addLineMarkerMarkdownItPlugin: (
   markdownIt: MarkdownIt,
-  onLineMarkerChange?: (lineMarkers: LineMarkers[]) => void
+  onLineMarkerChange?: (lineMarkers: LineMarkers[]) => void,
 ) => void = (md, onLineMarkerChange) => {
   md.core.ruler.push('line_number_marker', (state) => {
     const lineMarkers: LineMarkers[] = []

@@ -3,11 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { registerAs } from '@nestjs/config';
-import z from 'zod';
 
-import { printConfigErrorAndExit } from './utils';
-import { buildErrorMessage, extractDescriptionFromZodIssue } from './zod-error-message';
+import { registerAs } from '@nestjs/config'
+import z from 'zod'
+
+import { printConfigErrorAndExit } from './utils'
+import { buildErrorMessage, extractDescriptionFromZodIssue } from './zod-error-message'
 
 const schema = z.object({
   branding: z.object({
@@ -19,9 +20,9 @@ const schema = z.object({
     termsOfUse: z.url().or(z.null()).describe('HD_URLS_TERMS_OF_USE'),
     imprint: z.url().or(z.null()).describe('HD_URLS_IMPRINT'),
   }),
-});
+})
 
-export type CustomizationConfig = z.infer<typeof schema>;
+export type CustomizationConfig = z.infer<typeof schema>
 
 export default registerAs('customizationConfig', () => {
   const customizationConfig = schema.safeParse({
@@ -34,13 +35,11 @@ export default registerAs('customizationConfig', () => {
       termsOfUse: process.env.HD_URLS_TERMS_OF_USE ?? null,
       imprint: process.env.HD_URLS_IMPRINT ?? null,
     },
-  });
+  })
   if (customizationConfig.error) {
-    const errorMessages = customizationConfig.error.issues.map((issue) =>
-      extractDescriptionFromZodIssue(issue, 'HD'),
-    );
-    const errorMessage = buildErrorMessage(errorMessages);
-    return printConfigErrorAndExit(errorMessage);
+    const errorMessages = customizationConfig.error.issues.map((issue) => extractDescriptionFromZodIssue(issue, 'HD'))
+    const errorMessage = buildErrorMessage(errorMessages)
+    return printConfigErrorAndExit(errorMessage)
   }
-  return customizationConfig.data;
-});
+  return customizationConfig.data
+})

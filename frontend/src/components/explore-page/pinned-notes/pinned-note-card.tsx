@@ -3,26 +3,29 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { NoteExploreEntryInterface } from '@hedgedoc/commons'
+import Link from 'next/link'
 import React, { type MouseEvent, useMemo } from 'react'
+import { useCallback } from 'react'
 import { Card } from 'react-bootstrap'
 import { PinFill as IconPinned } from 'react-bootstrap-icons'
-import styles from './pinned-note-card.module.scss'
-import { useCallback } from 'react'
-import { NoteTypeIcon } from '../../common/note-type-icon/note-type-icon'
-import { UiIcon } from '../../common/icons/ui-icon'
-import Link from 'next/link'
-import { useTranslatedText } from '../../../hooks/common/use-translated-text'
-import { useUiNotifications } from '../../notifications/ui-notification-boundary'
-import { formatChangedAt } from '../../../utils/format-date'
-import type { NoteExploreEntryInterface } from '@hedgedoc/commons'
-import { unpinNote } from '../../../redux/pinned-notes/methods'
 import { Trans } from 'react-i18next'
+
+import { useTranslatedText } from '../../../hooks/common/use-translated-text'
+import { unpinNote } from '../../../redux/pinned-notes/methods'
+import { formatChangedAt } from '../../../utils/format-date'
+import { UiIcon } from '../../common/icons/ui-icon'
+import { NoteTypeIcon } from '../../common/note-type-icon/note-type-icon'
+import { useUiNotifications } from '../../notifications/ui-notification-boundary'
+
+import styles from './pinned-note-card.module.scss'
 
 /**
  * Renders a pinned note card.
  *
  * @param title The title of the note.
- * @param lastChangedAt The last time the note was changed as ISO string
+ * @param lastChangedAt The last time the note was changed as ISO string.
  * @param type The type of the note, e.g. slide or document.
  * @param primaryAlias The primary alias of the note.
  */
@@ -36,10 +39,10 @@ export const PinnedNoteCard: React.FC<NoteExploreEntryInterface> = ({ title, las
     (event: MouseEvent<HTMLButtonElement>) => {
       event.preventDefault()
       unpinNote(primaryAlias).catch(
-        showErrorNotificationBuilder('explore.pinnedNotes.unpinError', { name: primaryAlias })
+        showErrorNotificationBuilder('explore.pinnedNotes.unpinError', { name: primaryAlias }),
       )
     },
-    [primaryAlias, showErrorNotificationBuilder]
+    [primaryAlias, showErrorNotificationBuilder],
   )
 
   return (

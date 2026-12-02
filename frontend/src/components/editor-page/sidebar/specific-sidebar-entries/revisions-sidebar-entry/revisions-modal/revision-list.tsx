@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { RevisionMetadataInterface } from '@hedgedoc/commons'
-import { cypressId } from '../../../../../../utils/cypress-attribute'
-import { AsyncLoadingBoundary } from '../../../../../common/async-loading-boundary/async-loading-boundary'
-import { RevisionListEntry } from './revision-list-entry'
 import { DateTime } from 'luxon'
 import React, { useMemo } from 'react'
 import { ListGroup } from 'react-bootstrap'
+
+import { cypressId } from '../../../../../../utils/cypress-attribute'
+import { AsyncLoadingBoundary } from '../../../../../common/async-loading-boundary/async-loading-boundary'
+import { RevisionListEntry } from './revision-list-entry'
 
 interface RevisionListProps {
   selectedRevisionId?: string
@@ -22,18 +24,18 @@ interface RevisionListProps {
 /**
  * The list of selectable revisions of the current note.
  *
- * @param selectedRevisionId The currently selected revision
- * @param onRevisionSelect Callback that is executed when a list entry is selected
- * @param revisions List of all the revisions
- * @param error Indicates an error occurred
- * @param loadingRevisions Boolean for showing loading state
+ * @param selectedRevisionId The currently selected revision.
+ * @param onRevisionSelect Callback that is executed when a list entry is selected.
+ * @param revisions List of all the revisions.
+ * @param error Indicates an error occurred.
+ * @param loadingRevisions Boolean for showing loading state.
  */
 export const RevisionList: React.FC<RevisionListProps> = ({
   selectedRevisionId,
   onRevisionSelect,
   revisions,
   loadingRevisions,
-  error
+  error,
 }) => {
   const revisionList = useMemo(() => {
     if (loadingRevisions || !revisions) {

@@ -3,7 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ApiTokenCreateSchema } from '@hedgedoc/commons';
-import { createZodDto } from 'nestjs-zod';
+
+import { ApiTokenCreateSchema } from '@hedgedoc/commons'
+import { createZodDto } from 'nestjs-zod'
 
 export class ApiTokenCreateDto extends createZodDto(ApiTokenCreateSchema) {}

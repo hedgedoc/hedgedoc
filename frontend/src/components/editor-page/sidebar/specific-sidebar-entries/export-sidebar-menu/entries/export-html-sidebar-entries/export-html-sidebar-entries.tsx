@@ -5,12 +5,13 @@
  */
 
 import React, { Fragment, useMemo } from 'react'
-import { ExportStyledHtmlSidebarEntry } from './export-styled-html-sidebar-entry'
-import { ExportUnstyledHtmlSidebarEntry } from './export-unstyled-html-sidebar-entry'
+
+import { useNoteFilename } from '../../../../../../../hooks/common/use-note-filename'
+import { download } from '../../../../../../common/download/download'
 import { useEditorReceiveHandler } from '../../../../../../render-page/window-post-message-communicator/hooks/use-editor-receive-handler'
 import { CommunicationMessageType } from '../../../../../../render-page/window-post-message-communicator/rendering-message'
-import { download } from '../../../../../../common/download/download'
-import { useNoteFilename } from '../../../../../../../hooks/common/use-note-filename'
+import { ExportStyledHtmlSidebarEntry } from './export-styled-html-sidebar-entry'
+import { ExportUnstyledHtmlSidebarEntry } from './export-unstyled-html-sidebar-entry'
 
 export const ExportHtmlSidebarEntries: React.FC = () => {
   const fileName = useNoteFilename('html')
@@ -22,8 +23,8 @@ export const ExportHtmlSidebarEntries: React.FC = () => {
         ({ html }) => {
           download(html, fileName, 'text/html')
         },
-      [fileName]
-    )
+      [fileName],
+    ),
   )
   return (
     <Fragment>

@@ -3,6 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import MarkdownIt from 'markdown-it'
+import React, { useEffect, useMemo, useState } from 'react'
+import { ListGroupItem } from 'react-bootstrap'
+import { Trans, useTranslation } from 'react-i18next'
+
 import HighlightedCode from '../common/highlighted-code/highlighted-code'
 import { HtmlToReact } from '../common/html-to-react/html-to-react'
 import { RendererIframe } from '../common/renderer-iframe/renderer-iframe'
@@ -12,10 +18,6 @@ import { RendererType } from '../render-page/window-post-message-communicator/re
 import type { CheatsheetEntry } from './cheatsheet-extension'
 import { ReadMoreLinkItem } from './read-more-link-item'
 import { useComponentsFromAppExtensions } from './use-components-from-app-extensions'
-import MarkdownIt from 'markdown-it'
-import React, { useEffect, useMemo, useState } from 'react'
-import { ListGroupItem } from 'react-bootstrap'
-import { Trans, useTranslation } from 'react-i18next'
 
 interface CheatsheetRendererProps {
   i18nKeyPrefix?: string
@@ -25,8 +27,8 @@ interface CheatsheetRendererProps {
 /**
  * Renders the cheatsheet entry with description, example and rendered example.
  *
- * @param extension The extension to render
- * @param rootI18nKey An additional i18n namespace
+ * @param extension The extension to render.
+ * @param rootI18nKey An additional i18n namespace.
  */
 export const CheatsheetEntryPane: React.FC<CheatsheetRendererProps> = ({ entry, i18nKeyPrefix }) => {
   const { t } = useTranslation()
@@ -37,7 +39,7 @@ export const CheatsheetEntryPane: React.FC<CheatsheetRendererProps> = ({ entry, 
 
   const i18nPrefix = useMemo(
     () => `cheatsheet.${i18nKeyPrefix !== undefined ? i18nKeyPrefix + '.' : ''}${entry.i18nKey}.`,
-    [entry.i18nKey, i18nKeyPrefix]
+    [entry.i18nKey, i18nKeyPrefix],
   )
 
   useEffect(() => {

@@ -3,12 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { RevisionMetadataInterface } from '@hedgedoc/commons'
-import { UiIcon } from '../../../../../common/icons/ui-icon'
-import { WaitSpinner } from '../../../../../common/wait-spinner/wait-spinner'
-import { useUiNotifications } from '../../../../../notifications/ui-notification-boundary'
-import styles from './revision-list-entry.module.scss'
-import { getUserDataForRevision } from './utils'
 import { DateTime } from 'luxon'
 import React, { useMemo } from 'react'
 import { ListGroup } from 'react-bootstrap'
@@ -16,11 +12,18 @@ import {
   Clock as IconClock,
   FileText as IconFileText,
   Person as IconPerson,
-  PersonPlus as IconPersonPlus
+  PersonPlus as IconPersonPlus,
 } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
 import { useAsync } from 'react-use'
+
+import { UiIcon } from '../../../../../common/icons/ui-icon'
 import { UserAvatar } from '../../../../../common/user-avatar/user-avatar'
+import { WaitSpinner } from '../../../../../common/wait-spinner/wait-spinner'
+import { useUiNotifications } from '../../../../../notifications/ui-notification-boundary'
+import { getUserDataForRevision } from './utils'
+
+import styles from './revision-list-entry.module.scss'
 
 export interface RevisionListEntryProps {
   active: boolean
@@ -31,7 +34,7 @@ export interface RevisionListEntryProps {
 /**
  * Renders an entry in the revision list.
  *
- * @param active true if this is the currently selected revision entry.
+ * @param active True if this is the currently selected revision entry.
  * @param onSelect Callback that is fired  when this revision entry is selected.
  * @param revision The metadata for this revision entry.
  */

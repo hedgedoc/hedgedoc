@@ -5,10 +5,9 @@
  */
 
 /**
- * Mapping of standard HTML attributes to their React counterparts
- * List taken and reversed from
+ * Mapping of standard HTML attributes to their React counterparts List taken and reversed from
  * https://github.com/facebook/react/blob/7a5b8227c7d67aefe62f015cf0e961e28075d897/packages/react-dom/src/shared/possibleStandardNames.js
- * with identity-mapped elements removed
+ * with identity-mapped elements removed.
  */
 const reactAttributes: Record<string, string> = {
   acceptcharset: 'acceptCharset',

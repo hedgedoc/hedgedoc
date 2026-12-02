@@ -3,25 +3,26 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { NoteService } from '../../notes/note.service';
-import { CompleteRequest } from './request.type';
+
+import { NoteService } from '../../notes/note.service'
+import { CompleteRequest } from './request.type'
 
 export async function extractNoteIdFromRequest(
   request: CompleteRequest,
   noteService: NoteService,
 ): Promise<number | undefined> {
-  const alias = extractNoteAlias(request);
+  const alias = extractNoteAlias(request)
   if (alias === undefined) {
-    return undefined;
+    return undefined
   }
-  return await noteService.getNoteIdByAlias(alias);
+  return await noteService.getNoteIdByAlias(alias)
 }
 
 function extractNoteAlias(request: CompleteRequest): string | undefined {
-  const params = request.params as Record<string, string | undefined>;
-  const noteAlias = params['noteAlias'] || request.headers['hedgedoc-note'];
+  const params = request.params as Record<string, string | undefined>
+  const noteAlias = params['noteAlias'] || request.headers['hedgedoc-note']
   if (Array.isArray(noteAlias)) {
-    return noteAlias[0];
+    return noteAlias[0]
   }
-  return noteAlias;
+  return noteAlias
 }

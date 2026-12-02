@@ -3,14 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { StoreProvider } from '../../../redux/store-provider'
-import { mockI18n } from '../../../test-utils/mock-i18n'
-import { FlowChart } from './flowchart'
+
 import * as useMediaQuery from '@restart/hooks/useMediaQuery'
 import { render, screen } from '@testing-library/react'
 import type * as flowchartJsModule from 'flowchart.js'
 import type { PropsWithChildren } from 'react'
 import React from 'react'
+
+import { StoreProvider } from '../../../redux/store-provider'
+import { mockI18n } from '../../../test-utils/mock-i18n'
+import { FlowChart } from './flowchart'
 
 jest.mock('@restart/hooks/useMediaQuery')
 jest.mock('../../../components/common/application-error-alert/application-error-alert', () => ({
@@ -21,7 +23,7 @@ jest.mock('../../../components/common/application-error-alert/application-error-
       Children:
       <div>{children}</div>
     </div>
-  )
+  ),
 }))
 
 describe('Flowchart', () => {
@@ -52,7 +54,7 @@ describe('Flowchart', () => {
           throw new Error('invalid flowchart code')
         }
         return { drawSVG: drawSvg, clean: jest.fn() }
-      })
+      }),
     }))
     return drawSvg
   }
@@ -65,7 +67,7 @@ describe('Flowchart', () => {
     const view = render(
       <StoreProvider>
         <FlowChart code={validFlowchartCode} />
-      </StoreProvider>
+      </StoreProvider>,
     )
     await screen.findByText(successText)
     expect(view.container).toMatchSnapshot()
@@ -78,7 +80,7 @@ describe('Flowchart', () => {
     const view = render(
       <StoreProvider>
         <FlowChart code={'Invalid!'} />
-      </StoreProvider>
+      </StoreProvider>,
     )
     await screen.findByText('renderer.flowchart.invalidSyntax')
     expect(view.container).toMatchSnapshot()
@@ -93,7 +95,7 @@ describe('Flowchart', () => {
     const view = render(
       <StoreProvider>
         <FlowChart code={'Invalid!'} />
-      </StoreProvider>
+      </StoreProvider>,
     )
     await screen.findByText('common.errorWhileLoading')
     expect(view.container).toMatchSnapshot()

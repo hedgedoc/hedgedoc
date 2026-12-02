@@ -3,18 +3,20 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useIsDocumentVisible } from '../../../../../hooks/common/use-is-document-visible'
+
 import type { MessageTransporter } from '@hedgedoc/commons'
 import { MessageType } from '@hedgedoc/commons'
 import { useEffect } from 'react'
 import { useIdle } from 'react-use'
+
+import { useIsDocumentVisible } from '../../../../../hooks/common/use-is-document-visible'
 
 const INACTIVITY_TIMEOUT_SECONDS = 30
 
 /**
  * Sends the activity state (based on the fact if the tab is focused) to the backend.
  *
- * @param messageTransporter The message transporter that handles the connection to the backend
+ * @param messageTransporter The message transporter that handles the connection to the backend.
  */
 export const useSendRealtimeActivity = (messageTransporter: MessageTransporter) => {
   const active = useIsDocumentVisible()
@@ -25,8 +27,8 @@ export const useSendRealtimeActivity = (messageTransporter: MessageTransporter) 
       messageTransporter.sendMessage({
         type: MessageType.REALTIME_USER_SET_ACTIVITY,
         payload: {
-          active: active && !idling
-        }
+          active: active && !idling,
+        },
       })
     })
 

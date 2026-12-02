@@ -3,7 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { SpecialUrlSchema } from '@hedgedoc/commons';
-import { createZodDto } from 'nestjs-zod';
+
+import { SpecialUrlSchema } from '@hedgedoc/commons'
+import { createZodDto } from 'nestjs-zod'
 
 export class SpecialUrlDto extends createZodDto(SpecialUrlSchema) {}

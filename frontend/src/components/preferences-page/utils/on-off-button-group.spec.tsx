@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { act, render, screen } from '@testing-library/react'
+
 import { mockI18n } from '../../../test-utils/mock-i18n'
 import { OnOffButtonGroup } from './on-off-button-group'
-import { act, render, screen } from '@testing-library/react'
 
 describe('Settings On-Off Button Group', () => {
   beforeAll(mockI18n)
@@ -39,7 +41,7 @@ describe('Settings On-Off Button Group', () => {
         onSelect={() => {}}
         overrideButtonOnI18nKey={'test.custom-on'}
         overrideButtonOffI18nKey={'test.custom-off'}
-      />
+      />,
     )
     expect(view.container).toMatchSnapshot()
   })

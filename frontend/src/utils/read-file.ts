@@ -6,16 +6,18 @@
 
 export enum FileContentFormat {
   TEXT,
-  DATA_URL
+  DATA_URL,
 }
 
 /**
  * Reads the given {@link File}.
  *
- * @param file The file to read
+ * @param file The file to read.
  * @param fileReaderMode Defines as what the file content should be formatted.
- * @throws {Error} if an invalid read mode was given or if the file couldn't be read.
- * @return the file content
+ *
+ * @returns The file content
+ *
+ * @throws {Error} If an invalid read mode was given or if the file couldn't be read.
  */
 export const readFile = async (file: Blob, fileReaderMode: FileContentFormat): Promise<string> => {
   return new Promise<string>((resolve, reject) => {

@@ -3,23 +3,26 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { ScrollState } from '../../../editor-page/synced-scroll/scroll-props'
-import type { LineMarkerPosition } from '../../../markdown-renderer/extensions/linemarker/types'
+
 import type React from 'react'
 import { useCallback } from 'react'
+
+import type { ScrollState } from '../../../editor-page/synced-scroll/scroll-props'
+import type { LineMarkerPosition } from '../../../markdown-renderer/extensions/linemarker/types'
 
 /**
  * Provides a callback to handle user scrolling.
  *
  * @param lineMarks An array of the current {@link LineMarkerPosition LineMarkerPositions}
- * @param scrollContainer The container to scroll in
+ * @param scrollContainer The container to scroll in.
  * @param onScroll A callback that posts new scroll states.
- * @return A callback that can be called when the user is scrolling.
+ *
+ * @returns A callback that can be called when the user is scrolling.
  */
 export const useOnUserScroll = (
   lineMarks: LineMarkerPosition[] | undefined,
   scrollContainer: React.RefObject<HTMLElement>,
-  onScroll: ((newScrollState: ScrollState) => void) | null
+  onScroll: ((newScrollState: ScrollState) => void) | null,
 ): React.UIEventHandler<HTMLElement> => {
   return useCallback(() => {
     if (!scrollContainer.current || !lineMarks || lineMarks.length === 0 || !onScroll) {
@@ -39,11 +42,11 @@ export const useOnUserScroll = (
     }
 
     const beforeLineMark = lineMarksBeforeScrollTop.reduce((prevLineMark, currentLineMark) =>
-      prevLineMark.line >= currentLineMark.line ? prevLineMark : currentLineMark
+      prevLineMark.line >= currentLineMark.line ? prevLineMark : currentLineMark,
     )
 
     const afterLineMark = lineMarksAfterScrollTop.reduce((prevLineMark, currentLineMark) =>
-      prevLineMark.line < currentLineMark.line ? prevLineMark : currentLineMark
+      prevLineMark.line < currentLineMark.line ? prevLineMark : currentLineMark,
     )
 
     const componentHeight = afterLineMark.position - beforeLineMark.position

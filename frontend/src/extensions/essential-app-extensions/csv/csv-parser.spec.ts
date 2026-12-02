@@ -11,7 +11,7 @@ describe('test CSV parser', () => {
     const expected = [
       ['A', 'B', 'C'],
       ['D', 'E', 'F'],
-      ['G', 'H', 'I']
+      ['G', 'H', 'I'],
     ]
     expect(parseCsv(input, ';')).toEqual(expected)
   })
@@ -20,7 +20,7 @@ describe('test CSV parser', () => {
     const input = 'A;B;C\n\nG;H;I'
     const expected = [
       ['A', 'B', 'C'],
-      ['G', 'H', 'I']
+      ['G', 'H', 'I'],
     ]
     expect(parseCsv(input, ';')).toEqual(expected)
   })

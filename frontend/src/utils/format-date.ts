@@ -9,8 +9,9 @@ import { DateTime } from 'luxon'
 /**
  * Formats a timestamp form a DateTime or ISO string as relative to the user's current time.
  *
- * @param changedAt the date as an ISO String or DateTime
- * @return The formatted relative timestamp
+ * @param changedAt The date as an ISO String or DateTime.
+ *
+ * @returns The formatted relative timestamp
  */
 export const formatChangedAt = (changedAt: string | DateTime): string => {
   if (typeof changedAt === 'string') {

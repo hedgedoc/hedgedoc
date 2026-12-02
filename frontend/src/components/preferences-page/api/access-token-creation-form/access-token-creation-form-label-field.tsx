@@ -3,12 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useTranslatedText } from '../../../../hooks/common/use-translated-text'
-import { cypressId } from '../../../../utils/cypress-attribute'
+
 import type { ChangeEvent } from 'react'
 import React, { useMemo } from 'react'
 import { Form } from 'react-bootstrap'
 import { Trans } from 'react-i18next'
+
+import { useTranslatedText } from '../../../../hooks/common/use-translated-text'
+import { cypressId } from '../../../../utils/cypress-attribute'
 
 interface AccessTokenCreationFormLabelFieldProps extends AccessTokenCreationFormFieldProps {
   onChangeLabel: (event: ChangeEvent<HTMLInputElement>) => void
@@ -22,7 +24,7 @@ interface AccessTokenCreationFormLabelFieldProps extends AccessTokenCreationForm
  */
 export const AccessTokenCreationFormLabelField: React.FC<AccessTokenCreationFormLabelFieldProps> = ({
   onChangeLabel,
-  formValues
+  formValues,
 }) => {
   const labelValid = useMemo(() => formValues.label.trim() !== '', [formValues])
   const placeholderText = useTranslatedText('preferences.api.accessTokens.label')

@@ -3,21 +3,21 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { updateUser } from '../../../api/me'
-import { useApplicationState } from '../../../hooks/common/use-application-state'
-import { useOnInputChange } from '../../../hooks/common/use-on-input-change'
-import { DisplayNameField } from '../../common/fields/display-name-field'
-import { useUiNotifications } from '../../notifications/ui-notification-boundary'
+
+import { AuthProviderType } from '@hedgedoc/commons'
 import type { FormEvent } from 'react'
 import React, { useCallback, useMemo, useState } from 'react'
 import { Button, Form } from 'react-bootstrap'
 import { Trans, useTranslation } from 'react-i18next'
-import { fetchAndSetUser } from '../../login-page/utils/fetch-and-set-user'
-import { AuthProviderType } from '@hedgedoc/commons'
 
-/**
- * Preferences section for changing the current display name.
- */
+import { updateUser } from '../../../api/me'
+import { useApplicationState } from '../../../hooks/common/use-application-state'
+import { useOnInputChange } from '../../../hooks/common/use-on-input-change'
+import { DisplayNameField } from '../../common/fields/display-name-field'
+import { fetchAndSetUser } from '../../login-page/utils/fetch-and-set-user'
+import { useUiNotifications } from '../../notifications/ui-notification-boundary'
+
+/** Preferences section for changing the current display name. */
 export const DisplayNameSection: React.FC = () => {
   useTranslation()
   const userName = useApplicationState((state) => state.user?.displayName)
@@ -33,7 +33,7 @@ export const DisplayNameSection: React.FC = () => {
         .then(fetchAndSetUser)
         .catch(showErrorNotificationBuilder('profile.changeDisplayNameFailed'))
     },
-    [displayName, showErrorNotificationBuilder]
+    [displayName, showErrorNotificationBuilder],
   )
 
   const formSubmittable = useMemo(() => {

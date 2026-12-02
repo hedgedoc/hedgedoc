@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback } from 'react'
+
 import { useExtensionEventEmitter } from '../../../components/markdown-renderer/hooks/use-extension-event-emitter'
 import type { TaskCheckedChangeHandler, TaskListProps } from './task-list-checkbox'
 import { TaskListCheckbox } from './task-list-checkbox'
 import { TaskListCheckboxAppExtension } from './task-list-checkbox-app-extension'
-import React, { useCallback } from 'react'
 
 type EventEmittingTaskListCheckboxProps = Omit<TaskListProps, 'onTaskCheckedChange' | 'disabled'>
 
@@ -27,10 +29,10 @@ export const EventEmittingTaskListCheckbox: React.FC<EventEmittingTaskListCheckb
     (lineInMarkdown: number, checked: boolean) => {
       emitter?.emit(TaskListCheckboxAppExtension.EVENT_NAME, {
         lineInMarkdown,
-        newCheckedState: checked
+        newCheckedState: checked,
       } as TaskCheckedEventPayload)
     },
-    [emitter]
+    [emitter],
   )
 
   return <TaskListCheckbox onTaskCheckedChange={sendEvent} disabled={emitter === undefined} {...props} />

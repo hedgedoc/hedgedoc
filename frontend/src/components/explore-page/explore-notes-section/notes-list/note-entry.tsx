@@ -4,23 +4,25 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import React, { useCallback, useMemo } from 'react'
-import Link from 'next/link'
-import { NoteTypeIcon } from '../../../common/note-type-icon/note-type-icon'
-import { NoteTags } from '../../note-tags/note-tags'
-import { Dropdown } from 'react-bootstrap'
-import { UiIcon } from '../../../common/icons/ui-icon'
-import { ThreeDotsVertical as IconThreeDotsVertical } from 'react-bootstrap-icons'
-import { UserAvatarForUsername } from '../../../common/user-avatar/user-avatar-for-username'
-import { DeleteNoteMenuEntry } from './delete-note-menu-entry'
-import { formatChangedAt } from '../../../../utils/format-date'
-import { useApplicationState } from '../../../../hooks/common/use-application-state'
-import { deleteNote } from '../../../../api/notes'
-import { useUiNotifications } from '../../../notifications/ui-notification-boundary'
 import type { NoteExploreEntryInterface } from '@hedgedoc/commons'
-import { useTranslatedText } from '../../../../hooks/common/use-translated-text'
+import Link from 'next/link'
+import React, { useCallback, useMemo } from 'react'
+import { Dropdown } from 'react-bootstrap'
+import { ThreeDotsVertical as IconThreeDotsVertical } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
+
+import { deleteNote } from '../../../../api/notes'
+import { useApplicationState } from '../../../../hooks/common/use-application-state'
+import { useTranslatedText } from '../../../../hooks/common/use-translated-text'
+import { formatChangedAt } from '../../../../utils/format-date'
+import { UiIcon } from '../../../common/icons/ui-icon'
+import { NoteTypeIcon } from '../../../common/note-type-icon/note-type-icon'
+import { UserAvatarForUsername } from '../../../common/user-avatar/user-avatar-for-username'
+import { useUiNotifications } from '../../../notifications/ui-notification-boundary'
+import { NoteTags } from '../../note-tags/note-tags'
+import { DeleteNoteMenuEntry } from './delete-note-menu-entry'
 import { PinNoteMenuEntry } from './pin-note-menu-entry'
+
 import styles from './note-entry.module.css'
 
 interface NoteListEntryProps extends NoteExploreEntryInterface {
@@ -53,7 +55,7 @@ export const NoteListEntry: React.FC<NoteListEntryProps> = ({
   owner,
   isPinned,
   showLastVisitedTime,
-  updateExplorePage
+  updateExplorePage,
 }) => {
   useTranslation()
   const { showErrorNotificationBuilder } = useUiNotifications()
@@ -65,19 +67,19 @@ export const NoteListEntry: React.FC<NoteListEntryProps> = ({
         .then(updateExplorePage)
         .catch(showErrorNotificationBuilder('explore.notesList.deleteNoteError', { title }))
     },
-    [title, primaryAlias, showErrorNotificationBuilder, updateExplorePage]
+    [title, primaryAlias, showErrorNotificationBuilder, updateExplorePage],
   )
 
   const relativeTime = useMemo(() => {
     if (showLastVisitedTime && lastVisitedAt) {
       return {
         key: 'explore.timestamps.lastVisited',
-        value: formatChangedAt(lastVisitedAt)
+        value: formatChangedAt(lastVisitedAt),
       }
     }
     return {
       key: 'explore.timestamps.lastUpdated',
-      value: formatChangedAt(lastChangedAt)
+      value: formatChangedAt(lastChangedAt),
     }
   }, [showLastVisitedTime, lastVisitedAt, lastChangedAt])
 

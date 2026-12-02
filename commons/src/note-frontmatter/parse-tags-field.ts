@@ -9,7 +9,8 @@
  * but for backwards-compatibility we also accept comma-separated strings.
  * Empty tags are dropped from the list and whitespace is trimmed.
  *
- * @param input The input to parse
+ * @param input The input to parse.
+ *
  * @returns The parsed list of tags or an empty array if the input is invalid
  */
 export const parseTagsField = (input: unknown): string[] => {

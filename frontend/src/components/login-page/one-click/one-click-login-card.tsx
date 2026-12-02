@@ -7,13 +7,12 @@
 import React, { useMemo } from 'react'
 import { Card } from 'react-bootstrap'
 import { Trans } from 'react-i18next'
-import { useFrontendConfig } from '../../common/frontend-config-context/use-frontend-config'
-import { OneClickLoginButton } from './one-click-login-button'
-import { filterOneClickProviders } from '../utils/filter-one-click-providers'
 
-/**
- * Shows a card that contains buttons to all one click auth providers.
- */
+import { useFrontendConfig } from '../../common/frontend-config-context/use-frontend-config'
+import { filterOneClickProviders } from '../utils/filter-one-click-providers'
+import { OneClickLoginButton } from './one-click-login-button'
+
+/** Shows a card that contains buttons to all one click auth providers. */
 export const OneClickLoginCard: React.FC = () => {
   const authProviders = useFrontendConfig().authProviders
 

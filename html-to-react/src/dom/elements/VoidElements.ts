@@ -6,7 +6,8 @@
 
 /**
  * List of void elements
- * These elements are not allowed to have children
+ * These elements are not allowed to have children.
+ *
  * @type {Array}
  */
 export const VOID_ELEMENTS = [

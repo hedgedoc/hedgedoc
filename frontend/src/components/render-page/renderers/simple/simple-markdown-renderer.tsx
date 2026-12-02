@@ -3,6 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useRef } from 'react'
+
 import { cypressId } from '../../../../utils/cypress-attribute'
 import { useApplyDarkModeStyle } from '../../../layout/dark-mode/use-apply-dark-mode-style'
 import { useMarkdownExtensions } from '../../../markdown-renderer/hooks/use-markdown-extensions'
@@ -11,23 +14,22 @@ import { useOnHeightChange } from '../../hooks/use-on-height-change'
 import { useTransparentBodyBackground } from '../../hooks/use-transparent-body-background'
 import { RendererType } from '../../window-post-message-communicator/rendering-message'
 import type { CommonMarkdownRendererProps, HeightChangeRendererProps } from '../common-markdown-renderer-props'
-import React, { useRef } from 'react'
 
 export type SimpleMarkdownRendererProps = CommonMarkdownRendererProps & HeightChangeRendererProps
 
 /**
  * Renders just the given Markdown content without scrolling, slideshow, toc notifying and other additions.
  *
- * @param additionalOuterContainerClasses Additional classes given to the outer container directly
- * @param baseUrl The base url for the renderer
+ * @param additionalOuterContainerClasses Additional classes given to the outer container directly.
+ * @param baseUrl The base url for the renderer.
  * @param markdownContentLines The current content of the markdown document.
- * @param onHeightChange The callback to call if the height of the document changes
+ * @param onHeightChange The callback to call if the height of the document changes.
  */
 export const SimpleMarkdownRenderer: React.FC<SimpleMarkdownRendererProps> = ({
   baseUrl,
   markdownContentLines,
   onHeightChange,
-  newLinesAreBreaks
+  newLinesAreBreaks,
 }) => {
   const rendererRef = useRef<HTMLDivElement | null>(null)
   useOnHeightChange(rendererRef, onHeightChange)

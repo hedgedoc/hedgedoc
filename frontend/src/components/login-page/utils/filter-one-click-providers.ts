@@ -9,8 +9,10 @@ import { AuthProviderType } from '@hedgedoc/commons'
 
 /**
  * Filters the given auth providers to one-click providers only.
- * @param authProviders The auth providers to filter
- * @return only one click auth providers
+ *
+ * @param authProviders The auth providers to filter.
+ *
+ * @returns Only one click auth providers
  */
 export const filterOneClickProviders = (authProviders: AuthProviderInterface[]) => {
   return authProviders.filter((provider: AuthProviderInterface): boolean => provider.type === AuthProviderType.OIDC)

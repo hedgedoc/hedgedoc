@@ -5,9 +5,10 @@
  */
 
 /**
- * Converts an inline style string into an object of React style properties
+ * Converts an inline style string into an object of React style properties.
  *
- * @param {String} inlineStyle='' The inline style to convert
+ * @param {String} inlineStyle='' The inline style to convert.
+ *
  * @returns {Object} The converted style
  */
 export function convertInlineStyleToMap(inlineStyle = ''): Record<string, string> {

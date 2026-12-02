@@ -3,6 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { Fragment, useState } from 'react'
+import { Col, Modal, Row } from 'react-bootstrap'
+import { useTranslation } from 'react-i18next'
+import { useAsync } from 'react-use'
+
 import { getAllRevisions } from '../../../../../../api/revisions'
 import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { useIsOwner } from '../../../../../../hooks/common/use-is-owner'
@@ -10,17 +16,14 @@ import { cypressId } from '../../../../../../utils/cypress-attribute'
 import { RevisionList } from './revision-list'
 import type { RevisionModal } from './revision-modal'
 import { RevisionModalFooter } from './revision-modal-footer'
-import styles from './revision-modal.module.scss'
 import { RevisionViewer } from './revision-viewer'
-import React, { Fragment, useState } from 'react'
-import { Col, Modal, Row } from 'react-bootstrap'
-import { useTranslation } from 'react-i18next'
-import { useAsync } from 'react-use'
+
+import styles from './revision-modal.module.scss'
 
 /**
  * Renders list of revisions and all the actions buttons.
  *
- * @param  onShowDeleteModal Callback to render revisions delete modal
+ * @param onShowDeleteModal Callback to render revisions delete modal.
  * @param onHide Callback that gets triggered when revision modal is about to hide.
  */
 export const RevisionModalBody = ({ onShowDeleteModal, onHide }: RevisionModal) => {
@@ -31,7 +34,7 @@ export const RevisionModalBody = ({ onShowDeleteModal, onHide }: RevisionModal) 
   const {
     value: revisions,
     error,
-    loading
+    loading,
   } = useAsync(async () => {
     if (!noteAlias) {
       return []

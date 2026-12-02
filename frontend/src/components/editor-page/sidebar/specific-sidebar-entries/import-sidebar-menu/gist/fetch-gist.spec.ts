@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { fetchGist } from './fetch-gist'
 
 describe('fetchGist', () => {
@@ -11,7 +12,7 @@ describe('fetchGist', () => {
       ok: status >= 200 && status < 300,
       status,
       json: () => Promise.resolve(JSON.parse(body) as unknown),
-      text: () => Promise.resolve(body)
+      text: () => Promise.resolve(body),
     } as Response
   }
 
@@ -29,18 +30,18 @@ describe('fetchGist', () => {
         JSON.stringify({
           files: {
             'first.md': { content: 'first' },
-            'second.md': { content: 'second' }
-          }
-        })
-      )
+            'second.md': { content: 'second' },
+          },
+        }),
+      ),
     )
 
     await expect(fetchGist('https://gist.github.com/user/abcdef', '')).resolves.toBe('first')
     expect(global.fetch).toHaveBeenCalledWith('https://api.github.com/gists/abcdef', {
       headers: {
         Accept: 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28'
-      }
+        'X-GitHub-Api-Version': '2022-11-28',
+      },
     })
   })
 
@@ -52,7 +53,7 @@ describe('fetchGist', () => {
     await fetchGist('https://gist.github.com/user/abcdef', 'secret')
 
     expect(global.fetch).toHaveBeenCalledWith('https://api.github.com/gists/abcdef', {
-      headers: expect.objectContaining({ Authorization: 'Bearer secret' })
+      headers: expect.objectContaining({ Authorization: 'Bearer secret' }),
     })
   })
 
@@ -63,10 +64,10 @@ describe('fetchGist', () => {
         mockResponse(
           JSON.stringify({
             files: {
-              'note.md': { content: 'partial', truncated: true, raw_url: 'https://gist.githubusercontent.com/raw' }
-            }
-          })
-        )
+              'note.md': { content: 'partial', truncated: true, raw_url: 'https://gist.githubusercontent.com/raw' },
+            },
+          }),
+        ),
       )
       .mockResolvedValueOnce(mockResponse('complete'))
 
@@ -76,7 +77,7 @@ describe('fetchGist', () => {
 
   it('rejects non-Gist URLs', async () => {
     await expect(fetchGist('https://example.com/user/abcdef', '')).rejects.toThrow(
-      'Enter a complete gist.github.com URL'
+      'Enter a complete gist.github.com URL',
     )
     expect(global.fetch).not.toHaveBeenCalled()
   })

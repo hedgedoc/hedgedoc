@@ -8,9 +8,7 @@ import { z } from 'zod'
 
 export const ChangeNoteVisibilitySchema = z
   .object({
-    publiclyVisible: z
-      .boolean()
-      .describe('Whether the note should be listed on the public explore page'),
+    publiclyVisible: z.boolean().describe('Whether the note should be listed on the public explore page'),
   })
   .describe('DTO to change the visibility of a note.')
 

@@ -3,118 +3,122 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Session as FastifySession } from 'fastify';
-import { SessionStore } from '@fastify/session';
-import { Knex } from 'knex';
-import { FieldNameSession, Session, TableSession } from '@hedgedoc/database';
-import { dateTimeToDB, dbToDateTime, getCurrentDateTime } from '../utils/datetime';
-import { SessionState } from './session-state';
+
+import { SessionStore } from '@fastify/session'
+import { FieldNameSession, Session, TableSession } from '@hedgedoc/database'
+import { Session as FastifySession } from 'fastify'
+import { Knex } from 'knex'
+
+import { dateTimeToDB, dbToDateTime, getCurrentDateTime } from '../utils/datetime'
+import { SessionState } from './session-state'
 
 export interface SessionStoreOptions {
-  /** The time how long a session lives in seconds */
-  ttl: number;
+  /** The time how long a session lives in seconds. */
+  ttl: number
 
-  /** The Knex instance to use for database operations */
-  knex: Knex;
+  /** The Knex instance to use for database operations. */
+  knex: Knex
 }
 
 export interface FastifySessionWithId extends FastifySession {
-  id: string;
+  id: string
 }
 
-/**
- * Fastify session store implementation using Knex for database operations
- */
+/** Fastify session store implementation using Knex for database operations. */
 export class KnexSessionStore implements SessionStore {
-  private readonly knex: Knex;
-  private readonly ttl: number;
+  private readonly knex: Knex
+  private readonly ttl: number
 
   constructor(options: SessionStoreOptions) {
-    this.knex = options.knex;
-    this.ttl = options.ttl;
+    this.knex = options.knex
+    this.ttl = options.ttl
   }
 
   /**
-   * Destroy a session by its session ID
-   * @param sessionId The session ID to destroy
-   * @param callback Callback for fastify-session when the session has been destroyed
+   * Destroy a session by its session ID.
+   *
+   * @param sessionId The session ID to destroy.
+   * @param callback Callback for fastify-session when the session has been destroyed.
    */
   destroy(sessionId: string, callback: (error?: Error) => void): void {
     this.knex<Session>(TableSession)
       .where(FieldNameSession.id, sessionId)
       .delete()
       .then(() => callback())
-      .catch((error: Error) => callback(error));
+      .catch((error: Error) => callback(error))
   }
 
   /**
-   * Get a session by its session ID
-   * @param sessionId The session ID to get the session for
-   * @param callback Callback for fastify-session with the session or null if no session was found
+   * Get a session by its session ID.
+   *
+   * @param sessionId The session ID to get the session for.
+   * @param callback Callback for fastify-session with the session or null if no session was found.
    */
-  get(
-    sessionId: string,
-    callback: (error: Error | null, session?: FastifySession | null) => void,
-  ): void {
-    const nowDbTime = dateTimeToDB(getCurrentDateTime());
+  get(sessionId: string, callback: (error: Error | null, session?: FastifySession | null) => void): void {
+    const nowDbTime = dateTimeToDB(getCurrentDateTime())
     this.knex(TableSession)
       .select()
       .where(FieldNameSession.id, sessionId)
       .andWhere(FieldNameSession.expiresAt, '>', nowDbTime)
       .first()
       .then((entry?: Session) => {
-        const data = this.convertDatabaseEntryToSession(entry ?? null);
-        return callback(null, data);
+        const data = this.convertDatabaseEntryToSession(entry ?? null)
+        return callback(null, data)
       })
-      .catch((error: Error) => callback(error));
+      .catch((error: Error) => callback(error))
   }
 
   /**
-   * Retrieves all sessions for a given user ID
-   * @param userId The ID of the user to retrieve sessions for
+   * Retrieves all sessions for a given user ID.
+   *
+   * @param userId The ID of the user to retrieve sessions for.
+   *
    * @returns A promise that resolves to an array of sessions for the user
    */
   async getAllByUser(userId: number): Promise<FastifySessionWithId[]> {
-    const nowDbTime = dateTimeToDB(getCurrentDateTime());
+    const nowDbTime = dateTimeToDB(getCurrentDateTime())
     const entries = await this.knex<Session>(TableSession)
       .select()
       .where(FieldNameSession.userId, userId)
-      .andWhere(FieldNameSession.expiresAt, '>', nowDbTime);
+      .andWhere(FieldNameSession.expiresAt, '>', nowDbTime)
     return entries.map((entry) => ({
       ...this.convertDatabaseEntryToSession(entry),
       id: entry[FieldNameSession.id],
-    }));
+    }))
   }
 
   /**
    * Retrieves a session based on the OIDC session id (sid)
-   * @param oidcSid The OIDC session id (sid) to retrieve the session for
+   *
+   * @param oidcSid The OIDC session id (sid) to retrieve the session for.
+   *
    * @returns The session if found, otherwise null
    */
   async getByOidcSid(oidcSid: string): Promise<FastifySessionWithId | null> {
-    const nowDbTime = dateTimeToDB(getCurrentDateTime());
+    const nowDbTime = dateTimeToDB(getCurrentDateTime())
     const entry = await this.knex<Session>(TableSession)
       .select()
       .where(FieldNameSession.oidcSid, oidcSid)
       .andWhere(FieldNameSession.expiresAt, '>', nowDbTime)
-      .first();
+      .first()
     if (entry === undefined) {
-      return null;
+      return null
     }
     return {
       ...this.convertDatabaseEntryToSession(entry),
       id: entry[FieldNameSession.id],
-    };
+    }
   }
 
   /**
-   * Set a session by its session ID
-   * @param sessionId The session ID to set the session for
-   * @param session The session to set
-   * @param callback Callback for fastify-session when the session has been set
+   * Set a session by its session ID.
+   *
+   * @param sessionId The session ID to set the session for.
+   * @param session The session to set.
+   * @param callback Callback for fastify-session when the session has been set.
    */
   set(sessionId: string, session: FastifySession, callback: (error?: Error) => void): void {
-    const dbEntry = this.convertSessionToDatabaseEntry(sessionId, session);
+    const dbEntry = this.convertSessionToDatabaseEntry(sessionId, session)
     this.knex<Session>(TableSession)
       .insert(dbEntry)
       .onConflict(FieldNameSession.id)
@@ -132,14 +136,14 @@ export class KnexSessionStore implements SessionStore {
         // FieldNameSession.createdAt is missing intentionally because this should not be overwritten on updates
       ])
       .then(() => callback())
-      .catch((error: Error) => callback(error));
+      .catch((error: Error) => callback(error))
   }
 
-  private convertDatabaseEntryToSession(dbEntry: Session): FastifySession;
-  private convertDatabaseEntryToSession(dbEntry: Session | null): FastifySession | null;
+  private convertDatabaseEntryToSession(dbEntry: Session): FastifySession
+  private convertDatabaseEntryToSession(dbEntry: Session | null): FastifySession | null
   private convertDatabaseEntryToSession(dbEntry: Session | null): FastifySession | null {
     if (dbEntry === null) {
-      return null;
+      return null
     }
     return {
       userId: dbEntry[FieldNameSession.userId],
@@ -162,14 +166,14 @@ export class KnexSessionStore implements SessionStore {
         httpOnly: true,
         sameSite: 'lax',
       },
-    };
+    }
   }
 
   private convertSessionToDatabaseEntry(sessionId: string, session: SessionState): Session {
-    const now = getCurrentDateTime();
-    const nowDbTime = dateTimeToDB(now);
-    const expiry = now.plus({ seconds: this.ttl });
-    const expiryDbTime = dateTimeToDB(expiry);
+    const now = getCurrentDateTime()
+    const nowDbTime = dateTimeToDB(now)
+    const expiry = now.plus({ seconds: this.ttl })
+    const expiryDbTime = dateTimeToDB(expiry)
     return {
       // createdAt is always set to the current time in order for new sessions to work
       // for existing sessions, the Knex call ignores the createdAt field explicitly, so we can safely set it here
@@ -186,6 +190,6 @@ export class KnexSessionStore implements SessionStore {
       [FieldNameSession.oidcSid]: session.oidc?.sid ?? null,
       [FieldNameSession.oidcLoginCode]: session.oidc?.loginCode ?? null,
       [FieldNameSession.oidcLoginState]: session.oidc?.loginState ?? null,
-    };
+    }
   }
 }

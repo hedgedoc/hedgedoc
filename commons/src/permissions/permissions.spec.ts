@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { userCanEdit, userIsOwner } from './permissions.js'
+
 import { describe, expect, it } from '@jest/globals'
+
 import { NotePermissionsInterface, SpecialGroup } from '../dtos/index.js'
+import { userCanEdit, userIsOwner } from './permissions.js'
 
 describe('Permissions', () => {
   const testPermissions: NotePermissionsInterface = {
@@ -54,9 +56,7 @@ describe('Permissions', () => {
       expect(userCanEdit({ ...testPermissions, sharedToUsers: [] }, undefined)).toBeTruthy()
     })
     it('returns false, if user is logged in and loggedIn users may not edit', () => {
-      expect(
-        userCanEdit({ ...testPermissions, sharedToUsers: [], sharedToGroups: [] }, 'logged_in'),
-      ).toBeFalsy()
+      expect(userCanEdit({ ...testPermissions, sharedToUsers: [], sharedToGroups: [] }, 'logged_in')).toBeFalsy()
     })
     it('returns false, if user is guest and guests are not allowed to edit', () => {
       expect(

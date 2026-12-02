@@ -4,19 +4,18 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { AuthProviderType } from '@hedgedoc/commons'
 import React, { useCallback, useMemo } from 'react'
 import { Card } from 'react-bootstrap'
-import { doLocalLogin } from '../../../api/auth/local'
-import { useFrontendConfig } from '../../common/frontend-config-context/use-frontend-config'
-import { AuthProviderType } from '@hedgedoc/commons'
-import { LocalRegisterCardBody } from './register/local-register-card-body'
-import { UsernamePasswordLogin } from '../username-password-login'
-import { ErrorToI18nKeyMapper } from '../../../api/common/error-to-i18n-key-mapper'
 import { useTranslation } from 'react-i18next'
 
-/**
- * Shows the card that processes local logins and registers.
- */
+import { doLocalLogin } from '../../../api/auth/local'
+import { ErrorToI18nKeyMapper } from '../../../api/common/error-to-i18n-key-mapper'
+import { useFrontendConfig } from '../../common/frontend-config-context/use-frontend-config'
+import { UsernamePasswordLogin } from '../username-password-login'
+import { LocalRegisterCardBody } from './register/local-register-card-body'
+
+/** Shows the card that processes local logins and registers. */
 export const LocalLoginCard: React.FC = () => {
   const { t } = useTranslation()
   const frontendConfig = useFrontendConfig()
@@ -35,7 +34,7 @@ export const LocalLoginCard: React.FC = () => {
         .orFallbackI18nKey('other')
       return t(key)
     },
-    [t]
+    [t],
   )
 
   const localLoginEnabled = useMemo(() => {

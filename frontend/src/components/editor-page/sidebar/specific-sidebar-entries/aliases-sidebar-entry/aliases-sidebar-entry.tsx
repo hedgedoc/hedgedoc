@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { Fragment } from 'react'
+import { Tags as IconTags } from 'react-bootstrap-icons'
+import { Trans, useTranslation } from 'react-i18next'
+
 import { useBooleanState } from '../../../../../hooks/common/use-boolean-state'
 import { SidebarButton } from '../../sidebar-button/sidebar-button'
 import type { SpecificSidebarEntryProps } from '../../types'
 import { AliasesModal } from './aliases-modal/aliases-modal'
-import React, { Fragment } from 'react'
-import { Tags as IconTags } from 'react-bootstrap-icons'
-import { Trans, useTranslation } from 'react-i18next'
 
 /**
  * Component that shows a button in the editor sidebar for opening the aliases modal.

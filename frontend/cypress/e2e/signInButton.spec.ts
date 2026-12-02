@@ -3,13 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { AuthProviderType } from '../../src/api/config/types'
 import { AuthProviderType } from '../../src/api/config/types'
 
 const initLoggedOutTestWithCustomAuthProviders = (cy: Cypress.cy, enabledProviders: AuthProviderType[]) => {
   cy.logOut()
   cy.loadConfig({
-    authProviders: enabledProviders
+    authProviders: enabledProviders,
   })
   cy.visitHistory()
 }
@@ -48,8 +49,8 @@ describe('When logged-out ', () => {
     it('sign-in button points to login route: internal', () => {
       initLoggedOutTestWithCustomAuthProviders(cy, [
         {
-          type: AuthProviderType.LOCAL
-        }
+          type: AuthProviderType.LOCAL,
+        },
       ])
       cy.getByCypressId('sign-in-button')
         .should('be.visible')
@@ -62,8 +63,8 @@ describe('When logged-out ', () => {
         {
           type: AuthProviderType.LDAP,
           identifier: 'cy-ldap',
-          providerName: 'cy LDAP'
-        }
+          providerName: 'cy LDAP',
+        },
       ])
       cy.getByCypressId('sign-in-button')
         .should('be.visible')
@@ -79,8 +80,8 @@ describe('When logged-out ', () => {
           type: AuthProviderType.OIDC,
           identifier: 'github',
           providerName: 'GitHub',
-          theme: 'github'
-        }
+          theme: 'github',
+        },
       ])
       cy.getByCypressId('sign-in-button')
         .should('be.visible')
@@ -97,14 +98,14 @@ describe('When logged-out ', () => {
           type: AuthProviderType.OIDC,
           identifier: 'github',
           providerName: 'GitHub',
-          theme: 'github'
+          theme: 'github',
         },
         {
           type: AuthProviderType.OIDC,
           identifier: 'gitlab',
           providerName: 'GitLab',
-          theme: 'gitlab'
-        }
+          theme: 'gitlab',
+        },
       ])
       cy.getByCypressId('sign-in-button')
         .should('be.visible')
@@ -120,11 +121,11 @@ describe('When logged-out ', () => {
           type: AuthProviderType.OIDC,
           identifier: 'github',
           providerName: 'GitHub',
-          theme: 'github'
+          theme: 'github',
         },
         {
-          type: AuthProviderType.LOCAL
-        }
+          type: AuthProviderType.LOCAL,
+        },
       ])
       cy.getByCypressId('sign-in-button')
         .should('be.visible')

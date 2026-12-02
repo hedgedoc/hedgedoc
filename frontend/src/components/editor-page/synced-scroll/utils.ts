@@ -6,16 +6,18 @@
 import type { LineMarkerPosition } from '../../markdown-renderer/extensions/linemarker/types'
 
 /**
- * Finds the {@link LineMarkerPosition line markers} from a list of given line markers that are the closest to the given line number.
+ * Finds the {@link LineMarkerPosition line markers} from a list of given line markers that are the closest to the given
+ * line number.
  *
- * @param lineMarks The list of line markers
- * @param lineNumber The current line
- * @return An object containing the last line mark before the current line and the next line mark after the current line
- * if applicable and undefined for each field otherwise
+ * @param lineMarks The list of line markers.
+ * @param lineNumber The current line.
+ *
+ * @returns An object containing the last line mark before the current line and the next line mark after the current line
+ *   if applicable and undefined for each field otherwise.
  */
 export const findLineMarks = (
   lineMarks: LineMarkerPosition[],
-  lineNumber: number
+  lineNumber: number,
 ): { lastMarkBefore: LineMarkerPosition | undefined; firstMarkAfter: LineMarkerPosition | undefined } => {
   let lastMarkBefore
   let firstMarkAfter
@@ -37,6 +39,6 @@ export const findLineMarks = (
   }
   return {
     lastMarkBefore,
-    firstMarkAfter
+    firstMarkAfter,
   }
 }

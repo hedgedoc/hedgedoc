@@ -3,18 +3,20 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { SortMode } from '@hedgedoc/commons'
 import React, { Fragment, useCallback, useMemo } from 'react'
-import { Trans, useTranslation } from 'react-i18next'
-import { useTranslatedText } from '../../../../hooks/common/use-translated-text'
 import { ButtonGroup, Dropdown, DropdownButton } from 'react-bootstrap'
-import { UiIcon } from '../../../common/icons/ui-icon'
 import {
   SortAlphaUp as IconSortAlphaUp,
   SortAlphaDown as IconSortAlphaDown,
   SortUp as IconSortUp,
-  SortDown as IconSortDown
+  SortDown as IconSortDown,
 } from 'react-bootstrap-icons'
-import { SortMode } from '@hedgedoc/commons'
+import { Trans, useTranslation } from 'react-i18next'
+
+import { useTranslatedText } from '../../../../hooks/common/use-translated-text'
+import { UiIcon } from '../../../common/icons/ui-icon'
 
 export interface SortButtonProps {
   showLastVisitedOptions: boolean
@@ -23,11 +25,11 @@ export interface SortButtonProps {
 }
 
 /**
- * Renders the dropdown button for the selection menu of the sorting mode for the note list
+ * Renders the dropdown button for the selection menu of the sorting mode for the note list.
  *
- * @param selected The currently selected sort mode
- * @param onChange Callback for the change event of the dropdown button
- * @param showLastVisitedOptions Whether to show the last visited options in the dropdown
+ * @param selected The currently selected sort mode.
+ * @param onChange Callback for the change event of the dropdown button.
+ * @param showLastVisitedOptions Whether to show the last visited options in the dropdown.
  */
 export const SortButton: React.FC<SortButtonProps> = ({ selected, onChange, showLastVisitedOptions }) => {
   useTranslation()
@@ -83,16 +85,16 @@ export const SortButton: React.FC<SortButtonProps> = ({ selected, onChange, show
           <UiIcon icon={IconSortUp} className={'me-1'} />
           <Trans i18nKey={'explore.sort.byLastVisited'} values={{ direction: labelAscending }} />
         </>
-      )
+      ),
     }),
-    [labelAscending, labelDescending]
+    [labelAscending, labelDescending],
   )
 
   const onClickDropdownItem = useCallback(
     (eventKey: string | null) => {
       onChange(eventKey as SortMode)
     },
-    [onChange]
+    [onChange],
   )
 
   return (

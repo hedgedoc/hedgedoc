@@ -10,15 +10,16 @@ import type { CursorSelection } from './types/cursor-selection'
  * Creates a new {@link NoteDetails note state} but replaces the selected text.
  *
  * @param selection If the selection has no to-cursor then text will only be inserted.
- *                  If the selection has a to-cursor then the selection will be replaced.
- * @param insertText The text that should be inserted
+ *   If the selection has a to-cursor then the selection will be replaced.
+ * @param insertText The text that should be inserted.
  * @param insertNewLine If the selection should be prefixed with a new-line-character.
- * @return The modified state
+ *
+ * @returns The modified state
  */
 export const replaceSelection = (
   selection: CursorSelection,
   insertText: string,
-  insertNewLine?: boolean
+  insertNewLine?: boolean,
 ): [ContentEdits, CursorSelection] => {
   const fromCursor = selection.from
   const toCursor = selection.to ?? selection.from
@@ -27,8 +28,8 @@ export const replaceSelection = (
     {
       from: fromCursor,
       to: toCursor,
-      insert: (insertNewLine ? '\n' : '') + insertText
-    }
+      insert: (insertNewLine ? '\n' : '') + insertText,
+    },
   ]
   const endOfInsertedText = insertText.length + fromCursor + (insertNewLine ? 1 : 0)
   const newSelection =

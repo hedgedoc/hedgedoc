@@ -3,13 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ImagePlaceholderMarkdownExtension } from './image-placeholder-markdown-extension'
+
 import type MarkdownIt from 'markdown-it/lib'
 
+import { ImagePlaceholderMarkdownExtension } from './image-placeholder-markdown-extension'
+
 /**
- * A {@link MarkdownIt.PluginSimple markdown it plugin} that adds the line number of the markdown code to every placeholder image.
+ * A {@link MarkdownIt.PluginSimple markdown it plugin} that adds the line number of the markdown code to every
+ * placeholder image.
  *
- * @param markdownIt The markdown it instance to which the plugin should be added
+ * @param markdownIt The markdown it instance to which the plugin should be added.
  */
 export const addLineToPlaceholderImageTags: MarkdownIt.PluginSimple = (markdownIt: MarkdownIt) => {
   markdownIt.core.ruler.push('image-placeholder', (state) => {

@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type MarkdownIt from 'markdown-it'
+import Token from 'markdown-it/lib/token'
+
 import { MarkdownRendererExtension } from '../../extensions/_base-classes/markdown-renderer-extension'
 import type { NodeProcessor } from '../../node-preprocessors/node-processor'
 import type { ComponentReplacer } from '../../replace-components/component-replacer'
 import { TestNodeProcessor } from './test-node-processor'
 import { TestReplacer } from './test-replacer'
-import type MarkdownIt from 'markdown-it'
-import Token from 'markdown-it/lib/token'
 
 export class TestMarkdownRendererExtension extends MarkdownRendererExtension {
   constructor(private doAfterCallback: () => void) {

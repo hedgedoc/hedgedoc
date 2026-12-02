@@ -5,6 +5,7 @@
  */
 
 import { z } from 'zod'
+
 import { EditSchema } from '../edit/edit.dto.js'
 import { NoteMetadataSchema } from './note-metadata.dto.js'
 

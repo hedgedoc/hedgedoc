@@ -3,6 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { EditorView } from '@codemirror/view'
+import type { ApiError } from 'next/dist/server/api-utils'
+import { useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { uploadFile } from '../../../../api/media'
 import { getGlobalState } from '../../../../redux'
 import { supportedMimeTypes } from '../../../common/upload-image-mimetypes'
@@ -12,29 +18,23 @@ import { changeEditorContent } from '../../change-content-context/use-change-edi
 import { replaceInContent } from '../tool-bar/formatters/replace-in-content'
 import { replaceSelection } from '../tool-bar/formatters/replace-selection'
 import type { CursorSelection } from '../tool-bar/formatters/types/cursor-selection'
-import type { EditorView } from '@codemirror/view'
-import { useCallback } from 'react'
-import { useTranslation } from 'react-i18next'
-import type { ApiError } from 'next/dist/server/api-utils'
 
 /**
- * @param view the codemirror instance that is used to insert the Markdown code
- * @param file The file to upload
- * @param cursorSelection The position where the progress message should be placed
- * @param description The text that should be used in the description part of the resulting image tag
- * @param additionalUrlText Additional text that should be inserted behind the link but within the tag
+ * @param view The codemirror instance that is used to insert the Markdown code.
+ * @param file The file to upload.
+ * @param cursorSelection The position where the progress message should be placed.
+ * @param description The text that should be used in the description part of the resulting image tag.
+ * @param additionalUrlText Additional text that should be inserted behind the link but within the tag.
  */
 type handleUploadSignature = (
   view: EditorView,
   file: File,
   cursorSelection?: CursorSelection,
   description?: string,
-  additionalUrlText?: string
+  additionalUrlText?: string,
 ) => void
 
-/**
- * Provides a callback that uploads a given file and inserts the correct Markdown code into the current editor.
- */
+/** Provides a callback that uploads a given file and inserts the correct Markdown code into the current editor. */
 export const useHandleUpload = (): handleUploadSignature => {
   const { t } = useTranslation()
   const { showErrorNotificationBuilder } = useUiNotifications()
@@ -63,7 +63,7 @@ export const useHandleUpload = (): handleUploadSignature => {
           const replacement = `![${description ?? file.name ?? ''}](media/${uuid}${additionalUrlText ?? ''})`
           changeContent(({ markdownContent }) => [
             replaceInContent(markdownContent, uploadPlaceholder, replacement),
-            undefined
+            undefined,
           ])
         })
         .catch((error: ApiError) => {
@@ -74,10 +74,10 @@ export const useHandleUpload = (): handleUploadSignature => {
           }
           changeContent(({ markdownContent }) => [
             replaceInContent(markdownContent, uploadPlaceholder, '\n'),
-            undefined
+            undefined,
           ])
         })
     },
-    [showErrorNotificationBuilder, t]
+    [showErrorNotificationBuilder, t],
   )
 }

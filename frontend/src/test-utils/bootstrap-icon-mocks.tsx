@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { Icon } from 'react-bootstrap-icons'
 
 export const Icon0CircleFill: Icon = () => <>BootstrapIconMock_Icon0CircleFill</>

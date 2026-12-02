@@ -3,24 +3,25 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { NotePermissionsInterface } from '@hedgedoc/commons'
 
 const mockPermissionChangeApiRoutes = (permission: NotePermissionsDto) => {
   cy.intercept('PUT', 'api/private/notes/mock-note/metadata/permissions/groups/_EVERYONE', {
     statusCode: 200,
-    body: permission
+    body: permission,
   })
   cy.intercept('DELETE', 'api/private/notes/mock-note/metadata/permissions/groups/_EVERYONE', {
     statusCode: 200,
-    body: permission
+    body: permission,
   })
   cy.intercept('PUT', 'api/private/notes/mock-note/metadata/permissions/groups/_LOGGED_IN', {
     statusCode: 200,
-    body: permission
+    body: permission,
   })
   cy.intercept('DELETE', 'api/private/notes/mock-note/metadata/permissions/groups/_LOGGED_IN', {
     statusCode: 200,
-    body: permission
+    body: permission,
   })
 }
 
@@ -45,9 +46,9 @@ describe('The permission settings modal', () => {
       sharedToGroups: [
         {
           groupName: '_EVERYONE',
-          canEdit: false
-        }
-      ]
+          canEdit: false,
+        },
+      ],
     })
     cy.getByCypressId('permission-setting-read_EVERYONE').click()
     cy.get('svg.text-warning.me-2').should('be.visible')
@@ -57,9 +58,9 @@ describe('The permission settings modal', () => {
       sharedToGroups: [
         {
           groupName: '_EVERYONE',
-          canEdit: true
-        }
-      ]
+          canEdit: true,
+        },
+      ],
     })
     cy.getByCypressId('permission-setting-write_EVERYONE').click()
     cy.get('svg.text-warning.me-2').should('be.visible')
@@ -69,13 +70,13 @@ describe('The permission settings modal', () => {
       sharedToGroups: [
         {
           groupName: '_EVERYONE',
-          canEdit: false
+          canEdit: false,
         },
         {
           groupName: '_LOGGED_IN',
-          canEdit: false
-        }
-      ]
+          canEdit: false,
+        },
+      ],
     })
     cy.getByCypressId('permission-setting-read_LOGGED_IN').click()
     cy.get('svg.text-warning.me-2').should('not.exist')
@@ -85,13 +86,13 @@ describe('The permission settings modal', () => {
       sharedToGroups: [
         {
           groupName: '_EVERYONE',
-          canEdit: true
+          canEdit: true,
         },
         {
           groupName: '_LOGGED_IN',
-          canEdit: false
-        }
-      ]
+          canEdit: false,
+        },
+      ],
     })
     cy.getByCypressId('permission-setting-write_EVERYONE').click()
     cy.get('svg.text-warning.me-2').should('be.visible')
@@ -101,13 +102,13 @@ describe('The permission settings modal', () => {
       sharedToGroups: [
         {
           groupName: '_EVERYONE',
-          canEdit: true
+          canEdit: true,
         },
         {
           groupName: '_LOGGED_IN',
-          canEdit: true
-        }
-      ]
+          canEdit: true,
+        },
+      ],
     })
     cy.getByCypressId('permission-setting-write_LOGGED_IN').click()
     cy.get('svg.text-warning.me-2').should('not.exist')

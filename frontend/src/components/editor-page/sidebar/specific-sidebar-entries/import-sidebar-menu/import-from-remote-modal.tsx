@@ -3,17 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useUiNotifications } from '../../../../notifications/ui-notification-boundary'
-import { CommonModal, type ModalVisibilityProps } from '../../../../common/modals/common-modal'
-import { ExternalLink } from '../../../../common/links/external-link'
-import { useChangeEditorContentCallback } from '../../../change-content-context/use-change-editor-content-callback'
-import { buildAppendContentFormatter } from '../build-append-content-formatter'
-import { useOnInputChange } from '../../../../../hooks/common/use-on-input-change'
+
 import React, { useCallback, useState } from 'react'
 import { Button, FormControl, FormGroup, FormLabel, FormText, Modal } from 'react-bootstrap'
 import type { Icon } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
+
+import { useOnInputChange } from '../../../../../hooks/common/use-on-input-change'
 import { useTranslatedText } from '../../../../../hooks/common/use-translated-text'
+import { ExternalLink } from '../../../../common/links/external-link'
+import { CommonModal, type ModalVisibilityProps } from '../../../../common/modals/common-modal'
+import { useUiNotifications } from '../../../../notifications/ui-notification-boundary'
+import { useChangeEditorContentCallback } from '../../../change-content-context/use-change-editor-content-callback'
+import { buildAppendContentFormatter } from '../build-append-content-formatter'
 
 interface ImportFromRemoteModalProps extends ModalVisibilityProps {
   icon: Icon
@@ -24,9 +26,7 @@ interface ImportFromRemoteModalProps extends ModalVisibilityProps {
   fetchContent: (url: string, token: string) => Promise<string>
 }
 
-/**
- * Renders a modal for importing content from a remote code snippet service.
- */
+/** Renders a modal for importing content from a remote code snippet service. */
 export const ImportFromRemoteModal: React.FC<ImportFromRemoteModalProps> = ({
   show,
   onHide,
@@ -35,7 +35,7 @@ export const ImportFromRemoteModal: React.FC<ImportFromRemoteModalProps> = ({
   urlPlaceholder,
   tokenProvisioningUrlI18nKey,
   buildTokenProvisioningUrl,
-  fetchContent
+  fetchContent,
 }) => {
   const { t } = useTranslation()
   const changeEditorContent = useChangeEditorContentCallback()
@@ -61,8 +61,8 @@ export const ImportFromRemoteModal: React.FC<ImportFromRemoteModalProps> = ({
           'editor.importExport.import.notificationSuccessMessage',
           {
             icon,
-            contentI18nOptions: { service }
-          }
+            contentI18nOptions: { service },
+          },
         )
         setUrl('')
         setToken('')
@@ -79,7 +79,7 @@ export const ImportFromRemoteModal: React.FC<ImportFromRemoteModalProps> = ({
     service,
     showErrorNotificationBuilder,
     token,
-    url
+    url,
   ])
 
   return (

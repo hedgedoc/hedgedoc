@@ -4,18 +4,21 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+
 import type { NoteExploreEntryInterface, NoteType, SortMode } from '@hedgedoc/commons'
-import { Mode } from '../../mode-selection/mode'
-import { getExplorePageEntries } from '../../../../api/explore'
-import { NoteListEntry } from './note-entry'
+import equal from 'fast-deep-equal'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Trans } from 'react-i18next'
 import InfiniteScroll from 'react-infinite-scroll-component'
-import { useUiNotifications } from '../../../notifications/ui-notification-boundary'
-import { useApplicationState } from '../../../../hooks/common/use-application-state'
-import equal from 'fast-deep-equal'
-import styles from './note-entry.module.css'
+
 import { RateLimitError } from '../../../../api/common/api-error'
+import { getExplorePageEntries } from '../../../../api/explore'
+import { useApplicationState } from '../../../../hooks/common/use-application-state'
+import { useUiNotifications } from '../../../notifications/ui-notification-boundary'
+import { Mode } from '../../mode-selection/mode'
+import { NoteListEntry } from './note-entry'
+
+import styles from './note-entry.module.css'
 
 export interface NotesListProps {
   mode: Mode
@@ -63,15 +66,15 @@ export const NotesList: React.FC<NotesListProps> = ({ mode, sort, searchFilter, 
           if (error instanceof RateLimitError) {
             dispatchUiNotification('errors.rateLimitExceeded.title', 'errors.rateLimitExceeded.description', {
               contentI18nOptions: {
-                resetIn: error.getResetIn()
-              }
+                resetIn: error.getResetIn(),
+              },
             })
             return
           }
           showErrorNotificationBuilder('explore.errorLoadingEntries')(error as Error)
         })
     },
-    [mode, sort, searchFilter, typeFilter, showErrorNotificationBuilder, dispatchUiNotification]
+    [mode, sort, searchFilter, typeFilter, showErrorNotificationBuilder, dispatchUiNotification],
   )
 
   const updateExplorePage = useCallback(() => {

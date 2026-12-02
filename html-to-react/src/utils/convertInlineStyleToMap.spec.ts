@@ -3,7 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { describe, expect, it } from '@jest/globals'
+
 import { convertInlineStyleToMap } from './convertInlineStyleToMap.js'
 
 describe('convertInlineStyleToMap', () => {
@@ -14,9 +16,7 @@ describe('convertInlineStyleToMap', () => {
     expect(styleObject.flexFlow).toEqual('row')
   })
   it('should not split on a ; in string', () => {
-    const styleObject = convertInlineStyleToMap(
-      "background-image: url('data:image/svg+xml;base64,...');",
-    )
+    const styleObject = convertInlineStyleToMap("background-image: url('data:image/svg+xml;base64,...');")
     expect(Object.keys(styleObject)).toHaveLength(1)
     expect(styleObject.backgroundImage).toEqual("url('data:image/svg+xml;base64,...')")
   })

@@ -3,19 +3,21 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { type DeepPartial, AuthProviderType } from '@hedgedoc/commons'
+
 import * as useApplicationStateModule from '../hooks/common/use-application-state'
 import type { ApplicationState } from '../redux'
+import { initialState as initialStateCsrfToken } from '../redux/csrf-token/initial-state'
 import { initialState as initialStateDarkMode } from '../redux/dark-mode/initial-state'
 import { initialState as initialStateEditorConfig } from '../redux/editor-config/initial-state'
 import { initialState as initialStateNoteDetails } from '../redux/note-details/initial-state'
+import { initialState as initialStatePinnedNotes } from '../redux/pinned-notes/initial-state'
 import { initialState as initialStateRealtimeStatus } from '../redux/realtime/initial-state'
 import { initialState as initialStateRendererStatus } from '../redux/renderer-status/initial-state'
-import { initialState as initialStatePinnedNotes } from '../redux/pinned-notes/initial-state'
-import { initialState as initialStateCsrfToken } from '../redux/csrf-token/initial-state'
-import { type DeepPartial, AuthProviderType } from '@hedgedoc/commons'
 
 jest.mock('../redux/editor-config/methods', () => ({
-  loadFromLocalStorage: jest.fn().mockReturnValue(undefined)
+  loadFromLocalStorage: jest.fn().mockReturnValue(undefined),
 }))
 jest.mock('../hooks/common/use-application-state')
 
@@ -23,38 +25,38 @@ jest.mock('../hooks/common/use-application-state')
  * Mocks the {@link ApplicationState} for a test.
  * When not overriden, it uses the initial state of the reducers.
  *
- * @param state Overrides for the mocked state
+ * @param state Overrides for the mocked state.
  */
 export const mockAppState = (state?: DeepPartial<ApplicationState>) => {
   jest.spyOn(useApplicationStateModule, 'useApplicationState').mockImplementation((fn) => {
     return fn({
       darkMode: {
         ...initialStateDarkMode,
-        ...state?.darkMode
+        ...state?.darkMode,
       },
       editorConfig: {
         ...initialStateEditorConfig,
-        ...state?.editorConfig
+        ...state?.editorConfig,
       },
       noteDetails: {
         ...initialStateNoteDetails,
-        ...state?.noteDetails
+        ...state?.noteDetails,
       },
       printMode: false,
       realtimeStatus: {
         ...initialStateRealtimeStatus,
-        ...state?.realtimeStatus
+        ...state?.realtimeStatus,
       },
       rendererStatus: {
         ...initialStateRendererStatus,
-        ...state?.rendererStatus
+        ...state?.rendererStatus,
       },
       pinnedNotes: {
-        ...initialStatePinnedNotes
+        ...initialStatePinnedNotes,
       },
       csrfToken: {
         ...initialStateCsrfToken,
-        ...state?.csrfToken
+        ...state?.csrfToken,
       },
       user: state?.user
         ? {
@@ -62,9 +64,9 @@ export const mockAppState = (state?: DeepPartial<ApplicationState>) => {
             email: state.user.email ?? null,
             displayName: state.user.displayName ?? '',
             photoUrl: state.user.photoUrl ?? null,
-            authProvider: state.user.authProvider ?? AuthProviderType.LOCAL
+            authProvider: state.user.authProvider ?? AuthProviderType.LOCAL,
           }
-        : null
+        : null,
     })
   })
 }

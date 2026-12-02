@@ -3,15 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Controller, Get, Param, Res } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
-import { FastifyReply } from 'fastify';
 
-import { OpenApi } from '../api/utils/decorators/openapi.decorator';
-import { RequestUserId } from '../api/utils/decorators/request-user-id.decorator';
-import { ConsoleLoggerService } from '../logger/console-logger.service';
-import { MediaService } from '../media/media.service';
-import { PermissionError } from '../errors/errors';
+import { Controller, Get, Param, Res } from '@nestjs/common'
+import { ApiTags } from '@nestjs/swagger'
+import { FastifyReply } from 'fastify'
+
+import { OpenApi } from '../api/utils/decorators/openapi.decorator'
+import { RequestUserId } from '../api/utils/decorators/request-user-id.decorator'
+import { PermissionError } from '../errors/errors'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
+import { MediaService } from '../media/media.service'
 
 @OpenApi()
 @ApiTags('media-redirect')
@@ -21,7 +22,7 @@ export class MediaRedirectController {
     private readonly logger: ConsoleLoggerService,
     private mediaService: MediaService,
   ) {
-    this.logger.setContext(MediaRedirectController.name);
+    this.logger.setContext(MediaRedirectController.name)
   }
 
   @Get(':uuid')
@@ -32,18 +33,18 @@ export class MediaRedirectController {
     @Res() response: FastifyReply,
   ): Promise<void> {
     if (!(await this.mediaService.canUserAccessUpload(userId, uuid))) {
-      throw new PermissionError('You do not have permission to access this media upload.');
+      throw new PermissionError('You do not have permission to access this media upload.')
     }
-    const fileResponse = await this.mediaService.getFileResponse(uuid);
+    const fileResponse = await this.mediaService.getFileResponse(uuid)
     if (fileResponse.type === 'redirect') {
-      await response.redirect(fileResponse.url);
-      return;
+      await response.redirect(fileResponse.url)
+      return
     }
     await response
       .header('Content-Type', fileResponse.contentType)
       .header('Content-Length', fileResponse.buffer.byteLength)
       .header('Content-Disposition', `attachment; filename="${fileResponse.fileName}"`)
       .status(200)
-      .send(fileResponse.buffer);
+      .send(fileResponse.buffer)
   }
 }

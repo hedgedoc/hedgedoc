@@ -3,19 +3,21 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { Element } from 'domhandler'
+import React from 'react'
+import { Globe as IconGlobe } from 'react-bootstrap-icons'
+
 import { ClickShield } from '../../../components/markdown-renderer/replace-components/click-shield/click-shield'
 import type {
   NativeRenderer,
   NodeReplacement,
-  SubNodeTransform
+  SubNodeTransform,
 } from '../../../components/markdown-renderer/replace-components/component-replacer'
 import {
   ComponentReplacer,
-  DO_NOT_REPLACE
+  DO_NOT_REPLACE,
 } from '../../../components/markdown-renderer/replace-components/component-replacer'
-import type { Element } from 'domhandler'
-import React from 'react'
-import { Globe as IconGlobe } from 'react-bootstrap-icons'
 
 /**
  * Capsules <iframe> elements with a click shield.

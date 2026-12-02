@@ -3,23 +3,23 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { doLocalPasswordChange } from '../../../api/auth/local'
-import { ErrorToI18nKeyMapper } from '../../../api/common/error-to-i18n-key-mapper'
-import { useOnInputChange } from '../../../hooks/common/use-on-input-change'
-import { CurrentPasswordField } from '../../common/fields/current-password-field'
-import { NewPasswordField } from '../../common/fields/new-password-field'
-import { PasswordAgainField } from '../../common/fields/password-again-field'
+
+import { AuthProviderType, MIN_PASSWORD_LENGTH } from '@hedgedoc/commons'
 import type { FormEvent } from 'react'
 import React, { useCallback, useMemo, useRef, useState, Fragment } from 'react'
 import { Alert, Button, Form } from 'react-bootstrap'
 import { Trans, useTranslation } from 'react-i18next'
 import { useAsyncFn } from 'react-use'
-import { AuthProviderType, MIN_PASSWORD_LENGTH } from '@hedgedoc/commons'
-import { useApplicationState } from '../../../hooks/common/use-application-state'
 
-/**
- * Preferences section for changing the password when using internal login.
- */
+import { doLocalPasswordChange } from '../../../api/auth/local'
+import { ErrorToI18nKeyMapper } from '../../../api/common/error-to-i18n-key-mapper'
+import { useApplicationState } from '../../../hooks/common/use-application-state'
+import { useOnInputChange } from '../../../hooks/common/use-on-input-change'
+import { CurrentPasswordField } from '../../common/fields/current-password-field'
+import { NewPasswordField } from '../../common/fields/new-password-field'
+import { PasswordAgainField } from '../../common/fields/password-again-field'
+
+/** Preferences section for changing the password when using internal login. */
 export const ChangePasswordSection: React.FC = () => {
   useTranslation()
   const [oldPassword, setOldPassword] = useState('')
@@ -59,7 +59,7 @@ export const ChangePasswordSection: React.FC = () => {
       event.preventDefault()
       void doRequest()
     },
-    [doRequest]
+    [doRequest],
   )
 
   const ready = useMemo(() => {

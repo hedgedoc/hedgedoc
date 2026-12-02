@@ -3,30 +3,33 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import styles from './fullscreen-button.module.css'
+
+import { NoteType } from '@hedgedoc/commons'
+import Link from 'next/link'
 import React from 'react'
+import { Button } from 'react-bootstrap'
 import {
   ArrowsFullscreen as IconArrowsFullscreen,
   CollectionPlay as IconCollectionPlay,
   type Icon,
-  Pencil as IconPencil
+  Pencil as IconPencil,
 } from 'react-bootstrap-icons'
-import Link from 'next/link'
-import { UiIcon } from '../../common/icons/ui-icon'
-import { Button } from 'react-bootstrap'
-import { useNoteLinks } from '../../../hooks/common/use-note-links'
+
 import { useApplicationState } from '../../../hooks/common/use-application-state'
-import { NoteType } from '@hedgedoc/commons'
-import { LinkType } from '../../editor-page/sidebar/specific-sidebar-entries/share-note-sidebar-entry/share-modal/note-url-field'
+import { useNoteLinks } from '../../../hooks/common/use-note-links'
 import { concatCssClasses } from '../../../utils/concat-css-classes'
+import { UiIcon } from '../../common/icons/ui-icon'
+import { LinkType } from '../../editor-page/sidebar/specific-sidebar-entries/share-note-sidebar-entry/share-modal/note-url-field'
+
+import styles from './fullscreen-button.module.css'
 
 interface FullscreenButtonProps {
   linkToEditor: boolean
 }
 
 /**
- * Renders a button hovering over the parent.
- * When clicking it, you either get the read-only view or the presentation mode depending on the type of note you currently view.
+ * Renders a button hovering over the parent. When clicking it, you either get the read-only view or the presentation
+ * mode depending on the type of note you currently view.
  */
 export const FullscreenButton: React.FC<FullscreenButtonProps> = ({ linkToEditor }) => {
   const noteLinks = useNoteLinks()
@@ -63,7 +66,7 @@ export const FullscreenButton: React.FC<FullscreenButtonProps> = ({ linkToEditor
       className={concatCssClasses({
         [styles['fullscreen-button']]: true,
         [styles['editor']]: !linkToEditor,
-        [styles['readonly']]: linkToEditor
+        [styles['readonly']]: linkToEditor,
       })}>
       <Button variant={'secondary'}>
         <UiIcon icon={icon} />

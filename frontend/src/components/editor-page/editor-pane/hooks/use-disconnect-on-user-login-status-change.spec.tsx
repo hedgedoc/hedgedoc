@@ -3,12 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useDisconnectOnUserLoginStatusChange } from './use-disconnect-on-user-login-status-change'
+
 import type { LoginUserInfoInterface, MessageTransporter } from '@hedgedoc/commons'
 import { render } from '@testing-library/react'
 import React, { Fragment } from 'react'
 import { Mock } from 'ts-mockery'
+
 import { mockAppState } from '../../../../test-utils/mock-app-state'
+import { useDisconnectOnUserLoginStatusChange } from './use-disconnect-on-user-login-status-change'
 
 jest.mock('../../../../hooks/common/use-application-state')
 
@@ -20,7 +22,7 @@ describe('use logout on user change', () => {
 
   const mockUseApplicationState = (userLoggedIn: boolean) => {
     mockAppState({
-      user: userLoggedIn ? Mock.of<LoginUserInfoInterface>({}) : null
+      user: userLoggedIn ? Mock.of<LoginUserInfoInterface>({}) : null,
     })
   }
 

@@ -3,19 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { CompletionSource } from '@codemirror/autocomplete'
+
 import type { CheatsheetExtension } from '../../../components/cheatsheet/cheatsheet-extension'
 import {
   basicCompletion,
-  codeFenceRegex
+  codeFenceRegex,
 } from '../../../components/editor-page/editor-pane/autocompletions/basic-completion'
 import type { MarkdownRendererExtension } from '../../../components/markdown-renderer/extensions/_base-classes/markdown-renderer-extension'
 import { AppExtension } from '../../_base-classes/app-extension'
 import { VegaLiteMarkdownExtension } from './vega-lite-markdown-extension'
-import type { CompletionSource } from '@codemirror/autocomplete'
 
-/**
- * Adds support for chart rendering using vega lite to the markdown renderer.
- */
+/** Adds support for chart rendering using vega lite to the markdown renderer. */
 export class VegaLiteAppExtension extends AppExtension {
   buildMarkdownRendererExtensions(): MarkdownRendererExtension[] {
     return [new VegaLiteMarkdownExtension()]
@@ -23,7 +23,7 @@ export class VegaLiteAppExtension extends AppExtension {
 
   buildCheatsheetExtensions(): CheatsheetExtension[] {
     return [
-      { i18nKey: 'vegaLite', categoryI18nKey: 'charts', readMoreUrl: new URL('https://vega.github.io/vega-lite/') }
+      { i18nKey: 'vegaLite', categoryI18nKey: 'charts', readMoreUrl: new URL('https://vega.github.io/vega-lite/') },
     ]
   }
 

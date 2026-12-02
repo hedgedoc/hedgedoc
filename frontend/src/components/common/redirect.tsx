@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { testId } from '../../utils/test-id'
+
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import React, { useEffect } from 'react'
+
+import { testId } from '../../utils/test-id'
 
 export interface RedirectProps {
   to: string
@@ -16,8 +18,8 @@ export interface RedirectProps {
 /**
  * Redirects the user to another URL. Can be external or internal.
  *
- * @param to The target URL
- * @param replace Defines if the current browser history entry should be replaced or not
+ * @param to The target URL.
+ * @param replace Defines if the current browser history entry should be replaced or not.
  */
 export const Redirect: React.FC<RedirectProps> = ({ to, replace }) => {
   const router = useRouter()

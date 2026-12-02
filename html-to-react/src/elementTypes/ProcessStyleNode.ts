@@ -4,16 +4,18 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import React, { ReactElement } from 'react'
-import { generatePropsFromAttributes } from '../utils/generatePropsFromAttributes.js'
 import { isText } from 'domhandler'
 import { isTag, Node } from 'domhandler'
+import React, { ReactElement } from 'react'
+
+import { generatePropsFromAttributes } from '../utils/generatePropsFromAttributes.js'
 
 /**
- * Converts a <style> element to a React element
+ * Converts a <style> element to a React element.
  *
- * @param {Object} node The style node
- * @param {String} index The index of the React element relative to it's parent
+ * @param {Object} node The style node.
+ * @param {String} index The index of the React element relative to it's parent.
+ *
  * @returns {React.Element} The React style element
  */
 export function processStyleNode(node: Node, index: number | string): ReactElement | null {

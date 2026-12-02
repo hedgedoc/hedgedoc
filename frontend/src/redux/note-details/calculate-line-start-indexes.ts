@@ -7,8 +7,9 @@
 /**
  * Calculates the absolute start position of every line.
  *
- * @param markdownContentLines The lines of the document
- * @returns the calculated line starts
+ * @param markdownContentLines The lines of the document.
+ *
+ * @returns The calculated line starts
  */
 export const calculateLineStartIndexes = (markdownContentLines: string[]): number[] => {
   return markdownContentLines.reduce((state, line, lineIndex, lines) => {

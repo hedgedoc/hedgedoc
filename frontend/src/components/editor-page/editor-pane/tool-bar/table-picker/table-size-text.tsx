@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { TableSize } from './table-size-picker-popover'
+
 import React, { useMemo } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
+
+import type { TableSize } from './table-size-picker-popover'
 
 export interface TableSizeProps {
   tableSize?: TableSize
@@ -14,7 +16,7 @@ export interface TableSizeProps {
 /**
  * Renders an info text that contains the given {@link TableSize table size}.
  *
- * @param tableSize The table size that should be included
+ * @param tableSize The table size that should be included.
  */
 export const TableSizeText: React.FC<TableSizeProps> = ({ tableSize }) => {
   useTranslation()

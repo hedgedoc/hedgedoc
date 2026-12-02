@@ -3,25 +3,29 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { setRealtimeSyncedState } from '../../../../../redux/realtime/methods'
-import { Logger } from '../../../../../utils/logger'
+
 import type { MessageTransporter, RealtimeDoc } from '@hedgedoc/commons'
 import { YDocSyncClientAdapter } from '@hedgedoc/commons'
 import type { Listener } from 'eventemitter2'
 import { useEffect, useMemo } from 'react'
+
+import { setRealtimeSyncedState } from '../../../../../redux/realtime/methods'
+import { Logger } from '../../../../../utils/logger'
 
 const logger = new Logger('useYDocSyncClient')
 
 /**
  * Creates a {@link YDocSyncClientAdapter} and mirrors its sync state to the global application state.
  *
- * @param messageTransporter The {@link MessageTransporter message transporter} that sends and receives messages for the synchronisation
- * @param doc The {@link RealtimeDoc realtime doc} that should be synchronized
- * @return the created adapter
+ * @param messageTransporter The {@link MessageTransporter message transporter} that sends and receives messages for the
+ *   synchronisation.
+ * @param doc The {@link RealtimeDoc realtime doc} that should be synchronized.
+ *
+ * @returns The created adapter
  */
 export const useYDocSyncClientAdapter = (
   messageTransporter: MessageTransporter,
-  doc: RealtimeDoc
+  doc: RealtimeDoc,
 ): YDocSyncClientAdapter => {
   const syncAdapter = useMemo(() => new YDocSyncClientAdapter(messageTransporter, doc), [doc, messageTransporter])
 
@@ -37,8 +41,8 @@ export const useYDocSyncClientAdapter = (
         setRealtimeSyncedState(false)
       },
       {
-        objectify: true
-      }
+        objectify: true,
+      },
     ) as Listener
 
     return () => {

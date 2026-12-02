@@ -3,6 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { ALIAS_REGEX } from '@hedgedoc/commons'
+import type { FormEvent } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
+import { Button, Form, InputGroup } from 'react-bootstrap'
+import { PlusLg as IconPlus } from 'react-bootstrap-icons'
+
 import { addAlias } from '../../../../../../api/alias'
 import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { useIsOwner } from '../../../../../../hooks/common/use-is-owner'
@@ -12,15 +19,8 @@ import { updateMetadata } from '../../../../../../redux/note-details/methods'
 import { testId } from '../../../../../../utils/test-id'
 import { UiIcon } from '../../../../../common/icons/ui-icon'
 import { useUiNotifications } from '../../../../../notifications/ui-notification-boundary'
-import type { FormEvent } from 'react'
-import React, { useCallback, useMemo, useState } from 'react'
-import { Button, Form, InputGroup } from 'react-bootstrap'
-import { PlusLg as IconPlus } from 'react-bootstrap-icons'
-import { ALIAS_REGEX } from '@hedgedoc/commons'
 
-/**
- * Form for adding a new alias to a note.
- */
+/** Form for adding a new alias to a note. */
 export const AliasesAddForm: React.FC = () => {
   const { showErrorNotificationBuilder } = useUiNotifications()
   const noteAlias = useApplicationState((state) => state.noteDetails?.primaryAlias)
@@ -40,7 +40,7 @@ export const AliasesAddForm: React.FC = () => {
           setNewAlias('')
         })
     },
-    [noteAlias, newAlias, setNewAlias, showErrorNotificationBuilder]
+    [noteAlias, newAlias, setNewAlias, showErrorNotificationBuilder],
   )
 
   const onNewAliasInputChange = useOnInputChange(setNewAlias)
