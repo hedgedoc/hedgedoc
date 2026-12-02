@@ -1,26 +1,14 @@
 {
   "$schema": "../node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "jest",
-    "oxc"
+  "extends": [
+    "../.oxlintrc.json"
   ],
+  "env": {
+    "node": true
+  },
   "rules": {
     "jest/expect-expect": ["warn", {
       "assertFunctionNames": ["expect", "expect*"]
-    }],
-    "jest/no-disabled-tests": "warn",
-    "jest/no-focused-tests": "error",
-    "jest/no-identical-title": "error",
-    "jest/valid-expect": "error"
-  },
-  "env": {
-    "node": true,
-    "jest": true
-  },
-  "options": {
-    "typeAware": true,
-    "typeCheck": true,
-    "maxWarnings": 0
+    }]
   }
 }
