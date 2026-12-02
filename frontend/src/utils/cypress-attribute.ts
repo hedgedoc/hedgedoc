@@ -14,8 +14,9 @@ export interface PropsWithDataCypressId {
  * elements for integration tests.
  * This works only if the runtime is built in test mode.
  *
- * @param identifier The identifier that is used to find the element
- * @return An object if in test mode, {@link undefined} otherwise.
+ * @param identifier The identifier that is used to find the element.
+ *
+ * @returns An object if in test mode, {@link undefined} otherwise.
  */
 export const cypressId = (identifier: string | undefined | PropsWithDataCypressId): PropsWithDataCypressId => {
   if (!isTestMode || !identifier) {
@@ -32,19 +33,20 @@ export const cypressId = (identifier: string | undefined | PropsWithDataCypressI
  * It is used to check additional data during integration tests.
  * This works only if the runtime is built in test mode.
  *
- * @param attribute The attribute name
- * @param value The attribute content
- * @return An object if in test mode, undefined otherwise.
+ * @param attribute The attribute name.
+ * @param value The attribute content.
+ *
+ * @returns An object if in test mode, undefined otherwise.
  */
 export const cypressAttribute = (
   attribute: string,
-  value: string | undefined
+  value: string | undefined,
 ): Record<string, string | undefined> | undefined => {
   if (!isTestMode) {
     return
   }
 
   return {
-    [`data-cypress-${attribute}`]: value
+    [`data-cypress-${attribute}`]: value,
   }
 }

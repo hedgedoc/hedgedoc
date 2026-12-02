@@ -3,15 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { useMemo } from 'react'
+
 import { getGlobalState } from '../../../../redux'
 import type { ScrollCallback, ScrollState } from '../../synced-scroll/scroll-props'
-import { useMemo } from 'react'
 
 /**
  * Adjusts the given onScroll callback to include the frontmatter line offset.
  *
- * @param onScroll The callback that posts a scroll state
- * @return the modified callback that posts the same scroll state but with line offset
+ * @param onScroll The callback that posts a scroll state.
+ *
+ * @returns The modified callback that posts the same scroll state but with line offset
  */
 export const useOnScrollWithLineOffset = (onScroll: ScrollCallback | null): ScrollCallback | null => {
   return useMemo(() => {
@@ -25,7 +28,7 @@ export const useOnScrollWithLineOffset = (onScroll: ScrollCallback | null): Scro
         }
         onScroll({
           firstLineInView: scrollState.firstLineInView + noteDetails.startOfContentLineOffset,
-          scrolledPercentage: scrollState.scrolledPercentage
+          scrolledPercentage: scrollState.scrolledPercentage,
         })
       }
     }

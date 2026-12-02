@@ -12,10 +12,12 @@ interface ParsedSnippetUrl {
 /**
  * Parses the given GitLab snippet URL into GitLab instance origin and snippet id.
  * For example: https://gitlab.fachschaften.org/-/snippets/123456 would become:
- * origin: https://gitlab.fachschaften.org and snippet id: 123456
+ * origin: https://gitlab.fachschaften.org and snippet id: 123456.
  *
- * @param snippetUrl The snippet URL to parse
+ * @param snippetUrl The snippet URL to parse.
+ *
  * @returns The parsing result including origin and snippet id
+ *
  * @throws Error if the URL is invalid or not a plausible GitLab snippet URL
  */
 const parseSnippetUrl = (snippetUrl: string): ParsedSnippetUrl => {
@@ -46,7 +48,9 @@ const parseSnippetUrl = (snippetUrl: string): ParsedSnippetUrl => {
  *
  * @param snippetUrl Public URL of the snippet.
  * @param token Optional GitLab access token.
+ *
  * @returns Content of the first file.
+ *
  * @throws Error If the URL or GitLab response is invalid, or a request fails.
  */
 export const fetchGitlabSnippet = async (snippetUrl: string, token: string): Promise<string> => {
@@ -59,7 +63,7 @@ export const fetchGitlabSnippet = async (snippetUrl: string, token: string): Pro
   const response = await fetch(`${instanceOrigin}/api/v4/snippets/${encodeURIComponent(snippetId)}/raw`, { headers })
   if (!response.ok) {
     throw new Error(
-      response.status === 401 ? 'The GitLab access token is invalid' : 'The snippet could not be retrieved'
+      response.status === 401 ? 'The GitLab access token is invalid' : 'The snippet could not be retrieved',
     )
   }
   return response.text()

@@ -3,12 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { useEffect } from 'react'
+
 import { setEditorSplitPosition } from '../../../../redux/editor-config/methods'
 
-/**
- * Binds global keyboard shortcuts for setting the split value.
- */
+/** Binds global keyboard shortcuts for setting the split value. */
 export const useKeyboardShortcuts = () => {
   useEffect(() => {
     const shortcutHandler = (event: KeyboardEvent): void => {

@@ -3,6 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { ParserOptions } from '@hedgedoc/html-to-react'
+import type { Config as DOMPurifyConfig } from 'dompurify'
+import React, { useEffect, useMemo } from 'react'
+
 import { measurePerformance } from '../../../utils/measure-performance'
 import { HtmlToReact } from '../../common/html-to-react/html-to-react'
 import type { MarkdownRendererExtension } from '../extensions/_base-classes/markdown-renderer-extension'
@@ -10,9 +15,6 @@ import { useCombinedNodePreprocessor } from './hooks/use-combined-node-preproces
 import { useConfiguredMarkdownIt } from './hooks/use-configured-markdown-it'
 import { LineContentToLineIdMapper } from './utils/line-content-to-line-id-mapper'
 import { NodeToReactTransformer } from './utils/node-to-react-transformer'
-import type { ParserOptions } from '@hedgedoc/html-to-react'
-import type { Config as DOMPurifyConfig } from 'dompurify'
-import React, { useEffect, useMemo } from 'react'
 
 export interface MarkdownToReactProps {
   markdownContentLines: string[]
@@ -22,19 +24,21 @@ export interface MarkdownToReactProps {
 }
 
 /**
- * Renders Markdown code as DOM
+ * Renders Markdown code as DOM.
  *
- * @param markdownContentLines The Markdown code lines that should be rendered
- * @param additionalMarkdownExtensions A list of {@link MarkdownRendererExtension markdown extensions} that should be used
- * @param newlinesAreBreaks Defines if the alternative break mode of markdown it should be used
- * @param allowHtml Defines if html is allowed in markdown
+ * @param markdownContentLines The Markdown code lines that should be rendered.
+ * @param additionalMarkdownExtensions A list of {@link MarkdownRendererExtension markdown extensions} that should be
+ *   used.
+ * @param newlinesAreBreaks Defines if the alternative break mode of markdown it should be used.
+ * @param allowHtml Defines if html is allowed in markdown.
+ *
  * @see https://markdown-it.github.io/
  */
 export const MarkdownToReact: React.FC<MarkdownToReactProps> = ({
   markdownContentLines,
   markdownRenderExtensions,
   newlinesAreBreaks,
-  allowHtml
+  allowHtml,
 }) => {
   const lineNumberMapper = useMemo(() => new LineContentToLineIdMapper(), [])
   const nodeToReactTransformer = useMemo(() => new NodeToReactTransformer(), [])
@@ -64,21 +68,21 @@ export const MarkdownToReact: React.FC<MarkdownToReactProps> = ({
       preprocessNodes: (document) => {
         nodeToReactTransformer.resetReplacers()
         return nodePreProcessor(document)
-      }
+      },
     }),
-    [nodeToReactTransformer, nodePreProcessor]
+    [nodeToReactTransformer, nodePreProcessor],
   )
 
   const html = useMemo(() => {
     return measurePerformance('markdown-to-react: markdown-it', () =>
-      markdownIt.render(markdownContentLines.join('\n'))
+      markdownIt.render(markdownContentLines.join('\n')),
     )
   }, [markdownContentLines, markdownIt])
   const domPurifyConfig: DOMPurifyConfig = useMemo(
     () => ({
-      ADD_TAGS: markdownRenderExtensions.flatMap((extension) => extension.buildTagNameAllowList())
+      ADD_TAGS: markdownRenderExtensions.flatMap((extension) => extension.buildTagNameAllowList()),
     }),
-    [markdownRenderExtensions]
+    [markdownRenderExtensions],
   )
 
   useEffect(() => {

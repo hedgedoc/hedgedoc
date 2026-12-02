@@ -6,7 +6,7 @@
 export enum DarkModePreference {
   DARK,
   LIGHT,
-  AUTO
+  AUTO,
 }
 
 export interface DarkModeConfig {

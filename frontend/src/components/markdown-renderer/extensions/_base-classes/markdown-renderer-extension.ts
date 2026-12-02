@@ -3,13 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { NodeProcessor } from '../../node-preprocessors/node-processor'
-import type { ComponentReplacer } from '../../replace-components/component-replacer'
+
 import type MarkdownIt from 'markdown-it'
 
-/**
- * Base class for Markdown extensions.
- */
+import type { NodeProcessor } from '../../node-preprocessors/node-processor'
+import type { ComponentReplacer } from '../../replace-components/component-replacer'
+
+/** Base class for Markdown extensions. */
 export abstract class MarkdownRendererExtension {
   // oxlint-disable-next-line @typescript-eslint/no-unused-vars
   public configureMarkdownIt(markdownIt: MarkdownIt): void {

@@ -3,16 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { calculatePlaceholderContainerSize } from '../utils/build-placeholder-size-css'
+
 import type { CSSProperties } from 'react'
 import { useMemo } from 'react'
+
+import { calculatePlaceholderContainerSize } from '../utils/build-placeholder-size-css'
 
 /**
  * Creates the style attribute for a placeholder container with width and height.
  *
- * @param width The wanted width
- * @param height The wanted height
- * @return The created style attributes
+ * @param width The wanted width.
+ * @param height The wanted height.
+ *
+ * @returns The created style attributes
  */
 export const usePlaceholderSizeStyle = (width?: string | number, height?: string | number): CSSProperties => {
   return useMemo(() => {
@@ -20,7 +23,7 @@ export const usePlaceholderSizeStyle = (width?: string | number, height?: string
 
     return {
       width: `${convertedWidth}px`,
-      height: `${convertedHeight}px`
+      height: `${convertedHeight}px`,
     }
   }, [height, width])
 }

@@ -3,16 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { updateCursorPositions } from '../../../../redux/note-details/methods'
+
 import type { Extension, SelectionRange } from '@codemirror/state'
 import type { ViewUpdate } from '@codemirror/view'
 import { EditorView } from '@codemirror/view'
 import { useMemo, useRef } from 'react'
 
+import { updateCursorPositions } from '../../../../redux/note-details/methods'
+
 /**
  * Provides a callback for codemirror that handles cursor changes.
  *
- * @return the generated callback
+ * @returns The generated callback
  */
 export const useCursorActivityCallback = (): Extension => {
   const lastMainSelection = useRef<SelectionRange>()
@@ -29,10 +31,10 @@ export const useCursorActivityCallback = (): Extension => {
         lastMainSelection.current = firstSelection
         updateCursorPositions({
           from: firstSelection.from,
-          to: firstSelection.to === firstSelection.from ? undefined : firstSelection.to
+          to: firstSelection.to === firstSelection.from ? undefined : firstSelection.to,
         })
       }),
-    []
+    [],
   )
   // oxlint-enable react/refs, react/preserve-manual-memoization
 }

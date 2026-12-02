@@ -3,18 +3,21 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback } from 'react'
+import { Github as IconGithub } from 'react-bootstrap-icons'
+
 import { ClickShield } from '../../../components/markdown-renderer/replace-components/click-shield/click-shield'
 import type { IdProps } from '../../../components/markdown-renderer/replace-components/custom-tag-with-id-component-replacer'
 import { cypressId } from '../../../utils/cypress-attribute'
-import styles from './gist-frame.module.scss'
 import { useResizeGistFrame } from './use-resize-gist-frame'
-import React, { useCallback } from 'react'
-import { Github as IconGithub } from 'react-bootstrap-icons'
+
+import styles from './gist-frame.module.scss'
 
 /**
  * This component renders a GitHub Gist by placing the gist URL in an {@link HTMLIFrameElement iframe}.
  *
- * @param id The id of the gist
+ * @param id The id of the gist.
  */
 export const GistFrame: React.FC<IdProps> = ({ id }) => {
   const [frameHeight, onStartResizing] = useResizeGistFrame(150)
@@ -23,7 +26,7 @@ export const GistFrame: React.FC<IdProps> = ({ id }) => {
     (event: React.MouseEvent | React.TouchEvent) => {
       onStartResizing(event)
     },
-    [onStartResizing]
+    [onStartResizing],
   )
 
   return (

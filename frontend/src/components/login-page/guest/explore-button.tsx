@@ -4,14 +4,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import Link from 'next/link'
 import React from 'react'
 import { Button } from 'react-bootstrap'
 import { Trans, useTranslation } from 'react-i18next'
-import Link from 'next/link'
 
-/**
- * A button that links to the public explore page.
- */
+/** A button that links to the public explore page. */
 export const ExploreButton: React.FC = () => {
   useTranslation()
 

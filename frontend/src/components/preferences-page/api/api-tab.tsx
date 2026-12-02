@@ -5,17 +5,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { AuthProviderType } from '@hedgedoc/commons'
 import React, { Fragment } from 'react'
 import { Button } from 'react-bootstrap'
 import { Trans, useTranslation } from 'react-i18next'
-import { AccessTokensSection } from './access-tokens-section'
-import { useApplicationState } from '../../../hooks/common/use-application-state'
-import { AuthProviderType } from '@hedgedoc/commons'
-import { NotLoggedInMessage } from '../not-logged-in-message'
 
-/**
- * Shows API token management and the instance's OpenAPI documentation.
- */
+import { useApplicationState } from '../../../hooks/common/use-application-state'
+import { NotLoggedInMessage } from '../not-logged-in-message'
+import { AccessTokensSection } from './access-tokens-section'
+
+/** Shows API token management and the instance's OpenAPI documentation. */
 export const ApiTab: React.FC = () => {
   useTranslation()
   const authProvider = useApplicationState((state) => state.user?.authProvider)

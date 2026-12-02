@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ClickShield } from '../../../components/markdown-renderer/replace-components/click-shield/click-shield'
-import type { IdProps } from '../../../components/markdown-renderer/replace-components/custom-tag-with-id-component-replacer'
+
 import React, { useCallback } from 'react'
 import { Vimeo as IconVimeo } from 'react-bootstrap-icons'
+
+import { ClickShield } from '../../../components/markdown-renderer/replace-components/click-shield/click-shield'
+import type { IdProps } from '../../../components/markdown-renderer/replace-components/custom-tag-with-id-component-replacer'
 
 interface VimeoApiResponse {
   // Vimeo uses strange names for their fields. ESLint doesn't like that.
@@ -15,15 +17,15 @@ interface VimeoApiResponse {
 }
 
 /**
- * Renders a video player embedding for https://vimeo.com
+ * Renders a video player embedding for https://vimeo.com.
  *
- * @param id The id from the vimeo video url
+ * @param id The id from the vimeo video url.
  */
 export const VimeoFrame: React.FC<IdProps> = ({ id }) => {
   const getPreviewImageLink = useCallback(async () => {
     const response = await fetch(`https://vimeo.com/api/v2/video/${id}.json`, {
       credentials: 'omit',
-      referrerPolicy: 'no-referrer'
+      referrerPolicy: 'no-referrer',
     })
     if (response.status !== 200) {
       throw new Error('Error while loading data from vimeo api')

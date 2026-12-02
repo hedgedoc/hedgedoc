@@ -3,18 +3,21 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { HtmlToReact } from '../../html-to-react/html-to-react'
+
 import type { HLJSApi } from 'highlight.js'
 import type { ReactElement } from 'react'
 import React, { useMemo } from 'react'
 
+import { HtmlToReact } from '../../html-to-react/html-to-react'
+
 /**
  * Highlights the given code using highlight.js. If the language wasn't recognized then it won't be highlighted.
  *
- * @param code The code to highlight
+ * @param code The code to highlight.
  * @param hljs The highlight.js API. Needs to be imported or lazy loaded.
- * @param language The language of the code to use for highlighting
- * @return The react elements that represent the highlighted code
+ * @param language The language of the code to use for highlighting.
+ *
+ * @returns The react elements that represent the highlighted code
  */
 export const useCodeDom = (code: string, hljs: HLJSApi | undefined, language?: string): ReactElement[] | null => {
   return useMemo(() => {
@@ -33,8 +36,9 @@ export const useCodeDom = (code: string, hljs: HLJSApi | undefined, language?: s
 /**
  * Converts the given html code to react elements without any custom transformation but with sanitizing.
  *
- * @param code The code to convert
- * @return the code represented as react elements
+ * @param code The code to convert.
+ *
+ * @returns The code represented as react elements
  */
 const createHtmlLinesToReactDOM = (code: string[]): ReactElement[] => {
   return code.map((line, lineIndex) => <HtmlToReact htmlCode={line} key={lineIndex} />)
@@ -43,8 +47,9 @@ const createHtmlLinesToReactDOM = (code: string[]): ReactElement[] => {
 /**
  * Converts the given line based text to plain text react elements but without interpreting them as html first.
  *
- * @param text The text to convert
- * @return the text represented as react elements.
+ * @param text The text to convert.
+ *
+ * @returns The text represented as react elements.
  */
 const createPlaintextToReactDOM = (text: string): ReactElement[] => {
   return text.split('\n').map((line, lineIndex) => React.createElement('span', { key: lineIndex }, line))
@@ -53,8 +58,9 @@ const createPlaintextToReactDOM = (text: string): ReactElement[] => {
 /**
  * Returns the given code but without the last new line if the string ends with a new line.
  *
- * @param code The code to inspect
- * @return the modified code
+ * @param code The code to inspect.
+ *
+ * @returns The modified code
  */
 const omitNewLineAtEnd = (code: string): string => {
   if (code.endsWith('\n')) {

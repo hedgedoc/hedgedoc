@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { extractFirstHeading } from './extract-first-heading.js'
+
 import { describe, expect, it } from '@jest/globals'
 import { Document, Element, Text } from 'domhandler'
+
+import { extractFirstHeading } from './extract-first-heading.js'
 
 describe('extract first heading', () => {
   describe.each([1, 2, 3, 4, 5, 6])('h%d', (headlineIndex) => {
@@ -18,9 +20,7 @@ describe('extract first heading', () => {
 
     it("doesn't extract heading-anchor", () => {
       const headline = new Element(`h${headlineIndex}`, {}, [
-        new Element('a', { class: 'class1 heading-anchor class2' }, [
-          new Text('invalid link content'),
-        ]),
+        new Element('a', { class: 'class1 heading-anchor class2' }, [new Text('invalid link content')]),
       ])
       const document = new Document([headline])
       expect(extractFirstHeading(document)).toBe('')
@@ -39,9 +39,7 @@ describe('extract first heading', () => {
     })
 
     it('extracts image alt texts', () => {
-      const headline = new Element(`h${headlineIndex}`, {}, [
-        new Element('img', { alt: 'Image Alt' }),
-      ])
+      const headline = new Element(`h${headlineIndex}`, {}, [new Element('img', { alt: 'Image Alt' })])
       const document = new Document([headline])
       expect(extractFirstHeading(document)).toBe('Image Alt')
     })

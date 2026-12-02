@@ -5,24 +5,24 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import type { PropsWithChildren } from 'react'
 import React from 'react'
 import { Nav } from 'react-bootstrap'
 import { Trans, useTranslation } from 'react-i18next'
-import { useTranslatedText } from '../../hooks/common/use-translated-text'
-import { LandingLayout } from '../landing-layout/landing-layout'
+
 import type { TabParam } from '../../app/(editor)/preferences/[tab]/page'
+import { useTranslatedText } from '../../hooks/common/use-translated-text'
 import { Logger } from '../../utils/logger'
+import { LandingLayout } from '../landing-layout/landing-layout'
 
 const preferencesTabs = ['appearance', 'editor', 'profile', 'account', 'api'] as const
 
 const logger = new Logger('PreferencesPage')
 
-/**
- * Common layout for the preferences page with its tabs.
- */
+/** Common layout for the preferences page with its tabs. */
 export const PreferencesLayout: React.FC<PropsWithChildren> = ({ children }) => {
   useTranslation()
   const pageParams = useParams<Partial<TabParam>>()

@@ -3,13 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React from 'react'
-import { useApplicationState } from '../../hooks/common/use-application-state'
 import { Trans, useTranslation } from 'react-i18next'
 
-/**
- * Renders the welcome message for the explore page.
- */
+import { useApplicationState } from '../../hooks/common/use-application-state'
+
+/** Renders the welcome message for the explore page. */
 export const Welcome: React.FC = () => {
   useTranslation()
   const userName = useApplicationState((state) => state.user?.displayName)

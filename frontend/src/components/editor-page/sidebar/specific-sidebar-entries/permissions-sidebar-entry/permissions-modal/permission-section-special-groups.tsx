@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useIsOwner } from '../../../../../../hooks/common/use-is-owner'
-import type { PermissionDisabledProps } from './permission-disabled.prop'
-import { PermissionEntrySpecialGroup } from './permission-entry-special-group'
+
 import { PermissionLevel, SpecialGroup } from '@hedgedoc/commons'
 import React, { Fragment, useMemo } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
+
+import { useIsOwner } from '../../../../../../hooks/common/use-is-owner'
 import { useGetSpecialPermissions } from './hooks/use-get-special-permissions'
+import type { PermissionDisabledProps } from './permission-disabled.prop'
+import { PermissionEntrySpecialGroup } from './permission-entry-special-group'
 
 /**
  * Section of the permission modal for managing special group access to the note.
@@ -33,7 +35,7 @@ export const PermissionSectionSpecialGroups: React.FC<PermissionDisabledProps> =
           ? PermissionLevel.WRITE
           : PermissionLevel.READ
         : PermissionLevel.DENY,
-      loggedInInconsistentAlert: groupEveryone && (!groupLoggedIn || (groupEveryone.canEdit && !groupLoggedIn.canEdit))
+      loggedInInconsistentAlert: groupEveryone && (!groupLoggedIn || (groupEveryone.canEdit && !groupLoggedIn.canEdit)),
     }
   }, [groupEveryone, groupLoggedIn])
 

@@ -13,8 +13,9 @@ export interface PropsWithDataTestId {
  * elements in unit tests.
  * This works only if the runtime is built in test mode.
  *
- * @param identifier The identifier that is used to find the element
- * @return An object if in test mode, undefined otherwise.
+ * @param identifier The identifier that is used to find the element.
+ *
+ * @returns An object if in test mode, undefined otherwise.
  */
 export const testId = (identifier: string): PropsWithDataTestId => {
   return process.env.NODE_ENV === 'test' ? { 'data-testid': identifier } : {}

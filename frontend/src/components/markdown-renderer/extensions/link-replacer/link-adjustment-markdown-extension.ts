@@ -9,9 +9,7 @@ import { MarkdownRendererExtension } from '../_base-classes/markdown-renderer-ex
 import { AnchorNodePreprocessor } from './anchor-node-preprocessor'
 import { JumpAnchorReplacer } from './jump-anchor-replacer'
 
-/**
- * Adds tweaks for anchor tags which are needed for the use in the secured iframe.
- */
+/** Adds tweaks for anchor tags which are needed for the use in the secured iframe. */
 export class LinkAdjustmentMarkdownExtension extends MarkdownRendererExtension {
   constructor(private baseUrl: string) {
     super()

@@ -3,18 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { PermissionLevel } from '@hedgedoc/commons';
+
+import { PermissionLevel } from '@hedgedoc/commons'
 
 interface DeterminePermissionTestCase {
-  description: string;
-  isOwner: boolean;
-  isRegisteredUser: boolean;
-  maxGuestLevel: PermissionLevel;
-  userPermission: PermissionLevel;
-  everyoneGroupPermission: PermissionLevel;
-  loggedInUserPermission: PermissionLevel;
-  groupPermission: PermissionLevel;
-  result: PermissionLevel;
+  description: string
+  isOwner: boolean
+  isRegisteredUser: boolean
+  maxGuestLevel: PermissionLevel
+  userPermission: PermissionLevel
+  everyoneGroupPermission: PermissionLevel
+  loggedInUserPermission: PermissionLevel
+  groupPermission: PermissionLevel
+  result: PermissionLevel
 }
 
 export const determinePermissionTestCases: DeterminePermissionTestCase[] = [
@@ -151,8 +152,7 @@ export const determinePermissionTestCases: DeterminePermissionTestCase[] = [
     result: PermissionLevel.READ,
   },
   {
-    description:
-      'if everyone has WRITE permission, logged-in user can WRITE (max guest level READ)',
+    description: 'if everyone has WRITE permission, logged-in user can WRITE (max guest level READ)',
     isOwner: false,
     isRegisteredUser: true,
     maxGuestLevel: PermissionLevel.READ,
@@ -263,4 +263,4 @@ export const determinePermissionTestCases: DeterminePermissionTestCase[] = [
     groupPermission: PermissionLevel.DENY,
     result: PermissionLevel.WRITE,
   },
-];
+]

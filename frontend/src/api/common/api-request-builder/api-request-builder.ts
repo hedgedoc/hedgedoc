@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import deepmerge from 'deepmerge'
+
+import { getCsrfToken } from '../../../redux/csrf-token/methods'
+import { baseUrlFromEnvExtractor } from '../../../utils/base-url-from-env-extractor'
 import { ApiError, RateLimitError } from '../api-error'
 import type { ApiErrorResponse } from '../api-error-response'
 import { ApiResponse } from '../api-response'
 import { defaultConfig, defaultHeaders } from '../default-config'
-import { getCsrfToken } from '../../../redux/csrf-token/methods'
-import deepmerge from 'deepmerge'
-import { baseUrlFromEnvExtractor } from '../../../utils/base-url-from-env-extractor'
 
 /**
  * Builder to construct and execute a call to the HTTP API.
@@ -25,8 +27,8 @@ export abstract class ApiRequestBuilder<ResponseType> {
   /**
    * Initializes a new API call with the default request options.
    *
-   * @param endpoint The target endpoint without a leading slash
-   * @param baseUrl An optional base URL that is used for the endpoint
+   * @param endpoint The target endpoint without a leading slash.
+   * @param baseUrl An optional base URL that is used for the endpoint.
    */
   constructor(endpoint: string, baseUrl?: string) {
     const actualBaseUrl = this.determineBaseUrl(baseUrl)
@@ -35,9 +37,9 @@ export abstract class ApiRequestBuilder<ResponseType> {
   }
 
   /**
-   * Determines the API base URL by checking if the request is made on the server or client
+   * Determines the API base URL by checking if the request is made on the server or client.
    *
-   * @return the base url
+   * @returns The base url
    */
   private determineBaseUrl(baseUrl?: string) {
     if (this.isSSR()) {
@@ -67,7 +69,7 @@ export abstract class ApiRequestBuilder<ResponseType> {
       ...this.customRequestOptions,
       method: httpMethod,
       headers: this.customRequestHeaders,
-      body: this.requestBody
+      body: this.requestBody,
     })
 
     if (response.status === 429) {
@@ -94,7 +96,8 @@ export abstract class ApiRequestBuilder<ResponseType> {
    *
    * @param name The name of the HTTP header to add. Example: 'Content-Type'
    * @param value The value of the HTTP header to add. Example: 'text/markdown'
-   * @return The API request instance itself for chaining.
+   *
+   * @returns The API request instance itself for chaining.
    */
   withHeader(name: string, value: string): this {
     this.customRequestHeaders.set(name, value)
@@ -105,7 +108,8 @@ export abstract class ApiRequestBuilder<ResponseType> {
    * Adds custom request options for the underlying fetch request by merging them with the existing options.
    *
    * @param options The options to set for the fetch request.
-   * @return The API request instance itself for chaining.
+   *
+   * @returns The API request instance itself for chaining.
    */
   withCustomOptions(options: Partial<Omit<RequestInit, 'method' | 'headers' | 'body'>>): this {
     this.customRequestOptions = deepmerge(this.customRequestOptions, options)
@@ -115,9 +119,10 @@ export abstract class ApiRequestBuilder<ResponseType> {
   /**
    * Send the prepared API call as a GET request. A default status code of 200 is expected.
    *
-   * @return The API response.
-   * @throws {Error} when the status code does not match the expected one or is defined as in the custom status code
-   *         error mapping.
+   * @returns The API response.
+   *
+   * @throws {Error} When the status code does not match the expected one or is defined as in the custom status code
+   *   error mapping.
    */
   abstract sendRequest(): Promise<ApiResponse<ResponseType>>
 }

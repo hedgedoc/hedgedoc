@@ -3,17 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { LineMarkers } from '../extensions/linemarker/add-line-marker-markdown-it-plugin'
-import type { LineMarkerPosition } from '../extensions/linemarker/types'
+
 import useResizeObserver from '@react-hook/resize-observer'
 import equal from 'fast-deep-equal'
 import type { RefObject } from 'react'
 import { useCallback, useEffect, useRef } from 'react'
 
+import type { LineMarkers } from '../extensions/linemarker/add-line-marker-markdown-it-plugin'
+import type { LineMarkerPosition } from '../extensions/linemarker/types'
+
 const calculateLineMarkerPositions = (
   documentElement: HTMLDivElement,
   currentLineMarkers: LineMarkers[],
-  offset?: number
+  offset?: number,
 ): LineMarkerPosition[] => {
   const lineMarkers = currentLineMarkers
   const children: HTMLCollection = documentElement.children
@@ -33,13 +35,13 @@ const calculateLineMarkerPositions = (
     if (!lastPosition || lastPosition.line !== currentLineMarker.startLine) {
       lineMarkerPositions.push({
         line: currentLineMarker.startLine,
-        position: htmlChild.offsetTop + (offset ?? 0)
+        position: htmlChild.offsetTop + (offset ?? 0),
       })
     }
 
     lineMarkerPositions.push({
       line: currentLineMarker.endLine,
-      position: htmlChild.offsetTop + htmlChild.offsetHeight + (offset ?? 0)
+      position: htmlChild.offsetTop + htmlChild.offsetHeight + (offset ?? 0),
     })
   })
 
@@ -51,12 +53,13 @@ const calculateLineMarkerPositions = (
  *
  * @param documentElement A reference to the rendered document.
  * @param lineMarkers A list of {@link LineMarkers}
- * @param onLineMarkerPositionChanged The callback to call if the {@link LineMarkerPosition line marker positions} change e.g. by rendering or resizing.
+ * @param onLineMarkerPositionChanged The callback to call if the {@link LineMarkerPosition line marker positions}
+ *   change e.g. by rendering or resizing.
  */
 export const useCalculateLineMarkerPosition = (
   documentElement: RefObject<HTMLDivElement>,
   lineMarkers: LineMarkers[] | undefined,
-  onLineMarkerPositionChanged?: (lineMarkerPosition: LineMarkerPosition[]) => void
+  onLineMarkerPositionChanged?: (lineMarkerPosition: LineMarkerPosition[]) => void,
 ): void => {
   const lastLineMarkerPositions = useRef<LineMarkerPosition[]>()
 
@@ -68,7 +71,7 @@ export const useCalculateLineMarkerPosition = (
     const newLines = calculateLineMarkerPositions(
       documentElement.current,
       lineMarkers,
-      documentElement.current.offsetTop ?? 0
+      documentElement.current.offsetTop ?? 0,
     )
 
     if (!equal(newLines, lastLineMarkerPositions)) {

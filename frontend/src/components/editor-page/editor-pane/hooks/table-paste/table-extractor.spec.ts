@@ -60,28 +60,28 @@ describe('Conversion from clipboard table to markdown format', () => {
   it('normal table without newline at end converts right', () => {
     const input = '1\t1\ta\n2\t4\tb\n3\t9\tc\n4\t16\td'
     expect(convertClipboardTableToMarkdown(input)).toEqual(
-      '| #1 | #2 | #3 |\n| -- | -- | -- |\n| 1 | 1 | a |\n| 2 | 4 | b |\n| 3 | 9 | c |\n| 4 | 16 | d |'
+      '| #1 | #2 | #3 |\n| -- | -- | -- |\n| 1 | 1 | a |\n| 2 | 4 | b |\n| 3 | 9 | c |\n| 4 | 16 | d |',
     )
   })
 
   it('normal table with newline at end converts right', () => {
     const input = '1\t1\n2\t4\n3\t9\n4\t16\n'
     expect(convertClipboardTableToMarkdown(input)).toEqual(
-      '| #1 | #2 |\n| -- | -- |\n| 1 | 1 |\n| 2 | 4 |\n| 3 | 9 |\n| 4 | 16 |'
+      '| #1 | #2 |\n| -- | -- |\n| 1 | 1 |\n| 2 | 4 |\n| 3 | 9 |\n| 4 | 16 |',
     )
   })
 
   it('table with some first cells missing converts right', () => {
     const input = '1\t1\n\t0\n\t0\n4\t16\n'
     expect(convertClipboardTableToMarkdown(input)).toEqual(
-      '| #1 | #2 |\n| -- | -- |\n| 1 | 1 |\n|  | 0 |\n|  | 0 |\n| 4 | 16 |'
+      '| #1 | #2 |\n| -- | -- |\n| 1 | 1 |\n|  | 0 |\n|  | 0 |\n| 4 | 16 |',
     )
   })
 
   it('table with some last cells missing converts right', () => {
     const input = '1\t1\n2\t\n3\t\n4\t16\n'
     expect(convertClipboardTableToMarkdown(input)).toEqual(
-      '| #1 | #2 |\n| -- | -- |\n| 1 | 1 |\n| 2 |  |\n| 3 |  |\n| 4 | 16 |'
+      '| #1 | #2 |\n| -- | -- |\n| 1 | 1 |\n| 2 |  |\n| 3 |  |\n| 4 | 16 |',
     )
   })
 

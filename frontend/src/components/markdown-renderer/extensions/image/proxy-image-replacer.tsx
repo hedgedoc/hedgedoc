@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { isTag, type Element } from 'domhandler'
+import React from 'react'
+
+import { concatCssClasses } from '../../../../utils/concat-css-classes'
 import type { NodeReplacement } from '../../replace-components/component-replacer'
 import { ComponentReplacer, DO_NOT_REPLACE } from '../../replace-components/component-replacer'
 import { EventEmittingProxyImageFrame } from './event-emitting-proxy-image-frame'
 import { ProxyImageFrame } from './proxy-image-frame'
-import { isTag, type Element } from 'domhandler'
-import React from 'react'
-import { concatCssClasses } from '../../../../utils/concat-css-classes'
 
 export type ImageClickHandler = (event: React.MouseEvent<HTMLImageElement, MouseEvent>) => void
 
@@ -18,7 +20,8 @@ export type ImageClickHandler = (event: React.MouseEvent<HTMLImageElement, Mouse
  * Stops when reaching the body element.
  *
  * @param node The node from which to start checking.
- * @returns true if the given node has some link parent in the DOM, false otherwise
+ *
+ * @returns True if the given node has some link parent in the DOM, false otherwise
  */
 const isDescendantOfLink = (node: Element): boolean => {
   let parent = node.parent
@@ -34,9 +37,7 @@ const isDescendantOfLink = (node: Element): boolean => {
   return false
 }
 
-/**
- * Detects image tags and loads them via image proxy if configured.
- */
+/** Detects image tags and loads them via image proxy if configured. */
 export class ProxyImageReplacer extends ComponentReplacer {
   public replace(node: Element): NodeReplacement {
     if (node.name !== 'img') {
@@ -49,7 +50,7 @@ export class ProxyImageReplacer extends ComponentReplacer {
       <ImageFrame
         id={node.attribs.id}
         className={concatCssClasses(node.attribs.class, {
-          'cursor-zoom-in': !linkedImage
+          'cursor-zoom-in': !linkedImage,
         })}
         src={node.attribs.src}
         alt={node.attribs.alt}

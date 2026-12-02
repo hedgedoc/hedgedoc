@@ -3,11 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ConfigFactoryKeyHost, registerAs } from '@nestjs/config';
-import { ConfigFactory } from '@nestjs/config/dist/interfaces';
 
-import { AppConfig } from '../app.config';
-import { Loglevel } from '../loglevel.enum';
+import { ConfigFactoryKeyHost, registerAs } from '@nestjs/config'
+import { ConfigFactory } from '@nestjs/config/dist/interfaces'
+
+import { AppConfig } from '../app.config'
+import { Loglevel } from '../loglevel.enum'
 
 export function createDefaultMockAppConfig(): AppConfig {
   return {
@@ -19,13 +20,11 @@ export function createDefaultMockAppConfig(): AppConfig {
       level: Loglevel.INFO,
       showTimestamp: true,
     },
-  };
+  }
 }
 
-export function registerAppConfig(
-  appConfig: AppConfig,
-): ConfigFactory<AppConfig> & ConfigFactoryKeyHost<AppConfig> {
-  return registerAs('appConfig', (): AppConfig => appConfig);
+export function registerAppConfig(appConfig: AppConfig): ConfigFactory<AppConfig> & ConfigFactoryKeyHost<AppConfig> {
+  return registerAs('appConfig', (): AppConfig => appConfig)
 }
 
-export default registerAppConfig(createDefaultMockAppConfig());
+export default registerAppConfig(createDefaultMockAppConfig())

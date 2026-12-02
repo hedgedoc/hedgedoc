@@ -10,9 +10,7 @@ export const AliasCreateSchema = z
   .object({
     noteAlias: z
       .string()
-      .describe(
-        'An existing note alias identifying the note for which the alias should be added to',
-      ),
+      .describe('An existing note alias identifying the note for which the alias should be added to'),
     newAlias: z.string().describe('The new alias'),
   })
   .describe('DTO for creating a new alias')

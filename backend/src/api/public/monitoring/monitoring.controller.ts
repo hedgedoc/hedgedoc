@@ -3,14 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ServerStatusSchema } from '@hedgedoc/commons';
-import { Controller, Get, HttpCode, HttpStatus, Res } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
-import { FastifyReply } from 'fastify';
 
-import { ServerStatusDto } from '../../../dtos/server-status.dto';
-import { MonitoringService } from '../../../monitoring/monitoring.service';
-import { OpenApi } from '../../utils/decorators/openapi.decorator';
+import { ServerStatusSchema } from '@hedgedoc/commons'
+import { Controller, Get, HttpCode, HttpStatus, Res } from '@nestjs/common'
+import { ApiTags } from '@nestjs/swagger'
+import { FastifyReply } from 'fastify'
+
+import { ServerStatusDto } from '../../../dtos/server-status.dto'
+import { MonitoringService } from '../../../monitoring/monitoring.service'
+import { OpenApi } from '../../utils/decorators/openapi.decorator'
 
 @ApiTags('monitoring')
 @Controller('monitoring')
@@ -27,7 +28,7 @@ export class MonitoringController {
     403,
   )
   getStatus(): Promise<ServerStatusDto> {
-    return this.monitoringService.getServerStatus();
+    return this.monitoringService.getServerStatus()
   }
 
   @Get('prometheus')
@@ -40,7 +41,7 @@ export class MonitoringController {
     403,
   )
   getPrometheusStatus(): string {
-    return '';
+    return ''
   }
 
   @Get('health')
@@ -56,11 +57,11 @@ export class MonitoringController {
     },
   )
   async getHealth(@Res() reply: FastifyReply): Promise<void> {
-    const isHealthy = await this.monitoringService.isHealthy();
+    const isHealthy = await this.monitoringService.isHealthy()
     if (isHealthy) {
-      reply.status(HttpStatus.NO_CONTENT).send();
+      reply.status(HttpStatus.NO_CONTENT).send()
     } else {
-      reply.status(HttpStatus.SERVICE_UNAVAILABLE).send();
+      reply.status(HttpStatus.SERVICE_UNAVAILABLE).send()
     }
   }
 }

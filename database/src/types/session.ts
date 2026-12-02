@@ -6,53 +6,49 @@
 
 import type { AuthProviderType } from './identity.js'
 
-/**
- * Database representation of a session
- */
+/** Database representation of a session. */
 export interface Session {
   /** The session ID (primary key) */
   [FieldNameSession.id]: string
 
-  /** The CSRF token for the current session */
+  /** The CSRF token for the current session. */
   [FieldNameSession.csrfToken]: string | null
 
   /** The user ID associated with this session (foreign key to user table) */
   [FieldNameSession.userId]: number | null
 
-  /** The auth provider that is used for the current login */
+  /** The auth provider that is used for the current login. */
   [FieldNameSession.loginAuthProviderType]: AuthProviderType | null
 
-  /** The identifier of the auth provider that is used for the current login */
+  /** The identifier of the auth provider that is used for the current login. */
   [FieldNameSession.loginAuthProviderIdentifier]: string | null
 
-  /** The OIDC ID token used during authentication, for logout */
+  /** The OIDC ID token used during authentication, for logout. */
   [FieldNameSession.oidcIdToken]: string | null
 
-  /** The OIDC secret code for verifying authentication callback */
+  /** The OIDC secret code for verifying authentication callback. */
   [FieldNameSession.oidcLoginCode]: string | null
 
-  /** The OIDC state value for verifying authentication callback */
+  /** The OIDC state value for verifying authentication callback. */
   [FieldNameSession.oidcLoginState]: string | null
 
-  /** The OIDC session ID (sid) for OIDC provider backchannel logout */
+  /** The OIDC session ID (sid) for OIDC provider backchannel logout. */
   [FieldNameSession.oidcSid]: string | null
 
-  /** JSON representation of the pending user data on registration */
+  /** JSON representation of the pending user data on registration. */
   [FieldNameSession.pendingUserData]: string
 
-  /** Timestamp when the session was created */
+  /** Timestamp when the session was created. */
   [FieldNameSession.createdAt]: string
 
-  /** Timestamp when the session was last updated */
+  /** Timestamp when the session was last updated. */
   [FieldNameSession.updatedAt]: string
 
-  /** Timestamp when the session expires */
+  /** Timestamp when the session expires. */
   [FieldNameSession.expiresAt]: string
 }
 
-/**
- * Field names of the {@link Session} table
- */
+/** Field names of the {@link Session} table. */
 export enum FieldNameSession {
   id = 'id',
   userId = 'user_id',
@@ -69,7 +65,5 @@ export enum FieldNameSession {
   expiresAt = 'expires_at',
 }
 
-/**
- * Name of the session table
- */
+/** Name of the session table. */
 export const TableSession = 'session'

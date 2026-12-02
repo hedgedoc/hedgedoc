@@ -3,7 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { UpdateUserInfoSchema } from '@hedgedoc/commons';
-import { createZodDto } from 'nestjs-zod';
+
+import { UpdateUserInfoSchema } from '@hedgedoc/commons'
+import { createZodDto } from 'nestjs-zod'
 
 export class UpdateUserInfoDto extends createZodDto(UpdateUserInfoSchema) {}

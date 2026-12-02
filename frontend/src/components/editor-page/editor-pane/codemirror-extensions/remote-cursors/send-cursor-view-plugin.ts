@@ -9,9 +9,7 @@ import type { MessageTransporter } from '@hedgedoc/commons'
 import { MessageType } from '@hedgedoc/commons'
 import type { Listener } from 'eventemitter2'
 
-/**
- * Sends the main cursor of a codemirror to the backend using a given {@link MessageTransporter}.
- */
+/** Sends the main cursor of a codemirror to the backend using a given {@link MessageTransporter}. */
 export class SendCursorViewPlugin implements PluginValue {
   private lastCursor: SelectionRange | undefined
   private listener?: Listener
@@ -19,7 +17,7 @@ export class SendCursorViewPlugin implements PluginValue {
   constructor(
     private view: EditorView,
     private messageTransporter: MessageTransporter,
-    private mayEdit: boolean
+    private mayEdit: boolean,
   ) {
     if (mayEdit) {
       this.listener = messageTransporter.doAsSoonAsReady(() => {
@@ -53,8 +51,8 @@ export class SendCursorViewPlugin implements PluginValue {
       type: MessageType.REALTIME_USER_SINGLE_UPDATE,
       payload: {
         from: currentCursor.from ?? 0,
-        to: currentCursor?.to
-      }
+        to: currentCursor?.to,
+      },
     })
   }
 }

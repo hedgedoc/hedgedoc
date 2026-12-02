@@ -3,17 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { UiIcon } from '../../../../common/icons/ui-icon'
-import { HelpSubmenu } from './submenues/help-submenu'
-import { LegalSubmenu } from './submenues/legal-submenu'
+
 import React from 'react'
 import { Dropdown } from 'react-bootstrap'
 import { QuestionLg as IconQuestion } from 'react-bootstrap-icons'
 import { useTranslation } from 'react-i18next'
 
-/**
- * Renders the help dropdown in the app bar.
- */
+import { UiIcon } from '../../../../common/icons/ui-icon'
+import { HelpSubmenu } from './submenues/help-submenu'
+import { LegalSubmenu } from './submenues/legal-submenu'
+
+/** Renders the help dropdown in the app bar. */
 export const HelpDropdown: React.FC = () => {
   useTranslation()
 

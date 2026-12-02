@@ -3,4 +3,5 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 export { PreferencesAppBar as default } from './preferences-app-bar'

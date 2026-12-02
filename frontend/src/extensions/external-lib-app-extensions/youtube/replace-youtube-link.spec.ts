@@ -3,8 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { replaceYouTubeLinkMarkdownItPlugin } from './replace-youtube-link'
+
 import MarkdownIt from 'markdown-it'
+
+import { replaceYouTubeLinkMarkdownItPlugin } from './replace-youtube-link'
 
 describe('Replace youtube link', () => {
   let markdownIt: MarkdownIt
@@ -14,7 +16,7 @@ describe('Replace youtube link', () => {
       html: false,
       breaks: true,
       langPrefix: '',
-      typographer: true
+      typographer: true,
     })
     markdownIt.use(replaceYouTubeLinkMarkdownItPlugin)
   })

@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { MediaUploadInterface } from '@hedgedoc/commons'
+import type { NextApiRequest, NextApiResponse } from 'next'
+
 import { HttpMethod, respondToMatchingRequest } from '../../../handler-utils/respond-to-matching-request'
 import { isMockMode, isTestMode } from '../../../utils/test-modes'
-import type { NextApiRequest, NextApiResponse } from 'next'
-import type { MediaUploadInterface } from '@hedgedoc/commons'
 
 const handler = async (req: NextApiRequest, res: NextApiResponse): Promise<void> => {
   if (isMockMode && !isTestMode) {
@@ -24,9 +26,9 @@ const handler = async (req: NextApiRequest, res: NextApiResponse): Promise<void>
       fileName: 'avatar.png',
       linkedNoteCount: 1,
       username: 'test',
-      createdAt: '2022-02-27T21:54:23.856Z'
+      createdAt: '2022-02-27T21:54:23.856Z',
     },
-    201
+    201,
   )
 }
 

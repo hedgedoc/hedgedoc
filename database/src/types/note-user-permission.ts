@@ -3,9 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-/**
- * Represents a permission for a {@link Note} to be accessed by a {@link User}.
- */
+
+/** Represents a permission for a {@link Note} to be accessed by a {@link User}. */
 export interface NoteUserPermission {
   /** The id of the {@link User} to give the {@link Note} permission to. */
   [FieldNameNoteUserPermission.userId]: number
@@ -25,7 +24,4 @@ export enum FieldNameNoteUserPermission {
 
 export const TableNoteUserPermission = 'note_user_permission'
 
-export type TypeUpdateNoteUserPermission = Pick<
-  NoteUserPermission,
-  FieldNameNoteUserPermission.canEdit
->
+export type TypeUpdateNoteUserPermission = Pick<NoteUserPermission, FieldNameNoteUserPermission.canEdit>

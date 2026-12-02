@@ -3,15 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { BaseUrls } from '../components/common/base-url/base-url-context-provider'
-import { Logger } from './logger'
-import { isTestMode, isBuildTime } from './test-modes'
+
 import { parseUrl } from '@hedgedoc/commons'
 import { Optional } from '@mrdrogdrog/optional'
 
-/**
- * Extracts and caches the editor and renderer base urls from the environment variables.
- */
+import type { BaseUrls } from '../components/common/base-url/base-url-context-provider'
+import { Logger } from './logger'
+import { isTestMode, isBuildTime } from './test-modes'
+
+/** Extracts and caches the editor and renderer base urls from the environment variables. */
 export class BaseUrlFromEnvExtractor {
   private baseUrls: BaseUrls | undefined
   private readonly logger = new Logger('Base URL Configuration')
@@ -42,7 +42,7 @@ export class BaseUrlFromEnvExtractor {
         return {
           editor: editorBaseUrl.toString(),
           renderer: rendererBaseUrl.toString(),
-          internalApiUrl: internalApiUrl?.toString()
+          internalApiUrl: internalApiUrl?.toString(),
         } as BaseUrls
       })
       .orElseThrow(() => new Error("couldn't parse env"))
@@ -51,14 +51,14 @@ export class BaseUrlFromEnvExtractor {
   /**
    * Extracts the editor and renderer base urls from the environment variables.
    *
-   * @return An {@link Optional} with the base urls.
+   * @returns An {@link Optional} with the base urls.
    */
   public extractBaseUrls(): BaseUrls {
     if (isBuildTime) {
       return {
         editor: '',
         renderer: '',
-        internalApiUrl: ''
+        internalApiUrl: '',
       }
     }
 

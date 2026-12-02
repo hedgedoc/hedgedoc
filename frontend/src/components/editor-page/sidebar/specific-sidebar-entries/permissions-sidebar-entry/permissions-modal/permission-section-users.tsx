@@ -3,12 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { Fragment, useMemo } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
+
 import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { PermissionAddEntryField } from './permission-add-entry-field'
 import type { PermissionDisabledProps } from './permission-disabled.prop'
 import { PermissionEntryUser } from './permission-entry-user'
-import React, { Fragment, useMemo } from 'react'
-import { Trans, useTranslation } from 'react-i18next'
 
 /**
  * Section of the permission modal for managing user access to the note.

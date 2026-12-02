@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { mockI18n } from '../../../test-utils/mock-i18n'
-import { CommonModal } from './common-modal'
+
 import { fireEvent, render, screen } from '@testing-library/react'
 import React from 'react'
 import { Heart as IconHeart } from 'react-bootstrap-icons'
+
+import { mockI18n } from '../../../test-utils/mock-i18n'
+import { CommonModal } from './common-modal'
 
 describe('CommonModal', () => {
   afterAll(() => {
@@ -29,7 +31,7 @@ describe('CommonModal', () => {
     render(
       <CommonModal show={true} onHide={onHide} showCloseButton={true}>
         testText
-      </CommonModal>
+      </CommonModal>,
     )
     const modal = await screen.findByTestId('commonModal')
     expect(modal).toMatchSnapshot()
@@ -38,8 +40,8 @@ describe('CommonModal', () => {
       closeButton,
       new MouseEvent('click', {
         bubbles: true,
-        cancelable: true
-      })
+        cancelable: true,
+      }),
     )
     expect(onHide).toHaveBeenCalled()
   })
@@ -48,7 +50,7 @@ describe('CommonModal', () => {
     render(
       <CommonModal show={true} titleI18nKey={'testTitle'}>
         testText
-      </CommonModal>
+      </CommonModal>,
     )
     const modal = await screen.findByTestId('commonModal')
     expect(modal).toMatchSnapshot()
@@ -58,7 +60,7 @@ describe('CommonModal', () => {
     render(
       <CommonModal show={true} titleI18nKey={'testTitle'}>
         testText
-      </CommonModal>
+      </CommonModal>,
     )
     const modal = await screen.findByTestId('commonModal')
     expect(modal).toMatchSnapshot()
@@ -68,7 +70,7 @@ describe('CommonModal', () => {
     render(
       <CommonModal show={true} titleIcon={IconHeart}>
         testText
-      </CommonModal>
+      </CommonModal>,
     )
     const modal = await screen.findByTestId('commonModal')
     expect(modal).toMatchSnapshot()
@@ -78,7 +80,7 @@ describe('CommonModal', () => {
     render(
       <CommonModal show={true} additionalClasses={'testClass'}>
         testText
-      </CommonModal>
+      </CommonModal>,
     )
     const modal = await screen.findByTestId('commonModal')
     expect(modal).toMatchSnapshot()
@@ -89,7 +91,7 @@ describe('CommonModal', () => {
       render(
         <CommonModal show={true} modalSize={'lg'}>
           testText
-        </CommonModal>
+        </CommonModal>,
       )
       const modal = await screen.findByTestId('commonModal')
       expect(modal).toMatchSnapshot()
@@ -99,7 +101,7 @@ describe('CommonModal', () => {
       render(
         <CommonModal show={true} modalSize={'sm'}>
           testText
-        </CommonModal>
+        </CommonModal>,
       )
       const modal = await screen.findByTestId('commonModal')
       expect(modal).toMatchSnapshot()
@@ -109,7 +111,7 @@ describe('CommonModal', () => {
       render(
         <CommonModal show={true} modalSize={'xl'}>
           testText
-        </CommonModal>
+        </CommonModal>,
       )
       const modal = await screen.findByTestId('commonModal')
       expect(modal).toMatchSnapshot()

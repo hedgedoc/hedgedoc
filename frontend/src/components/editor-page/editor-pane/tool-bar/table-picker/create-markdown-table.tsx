@@ -3,14 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { createNumberRangeArray } from '../../../../common/number-range/number-range'
 
 /**
  * Creates a Markdown table with the given size.
  *
- * @param rows The number of table rows
- * @param columns The number of table columns
- * @return The created Markdown table
+ * @param rows The number of table rows.
+ * @param columns The number of table columns.
+ *
+ * @returns The created Markdown table
+ *
  * @throws Error if an invalid table size was given
  */
 export const createMarkdownTable = (rows: number, columns: number): string => {

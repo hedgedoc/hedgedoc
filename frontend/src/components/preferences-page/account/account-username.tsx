@@ -3,14 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React, { Fragment } from 'react'
 import { Form } from 'react-bootstrap'
 import { Trans, useTranslation } from 'react-i18next'
+
 import { useApplicationState } from '../../../hooks/common/use-application-state'
 
-/**
- * Shows the immutable username of the current account.
- */
+/** Shows the immutable username of the current account. */
 export const AccountUsername: React.FC = () => {
   useTranslation()
   const username = useApplicationState((state) => state.user?.username)

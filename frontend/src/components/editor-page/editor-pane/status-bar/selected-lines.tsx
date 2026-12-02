@@ -3,14 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useLineBasedFromPosition, useLineBasedToPosition } from '../hooks/use-line-based-position'
-import { SeparatorDash } from './separator-dash'
+
 import React, { Fragment, useMemo } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 
-/**
- * Shows the total number of selected lines.
- */
+import { useLineBasedFromPosition, useLineBasedToPosition } from '../hooks/use-line-based-position'
+import { SeparatorDash } from './separator-dash'
+
+/** Shows the total number of selected lines. */
 export const SelectedLines: React.FC = () => {
   useTranslation()
 

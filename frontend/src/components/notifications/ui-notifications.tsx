@@ -3,10 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import styles from './notifications.module.scss'
+
+import React, { useMemo } from 'react'
+
 import type { UiNotification } from './types'
 import { UiNotificationToast } from './ui-notification-toast'
-import React, { useMemo } from 'react'
+
+import styles from './notifications.module.scss'
 
 export interface UiNotificationsProps {
   notifications: Record<string, UiNotification>
@@ -15,7 +18,7 @@ export interface UiNotificationsProps {
 /**
  * Renders {@link UiNotification notifications} in the top right corner sorted by creation time..
  *
- * @param notifications The notification to render
+ * @param notifications The notification to render.
  */
 export const UiNotifications: React.FC<UiNotificationsProps> = ({ notifications }) => {
   const notificationElements = useMemo(() => {

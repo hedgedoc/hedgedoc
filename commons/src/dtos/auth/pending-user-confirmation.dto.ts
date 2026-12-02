@@ -5,6 +5,7 @@
  */
 
 import { z } from 'zod'
+
 import { MAX_USERNAME_LENGTH, MIN_USERNAME_LENGTH } from '../../constants/index.js'
 
 export const PendingUserConfirmationSchema = z

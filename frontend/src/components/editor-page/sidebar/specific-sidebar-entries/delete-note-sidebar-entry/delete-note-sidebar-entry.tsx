@@ -3,26 +3,28 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { deleteNote } from '../../../../../api/notes'
-import { useApplicationState } from '../../../../../hooks/common/use-application-state'
-import { useBooleanState } from '../../../../../hooks/common/use-boolean-state'
-import { cypressId } from '../../../../../utils/cypress-attribute'
-import { useUiNotifications } from '../../../../notifications/ui-notification-boundary'
-import { SidebarButton } from '../../sidebar-button/sidebar-button'
-import type { SpecificSidebarEntryProps } from '../../types'
-import { DeleteNoteModal } from './delete-note-modal'
+
 import { useRouter } from 'next/navigation'
 import type { PropsWithChildren } from 'react'
 import React, { Fragment, useCallback } from 'react'
 import { Trash as IconTrash } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
+
+import { deleteNote } from '../../../../../api/notes'
+import { useApplicationState } from '../../../../../hooks/common/use-application-state'
+import { useBooleanState } from '../../../../../hooks/common/use-boolean-state'
 import { useIsOwner } from '../../../../../hooks/common/use-is-owner'
+import { cypressId } from '../../../../../utils/cypress-attribute'
+import { useUiNotifications } from '../../../../notifications/ui-notification-boundary'
+import { SidebarButton } from '../../sidebar-button/sidebar-button'
+import type { SpecificSidebarEntryProps } from '../../types'
+import { DeleteNoteModal } from './delete-note-modal'
 
 /**
  * Sidebar entry that can be used to delete the current note.
  *
- * @param hide true if the entry shouldn't be visible
- * @param className Additional css class names for the sidebar entry
+ * @param hide True if the entry shouldn't be visible.
+ * @param className Additional css class names for the sidebar entry.
  */
 export const DeleteNoteSidebarEntry: React.FC<PropsWithChildren<SpecificSidebarEntryProps>> = ({ hide, className }) => {
   useTranslation()
@@ -42,7 +44,7 @@ export const DeleteNoteSidebarEntry: React.FC<PropsWithChildren<SpecificSidebarE
         .catch(showErrorNotificationBuilder('editor.modal.deleteNote.error'))
         .finally(closeModal)
     },
-    [closeModal, noteAlias, router, showErrorNotificationBuilder]
+    [closeModal, noteAlias, router, showErrorNotificationBuilder],
   )
 
   if (!userIsOwner) {

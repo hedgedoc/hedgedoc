@@ -10,7 +10,7 @@ export class ApiError extends Error {
   constructor(
     public readonly statusCode: number,
     public readonly backendErrorName?: string,
-    public readonly backendErrorMessage?: string
+    public readonly backendErrorMessage?: string,
   ) {
     super()
   }

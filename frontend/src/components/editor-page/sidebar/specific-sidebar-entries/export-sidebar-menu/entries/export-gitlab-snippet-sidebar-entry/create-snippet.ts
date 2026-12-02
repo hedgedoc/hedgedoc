@@ -7,20 +7,21 @@
 export enum GitlabSnippetVisibility {
   PRIVATE = 'private',
   INTERNAL = 'internal',
-  PUBLIC = 'public'
+  PUBLIC = 'public',
 }
 
 /**
  * Creates a snippet on a GitLab instance with the given content.
  *
- * @param instanceUrl The URL of the GitLab instance
- * @param token The GitLab access token to use
- * @param content The content of the snippet
- * @param title The title of the snippet
- * @param description The description of the gist
- * @param fileName The (generated) file name of the note
- * @param visibility The visibility level of the snippet
- * @return The URL of the created snippet
+ * @param instanceUrl The URL of the GitLab instance.
+ * @param token The GitLab access token to use.
+ * @param content The content of the snippet.
+ * @param title The title of the snippet.
+ * @param description The description of the gist.
+ * @param fileName The (generated) file name of the note.
+ * @param visibility The visibility level of the snippet.
+ *
+ * @returns The URL of the created snippet
  */
 export const createSnippet = async (
   instanceUrl: string,
@@ -29,7 +30,7 @@ export const createSnippet = async (
   title: string,
   description: string,
   fileName: string,
-  visibility: GitlabSnippetVisibility
+  visibility: GitlabSnippetVisibility,
 ): Promise<string> => {
   const cleanedInstanceUrl = instanceUrl.endsWith('/') ? instanceUrl.slice(0, -1) : instanceUrl
 
@@ -37,7 +38,7 @@ export const createSnippet = async (
     method: 'POST',
     headers: {
       'PRIVATE-TOKEN': token,
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
     },
     body: JSON.stringify({
       title: title,
@@ -46,10 +47,10 @@ export const createSnippet = async (
       files: [
         {
           content: content,
-          file_path: fileName
-        }
-      ]
-    })
+          file_path: fileName,
+        },
+      ],
+    }),
   })
   if (!response.ok) {
     if (response.status === 401) {

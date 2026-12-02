@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useTranslatedText } from '../../../hooks/common/use-translated-text'
-import type { CommonFieldProps } from './fields'
+
 import React from 'react'
 import { Form } from 'react-bootstrap'
 import { Trans } from 'react-i18next'
+
+import { useTranslatedText } from '../../../hooks/common/use-translated-text'
+import type { CommonFieldProps } from './fields'
 
 /**
  * Renders an input field for the current password when changing passwords.

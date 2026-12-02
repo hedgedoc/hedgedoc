@@ -8,24 +8,23 @@
 
 import type { NextPage } from 'next'
 import React from 'react'
-import { RedirectToParamOrExplore } from '../../../components/login-page/redirect-to-param-or-explore'
-import { LocalLoginCard } from '../../../components/login-page/local-login/local-login-card'
-import { LdapLoginCards } from '../../../components/login-page/ldap/ldap-login-cards'
-import { OneClickLoginCard } from '../../../components/login-page/one-click/one-click-login-card'
-import { GuestCard } from '../../../components/login-page/guest/guest-card'
-import { useIsLoggedIn } from '../../../hooks/common/use-is-logged-in'
-import { TwoColumnLayout } from '../../../components/layout/two-column-layout'
-import { OidcLoginErrorCard } from '../../../components/login-page/oidc/oidc-login-error-card'
-import { HedgeDocLogoVertical } from '../../../components/common/hedge-doc-logo/hedge-doc-logo-vertical'
-import { LogoSize } from '../../../components/common/hedge-doc-logo/logo-size'
-import { CustomBranding } from '../../../components/common/custom-branding/custom-branding'
-import { IntroCustomContent } from '../../../components/intro-page/intro-custom-content'
-import { EditorToRendererCommunicatorContextProvider } from '../../../components/editor-page/render-context/editor-to-renderer-communicator-context-provider'
 import { Trans, useTranslation } from 'react-i18next'
 
-/**
- * Renders the login page with different login methods.
- */
+import { CustomBranding } from '../../../components/common/custom-branding/custom-branding'
+import { HedgeDocLogoVertical } from '../../../components/common/hedge-doc-logo/hedge-doc-logo-vertical'
+import { LogoSize } from '../../../components/common/hedge-doc-logo/logo-size'
+import { EditorToRendererCommunicatorContextProvider } from '../../../components/editor-page/render-context/editor-to-renderer-communicator-context-provider'
+import { IntroCustomContent } from '../../../components/intro-page/intro-custom-content'
+import { TwoColumnLayout } from '../../../components/layout/two-column-layout'
+import { GuestCard } from '../../../components/login-page/guest/guest-card'
+import { LdapLoginCards } from '../../../components/login-page/ldap/ldap-login-cards'
+import { LocalLoginCard } from '../../../components/login-page/local-login/local-login-card'
+import { OidcLoginErrorCard } from '../../../components/login-page/oidc/oidc-login-error-card'
+import { OneClickLoginCard } from '../../../components/login-page/one-click/one-click-login-card'
+import { RedirectToParamOrExplore } from '../../../components/login-page/redirect-to-param-or-explore'
+import { useIsLoggedIn } from '../../../hooks/common/use-is-logged-in'
+
+/** Renders the login page with different login methods. */
 const LoginPage: NextPage = () => {
   useTranslation()
   const userLoggedIn = useIsLoggedIn()

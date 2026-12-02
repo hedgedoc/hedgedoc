@@ -4,17 +4,19 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { CommunicationMessageType } from '../window-post-message-communicator/rendering-message'
-import { useRendererReceiveHandler } from '../window-post-message-communicator/hooks/use-renderer-receive-handler'
 import { useMemo } from 'react'
-import clickShieldCss from '../../markdown-renderer/replace-components/click-shield/click-shield.module.scss'
-import highlightedCodeCss from '../../common/highlighted-code/highlighted-code.module.scss'
-import copyButtonCss from '../../common/copyable/copy-to-clipboard-button/style.module.scss'
-import markdownDocumentCss from '../../render-page/renderers/document/markdown-document.module.scss'
-import markdownTocButtonCss from '../../render-page/markdown-toc-button/markdown-toc-button.module.scss'
-import type { RendererToEditorCommunicator } from '../window-post-message-communicator/renderer-to-editor-communicator'
+
 import { Logger } from '../../../utils/logger'
 import { fetchAsBase64 } from '../../common/fetch-as-base64/fetch-as-base64'
+import { useRendererReceiveHandler } from '../window-post-message-communicator/hooks/use-renderer-receive-handler'
+import type { RendererToEditorCommunicator } from '../window-post-message-communicator/renderer-to-editor-communicator'
+import { CommunicationMessageType } from '../window-post-message-communicator/rendering-message'
+
+import copyButtonCss from '../../common/copyable/copy-to-clipboard-button/style.module.scss'
+import highlightedCodeCss from '../../common/highlighted-code/highlighted-code.module.scss'
+import clickShieldCss from '../../markdown-renderer/replace-components/click-shield/click-shield.module.scss'
+import markdownTocButtonCss from '../../render-page/markdown-toc-button/markdown-toc-button.module.scss'
+import markdownDocumentCss from '../../render-page/renderers/document/markdown-document.module.scss'
 
 const logger = new Logger('useOnHtmlExportRequest')
 const URL_IN_CSS_REGEX = /url\(([\w./-]+)\)/g
@@ -23,7 +25,7 @@ const URL_IN_CSS_REGEX = /url\(([\w./-]+)\)/g
  * Builds a hook that grabs and transforms the markdown HTML content for sending it back to the iframe host
  * for downloading. The transformations include removing click shields, interactive buttons and invalid links.
  *
- * @param communicator The iframe communicator to use for receiving events on
+ * @param communicator The iframe communicator to use for receiving events on.
  */
 export const useOnHtmlExportRequest = (communicator: RendererToEditorCommunicator) => {
   useRendererReceiveHandler(
@@ -51,11 +53,11 @@ export const useOnHtmlExportRequest = (communicator: RendererToEditorCommunicato
 
           communicator.sendMessageToOtherSide({
             type: CommunicationMessageType.EXPORT_HTML_RESPONSE,
-            html: finalHtml
+            html: finalHtml,
           })
         },
-      [communicator]
-    )
+      [communicator],
+    ),
   )
 }
 
@@ -64,14 +66,14 @@ export const useOnHtmlExportRequest = (communicator: RendererToEditorCommunicato
  * and replacing all hardcoded links to the note itself.
  *
  * @param rootElement The element to work on. This will be modified.
- * @param noteUrl The URL of the note itself to replace it with relative links
+ * @param noteUrl The URL of the note itself to replace it with relative links.
  */
 const cleanupHtmlForExport = (rootElement: HTMLElement, noteUrl: string): void => {
   ;[
     ...rootElement.querySelectorAll(`.${clickShieldCss['click-shield']}`),
     ...rootElement.querySelectorAll(`.${copyButtonCss['copy-button']}`),
     ...rootElement.querySelectorAll(`.${highlightedCodeCss['linenumber']}`),
-    ...rootElement.querySelectorAll(`.${markdownTocButtonCss['markdown-toc-sidebar-button']}`)
+    ...rootElement.querySelectorAll(`.${markdownTocButtonCss['markdown-toc-sidebar-button']}`),
   ].forEach((element) => element.remove())
   rootElement.querySelectorAll('a[href]').forEach((element) => {
     const href = element.getAttribute('href')
@@ -86,7 +88,7 @@ const cleanupHtmlForExport = (rootElement: HTMLElement, noteUrl: string): void =
 }
 
 /**
- * Iterates over all <img> tags in the given HTML, downloads them and embeds them as base64 inline
+ * Iterates over all <img> tags in the given HTML, downloads them and embeds them as base64 inline.
  *
  * @param rootElement The root element to work on. This will be modified.
  */
@@ -106,9 +108,10 @@ const extractImagesToBase64 = async (rootElement: HTMLElement): Promise<void> =>
 }
 
 /**
- * Iterates over all external stylesheets of the given element, downloads them and embeds them inline
+ * Iterates over all external stylesheets of the given element, downloads them and embeds them inline.
  *
  * @param rootElement The root element to work on. This will not be modified.
+ *
  * @returns A new <style> element containing all inlined styles.
  */
 const extractStylesheetsToCombinedStyleElement = async (rootElement: HTMLElement): Promise<HTMLStyleElement> => {
@@ -149,15 +152,16 @@ const extractStylesheetsToCombinedStyleElement = async (rootElement: HTMLElement
 }
 
 /**
- * Builds a full HTML page for export using the combined and inlined CSS and the given prepared body for export
+ * Builds a full HTML page for export using the combined and inlined CSS and the given prepared body for export.
  *
- * @param markdownBodyElement The preprocessed markdown content body element to use for the page
- * @param title The note title to use for the <title> element
+ * @param markdownBodyElement The preprocessed markdown content body element to use for the page.
+ * @param title The note title to use for the <title> element.
+ *
  * @returns The full assembled HTML element for the export file
  */
 const buildFullHtmlPageForExport = async (
   markdownBodyElement: HTMLElement,
-  title: string
+  title: string,
 ): Promise<HTMLHtmlElement> => {
   const combinedStyleElement = await extractStylesheetsToCombinedStyleElement(document.head)
   const fullHtmlElement = document.createElement('html')

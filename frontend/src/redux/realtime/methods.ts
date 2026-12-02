@@ -3,20 +3,20 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { store } from '..'
+
 import type { RealtimeUser } from '@hedgedoc/commons'
+
+import { store } from '..'
 import { realtimeStatusActionsCreator } from './slice'
 
-/**
- * Dispatches an event to add a user
- */
+/** Dispatches an event to add a user. */
 export const setRealtimeUsers = (users: RealtimeUser[], ownStyleIndex: number, ownDisplayName: string): void => {
   const action = realtimeStatusActionsCreator.setRealtimeUsers({
     users,
     ownUser: {
       styleIndex: ownStyleIndex,
-      displayName: ownDisplayName
-    }
+      displayName: ownDisplayName,
+    },
   })
   store.dispatch(action)
 }

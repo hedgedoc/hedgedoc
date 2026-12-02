@@ -3,14 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useFrontendConfig } from '../../../common/frontend-config-context/use-frontend-config'
-import { TranslatedExternalLink } from '../../../common/links/translated-external-link'
+
 import React from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 
-/**
- * Renders the links to information and conditions on registering an account.
- */
+import { useFrontendConfig } from '../../../common/frontend-config-context/use-frontend-config'
+import { TranslatedExternalLink } from '../../../common/links/translated-external-link'
+
+/** Renders the links to information and conditions on registering an account. */
 export const RegisterInfos: React.FC = () => {
   useTranslation()
   const specialUrls = useFrontendConfig().specialUrls

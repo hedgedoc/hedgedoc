@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { render } from '@testing-library/react'
+
 import { MarkdownToReact } from './markdown-to-react'
 import { TestMarkdownRendererExtension } from './test-utils/test-markdown-renderer-extension'
-import { render } from '@testing-library/react'
 
 describe('markdown to react', () => {
   it('can render markdown with newlines as line breaks', () => {
@@ -14,7 +16,7 @@ describe('markdown to react', () => {
         markdownContentLines={['# This is a headline', 'This is content', 'This Too']}
         allowHtml={false}
         newlinesAreBreaks={true}
-        markdownRenderExtensions={[]}></MarkdownToReact>
+        markdownRenderExtensions={[]}></MarkdownToReact>,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -25,7 +27,7 @@ describe('markdown to react', () => {
         markdownContentLines={['# This is a headline', 'This is content', 'This Too']}
         allowHtml={false}
         newlinesAreBreaks={false}
-        markdownRenderExtensions={[]}></MarkdownToReact>
+        markdownRenderExtensions={[]}></MarkdownToReact>,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -37,7 +39,7 @@ describe('markdown to react', () => {
         markdownRenderExtensions={[]}
         newlinesAreBreaks={true}
         allowHtml={true}
-      />
+      />,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -49,7 +51,7 @@ describe('markdown to react', () => {
         markdownRenderExtensions={[]}
         newlinesAreBreaks={true}
         allowHtml={false}
-      />
+      />,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -63,7 +65,7 @@ describe('markdown to react', () => {
         markdownRenderExtensions={[new TestMarkdownRendererExtension(doAfterCallback)]}
         newlinesAreBreaks={true}
         allowHtml={false}
-      />
+      />,
     )
     expect(view.container).toMatchSnapshot()
     expect(doAfterCallback).toHaveBeenCalled()

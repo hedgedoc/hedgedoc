@@ -4,13 +4,14 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, expect, it } from '@jest/globals'
+import { Document, isTag, isText } from 'domhandler'
+import React, { type ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+
 import { convertHtmlToReact, type ParserOptions } from './convertHtmlToReact.js'
 import { convertNodeToReactElement } from './convertNodeToReactElement.js'
-import { Document, isTag, isText } from 'domhandler'
 import type { NodeToReactElementTransformer } from './NodeToReactElementTransformer.js'
-import React, { type ReactElement } from 'react'
-import { describe, expect, it } from '@jest/globals'
 
 const expectSameHtml = function (html: string, options: ParserOptions = {}) {
   const actual = renderToStaticMarkup(<div>{convertHtmlToReact(html, options)}</div>)
@@ -49,10 +50,7 @@ describe('Integration tests', () => {
   })
 
   it('should ignore comments', () => {
-    expectOtherHtml(
-      '<div>test1</div><!-- comment --><div>test2</div>',
-      '<div>test1</div><div>test2</div>',
-    )
+    expectOtherHtml('<div>test1</div><!-- comment --><div>test2</div>', '<div>test1</div><div>test2</div>')
   })
 
   it('should ignore script tags', () => {
@@ -108,15 +106,11 @@ describe('Integration tests', () => {
 
   describe('transform function', () => {
     it('should use the response when it is not undefined', () => {
-      expectOtherHtml(
-        '<span>test</span><div>another</div>',
-        '<p>transformed</p><p>transformed</p>',
-        {
-          transform(node, index) {
-            return <p key={index}>transformed</p>
-          },
+      expectOtherHtml('<span>test</span><div>another</div>', '<p>transformed</p><p>transformed</p>', {
+        transform(node, index) {
+          return <p key={index}>transformed</p>
         },
-      )
+      })
     })
 
     it('should not render elements and children when returning null', () => {
@@ -168,21 +162,14 @@ describe('Integration tests', () => {
   })
 
   it('should not render invalid attributes', () => {
-    expectOtherHtml(
-      '<div data-test<="test" class="test">content</div>',
-      '<div class="test">content</div>',
-    )
+    expectOtherHtml('<div data-test<="test" class="test">content</div>', '<div class="test">content</div>')
   })
 
   it('should preprocess nodes correctly', () => {
-    expectOtherHtml(
-      '<div>preprocess test</div>',
-      '<div>preprocess test</div><div>preprocess test</div>',
-      {
-        preprocessNodes(document) {
-          return new Document([...document.childNodes, ...document.childNodes])
-        },
+    expectOtherHtml('<div>preprocess test</div>', '<div>preprocess test</div><div>preprocess test</div>', {
+      preprocessNodes(document) {
+        return new Document([...document.childNodes, ...document.childNodes])
       },
-    )
+    })
   })
 })

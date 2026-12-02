@@ -3,15 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ClickShield } from '../../../components/markdown-renderer/replace-components/click-shield/click-shield'
-import type { IdProps } from '../../../components/markdown-renderer/replace-components/custom-tag-with-id-component-replacer'
+
 import React from 'react'
 import { Play as IconPlay } from 'react-bootstrap-icons'
 
+import { ClickShield } from '../../../components/markdown-renderer/replace-components/click-shield/click-shield'
+import type { IdProps } from '../../../components/markdown-renderer/replace-components/custom-tag-with-id-component-replacer'
+
 /**
- * Renders an embedding for https://asciinema.org
+ * Renders an embedding for https://asciinema.org.
  *
- * @param id The id from the asciinema url
+ * @param id The id from the asciinema url.
  */
 export const AsciinemaFrame: React.FC<IdProps> = ({ id }) => {
   return (

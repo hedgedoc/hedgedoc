@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { render } from '@testing-library/react'
+import React from 'react'
+
 import type { IdProps } from '../../../components/markdown-renderer/replace-components/custom-tag-with-id-component-replacer'
 import { TestMarkdownRenderer } from '../../../components/markdown-renderer/test-utils/test-markdown-renderer'
 import { mockI18n } from '../../../test-utils/mock-i18n'
 import * as AsciinemaFrameModule from './asciinema-frame'
 import { AsciinemaMarkdownExtension } from './asciinema-markdown-extension'
-import { render } from '@testing-library/react'
-import React from 'react'
 
 jest.mock('./asciinema-frame')
 
@@ -33,7 +35,7 @@ describe('asciinema markdown extension', () => {
       <TestMarkdownRenderer
         extensions={[new AsciinemaMarkdownExtension()]}
         content={'https://asciinema.org/a/190123709'}
-      />
+      />,
     )
     expect(view.container).toMatchSnapshot()
   })

@@ -3,15 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { DarkModePreference } from '../../redux/dark-mode/types'
-import { useApplicationState } from '../common/use-application-state'
+
 import useMediaQuery from '@restart/hooks/useMediaQuery'
 import { useMemo } from 'react'
+
+import { DarkModePreference } from '../../redux/dark-mode/types'
+import { useApplicationState } from '../common/use-application-state'
 
 /**
  * Uses the user settings and the browser preference to determine if dark mode should be used.
  *
- * @return The current state of the dark mode.
+ * @returns The current state of the dark mode.
  */
 export const useDarkModeState = (): boolean => {
   const preference = useApplicationState((state) => state.darkMode.darkModePreference)

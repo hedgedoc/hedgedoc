@@ -3,16 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import * as createNoteWithPrimaryAliasModule from '../../../api/notes'
+
 import { AuthProviderType, PermissionLevel } from '@hedgedoc/commons'
-import { mockAppState } from '../../../test-utils/mock-app-state'
-import { mockI18n } from '../../../test-utils/mock-i18n'
-import * as UseFrontendConfigMock from '../frontend-config-context/use-frontend-config'
-import { CreateNonExistingNoteHint } from './create-non-existing-note-hint'
 import type { FrontendConfigInterface, NoteInterface, NoteMetadataInterface } from '@hedgedoc/commons'
 import { waitForOtherPromisesToFinish } from '@hedgedoc/commons'
 import { act, render, screen, waitFor } from '@testing-library/react'
 import { Mock } from 'ts-mockery'
+
+import * as createNoteWithPrimaryAliasModule from '../../../api/notes'
+import { mockAppState } from '../../../test-utils/mock-app-state'
+import { mockI18n } from '../../../test-utils/mock-i18n'
+import * as UseFrontendConfigMock from '../frontend-config-context/use-frontend-config'
+import { CreateNonExistingNoteHint } from './create-non-existing-note-hint'
 
 jest.mock('../../../api/notes')
 jest.mock('../../../hooks/common/use-single-string-url-parameter')
@@ -64,7 +66,7 @@ describe('create non existing note hint', () => {
   it('renders nothing if no note id has been provided', async () => {
     const onNoteCreatedCallback = jest.fn()
     const view = render(
-      <CreateNonExistingNoteHint noteId={undefined} onNoteCreated={onNoteCreatedCallback}></CreateNonExistingNoteHint>
+      <CreateNonExistingNoteHint noteId={undefined} onNoteCreated={onNoteCreatedCallback}></CreateNonExistingNoteHint>,
     )
     await waitForOtherPromisesToFinish()
     expect(onNoteCreatedCallback).not.toHaveBeenCalled()
@@ -80,7 +82,7 @@ describe('create non existing note hint', () => {
     const view = render(
       <CreateNonExistingNoteHint
         noteId={mockedNoteId}
-        onNoteCreated={onNoteCreatedCallback}></CreateNonExistingNoteHint>
+        onNoteCreated={onNoteCreatedCallback}></CreateNonExistingNoteHint>,
     )
     await waitForOtherPromisesToFinish()
     expect(onNoteCreatedCallback).not.toHaveBeenCalled()
@@ -93,7 +95,7 @@ describe('create non existing note hint', () => {
     const view = render(
       <CreateNonExistingNoteHint
         noteId={mockedNoteId}
-        onNoteCreated={onNoteCreatedCallback}></CreateNonExistingNoteHint>
+        onNoteCreated={onNoteCreatedCallback}></CreateNonExistingNoteHint>,
     )
     await screen.findByTestId('createNoteMessage')
     await waitForOtherPromisesToFinish()
@@ -107,7 +109,7 @@ describe('create non existing note hint', () => {
     const view = render(
       <CreateNonExistingNoteHint
         noteId={mockedNoteId}
-        onNoteCreated={onNoteCreatedCallback}></CreateNonExistingNoteHint>
+        onNoteCreated={onNoteCreatedCallback}></CreateNonExistingNoteHint>,
     )
     const button = await screen.findByTestId('createNoteButton')
     await act<void>(() => {
@@ -127,7 +129,7 @@ describe('create non existing note hint', () => {
     const view = render(
       <CreateNonExistingNoteHint
         noteId={mockedNoteId}
-        onNoteCreated={onNoteCreatedCallback}></CreateNonExistingNoteHint>
+        onNoteCreated={onNoteCreatedCallback}></CreateNonExistingNoteHint>,
     )
     const button = await screen.findByTestId('createNoteButton')
     await act<void>(() => {
@@ -147,7 +149,7 @@ describe('create non existing note hint', () => {
     const view = render(
       <CreateNonExistingNoteHint
         noteId={mockedNoteId}
-        onNoteCreated={onNoteCreatedCallback}></CreateNonExistingNoteHint>
+        onNoteCreated={onNoteCreatedCallback}></CreateNonExistingNoteHint>,
     )
     const button = await screen.findByTestId('createNoteButton')
     await act<void>(() => {

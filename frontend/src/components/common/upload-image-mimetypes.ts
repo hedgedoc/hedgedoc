@@ -16,7 +16,7 @@ export const supportedMimeTypes: string[] = [
   'image/png',
   'image/svg+xml',
   'image/tiff',
-  'image/webp'
+  'image/webp',
 ]
 
 export const acceptedMimeTypes = supportedMimeTypes.join(', ')

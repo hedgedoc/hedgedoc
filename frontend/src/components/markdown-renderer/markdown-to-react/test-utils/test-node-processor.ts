@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { NodeProcessor } from '../../node-preprocessors/node-processor'
+
 import type { Document } from 'domhandler'
 import { Element, Text } from 'domhandler'
+
+import { NodeProcessor } from '../../node-preprocessors/node-processor'
 
 export class TestNodeProcessor extends NodeProcessor {
   process(document: Document): Document {

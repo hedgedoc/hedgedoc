@@ -9,6 +9,7 @@ import { encode as htmlencode } from 'html-entities'
 import MarkdownIt from 'markdown-it'
 import StateBlock from 'markdown-it/lib/rules_block/state_block.js'
 import Token from 'markdown-it/lib/token.js'
+
 import { TocAst } from './toc-ast.js'
 import { renderAstToHtml } from './toc-body-renderer.js'
 import { defaultOptions, TocOptions } from './toc-options.js'
@@ -151,7 +152,7 @@ class Plugin {
 /**
  * Creates a new TOC plugin.
  *
- * @param md The markdown-it instance that should be configured
- * @param options The additional options that configure the plugin
+ * @param md The markdown-it instance that should be configured.
+ * @param options The additional options that configure the plugin.
  */
 export const toc: MarkdownIt.PluginWithOptions<Partial<TocOptions>> = (md, options) => new Plugin(md, options)

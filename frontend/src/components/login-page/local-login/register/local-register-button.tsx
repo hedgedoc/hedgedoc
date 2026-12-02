@@ -15,7 +15,7 @@ interface LocalRegisterButtonProps {
 /**
  * Shows a button that triggers the register process.
  *
- * @param onClick The callback that is executed when the button is clicked
+ * @param onClick The callback that is executed when the button is clicked.
  */
 export const LocalRegisterButton: React.FC<LocalRegisterButtonProps> = ({ onClick }) => {
   return (

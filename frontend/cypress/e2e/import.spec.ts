@@ -17,9 +17,9 @@ describe('Import markdown file', () => {
       {
         contents: '@import',
         fileName: 'import.md',
-        mimeType: 'text/markdown'
+        mimeType: 'text/markdown',
       },
-      { force: true }
+      { force: true },
     )
     cy.get('.cm-editor .cm-line:nth-child(1)').should('have.text', '# Some short import test file')
     cy.get('.cm-editor .cm-line:nth-child(2)').should('have.text', ':)')
@@ -33,9 +33,9 @@ describe('Import markdown file', () => {
       {
         contents: '@import',
         fileName: 'import.md',
-        mimeType: 'text/markdown'
+        mimeType: 'text/markdown',
       },
-      { force: true }
+      { force: true },
     )
     cy.get('.cm-editor .cm-line:nth-child(1)').should('have.text', 'test')
     cy.get('.cm-editor .cm-line:nth-child(2)').should('have.text', 'abc')

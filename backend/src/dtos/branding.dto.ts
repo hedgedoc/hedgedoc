@@ -3,7 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { BrandingSchema } from '@hedgedoc/commons';
-import { createZodDto } from 'nestjs-zod';
+
+import { BrandingSchema } from '@hedgedoc/commons'
+import { createZodDto } from 'nestjs-zod'
 
 export class BrandingDto extends createZodDto(BrandingSchema) {}

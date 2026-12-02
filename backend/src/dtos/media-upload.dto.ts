@@ -3,7 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { MediaUploadSchema } from '@hedgedoc/commons';
-import { createZodDto } from 'nestjs-zod';
+
+import { MediaUploadSchema } from '@hedgedoc/commons'
+import { createZodDto } from 'nestjs-zod'
 
 export class MediaUploadDto extends createZodDto(MediaUploadSchema) {}

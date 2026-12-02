@@ -3,19 +3,21 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback } from 'react'
+import { Badge } from 'react-bootstrap'
+import { Button } from 'react-bootstrap'
+import { Star as IconStar, X as IconX } from 'react-bootstrap-icons'
+import { useTranslation, Trans } from 'react-i18next'
+
 import { deleteAlias, markAliasAsPrimary } from '../../../../../../api/alias'
+import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { useIsOwner } from '../../../../../../hooks/common/use-is-owner'
 import { useTranslatedText } from '../../../../../../hooks/common/use-translated-text'
 import { updateMetadata } from '../../../../../../redux/note-details/methods'
 import { testId } from '../../../../../../utils/test-id'
 import { UiIcon } from '../../../../../common/icons/ui-icon'
 import { useUiNotifications } from '../../../../../notifications/ui-notification-boundary'
-import React, { useCallback } from 'react'
-import { Badge } from 'react-bootstrap'
-import { Button } from 'react-bootstrap'
-import { Star as IconStar, X as IconX } from 'react-bootstrap-icons'
-import { useTranslation, Trans } from 'react-i18next'
-import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 
 export interface AliasesListEntryProps {
   alias: string

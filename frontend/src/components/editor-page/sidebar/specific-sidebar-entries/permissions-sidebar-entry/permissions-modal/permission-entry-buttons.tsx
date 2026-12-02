@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useTranslatedText } from '../../../../../../hooks/common/use-translated-text'
-import { UiIcon } from '../../../../../common/icons/ui-icon'
-import type { PermissionDisabledProps } from './permission-disabled.prop'
+
 import { PermissionLevel } from '@hedgedoc/commons'
 import React, { useMemo } from 'react'
 import { Button, ToggleButtonGroup } from 'react-bootstrap'
 import { Eye as IconEye, Pencil as IconPencil, X as IconX } from 'react-bootstrap-icons'
+
+import { useTranslatedText } from '../../../../../../hooks/common/use-translated-text'
+import { UiIcon } from '../../../../../common/icons/ui-icon'
+import type { PermissionDisabledProps } from './permission-disabled.prop'
 
 interface PermissionEntryButtonI18nKeys {
   remove: string
@@ -19,7 +21,7 @@ interface PermissionEntryButtonI18nKeys {
 
 export enum PermissionType {
   USER,
-  GROUP
+  GROUP,
 }
 
 export interface PermissionEntryButtonsProps {
@@ -49,7 +51,7 @@ export const PermissionEntryButtons: React.FC<PermissionEntryButtonsProps & Perm
   onSetReadOnly,
   onSetWriteable,
   onRemove,
-  disabled
+  disabled,
 }) => {
   const i18nKeys: PermissionEntryButtonI18nKeys = useMemo(() => {
     switch (type) {
@@ -57,13 +59,13 @@ export const PermissionEntryButtons: React.FC<PermissionEntryButtonsProps & Perm
         return {
           remove: 'editor.modal.permissions.removeUser',
           setReadOnly: 'editor.modal.permissions.viewOnlyUser',
-          setWriteable: 'editor.modal.permissions.editUser'
+          setWriteable: 'editor.modal.permissions.editUser',
         }
       case PermissionType.GROUP:
         return {
           remove: 'editor.modal.permissions.removeGroup',
           setReadOnly: 'editor.modal.permissions.viewOnlyGroup',
-          setWriteable: 'editor.modal.permissions.editGroup'
+          setWriteable: 'editor.modal.permissions.editGroup',
         }
     }
   }, [type])

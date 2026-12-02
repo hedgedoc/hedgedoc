@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { FrontendConfigInterface } from '@hedgedoc/commons'
-import * as UseFrontendConfigMock from '../frontend-config-context/use-frontend-config'
-import { CustomBranding } from './custom-branding'
 import { render } from '@testing-library/react'
 import { Mock } from 'ts-mockery'
+
+import * as UseFrontendConfigMock from '../frontend-config-context/use-frontend-config'
+import { CustomBranding } from './custom-branding'
 
 jest.mock('../frontend-config-context/use-frontend-config')
 

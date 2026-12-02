@@ -4,19 +4,21 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Logger } from '../../utils/logger'
-import { ApplicationLoaderError } from './application-loader-error'
-import { createSetUpTaskList } from './initializers'
-import { LoadingScreen } from './loading-screen/loading-screen'
+
 import type { PropsWithChildren } from 'react'
 import React, { Fragment, Suspense, useMemo } from 'react'
 import { useAsync } from 'react-use'
 
+import { Logger } from '../../utils/logger'
+import { ApplicationLoaderError } from './application-loader-error'
+import { createSetUpTaskList } from './initializers'
+import { LoadingScreen } from './loading-screen/loading-screen'
+
 const log = new Logger('ApplicationLoader')
 
 /**
- * Initializes the application and executes all the setup tasks.
- * It renders a {@link LoadingScreen} while this is happening. If there are any error, they will be displayed in the {@link LoadingScreen}.
+ * Initializes the application and executes all the setup tasks. It renders a {@link LoadingScreen} while this is
+ * happening. If there are any error, they will be displayed in the {@link LoadingScreen}.
  *
  * @param children The children in the React dom that should be shown once the application is loaded.
  */

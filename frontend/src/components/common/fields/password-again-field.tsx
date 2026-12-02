@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useTranslatedText } from '../../../hooks/common/use-translated-text'
-import type { CommonFieldProps } from './fields'
+
 import React, { useMemo } from 'react'
 import { Form } from 'react-bootstrap'
 import { Trans } from 'react-i18next'
+
+import { useTranslatedText } from '../../../hooks/common/use-translated-text'
+import type { CommonFieldProps } from './fields'
 
 interface PasswordAgainFieldProps extends CommonFieldProps {
   password: string
@@ -16,16 +18,16 @@ interface PasswordAgainFieldProps extends CommonFieldProps {
 /**
  * Renders an input field for typing the new password again when registering.
  *
- * @param onChange Hook that is called when the entered retype of the password changes
- * @param value The currently entered retype of the password
- * @param password The password entered into the password input field
- * @param hasError Defines if the password should be shown as invalid
+ * @param onChange Hook that is called when the entered retype of the password changes.
+ * @param value The currently entered retype of the password.
+ * @param password The password entered into the password input field.
+ * @param hasError Defines if the password should be shown as invalid.
  */
 export const PasswordAgainField: React.FC<PasswordAgainFieldProps> = ({
   onChange,
   value,
   password,
-  hasError = false
+  hasError = false,
 }) => {
   const isInvalid = useMemo(() => value !== '' && password !== value && hasError, [password, value, hasError])
   const isValid = useMemo(() => password !== '' && password === value && !hasError, [password, value, hasError])

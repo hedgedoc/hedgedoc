@@ -3,14 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useApplicationState } from './use-application-state'
+
 import { userCanEdit } from '@hedgedoc/commons'
 import { useMemo } from 'react'
+
+import { useApplicationState } from './use-application-state'
 
 /**
  * Determines if the current user is allowed to write to this note.
  *
- * @return True, if the current user is allowed to write.
+ * @returns True, if the current user is allowed to write.
  */
 export const useMayEdit = (): boolean => {
   const me: string | undefined | null = useApplicationState((state) => state.user?.username)

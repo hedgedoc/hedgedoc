@@ -3,14 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { NoSubdirectoryAllowedError, WrongProtocolError } from './errors.js'
+
 import { Optional } from '@mrdrogdrog/optional'
 
+import { NoSubdirectoryAllowedError, WrongProtocolError } from './errors.js'
+
 /**
- * Parses the given string as URL
+ * Parses the given string as URL.
  *
- * @param {String | undefined} url the raw url
- * @return An {@link Optional} that contains the parsed URL or is empty if the raw value isn't a valid URL
+ * @param {String | undefined} url The raw url.
+ *
+ * @returns An {@link Optional} that contains the parsed URL or is empty if the raw value isn't a valid URL
+ *
  * @throws WrongProtocolError if the protocol of the URL isn't either http nor https
  * @throws NoSubdirectoryAllowedError if the URL has a path that doesn't end with a trailing slash
  */

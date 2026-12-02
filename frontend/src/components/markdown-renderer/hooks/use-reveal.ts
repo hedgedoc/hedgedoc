@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Logger } from '../../../utils/logger'
+
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type Reveal from 'reveal.js'
 import type { RevealOptions } from 'reveal.js'
+
+import { Logger } from '../../../utils/logger'
 
 const log = new Logger('reveal.js')
 const printDelay = 100
@@ -20,7 +22,7 @@ const cleanupRevealPrintMode = (): void => {
 export enum REVEAL_STATUS {
   NOT_INITIALISED,
   INITIALISING,
-  INITIALISED
+  INITIALISED,
 }
 
 export interface SlideState {
@@ -30,7 +32,7 @@ export interface SlideState {
 
 const initialSlideState: SlideState = {
   indexHorizontal: 0,
-  indexVertical: 0
+  indexVertical: 0,
 }
 /**
  * Initialize reveal.js and renders the document as a reveal.js presentation.
@@ -40,7 +42,9 @@ const initialSlideState: SlideState = {
  * @param targetSlideState The slide that should be shown.
  * @param printMode Defines if the presentation should be printed.
  * @param onPrintModeConsumed Callback to reset print mode after printing.
- * @return The current state of reveal.js
+ *
+ * @returns The current state of reveal.js
+ *
  * @see https://revealjs.com/
  */
 export const useReveal = (
@@ -48,7 +52,7 @@ export const useReveal = (
   slideOptions?: RevealOptions,
   targetSlideState?: SlideState,
   printMode = false,
-  onPrintModeConsumed?: () => void
+  onPrintModeConsumed?: () => void,
 ): REVEAL_STATUS => {
   const [deck, setDeck] = useState<Reveal>()
   const [revealStatus, setRevealStatus] = useState<REVEAL_STATUS>(REVEAL_STATUS.NOT_INITIALISED)
@@ -76,7 +80,7 @@ export const useReveal = (
             reveal.addEventListener('slidechanged', (event) => {
               currentSlideState.current = {
                 indexHorizontal: event.indexh,
-                indexVertical: event.indexv ?? 0
+                indexVertical: event.indexv ?? 0,
               } as SlideState
             })
 

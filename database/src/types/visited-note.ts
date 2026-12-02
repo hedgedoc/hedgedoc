@@ -15,7 +15,7 @@ export interface VisitedNote {
   /** The id of the {@link Note} */
   note_id: number
 
-  /** Timestamp when the note was visited */
+  /** Timestamp when the note was visited. */
   visited_at: string
 }
 

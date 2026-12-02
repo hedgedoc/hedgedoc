@@ -3,12 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 
-/**
- * Renders the info message for the media browser empty state.
- */
+/** Renders the info message for the media browser empty state. */
 export const MediaBrowserEmpty: React.FC = () => {
   useTranslation()
 

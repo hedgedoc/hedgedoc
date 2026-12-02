@@ -3,20 +3,22 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback } from 'react'
+import { Button, Modal } from 'react-bootstrap'
+import { Trans } from 'react-i18next'
+
 import { deleteRevisionsForNote } from '../../../../../../api/revisions'
 import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { cypressId } from '../../../../../../utils/cypress-attribute'
 import type { ModalVisibilityProps } from '../../../../../common/modals/common-modal'
 import { CommonModal } from '../../../../../common/modals/common-modal'
 import { useUiNotifications } from '../../../../../notifications/ui-notification-boundary'
-import React, { useCallback } from 'react'
-import { Button, Modal } from 'react-bootstrap'
-import { Trans } from 'react-i18next'
 
 /**
- * This modal for deletion of notes's revision
+ * This modal for deletion of notes's revision.
  *
- * @param show true to show the modal, false otherwise.
+ * @param show True to show the modal, false otherwise.
  * @param onHide Callback that is fired when the modal is requested to close.
  */
 export const RevisionDeleteModal: React.FC<ModalVisibilityProps> = ({ show, onHide }) => {

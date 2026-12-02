@@ -3,10 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ConfigFactoryKeyHost, registerAs } from '@nestjs/config';
-import { ConfigFactory } from '@nestjs/config/dist/interfaces';
 
-import { AuthConfig } from '../auth.config';
+import { ConfigFactoryKeyHost, registerAs } from '@nestjs/config'
+import { ConfigFactory } from '@nestjs/config/dist/interfaces'
+
+import { AuthConfig } from '../auth.config'
 
 export function createDefaultMockAuthConfig(): AuthConfig {
   return {
@@ -23,13 +24,13 @@ export function createDefaultMockAuthConfig(): AuthConfig {
     },
     ldap: [],
     oidc: [],
-  };
+  }
 }
 
 export function registerAuthConfig(
   authConfig: AuthConfig,
 ): ConfigFactory<AuthConfig> & ConfigFactoryKeyHost<AuthConfig> {
-  return registerAs('authConfig', (): AuthConfig => authConfig);
+  return registerAs('authConfig', (): AuthConfig => authConfig)
 }
 
-export default registerAuthConfig(createDefaultMockAuthConfig());
+export default registerAuthConfig(createDefaultMockAuthConfig())

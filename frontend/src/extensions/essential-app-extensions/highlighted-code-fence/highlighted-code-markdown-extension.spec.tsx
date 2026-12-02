@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { render } from '@testing-library/react'
+import React from 'react'
+
 import type { HighlightedCodeProps } from '../../../components/common/highlighted-code/highlighted-code'
 import * as HighlightedCodeModule from '../../../components/common/highlighted-code/highlighted-code'
 import { TestMarkdownRenderer } from '../../../components/markdown-renderer/test-utils/test-markdown-renderer'
 import { mockI18n } from '../../../test-utils/mock-i18n'
 import { HighlightedCodeMarkdownExtension } from './highlighted-code-markdown-extension'
-import { render } from '@testing-library/react'
-import React from 'react'
 
 jest.mock('../../../components/common/highlighted-code/highlighted-code')
 
@@ -20,7 +22,7 @@ describe('Highlighted code markdown extension', () => {
         code,
         language,
         startLineNumber,
-        wrapLines
+        wrapLines,
       }) => {
         return (
           <span>
@@ -41,7 +43,7 @@ describe('Highlighted code markdown extension', () => {
           <TestMarkdownRenderer
             extensions={[new HighlightedCodeMarkdownExtension()]}
             content={'```javascript \nlet x = 0\n```'}
-          />
+          />,
         )
         expect(view.container).toMatchSnapshot()
       })
@@ -52,7 +54,7 @@ describe('Highlighted code markdown extension', () => {
             <TestMarkdownRenderer
               extensions={[new HighlightedCodeMarkdownExtension()]}
               content={'```javascript! \nlet x = 0\n```'}
-            />
+            />,
           )
           expect(view.container).toMatchSnapshot()
         })
@@ -65,7 +67,7 @@ describe('Highlighted code markdown extension', () => {
           <TestMarkdownRenderer
             extensions={[new HighlightedCodeMarkdownExtension()]}
             content={'```javascript= \nlet x = 0\n```'}
-          />
+          />,
         )
         expect(view.container).toMatchSnapshot()
       })
@@ -76,7 +78,7 @@ describe('Highlighted code markdown extension', () => {
             <TestMarkdownRenderer
               extensions={[new HighlightedCodeMarkdownExtension()]}
               content={'```javascript=! \nlet x = 0\n```'}
-            />
+            />,
           )
           expect(view.container).toMatchSnapshot()
         })
@@ -89,7 +91,7 @@ describe('Highlighted code markdown extension', () => {
           <TestMarkdownRenderer
             extensions={[new HighlightedCodeMarkdownExtension()]}
             content={'```javascript=100 \nlet x = 0\n```'}
-          />
+          />,
         )
         expect(view.container).toMatchSnapshot()
       })
@@ -99,7 +101,7 @@ describe('Highlighted code markdown extension', () => {
           <TestMarkdownRenderer
             extensions={[new HighlightedCodeMarkdownExtension()]}
             content={'```javascript=100 \nlet x = 0\nlet y = 1\n```\n\n```javascript=+\nlet y = 2\n```\n'}
-          />
+          />,
         )
         expect(view.container).toMatchSnapshot()
       })
@@ -110,7 +112,7 @@ describe('Highlighted code markdown extension', () => {
             <TestMarkdownRenderer
               extensions={[new HighlightedCodeMarkdownExtension()]}
               content={'```javascript=100! \nlet x = 0\n```'}
-            />
+            />,
           )
           expect(view.container).toMatchSnapshot()
         })
@@ -120,7 +122,7 @@ describe('Highlighted code markdown extension', () => {
             <TestMarkdownRenderer
               extensions={[new HighlightedCodeMarkdownExtension()]}
               content={'```javascript=100! \nlet x = 0\nlet y = 1\n```\n\n```javascript=+\nlet y = 2\n```\n'}
-            />
+            />,
           )
           expect(view.container).toMatchSnapshot()
         })

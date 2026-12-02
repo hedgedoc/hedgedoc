@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React from 'react'
 
 export type BootstrapIconName = keyof typeof BootstrapLazyIcons
@@ -90,20 +91,20 @@ export const BootstrapLazyIcons = {
   'arrow-down-circle-fill': React.lazy(() => import('react-bootstrap-icons/dist/icons/arrow-down-circle-fill')),
   'arrow-down-circle': React.lazy(() => import('react-bootstrap-icons/dist/icons/arrow-down-circle')),
   'arrow-down-left-circle-fill': React.lazy(
-    () => import('react-bootstrap-icons/dist/icons/arrow-down-left-circle-fill')
+    () => import('react-bootstrap-icons/dist/icons/arrow-down-left-circle-fill'),
   ),
   'arrow-down-left-circle': React.lazy(() => import('react-bootstrap-icons/dist/icons/arrow-down-left-circle')),
   'arrow-down-left-square-fill': React.lazy(
-    () => import('react-bootstrap-icons/dist/icons/arrow-down-left-square-fill')
+    () => import('react-bootstrap-icons/dist/icons/arrow-down-left-square-fill'),
   ),
   'arrow-down-left-square': React.lazy(() => import('react-bootstrap-icons/dist/icons/arrow-down-left-square')),
   'arrow-down-left': React.lazy(() => import('react-bootstrap-icons/dist/icons/arrow-down-left')),
   'arrow-down-right-circle-fill': React.lazy(
-    () => import('react-bootstrap-icons/dist/icons/arrow-down-right-circle-fill')
+    () => import('react-bootstrap-icons/dist/icons/arrow-down-right-circle-fill'),
   ),
   'arrow-down-right-circle': React.lazy(() => import('react-bootstrap-icons/dist/icons/arrow-down-right-circle')),
   'arrow-down-right-square-fill': React.lazy(
-    () => import('react-bootstrap-icons/dist/icons/arrow-down-right-square-fill')
+    () => import('react-bootstrap-icons/dist/icons/arrow-down-right-square-fill'),
   ),
   'arrow-down-right-square': React.lazy(() => import('react-bootstrap-icons/dist/icons/arrow-down-right-square')),
   'arrow-down-right': React.lazy(() => import('react-bootstrap-icons/dist/icons/arrow-down-right')),
@@ -783,7 +784,7 @@ export const BootstrapLazyIcons = {
   'emoji-neutral': React.lazy(() => import('react-bootstrap-icons/dist/icons/emoji-neutral')),
   'emoji-smile-fill': React.lazy(() => import('react-bootstrap-icons/dist/icons/emoji-smile-fill')),
   'emoji-smile-upside-down-fill': React.lazy(
-    () => import('react-bootstrap-icons/dist/icons/emoji-smile-upside-down-fill')
+    () => import('react-bootstrap-icons/dist/icons/emoji-smile-upside-down-fill'),
   ),
   'emoji-smile-upside-down': React.lazy(() => import('react-bootstrap-icons/dist/icons/emoji-smile-upside-down')),
   'emoji-smile': React.lazy(() => import('react-bootstrap-icons/dist/icons/emoji-smile')),
@@ -871,13 +872,13 @@ export const BootstrapLazyIcons = {
   'file-diff-fill': React.lazy(() => import('react-bootstrap-icons/dist/icons/file-diff-fill')),
   'file-diff': React.lazy(() => import('react-bootstrap-icons/dist/icons/file-diff')),
   'file-earmark-arrow-down-fill': React.lazy(
-    () => import('react-bootstrap-icons/dist/icons/file-earmark-arrow-down-fill')
+    () => import('react-bootstrap-icons/dist/icons/file-earmark-arrow-down-fill'),
   ),
   'file-earmark-arrow-down': React.lazy(() => import('react-bootstrap-icons/dist/icons/file-earmark-arrow-down')),
   'file-earmark-arrow-up-fill': React.lazy(() => import('react-bootstrap-icons/dist/icons/file-earmark-arrow-up-fill')),
   'file-earmark-arrow-up': React.lazy(() => import('react-bootstrap-icons/dist/icons/file-earmark-arrow-up')),
   'file-earmark-bar-graph-fill': React.lazy(
-    () => import('react-bootstrap-icons/dist/icons/file-earmark-bar-graph-fill')
+    () => import('react-bootstrap-icons/dist/icons/file-earmark-bar-graph-fill'),
   ),
   'file-earmark-bar-graph': React.lazy(() => import('react-bootstrap-icons/dist/icons/file-earmark-bar-graph')),
   'file-earmark-binary-fill': React.lazy(() => import('react-bootstrap-icons/dist/icons/file-earmark-binary-fill')),
@@ -928,7 +929,7 @@ export const BootstrapLazyIcons = {
   'file-earmark-slides-fill': React.lazy(() => import('react-bootstrap-icons/dist/icons/file-earmark-slides-fill')),
   'file-earmark-slides': React.lazy(() => import('react-bootstrap-icons/dist/icons/file-earmark-slides')),
   'file-earmark-spreadsheet-fill': React.lazy(
-    () => import('react-bootstrap-icons/dist/icons/file-earmark-spreadsheet-fill')
+    () => import('react-bootstrap-icons/dist/icons/file-earmark-spreadsheet-fill'),
   ),
   'file-earmark-spreadsheet': React.lazy(() => import('react-bootstrap-icons/dist/icons/file-earmark-spreadsheet')),
   'file-earmark-text-fill': React.lazy(() => import('react-bootstrap-icons/dist/icons/file-earmark-text-fill')),
@@ -1256,14 +1257,14 @@ export const BootstrapLazyIcons = {
   'layers-half': React.lazy(() => import('react-bootstrap-icons/dist/icons/layers-half')),
   layers: React.lazy(() => import('react-bootstrap-icons/dist/icons/layers')),
   'layout-sidebar-inset-reverse': React.lazy(
-    () => import('react-bootstrap-icons/dist/icons/layout-sidebar-inset-reverse')
+    () => import('react-bootstrap-icons/dist/icons/layout-sidebar-inset-reverse'),
   ),
   'layout-sidebar-inset': React.lazy(() => import('react-bootstrap-icons/dist/icons/layout-sidebar-inset')),
   'layout-sidebar-reverse': React.lazy(() => import('react-bootstrap-icons/dist/icons/layout-sidebar-reverse')),
   'layout-sidebar': React.lazy(() => import('react-bootstrap-icons/dist/icons/layout-sidebar')),
   'layout-split': React.lazy(() => import('react-bootstrap-icons/dist/icons/layout-split')),
   'layout-text-sidebar-reverse': React.lazy(
-    () => import('react-bootstrap-icons/dist/icons/layout-text-sidebar-reverse')
+    () => import('react-bootstrap-icons/dist/icons/layout-text-sidebar-reverse'),
   ),
   'layout-text-sidebar': React.lazy(() => import('react-bootstrap-icons/dist/icons/layout-text-sidebar')),
   'layout-text-window-reverse': React.lazy(() => import('react-bootstrap-icons/dist/icons/layout-text-window-reverse')),
@@ -1634,7 +1635,7 @@ export const BootstrapLazyIcons = {
   'sign-do-not-enter': React.lazy(() => import('react-bootstrap-icons/dist/icons/sign-do-not-enter')),
   'sign-intersection-fill': React.lazy(() => import('react-bootstrap-icons/dist/icons/sign-intersection-fill')),
   'sign-intersection-side-fill': React.lazy(
-    () => import('react-bootstrap-icons/dist/icons/sign-intersection-side-fill')
+    () => import('react-bootstrap-icons/dist/icons/sign-intersection-side-fill'),
   ),
   'sign-intersection-side': React.lazy(() => import('react-bootstrap-icons/dist/icons/sign-intersection-side')),
   'sign-intersection-t-fill': React.lazy(() => import('react-bootstrap-icons/dist/icons/sign-intersection-t-fill')),
@@ -1665,7 +1666,7 @@ export const BootstrapLazyIcons = {
   'sign-turn-slight-left-fill': React.lazy(() => import('react-bootstrap-icons/dist/icons/sign-turn-slight-left-fill')),
   'sign-turn-slight-left': React.lazy(() => import('react-bootstrap-icons/dist/icons/sign-turn-slight-left')),
   'sign-turn-slight-right-fill': React.lazy(
-    () => import('react-bootstrap-icons/dist/icons/sign-turn-slight-right-fill')
+    () => import('react-bootstrap-icons/dist/icons/sign-turn-slight-right-fill'),
   ),
   'sign-turn-slight-right': React.lazy(() => import('react-bootstrap-icons/dist/icons/sign-turn-slight-right')),
   'sign-yield-fill': React.lazy(() => import('react-bootstrap-icons/dist/icons/sign-yield-fill')),
@@ -1970,7 +1971,7 @@ export const BootstrapLazyIcons = {
   windows: React.lazy(() => import('react-bootstrap-icons/dist/icons/windows')),
   wordpress: React.lazy(() => import('react-bootstrap-icons/dist/icons/wordpress')),
   'wrench-adjustable-circle-fill': React.lazy(
-    () => import('react-bootstrap-icons/dist/icons/wrench-adjustable-circle-fill')
+    () => import('react-bootstrap-icons/dist/icons/wrench-adjustable-circle-fill'),
   ),
   'wrench-adjustable-circle': React.lazy(() => import('react-bootstrap-icons/dist/icons/wrench-adjustable-circle')),
   'wrench-adjustable': React.lazy(() => import('react-bootstrap-icons/dist/icons/wrench-adjustable')),
@@ -1990,5 +1991,5 @@ export const BootstrapLazyIcons = {
   'yin-yang': React.lazy(() => import('react-bootstrap-icons/dist/icons/yin-yang')),
   youtube: React.lazy(() => import('react-bootstrap-icons/dist/icons/youtube')),
   'zoom-in': React.lazy(() => import('react-bootstrap-icons/dist/icons/zoom-in')),
-  'zoom-out': React.lazy(() => import('react-bootstrap-icons/dist/icons/zoom-out'))
+  'zoom-out': React.lazy(() => import('react-bootstrap-icons/dist/icons/zoom-out')),
 } as const

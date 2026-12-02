@@ -3,17 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useBooleanState } from '../../../hooks/common/use-boolean-state'
-import { cypressId } from '../../../utils/cypress-attribute'
-import { IconButton } from '../../common/icon-button/icon-button'
-import { AccessTokenDeletionModal } from './access-token-deletion-modal'
-import type { AccessTokenUpdateProps } from './access-tokens-section'
+
+import type { ApiTokenInterface } from '@hedgedoc/commons'
 import { DateTime } from 'luxon'
 import React, { useCallback, useMemo } from 'react'
 import { Col, ListGroup, Row } from 'react-bootstrap'
 import { Trash as IconTrash } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
-import type { ApiTokenInterface } from '@hedgedoc/commons'
+
+import { useBooleanState } from '../../../hooks/common/use-boolean-state'
+import { cypressId } from '../../../utils/cypress-attribute'
+import { IconButton } from '../../common/icon-button/icon-button'
+import { AccessTokenDeletionModal } from './access-token-deletion-modal'
+import type { AccessTokenUpdateProps } from './access-tokens-section'
 
 export interface AccessTokenListEntryProps {
   token: ApiTokenInterface
@@ -27,7 +29,7 @@ export interface AccessTokenListEntryProps {
  */
 export const AccessTokenListEntry: React.FC<AccessTokenListEntryProps & AccessTokenUpdateProps> = ({
   token,
-  onUpdateList
+  onUpdateList,
 }) => {
   useTranslation()
   const [modalVisibility, showModal, closeModal] = useBooleanState()
@@ -46,8 +48,8 @@ export const AccessTokenListEntry: React.FC<AccessTokenListEntryProps & AccessTo
         i18nKey='preferences.api.accessTokens.lastUsed'
         values={{
           time: DateTime.fromISO(token.lastUsedAt).toRelative({
-            style: 'short'
-          })
+            style: 'short',
+          }),
         }}
       />
     )

@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { usePlaceholderSizeStyle } from '../../../../extensions/essential-app-extensions/image-placeholder/hooks/use-placeholder-size-style'
-import { UiIcon } from '../../../common/icons/ui-icon'
+
 import React from 'react'
 import { GearFill as IconGearFill } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
+
+import { usePlaceholderSizeStyle } from '../../../../extensions/essential-app-extensions/image-placeholder/hooks/use-placeholder-size-style'
+import { UiIcon } from '../../../common/icons/ui-icon'
 
 export interface UploadIndicatingFrameProps {
   width?: string | number
@@ -17,8 +19,8 @@ export interface UploadIndicatingFrameProps {
 /**
  * Shows a placeholder frame for images that are currently uploaded.
  *
- * @param width The frame width
- * @param height The frame height
+ * @param width The frame width.
+ * @param height The frame height.
  */
 export const UploadIndicatingFrame: React.FC<UploadIndicatingFrameProps> = ({ width, height }) => {
   const containerStyle = usePlaceholderSizeStyle(width, height)

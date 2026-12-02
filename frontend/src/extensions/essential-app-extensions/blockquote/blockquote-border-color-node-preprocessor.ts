@@ -3,15 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { TravelerNodeProcessor } from '../../../components/markdown-renderer/node-preprocessors/traveler-node-processor'
-import { BlockquoteExtraTagMarkdownExtension } from './blockquote-extra-tag-markdown-extension'
+
 import { Optional } from '@mrdrogdrog/optional'
 import type { Element, Node } from 'domhandler'
 import { isTag, isText } from 'domhandler'
 
-/**
- * Detects blockquotes with blockquote color tags and uses them to color the blockquote border.
- */
+import { TravelerNodeProcessor } from '../../../components/markdown-renderer/node-preprocessors/traveler-node-processor'
+import { BlockquoteExtraTagMarkdownExtension } from './blockquote-extra-tag-markdown-extension'
+
+/** Detects blockquotes with blockquote color tags and uses them to color the blockquote border. */
 export class BlockquoteBorderColorNodePreprocessor extends TravelerNodeProcessor {
   protected processNode(node: Node): void {
     if (!isTag(node) || isBlockquoteWithChildren(node)) {
@@ -34,8 +34,9 @@ export const cssColor =
 /**
  * Checks if the given {@link Element} is a blockquote with children.
  *
- * @param element The {@link Element} to check
- * @return {@link true} if the element is a blockquote with children.
+ * @param element The {@link Element} to check.
+ *
+ * @returns {@link true} If the element is a blockquote with children.
  */
 const isBlockquoteWithChildren = (element: Element): boolean => {
   return element.name !== 'blockquote' || !element.children || element.children.length < 1
@@ -45,10 +46,11 @@ const isBlockquoteWithChildren = (element: Element): boolean => {
  * Searches for a blockquote color definition tag.
  *
  * @param elements The {@link Element} elements that should be searched through.
- * @return The parent paragraph and the extracted color if a color definition was found. {@link undefined} otherwise.
+ *
+ * @returns The parent paragraph and the extracted color if a color definition was found. {@link undefined} otherwise.
  */
 const findBlockquoteColorDefinitionAndParent = (
-  elements: Node[]
+  elements: Node[],
 ): [color: string, parentParagraph: Element] | undefined => {
   for (const paragraph of elements) {
     if (!isTag(paragraph) || paragraph.name !== 'p' || paragraph.children.length === 0) {
@@ -71,8 +73,9 @@ const findBlockquoteColorDefinitionAndParent = (
 /**
  * Checks if the given node is a blockquote color definition.
  *
- * @param element The {@link Element} to check
- * @return true if the checked node is a blockquote color definition
+ * @param element The {@link Element} to check.
+ *
+ * @returns True if the checked node is a blockquote color definition
  */
 const extractBlockquoteColorDefinition = (element: Element): string | undefined => {
   if (
@@ -88,7 +91,7 @@ const extractBlockquoteColorDefinition = (element: Element): string | undefined 
 /**
  * Removes all color definition elements from the given paragraph {@link Element}.
  *
- * @param paragraph The {@link Element} whose children should be filtered
+ * @param paragraph The {@link Element} whose children should be filtered.
  */
 const removeColorDefinitionsFromParagraph = (paragraph: Element): void => {
   const childElements = paragraph.children
@@ -98,8 +101,8 @@ const removeColorDefinitionsFromParagraph = (paragraph: Element): void => {
 /**
  * Sets the left border color of the given {@link Element}.
  *
- * @param element The {@link Element} to change
- * @param color The border color
+ * @param element The {@link Element} to change.
+ * @param color The border color.
  */
 const setLeftBorderColor = (element: Element, color: string): void => {
   element.attribs = Object.assign(element.attribs || {}, { style: `border-left-color: ${color};` })

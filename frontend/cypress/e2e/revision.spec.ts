@@ -3,9 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { testNoteId } from '../support/visit-test-editor'
-import { DateTime } from 'luxon'
+
 import { join } from 'path'
+
+import { DateTime } from 'luxon'
+
+import { testNoteId } from '../support/visit-test-editor'
 
 describe('Revision modal', () => {
   const testTitle = 'testContent'
@@ -22,7 +25,7 @@ describe('Revision modal', () => {
       guestAuthorUuids: ['1', '2', '3', '4'],
       title: 'Features',
       description: 'Many features, such wow!',
-      tags: ['hedgedoc', 'demo', 'react']
+      tags: ['hedgedoc', 'demo', 'react'],
     },
     {
       id: 0,
@@ -32,8 +35,8 @@ describe('Revision modal', () => {
       guestAuthorUuids: ['1', '2'],
       title: 'Features',
       description: 'Many more features, such wow!',
-      tags: ['hedgedoc', 'demo', 'react']
-    }
+      tags: ['hedgedoc', 'demo', 'react'],
+    },
   ]
   beforeEach(() => {
     cy.intercept('GET', `api/private/notes/${testNoteId}/revisions`, revisionPayload)
@@ -43,7 +46,7 @@ describe('Revision modal', () => {
 
   it('can delete revisions', () => {
     cy.intercept('DELETE', `api/private/notes/${testNoteId}/revisions`, {
-      statusCode: 204
+      statusCode: 204,
     })
     const cardsContents = [formattedDate, 'Length: 2788', 'Anonymous authors or guests: 4']
 
@@ -60,7 +63,7 @@ describe('Revision modal', () => {
   })
   it('can handle fail of revision deletion', () => {
     cy.intercept('DELETE', `api/private/notes/${testNoteId}/revisions`, {
-      statusCode: 400
+      statusCode: 400,
     })
     cy.getByCypressId('revision.modal.delete.button').click()
     cy.getByCypressId('revision.delete.modal').should('be.visible')
@@ -82,7 +85,7 @@ describe('Revision modal', () => {
       length: 2788,
       authorUsernames: [],
       authorGuestUuids: ['1', '2', '3'],
-      content: testContent
+      content: testContent,
     })
 
     const downloadFolder = Cypress.config('downloadsFolder')

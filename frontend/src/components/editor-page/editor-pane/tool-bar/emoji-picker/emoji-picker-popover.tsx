@@ -3,19 +3,22 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import fontStyles from '../../../../../../global-styles/variables.module.scss'
-import { useDarkModeState } from '../../../../../hooks/dark-mode/use-dark-mode-state'
-import styles from './emoji-picker.module.scss'
+
 import { Picker } from 'emoji-picker-element'
 import type { EmojiClickEvent, EmojiClickEventDetail, PickerConstructorOptions } from 'emoji-picker-element/shared'
 import React, { useEffect, useRef } from 'react'
 import { Popover } from 'react-bootstrap'
 import type { PopoverProps } from 'react-bootstrap/Popover'
 
+import { useDarkModeState } from '../../../../../hooks/dark-mode/use-dark-mode-state'
+
+import fontStyles from '../../../../../../global-styles/variables.module.scss'
+import styles from './emoji-picker.module.scss'
+
 const EMOJI_DATA_PATH = '/_next/static/js/emoji-data.json'
 
 const emojiPickerConfig: PickerConstructorOptions = {
-  dataSource: EMOJI_DATA_PATH
+  dataSource: EMOJI_DATA_PATH,
 }
 
 const twemojiStyle = (): HTMLStyleElement => {
@@ -31,10 +34,11 @@ export interface EmojiPickerProps extends PopoverProps {
 /**
  * Renders the emoji picker.
  *
- * @param show If the emoji picker should be shown
- * @param onEmojiSelected The callback, that will be called if an emoji is selected
- * @param onDismiss The callback, that will be called if the picker should be closed.
  * @external {Picker} https://www.npmjs.com/package/emoji-picker-element
+ *
+ * @param show If the emoji picker should be shown.
+ * @param onEmojiSelected The callback, that will be called if an emoji is selected.
+ * @param onDismiss The callback, that will be called if the picker should be closed.
  */
 export const EmojiPickerPopover = React.forwardRef<HTMLDivElement, EmojiPickerProps>(
   ({ onEmojiSelected, ...props }, ref) => {
@@ -92,6 +96,6 @@ export const EmojiPickerPopover = React.forwardRef<HTMLDivElement, EmojiPickerPr
         </Popover.Body>
       </Popover>
     )
-  }
+  },
 )
 EmojiPickerPopover.displayName = 'EmojiPickerPopover'

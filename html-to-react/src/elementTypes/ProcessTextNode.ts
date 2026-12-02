@@ -8,9 +8,10 @@ import { Node } from 'domhandler'
 import { isText } from 'domhandler'
 
 /**
- * Converts a text node to a React text element
+ * Converts a text node to a React text element.
  *
- * @param {Object} node The text node
+ * @param {Object} node The text node.
+ *
  * @returns {String} The text
  */
 export function processTextNode(node: Node): string | null {

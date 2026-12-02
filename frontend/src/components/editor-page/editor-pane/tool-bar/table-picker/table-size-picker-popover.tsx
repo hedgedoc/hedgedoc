@@ -3,17 +3,20 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { concatCssClasses } from '../../../../../utils/concat-css-classes'
-import { cypressAttribute, cypressId } from '../../../../../utils/cypress-attribute'
-import { UiIcon } from '../../../../common/icons/ui-icon'
-import { createNumberRangeArray } from '../../../../common/number-range/number-range'
-import styles from './table-picker.module.scss'
-import { TableSizeText } from './table-size-text'
+
 import React, { useCallback, useMemo, useState } from 'react'
 import { Button, Popover } from 'react-bootstrap'
 import { Table as IconTable } from 'react-bootstrap-icons'
 import type { PopoverProps } from 'react-bootstrap/Popover'
 import { Trans, useTranslation } from 'react-i18next'
+
+import { concatCssClasses } from '../../../../../utils/concat-css-classes'
+import { cypressAttribute, cypressId } from '../../../../../utils/cypress-attribute'
+import { UiIcon } from '../../../../common/icons/ui-icon'
+import { createNumberRangeArray } from '../../../../common/number-range/number-range'
+import { TableSizeText } from './table-size-text'
+
+import styles from './table-picker.module.scss'
 
 export interface TableSizePickerPopoverProps extends PopoverProps {
   onShowCustomSizeModal: () => void
@@ -31,7 +34,7 @@ export interface TableSize {
  * @param onShowCustomSizeModal The callback, that will be called if the {@link CustomTableSizeModal} should be shown.
  * @param onTableSizeSelected The callback, that will be called if a table size was selected.
  * @param onRefUpdate The callback, that will be called if ref was updated.
- * @param props Additional props given directly to the modal
+ * @param props Additional props given directly to the modal.
  */
 export const TableSizePickerPopover = React.forwardRef<HTMLDivElement, TableSizePickerPopoverProps>(
   ({ onShowCustomSizeModal, onTableSizeSelected, ...props }, ref) => {
@@ -42,10 +45,10 @@ export const TableSizePickerPopover = React.forwardRef<HTMLDivElement, TableSize
       (selectedRows: number, selectedCols: number) => () => {
         setTableSize({
           rows: selectedRows,
-          columns: selectedCols
+          columns: selectedCols,
         })
       },
-      []
+      [],
     )
 
     const tableContainer = useMemo(
@@ -65,9 +68,9 @@ export const TableSizePickerPopover = React.forwardRef<HTMLDivElement, TableSize
                 onClick={() => onTableSizeSelected(row + 1, col + 1)}
               />
             )
-          })
+          }),
         ),
-      [onTableSizeSelected, onSizeHover, t, tableSize]
+      [onTableSizeSelected, onSizeHover, t, tableSize],
     )
 
     return (
@@ -89,7 +92,7 @@ export const TableSizePickerPopover = React.forwardRef<HTMLDivElement, TableSize
         </Popover.Body>
       </Popover>
     )
-  }
+  },
 )
 
 TableSizePickerPopover.displayName = 'TableSizePickerPopover'

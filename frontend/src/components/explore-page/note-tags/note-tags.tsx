@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React, { useCallback, type MouseEvent } from 'react'
 import { Badge } from 'react-bootstrap'
 
@@ -15,9 +16,9 @@ export interface NoteTagsProps {
 /**
  * Renders a list of tags for a note.
  *
- * @param tags The list of tags as strings
- * @param onClickTag Callback for when a tag is clicked
- * @param hoverLabel A different label for hover tooltips
+ * @param tags The list of tags as strings.
+ * @param onClickTag Callback for when a tag is clicked.
+ * @param hoverLabel A different label for hover tooltips.
  */
 export const NoteTags: React.FC<NoteTagsProps> = ({ tags, onClickTag, hoverLabel }) => {
   const onMouseEvent = useCallback(
@@ -25,7 +26,7 @@ export const NoteTags: React.FC<NoteTagsProps> = ({ tags, onClickTag, hoverLabel
       event.preventDefault()
       onClickTag?.(tag)
     },
-    [onClickTag]
+    [onClickTag],
   )
 
   if (tags.length === 0) {

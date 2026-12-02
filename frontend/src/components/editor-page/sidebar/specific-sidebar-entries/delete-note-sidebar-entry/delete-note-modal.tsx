@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback, useMemo, useState } from 'react'
+import { Trans } from 'react-i18next'
+
+import { useIsOwner } from '../../../../../hooks/common/use-is-owner'
 import { useNoteTitle } from '../../../../../hooks/common/use-note-title'
 import { cypressId } from '../../../../../utils/cypress-attribute'
 import type { ModalVisibilityProps } from '../../../../common/modals/common-modal'
 import { DeletionModal } from '../../../../common/modals/deletion-modal'
-import React, { useCallback, useMemo, useState } from 'react'
-import { Trans } from 'react-i18next'
-import { useIsOwner } from '../../../../../hooks/common/use-is-owner'
 
 export interface DeleteNoteModalProps extends ModalVisibilityProps {
   optionalNoteTitle?: string
@@ -20,18 +22,18 @@ export interface DeleteNoteModalProps extends ModalVisibilityProps {
 /**
  * A modal that asks the user if they really want to delete the current note.
  *
- * @param optionalNoteTitle optional note title
- * @param show Defines if the modal should be shown
- * @param onHide A callback that fires if the modal should be hidden without confirmation
- * @param onConfirm A callback that fires if the user confirmed the request
- * @param modalTitleI18nKey optional i18nKey for the title
+ * @param optionalNoteTitle Optional note title.
+ * @param show Defines if the modal should be shown.
+ * @param onHide A callback that fires if the modal should be hidden without confirmation.
+ * @param onConfirm A callback that fires if the user confirmed the request.
+ * @param modalTitleI18nKey Optional i18nKey for the title.
  */
 export const DeleteNoteModal: React.FC<DeleteNoteModalProps> = ({
   optionalNoteTitle,
   show,
   onHide,
   onConfirm,
-  overrideIsOwner
+  overrideIsOwner,
 }) => {
   const [keepMedia, setKeepMedia] = useState(false)
   const noteTitle = useNoteTitle()

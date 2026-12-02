@@ -12,9 +12,9 @@ import Token from 'markdown-it/lib/token'
  * replacing the current token, if replaceCurrentToken is true.
  * It also returns the currentTokenIndex, that will be increased only if the previous token was not replaced.
  *
- * @param {number} currentTokenIndex - the current position in the tokens array
- * @param {StateCore} state - the state core
- * @param {boolean} replaceCurrentToken  - if the currentToken should be replaced
+ * @param {number} currentTokenIndex - The current position in the tokens array.
+ * @param {StateCore} state - The state core.
+ * @param {boolean} replaceCurrentToken - If the currentToken should be replaced.
  */
 const addSectionClose = (currentTokenIndex: number, state: StateCore, replaceCurrentToken: boolean): void => {
   const sectionCloseToken = new Token('section', 'section', -1)
@@ -24,8 +24,8 @@ const addSectionClose = (currentTokenIndex: number, state: StateCore, replaceCur
 /**
  * This functions adds a 'section open' token at insertIndex in the state's token array.
  *
- * @param {number} insertIndex - the index at which the token should be added
- * @param {StateCore} state - the state core
+ * @param {number} insertIndex - The index at which the token should be added.
+ * @param {StateCore} state - The state core.
  */
 const addSectionOpen = (insertIndex: number, state: StateCore): void => {
   const sectionOpenToken = new Token('section', 'section', 1)
@@ -37,7 +37,7 @@ const addSectionOpen = (insertIndex: number, state: StateCore): void => {
  * replaces splits the content by horizontal lines and groups these blocks into
  * html section tags.
  *
- * @param markdownIt The {@link MarkdownIt markdown it instance} to which the plugin should be added
+ * @param markdownIt The {@link MarkdownIt markdown it instance} to which the plugin should be added.
  */
 export const addSlideSectionsMarkdownItPlugin: MarkdownIt.PluginSimple = (markdownIt: MarkdownIt): void => {
   markdownIt.core.ruler.push('reveal.sections', (state) => {

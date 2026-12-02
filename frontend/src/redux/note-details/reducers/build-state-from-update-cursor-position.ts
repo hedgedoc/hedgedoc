@@ -10,21 +10,22 @@ export const buildStateFromUpdateCursorPosition = (state: NoteDetails, selection
   const correctedSelection = isFromAfterTo(selection)
     ? {
         to: selection.from,
-        from: selection.to as number
+        from: selection.to as number,
       }
     : selection
 
   return {
     ...state,
-    selection: correctedSelection
+    selection: correctedSelection,
   }
 }
 
 /**
  * Checks if the from-cursor position in the given selection is after the to -cursor position.
  *
- * @param selection The cursor selection to check
- * @return {@link true} if the from-cursor position is after the to position
+ * @param selection The cursor selection to check.
+ *
+ * @returns {@link true} If the from-cursor position is after the to position
  */
 const isFromAfterTo = (selection: CursorSelection): boolean => {
   if (selection.to === undefined) {

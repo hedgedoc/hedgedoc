@@ -3,9 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 export enum Mode {
   MY_NOTES = 'my',
   SHARED_WITH_ME = 'shared',
   PUBLIC = 'public',
-  VISITED = 'visited'
+  VISITED = 'visited',
 }

@@ -3,23 +3,26 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { MediaUploadInterface } from '@hedgedoc/commons'
 import React, { useCallback, useMemo } from 'react'
-import { useBaseUrl } from '../../../../../hooks/common/use-base-url'
 import { Button, ButtonGroup } from 'react-bootstrap'
 import {
   Trash as IconTrash,
   FileRichtextFill as IconFileRichtextFill,
   Person as IconPerson,
   Clock as IconClock,
-  FileText as IconFileText
+  FileText as IconFileText,
 } from 'react-bootstrap-icons'
-import { useIsOwner } from '../../../../../hooks/common/use-is-owner'
+
 import { useApplicationState } from '../../../../../hooks/common/use-application-state'
+import { useBaseUrl } from '../../../../../hooks/common/use-base-url'
+import { useIsOwner } from '../../../../../hooks/common/use-is-owner'
 import { UserAvatarForUsername } from '../../../../common/user-avatar/user-avatar-for-username'
 import { useChangeEditorContentCallback } from '../../../change-content-context/use-change-editor-content-callback'
 import { replaceSelection } from '../../../editor-pane/tool-bar/formatters/replace-selection'
+
 import styles from './media-entry.module.css'
-import type { MediaUploadInterface } from '@hedgedoc/commons'
 
 export interface MediaEntryProps {
   entry: MediaUploadInterface
@@ -29,8 +32,8 @@ export interface MediaEntryProps {
 /**
  * Renders a single media entry in the media browser.
  *
- * @param entry The media entry to render
- * @param onDelete The callback to call when the entry should be deleted
+ * @param entry The media entry to render.
+ * @param onDelete The callback to call when the entry should be deleted.
  */
 export const MediaEntry: React.FC<MediaEntryProps> = ({ entry, onDelete }) => {
   const changeEditorContent = useChangeEditorContentCallback()
@@ -50,7 +53,7 @@ export const MediaEntry: React.FC<MediaEntryProps> = ({ entry, onDelete }) => {
       return replaceSelection(
         { from: currentSelection.to ?? currentSelection.from },
         `![${entry.fileName}](${imageUrl})`,
-        true
+        true,
       )
     })
   }, [changeEditorContent, entry, imageUrl])

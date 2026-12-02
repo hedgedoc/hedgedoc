@@ -5,6 +5,7 @@
  */
 
 import { load } from 'js-yaml'
+
 import { type NoteFrontmatter, NoteFrontmatterSchema } from './note-frontmatter.js'
 
 export type NoteFrontmatterParserResult =
@@ -24,16 +25,15 @@ export type NoteFrontmatterParserResult =
 /**
  * Parses the note frontmatter from the given YAML string and returns the parsed result with collected errors.
  *
- * @param rawYaml The raw YAML string to parse
+ * @param rawYaml The raw YAML string to parse.
+ *
  * @returns A wrapper containing the parsed note frontmatter and an error in case parsing failed
  */
 export const parseNoteFrontmatter = (rawYaml: string): NoteFrontmatterParserResult => {
   try {
     const rawNoteFrontmatter = load(rawYaml)
     const rawNoteFrontmatterRecord =
-      typeof rawNoteFrontmatter === 'object' &&
-      rawNoteFrontmatter !== null &&
-      !Array.isArray(rawNoteFrontmatter)
+      typeof rawNoteFrontmatter === 'object' && rawNoteFrontmatter !== null && !Array.isArray(rawNoteFrontmatter)
         ? (rawNoteFrontmatter as Record<string, unknown>)
         : undefined
     const rawTagsField = rawNoteFrontmatterRecord?.tags

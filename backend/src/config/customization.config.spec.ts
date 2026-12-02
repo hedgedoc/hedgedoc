@@ -3,21 +3,22 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals';
-import mockedEnv from 'mocked-env';
 
-import customizationConfig from './customization.config';
+import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals'
+import mockedEnv from 'mocked-env'
+
+import customizationConfig from './customization.config'
 
 describe('customizationConfig', () => {
-  const customName = 'test name';
-  const customLogo = 'https://example.com/logo.png';
-  const privacyUrl = 'https://privacy.example.com';
-  const termsOfUseUrl = 'https://termsOfUse.example.com';
-  const imprintUrl = 'https://imprint.example.com';
-  const invalidCustomLogo = 'example.com/logo.png';
-  const invalidPrivacyUrl = 'privacy.example.com';
-  const invalidTermsOfUseUrl = 'termsOfUse.example.com';
-  const invalidImprintUrl = 'imprint.example.com';
+  const customName = 'test name'
+  const customLogo = 'https://example.com/logo.png'
+  const privacyUrl = 'https://privacy.example.com'
+  const termsOfUseUrl = 'https://termsOfUse.example.com'
+  const imprintUrl = 'https://imprint.example.com'
+  const invalidCustomLogo = 'example.com/logo.png'
+  const invalidPrivacyUrl = 'privacy.example.com'
+  const invalidTermsOfUseUrl = 'termsOfUse.example.com'
+  const invalidImprintUrl = 'imprint.example.com'
 
   it('correctly parses valid config', () => {
     const restore = mockedEnv(
@@ -31,35 +32,35 @@ describe('customizationConfig', () => {
       {
         clear: true,
       },
-    );
-    const config = customizationConfig();
-    expect(config.branding.customName).toEqual(customName);
-    expect(config.branding.customLogo).toEqual(customLogo);
-    expect(config.urls.privacy).toEqual(privacyUrl);
-    expect(config.urls.termsOfUse).toEqual(termsOfUseUrl);
-    expect(config.urls.imprint).toEqual(imprintUrl);
-    restore();
-  });
+    )
+    const config = customizationConfig()
+    expect(config.branding.customName).toEqual(customName)
+    expect(config.branding.customLogo).toEqual(customLogo)
+    expect(config.urls.privacy).toEqual(privacyUrl)
+    expect(config.urls.termsOfUse).toEqual(termsOfUseUrl)
+    expect(config.urls.imprint).toEqual(imprintUrl)
+    restore()
+  })
 
   describe('throws error', () => {
-    let spyConsoleError: jest.Spied<typeof console.error>;
-    let spyProcessExit: jest.Mock;
-    let originalProcess: typeof process;
+    let spyConsoleError: jest.Spied<typeof console.error>
+    let spyProcessExit: jest.Mock
+    let originalProcess: typeof process
 
     beforeEach(() => {
-      spyConsoleError = jest.spyOn(console, 'error');
-      spyProcessExit = jest.fn();
-      originalProcess = global.process;
+      spyConsoleError = jest.spyOn(console, 'error')
+      spyProcessExit = jest.fn()
+      originalProcess = global.process
       global.process = {
         ...originalProcess,
         exit: spyProcessExit,
-      } as unknown as typeof global.process;
-    });
+      } as unknown as typeof global.process
+    })
 
     afterEach(() => {
-      global.process = originalProcess;
-      jest.restoreAllMocks();
-    });
+      global.process = originalProcess
+      jest.restoreAllMocks()
+    })
 
     it('when anything is wrongly configured', () => {
       const restore = mockedEnv(
@@ -73,14 +74,14 @@ describe('customizationConfig', () => {
         {
           clear: true,
         },
-      );
-      customizationConfig();
-      expect(spyConsoleError.mock.calls[0][0]).toContain('- HD_BRANDING_CUSTOM_LOGO: Invalid URL');
-      expect(spyConsoleError.mock.calls[0][0]).toContain('- HD_URLS_PRIVACY: Invalid URL');
-      expect(spyConsoleError.mock.calls[0][0]).toContain('- HD_URLS_TERMS_OF_USE: Invalid URL');
-      expect(spyConsoleError.mock.calls[0][0]).toContain('- HD_URLS_IMPRINT: Invalid URL');
-      expect(spyProcessExit).toHaveBeenCalledWith(1);
-      restore();
-    });
-  });
-});
+      )
+      customizationConfig()
+      expect(spyConsoleError.mock.calls[0][0]).toContain('- HD_BRANDING_CUSTOM_LOGO: Invalid URL')
+      expect(spyConsoleError.mock.calls[0][0]).toContain('- HD_URLS_PRIVACY: Invalid URL')
+      expect(spyConsoleError.mock.calls[0][0]).toContain('- HD_URLS_TERMS_OF_USE: Invalid URL')
+      expect(spyConsoleError.mock.calls[0][0]).toContain('- HD_URLS_IMPRINT: Invalid URL')
+      expect(spyProcessExit).toHaveBeenCalledWith(1)
+      restore()
+    })
+  })
+})

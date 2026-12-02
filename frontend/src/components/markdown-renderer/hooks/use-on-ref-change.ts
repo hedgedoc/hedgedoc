@@ -10,8 +10,8 @@ import { useEffect, useRef } from 'react'
 /**
  * Check if the given reference changes and then calls the callback onChange.
  *
- * @param reference The reference to observe
- * @param onChange The callback to call if something changes
+ * @param reference The reference to observe.
+ * @param onChange The callback to call if something changes.
  */
 export const useOnRefChange = <T>(reference: MutableRefObject<T>, onChange?: (newValue: T) => void): void => {
   const lastValue = useRef<T>()

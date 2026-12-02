@@ -4,18 +4,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { PinnedNoteCard } from './pinned-note-card'
-import { Trans, useTranslation } from 'react-i18next'
-import { Caret } from './caret'
-import styles from './pinned-notes.module.css'
-import { useApplicationState } from '../../../hooks/common/use-application-state'
-import { Container } from 'react-bootstrap'
-import { concatCssClasses } from '../../../utils/concat-css-classes'
 
-/**
- * Renders the section for the user's pinned notes on the explore page.
- */
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Container } from 'react-bootstrap'
+import { Trans, useTranslation } from 'react-i18next'
+
+import { useApplicationState } from '../../../hooks/common/use-application-state'
+import { concatCssClasses } from '../../../utils/concat-css-classes'
+import { Caret } from './caret'
+import { PinnedNoteCard } from './pinned-note-card'
+
+import styles from './pinned-notes.module.css'
+
+/** Renders the section for the user's pinned notes on the explore page. */
 export const PinnedNotes: React.FC = () => {
   useTranslation()
   const scrollboxRef = useRef<HTMLDivElement>(null)
@@ -29,7 +30,7 @@ export const PinnedNotes: React.FC = () => {
     }
     scrollboxRef.current.scrollBy({
       left: -400,
-      behavior: 'smooth'
+      behavior: 'smooth',
     })
   }, [])
   const scrollToRightClick = useCallback(() => {
@@ -38,7 +39,7 @@ export const PinnedNotes: React.FC = () => {
     }
     scrollboxRef.current.scrollBy({
       left: 400,
-      behavior: 'smooth'
+      behavior: 'smooth',
     })
   }, [])
 
@@ -76,7 +77,7 @@ export const PinnedNotes: React.FC = () => {
         <div
           className={concatCssClasses('flex-row gap-2 align-items-center mb-4', {
             'd-none': !pinnedNoteCardsPresent,
-            'd-flex': pinnedNoteCardsPresent
+            'd-flex': pinnedNoteCardsPresent,
           })}>
           <Caret active={enableScrollLeft} left={true} onClick={scrollToLeftClick} />
           <div className={styles.scrollbox} ref={scrollboxRef}>

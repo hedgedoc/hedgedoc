@@ -3,7 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { AliasUpdateSchema } from '@hedgedoc/commons';
-import { createZodDto } from 'nestjs-zod';
+
+import { AliasUpdateSchema } from '@hedgedoc/commons'
+import { createZodDto } from 'nestjs-zod'
 
 export class AliasUpdateDto extends createZodDto(AliasUpdateSchema) {}

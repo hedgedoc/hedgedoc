@@ -10,16 +10,16 @@ describe('replace selection', () => {
   it('inserts a text after the from-cursor if no to-cursor is present', () => {
     const actual = replaceSelection(
       {
-        from: 2
+        from: 2,
       },
-      'text2'
+      'text2',
     )
     const expectedChanges: ContentEdits = [
       {
         from: 2,
         to: 2,
-        insert: 'text2'
-      }
+        insert: 'text2',
+      },
     ]
     expect(actual).toEqual([expectedChanges, { from: 2, to: 7 }])
   })
@@ -28,16 +28,16 @@ describe('replace selection', () => {
     const actual = replaceSelection(
       {
         from: 2,
-        to: 2
+        to: 2,
       },
-      'text2'
+      'text2',
     )
     const expectedChanges: ContentEdits = [
       {
         from: 2,
         to: 2,
-        insert: 'text2'
-      }
+        insert: 'text2',
+      },
     ]
     expect(actual).toEqual([expectedChanges, { from: 7 }])
   })
@@ -46,16 +46,16 @@ describe('replace selection', () => {
     const actual = replaceSelection(
       {
         from: 7,
-        to: 8
+        to: 8,
       },
-      'text4'
+      'text4',
     )
     const expectedChanges: ContentEdits = [
       {
         from: 7,
         to: 8,
-        insert: 'text4'
-      }
+        insert: 'text4',
+      },
     ]
     expect(actual).toEqual([expectedChanges, { from: 7, to: 12 }])
   })
@@ -64,16 +64,16 @@ describe('replace selection', () => {
     const actual = replaceSelection(
       {
         from: 2,
-        to: 15
+        to: 15,
       },
-      'text4'
+      'text4',
     )
     const expectedChanges: ContentEdits = [
       {
         from: 2,
         to: 15,
-        insert: 'text4'
-      }
+        insert: 'text4',
+      },
     ]
     expect(actual).toEqual([expectedChanges, { from: 2, to: 7 }])
   })

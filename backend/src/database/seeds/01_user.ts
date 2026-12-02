@@ -3,17 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { AuthProviderType } from '@hedgedoc/commons';
-import { FieldNameIdentity, FieldNameUser, TableIdentity, TableUser } from '@hedgedoc/database';
-import { Knex } from 'knex';
 
-import { dateTimeToDB, getCurrentDateTime } from '../../utils/datetime';
-import { hashPassword } from '../../utils/password';
+import { AuthProviderType } from '@hedgedoc/commons'
+import { FieldNameIdentity, FieldNameUser, TableIdentity, TableUser } from '@hedgedoc/database'
+import { Knex } from 'knex'
+
+import { dateTimeToDB, getCurrentDateTime } from '../../utils/datetime'
+import { hashPassword } from '../../utils/password'
 
 export async function seed(knex: Knex): Promise<void> {
   // Clear tables beforehand
-  await knex(TableUser).del();
-  await knex(TableIdentity).del();
+  await knex(TableUser).del()
+  await knex(TableIdentity).del()
 
   // Insert user accounts and identities
   await knex(TableUser).insert([
@@ -35,7 +36,7 @@ export async function seed(knex: Knex): Promise<void> {
       [FieldNameUser.authorStyle]: 2,
       [FieldNameUser.createdAt]: dateTimeToDB(getCurrentDateTime()),
     },
-  ]);
+  ])
   await knex(TableIdentity).insert({
     [FieldNameIdentity.userId]: 2,
     [FieldNameIdentity.providerType]: AuthProviderType.LOCAL,
@@ -44,5 +45,5 @@ export async function seed(knex: Knex): Promise<void> {
     [FieldNameIdentity.passwordHash]: await hashPassword('test123'),
     [FieldNameIdentity.createdAt]: dateTimeToDB(getCurrentDateTime()),
     [FieldNameIdentity.updatedAt]: dateTimeToDB(getCurrentDateTime()),
-  });
+  })
 }

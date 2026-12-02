@@ -3,16 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { act, render, type RenderResult, screen } from '@testing-library/react'
+import testEvent from '@testing-library/user-event'
+import React from 'react'
+
 import * as AliasModule from '../../../../../../api/alias'
 import * as NoteDetailsReduxModule from '../../../../../../redux/note-details/methods'
 import type { NoteDetails } from '../../../../../../redux/note-details/types'
 import { mockI18n } from '../../../../../../test-utils/mock-i18n'
 import { mockNotePermissions } from '../../../../../../test-utils/mock-note-permissions'
-import { AliasesAddForm } from './aliases-add-form'
-import { act, render, type RenderResult, screen } from '@testing-library/react'
-import testEvent from '@testing-library/user-event'
-import React from 'react'
 import { mockUiNotifications } from '../../../../../../test-utils/mock-ui-notifications'
+import { AliasesAddForm } from './aliases-add-form'
 
 jest.mock('../../../../../../api/alias')
 jest.mock('../../../../../../redux/note-details/methods')
@@ -29,7 +31,7 @@ describe('AliasesAddForm', () => {
     jest.spyOn(AliasModule, 'addAlias').mockImplementation(() => Promise.resolve())
     jest.spyOn(NoteDetailsReduxModule, 'updateMetadata').mockImplementation(() => Promise.resolve())
     mockNotePermissions('test', 'test', undefined, {
-      noteDetails: { primaryAlias: 'mock-alias-primary' } as NoteDetails
+      noteDetails: { primaryAlias: 'mock-alias-primary' } as NoteDetails,
     })
     view = render(<AliasesAddForm />)
     input = await screen.findByTestId('addAliasInput')

@@ -3,12 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import KaTeX from 'katex'
+import React, { useMemo } from 'react'
+
+import { ApplicationErrorAlert } from '../../../components/common/application-error-alert/application-error-alert'
+
+import 'katex/dist/katex.min.css'
 import { HtmlToReact } from '../../../components/common/html-to-react/html-to-react'
 import { testId } from '../../../utils/test-id'
-import KaTeX from 'katex'
-import 'katex/dist/katex.min.css'
-import React, { useMemo } from 'react'
-import { ApplicationErrorAlert } from '../../../components/common/application-error-alert/application-error-alert'
 
 interface KatexFrameProps {
   expression: string
@@ -18,7 +21,7 @@ interface KatexFrameProps {
 /**
  * Renders a LaTeX expression.
  *
- * @param expression The mathematical expression to render
+ * @param expression The mathematical expression to render.
  * @param block Defines if the output should be a block or inline.
  */
 export const KatexFrame: React.FC<KatexFrameProps> = ({ expression, block = false }) => {
@@ -27,7 +30,7 @@ export const KatexFrame: React.FC<KatexFrameProps> = ({ expression, block = fals
     try {
       katexHtml = KaTeX.renderToString(expression, {
         displayMode: block,
-        throwOnError: true
+        throwOnError: true,
       })
     } catch (error) {
       return (

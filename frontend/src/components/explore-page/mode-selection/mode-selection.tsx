@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React from 'react'
-import { ModeLink } from './mode-link'
+
 import { useIsLoggedIn } from '../../../hooks/common/use-is-logged-in'
 import { Mode } from './mode'
+import { ModeLink } from './mode-link'
 
 /**
  * Renders the switcher for the different modes of the explore page.

@@ -3,8 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { ContentEdits } from './types/changes'
+
 import { Optional } from '@mrdrogdrog/optional'
+
+import type { ContentEdits } from './types/changes'
 
 export const replaceInContent = (currentContent: string, replaceable: string, replacement: string): ContentEdits => {
   return Optional.ofNullable(currentContent.indexOf(replaceable))

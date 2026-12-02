@@ -20,7 +20,7 @@ export type NodeReplacement = ValidReactDomElement | typeof DO_NOT_REPLACE
 export enum ReplacerPriority {
   LOWER = 1,
   NORMAL = 0,
-  HIGHER = -1
+  HIGHER = -1,
 }
 
 /**
@@ -32,8 +32,9 @@ export abstract class ComponentReplacer {
   /**
    * Extracts the content of the first text child node.
    *
-   * @param node the node with the text node child
-   * @return the string content
+   * @param node The node with the text node child.
+   *
+   * @returns The string content
    */
   protected static extractTextChildContent(node: Element): string {
     const childrenTextNode = node.children[0]
@@ -43,17 +44,16 @@ export abstract class ComponentReplacer {
   /**
    * Applies the given {@link SubNodeTransform sub node transformer} to every children of the given {@link Node}.
    *
-   * @param node The node whose children should be transformed
+   * @param node The node whose children should be transformed.
    * @param subNodeTransform The transformer that should be used.
-   * @return The children as react elements.
+   *
+   * @returns The children as react elements.
    */
   protected static transformChildren(node: Element, subNodeTransform: SubNodeTransform): ValidReactDomElement[] {
     return node.children.map((value, index) => subNodeTransform(value, index))
   }
 
-  /**
-   * Should be used to reset the replacers internal state before rendering.
-   */
+  /** Should be used to reset the replacers internal state before rendering. */
   public reset(): void {
     // left blank for overrides
   }
@@ -61,21 +61,22 @@ export abstract class ComponentReplacer {
   /**
    * Checks if the current node should be altered or replaced and does if needed.
    *
-   * @param node The current html dom node
-   * @param subNodeTransform should be used to convert child elements of the current node
-   * @param nativeRenderer renders the current node without any replacement
-   * @return the replacement for the current node or undefined if the current replacer replacer hasn't done anything.
+   * @param node The current html dom node.
+   * @param subNodeTransform Should be used to convert child elements of the current node.
+   * @param nativeRenderer Renders the current node without any replacement.
+   *
+   * @returns The replacement for the current node or undefined if the current replacer replacer hasn't done anything.
    */
   public abstract replace(
     node: Element,
     subNodeTransform: SubNodeTransform,
-    nativeRenderer: NativeRenderer
+    nativeRenderer: NativeRenderer,
   ): NodeReplacement
 
   /**
    * Defines that a replacer should be preferred more or less than other replacers.
    *
-   * @return the replacer priority that gets compared to others.
+   * @returns The replacer priority that gets compared to others.
    */
   public getPriority(): ReplacerPriority {
     return ReplacerPriority.NORMAL

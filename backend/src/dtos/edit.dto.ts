@@ -3,7 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { EditSchema } from '@hedgedoc/commons';
-import { createZodDto } from 'nestjs-zod';
+
+import { EditSchema } from '@hedgedoc/commons'
+import { createZodDto } from 'nestjs-zod'
 
 export class EditDto extends createZodDto(EditSchema) {}

@@ -3,7 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { NoteSchema } from '@hedgedoc/commons';
-import { createZodDto } from 'nestjs-zod';
+
+import { NoteSchema } from '@hedgedoc/commons'
+import { createZodDto } from 'nestjs-zod'
 
 export class NoteDto extends createZodDto(NoteSchema) {}

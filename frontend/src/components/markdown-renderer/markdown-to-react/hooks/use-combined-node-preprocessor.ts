@@ -3,15 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { MarkdownRendererExtension } from '../../extensions/_base-classes/markdown-renderer-extension'
+
 import type { Document } from 'domhandler'
 import { useMemo } from 'react'
 
+import type { MarkdownRendererExtension } from '../../extensions/_base-classes/markdown-renderer-extension'
+
 /**
- * Creates a function that applies the node preprocessors of every given {@link MarkdownRendererExtension} to a {@link Document}.
+ * Creates a function that applies the node preprocessors of every given {@link MarkdownRendererExtension} to a
+ * {@link Document}.
  *
- * @param extensions The extensions who provide node processors
- * @return The created apply function
+ * @param extensions The extensions who provide node processors.
+ *
+ * @returns The created apply function
  */
 export const useCombinedNodePreprocessor = (extensions: MarkdownRendererExtension[]): ((nodes: Document) => Document) =>
   useMemo(() => {
@@ -19,6 +23,6 @@ export const useCombinedNodePreprocessor = (extensions: MarkdownRendererExtensio
       .flatMap((extension) => extension.buildNodeProcessors())
       .reduce(
         (state, processor) => (document: Document) => state(processor.process(document)),
-        (document: Document) => document
+        (document: Document) => document,
       )
   }, [extensions])

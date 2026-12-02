@@ -5,22 +5,22 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { AuthErrorCodes } from '@hedgedoc/commons'
 import React from 'react'
 import { Card } from 'react-bootstrap'
 import { Trans, useTranslation } from 'react-i18next'
-import { AuthErrorCodes } from '@hedgedoc/commons'
+
 import { useSingleStringUrlParameter } from '../../../hooks/common/use-single-string-url-parameter'
 
 const validAuthErrorCodes = Object.values(AuthErrorCodes)
 const i18nKeyMap = {
   [AuthErrorCodes.PROVIDER]: 'errors.oidcLogin.provider',
   [AuthErrorCodes.INVALID_RESPONSE]: 'errors.oidcLogin.invalidResponse',
-  [AuthErrorCodes.INTERNAL]: 'errors.oidcLogin.internal'
+  [AuthErrorCodes.INTERNAL]: 'errors.oidcLogin.internal',
 } as const
 
-/**
- * Renders an error-themed card for the login page depending on the URL parameter `error`.
- */
+/** Renders an error-themed card for the login page depending on the URL parameter `error`. */
 export const OidcLoginErrorCard: React.FC = () => {
   useTranslation()
 

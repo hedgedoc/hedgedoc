@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { CompletionSource } from '@codemirror/autocomplete'
+import { t } from 'i18next'
+
 import type { CheatsheetExtension } from '../../../components/cheatsheet/cheatsheet-extension'
 import { basicCompletion } from '../../../components/editor-page/editor-pane/autocompletions/basic-completion'
 import type { MarkdownRendererExtension } from '../../../components/markdown-renderer/extensions/_base-classes/markdown-renderer-extension'
 import { AppExtension } from '../../_base-classes/app-extension'
 import { SpoilerMarkdownExtension } from './spoiler-markdown-extension'
-import type { CompletionSource } from '@codemirror/autocomplete'
-import { t } from 'i18next'
 
 const spoilerRegex = /(?:^|\s):(?::|::|::\w+)?/
 
@@ -29,7 +31,7 @@ export class SpoilerAppExtension extends AppExtension {
 
   buildAutocompletion(): CompletionSource[] {
     return [
-      basicCompletion(spoilerRegex, ':::spoiler Label text\n\n:::', t('editor.autocompletions.spoiler') ?? undefined)
+      basicCompletion(spoilerRegex, ':::spoiler Label text\n\n:::', t('editor.autocompletions.spoiler') ?? undefined),
     ]
   }
 }

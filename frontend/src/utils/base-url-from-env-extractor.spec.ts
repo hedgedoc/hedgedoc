@@ -16,7 +16,7 @@ describe('BaseUrlFromEnvExtractor', () => {
     expect(sut.extractBaseUrls()).toStrictEqual({
       renderer: 'https://renderer.example.org/',
       internalApiUrl: 'https://internal.example.org/',
-      editor: 'https://editor.example.org/'
+      editor: 'https://editor.example.org/',
     })
   })
 
@@ -92,7 +92,7 @@ describe('BaseUrlFromEnvExtractor', () => {
     expect(sut.extractBaseUrls()).toStrictEqual({
       renderer: 'https://editor1.example.org/',
       internalApiUrl: undefined,
-      editor: 'https://editor1.example.org/'
+      editor: 'https://editor1.example.org/',
     })
   })
 })

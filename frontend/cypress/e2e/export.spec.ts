@@ -39,7 +39,7 @@ describe('Export', () => {
               }
             }
             xhr.send()
-          })
+          }),
       )
       // Now the regular Cypress assertions should work.
       .should('equal', testContent)

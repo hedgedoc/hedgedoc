@@ -3,15 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { ApiTokenInterface } from '@hedgedoc/commons'
+import React, { useCallback } from 'react'
+import { Button, Modal } from 'react-bootstrap'
+import { Trans, useTranslation } from 'react-i18next'
+
 import { deleteAccessToken } from '../../../api/api-tokens'
 import { cypressId } from '../../../utils/cypress-attribute'
 import type { ModalVisibilityProps } from '../../common/modals/common-modal'
 import { CommonModal } from '../../common/modals/common-modal'
 import { useUiNotifications } from '../../notifications/ui-notification-boundary'
-import React, { useCallback } from 'react'
-import { Button, Modal } from 'react-bootstrap'
-import { Trans, useTranslation } from 'react-i18next'
-import type { ApiTokenInterface } from '@hedgedoc/commons'
 
 export interface AccessTokenDeletionModalProps extends ModalVisibilityProps {
   token: ApiTokenInterface
@@ -36,9 +38,9 @@ export const AccessTokenDeletionModal: React.FC<AccessTokenDeletionModalProps> =
           'preferences.api.accessTokens.deleteAccessToken.notificationText',
           {
             contentI18nOptions: {
-              label: token.label
-            }
-          }
+              label: token.label,
+            },
+          },
         )
       })
       .catch(showErrorNotificationBuilder('preferences.api.accessTokens.deleteAccessToken.failed'))

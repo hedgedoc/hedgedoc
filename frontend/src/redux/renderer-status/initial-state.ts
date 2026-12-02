@@ -3,8 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { RendererStatus } from './types'
 
 export const initialState: RendererStatus = {
-  rendererReady: false
+  rendererReady: false,
 }

@@ -17,22 +17,22 @@ export enum MediaBackendType {
  * the metadata is stored in the database. Uploads can be linked to zero or more notes.
  */
 export interface MediaUpload {
-  /** UUID (v7) identifying the media upload. Is public and unique */
+  /** UUID (v7) identifying the media upload. Is public and unique. */
   [FieldNameMediaUpload.uuid]: string
 
-  /** The id of the {@link User} who uploaded the media file */
+  /** The id of the {@link User} who uploaded the media file. */
   [FieldNameMediaUpload.userId]: number
 
-  /** The name of the uploaded file */
+  /** The name of the uploaded file. */
   [FieldNameMediaUpload.fileName]: string
 
-  /** The backend where this upload is stored */
+  /** The backend where this upload is stored. */
   [FieldNameMediaUpload.backendType]: MediaBackendType
 
-  /** Additional data required by the backend storage to identify the uploaded file */
+  /** Additional data required by the backend storage to identify the uploaded file. */
   [FieldNameMediaUpload.backendData]: string | null
 
-  /** Timestamp when the file was uploaded */
+  /** Timestamp when the file was uploaded. */
   [FieldNameMediaUpload.createdAt]: string
 }
 

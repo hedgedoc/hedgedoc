@@ -10,19 +10,19 @@
  * The permission management is extracted into the note-user and note-group permission tables.
  */
 export interface Note {
-  /** The unique id of the note for internal referencing */
+  /** The unique id of the note for internal referencing. */
   [FieldNameNote.id]: number
 
-  /** The {@link User} id of the note owner */
+  /** The {@link User} id of the note owner. */
   [FieldNameNote.ownerId]: number
 
-  /** The HedgeDoc major version this note was created in. This is used to migrate certain features from HD1 to HD2 */
+  /** The HedgeDoc major version this note was created in. This is used to migrate certain features from HD1 to HD2. */
   [FieldNameNote.version]: number
 
-  /** Timestamp when the note was created */
+  /** Timestamp when the note was created. */
   [FieldNameNote.createdAt]: string
 
-  /** If a note should be visible in the public notes section */
+  /** If a note should be visible in the public notes section. */
   [FieldNameNote.publiclyVisible]: boolean
 }
 
@@ -37,6 +37,4 @@ export enum FieldNameNote {
 export const TableNote = 'note'
 
 export type TypeInsertNote = Omit<Note, FieldNameNote.id>
-export type TypeUpdateNote =
-  | Pick<Note, FieldNameNote.ownerId>
-  | Pick<Note, FieldNameNote.publiclyVisible>
+export type TypeUpdateNote = Pick<Note, FieldNameNote.ownerId> | Pick<Note, FieldNameNote.publiclyVisible>

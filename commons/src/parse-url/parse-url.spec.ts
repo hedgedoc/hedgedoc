@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { describe, expect, it } from '@jest/globals'
+
 import { NoSubdirectoryAllowedError, WrongProtocolError } from './errors.js'
 import { parseUrl } from './parse-url.js'
-import { describe, expect, it } from '@jest/globals'
 
 describe('validate url', () => {
   it("doesn't accept non-urls", () => {
@@ -35,14 +37,10 @@ describe('validate url', () => {
       expect(parseUrl('http://example.org').get().toString()).toEqual('http://example.org/')
     })
     it('declines urls with with subpath and trailing slash', () => {
-      expect(() => parseUrl('http://example.org/asd/').get().toString()).toThrow(
-        NoSubdirectoryAllowedError,
-      )
+      expect(() => parseUrl('http://example.org/asd/').get().toString()).toThrow(NoSubdirectoryAllowedError)
     })
     it('declines urls with with subpath and without trailing slash', () => {
-      expect(() => parseUrl('http://example.org/asd').get().toString()).toThrow(
-        NoSubdirectoryAllowedError,
-      )
+      expect(() => parseUrl('http://example.org/asd').get().toString()).toThrow(NoSubdirectoryAllowedError)
     })
   })
 })

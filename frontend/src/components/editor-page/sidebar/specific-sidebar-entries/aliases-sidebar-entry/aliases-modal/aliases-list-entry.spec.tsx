@@ -3,14 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { act, render, screen } from '@testing-library/react'
+import React from 'react'
+
 import * as AliasModule from '../../../../../../api/alias'
 import * as NoteDetailsReduxModule from '../../../../../../redux/note-details/methods'
 import { mockI18n } from '../../../../../../test-utils/mock-i18n'
 import { mockNotePermissions } from '../../../../../../test-utils/mock-note-permissions'
-import { AliasesListEntry } from './aliases-list-entry'
-import { act, render, screen } from '@testing-library/react'
-import React from 'react'
 import { mockUiNotifications } from '../../../../../../test-utils/mock-ui-notifications'
+import { AliasesListEntry } from './aliases-list-entry'
 
 jest.mock('../../../../../../api/alias')
 jest.mock('../../../../../../redux/note-details/methods')
@@ -33,7 +35,7 @@ describe('AliasesListEntry', () => {
 
   it('allows primary alias not to be deleted', async () => {
     mockNotePermissions('test', 'test', undefined, {
-      noteDetails: { primaryAlias: 'mock-alias-primary' }
+      noteDetails: { primaryAlias: 'mock-alias-primary' },
     })
     const view = render(<AliasesListEntry alias={'mock-alias-primary'} />)
     expect(view.container).toMatchSnapshot()
@@ -47,7 +49,7 @@ describe('AliasesListEntry', () => {
 
   it('renders an AliasesListEntry that is primary', () => {
     mockNotePermissions('test', 'test', undefined, {
-      noteDetails: { primaryAlias: 'test-primary' }
+      noteDetails: { primaryAlias: 'test-primary' },
     })
     const view = render(<AliasesListEntry alias={'test-primary'} />)
     expect(view.container).toMatchSnapshot()
@@ -55,7 +57,7 @@ describe('AliasesListEntry', () => {
 
   it('removes alias if non-primary', async () => {
     mockNotePermissions('test', 'test', undefined, {
-      noteDetails: { primaryAlias: 'mock-alias-primary' }
+      noteDetails: { primaryAlias: 'mock-alias-primary' },
     })
     const view = render(<AliasesListEntry alias={'mock-alias-other'} />)
     expect(view.container).toMatchSnapshot()
@@ -69,7 +71,7 @@ describe('AliasesListEntry', () => {
 
   it('marks alias as primary if non-primary', async () => {
     mockNotePermissions('test', 'test', undefined, {
-      noteDetails: { primaryAlias: 'mock-alias-primary' }
+      noteDetails: { primaryAlias: 'mock-alias-primary' },
     })
     const view = render(<AliasesListEntry alias={'mock-alias-other'} />)
     expect(view.container).toMatchSnapshot()
@@ -83,7 +85,7 @@ describe('AliasesListEntry', () => {
 
   it('renders an AliasesListEntry that is not primary', () => {
     mockNotePermissions('test', 'test', undefined, {
-      noteDetails: { primaryAlias: 'mock-alias-primary' }
+      noteDetails: { primaryAlias: 'mock-alias-primary' },
     })
     const view = render(<AliasesListEntry alias={'mock-alias-other'} />)
     expect(view.container).toMatchSnapshot()
@@ -91,7 +93,7 @@ describe('AliasesListEntry', () => {
 
   it('disables remove button if not owner', async () => {
     mockNotePermissions('test', 'read', undefined, {
-      noteDetails: { primaryAlias: 'mock-alias-primary' }
+      noteDetails: { primaryAlias: 'mock-alias-primary' },
     })
     const view = render(<AliasesListEntry alias={'mock-alias-primary'} />)
     expect(view.container).toMatchSnapshot()

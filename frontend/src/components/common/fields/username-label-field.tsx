@@ -3,21 +3,23 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { UsernameFieldProps } from './username-field'
-import { UsernameField } from './username-field'
+
+import { REGEX_USERNAME } from '@hedgedoc/commons'
 import React, { useEffect, useState } from 'react'
 import { Form } from 'react-bootstrap'
 import { Trans, useTranslation } from 'react-i18next'
 import { useDebounce } from 'react-use'
+
 import { checkUsernameAvailability } from '../../../api/auth'
 import { Logger } from '../../../utils/logger'
 import { useFrontendConfig } from '../frontend-config-context/use-frontend-config'
-import { REGEX_USERNAME } from '@hedgedoc/commons'
+import type { UsernameFieldProps } from './username-field'
+import { UsernameField } from './username-field'
 
 const logger = new Logger('UsernameLabelField')
 
 /**
- * Wraps and contains label and info for UsernameField
+ * Wraps and contains label and info for UsernameField.
  *
  * @param value The currently entered username.
  * @param onValidityChange Callback that is called when the validity of the field changes.
@@ -53,7 +55,7 @@ export const UsernameLabelField: React.FC<UsernameFieldProps> = ({ value, onVali
         })
     },
     500,
-    [value]
+    [value],
   )
 
   useEffect(() => {

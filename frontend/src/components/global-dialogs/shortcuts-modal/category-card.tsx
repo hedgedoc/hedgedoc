@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { PropsWithChildren } from 'react'
 import React from 'react'
 import { Card, ListGroup } from 'react-bootstrap'
@@ -13,10 +14,10 @@ interface CategoryProps extends PropsWithChildren {
 }
 
 /**
- * Renders a group of shortcut lines
+ * Renders a group of shortcut lines.
  *
- * @param headerI18nKey The i18n key of the header
- * @param children The lines to include
+ * @param headerI18nKey The i18n key of the header.
+ * @param children The lines to include.
  */
 export const CategoryCard: React.FC<CategoryProps> = ({ headerI18nKey, children }) => {
   useTranslation()

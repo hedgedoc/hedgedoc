@@ -3,15 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { type ChangeEvent, Fragment, useCallback } from 'react'
+import { Form, OverlayTrigger, Tooltip } from 'react-bootstrap'
+import { Trans } from 'react-i18next'
+
+import { ErrorToI18nKeyMapper } from '../../../../../../api/common/error-to-i18n-key-mapper'
 import { setNotePublic } from '../../../../../../api/permissions'
 import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { setNotePermissionsFromServer } from '../../../../../../redux/note-details/methods'
 import { useUiNotifications } from '../../../../../notifications/ui-notification-boundary'
 import type { PermissionDisabledProps } from './permission-disabled.prop'
-import React, { type ChangeEvent, Fragment, useCallback } from 'react'
-import { Trans } from 'react-i18next'
-import { Form, OverlayTrigger, Tooltip } from 'react-bootstrap'
-import { ErrorToI18nKeyMapper } from '../../../../../../api/common/error-to-i18n-key-mapper'
 
 /**
  * Section in the permissions modal for managing whether the note should be visible on the explore page.
@@ -40,7 +42,7 @@ export const PermissionSectionVisibility: React.FC<PermissionDisabledProps> = ({
           showErrorNotificationBuilder(errorI18nKey)(error)
         })
     },
-    [noteAlias, showErrorNotificationBuilder]
+    [noteAlias, showErrorNotificationBuilder],
   )
 
   return (

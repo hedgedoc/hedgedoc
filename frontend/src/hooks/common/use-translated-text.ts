@@ -10,9 +10,10 @@ import { useTranslation } from 'react-i18next'
 /**
  * Translates text and caches it.
  *
- * @param key The translation key
- * @param tOptions Optional translation options
- * @return the translated text
+ * @param key The translation key.
+ * @param tOptions Optional translation options.
+ *
+ * @returns The translated text
  */
 export const useTranslatedText = (key: string, tOptions?: TOptions): string => {
   const { t } = useTranslation()

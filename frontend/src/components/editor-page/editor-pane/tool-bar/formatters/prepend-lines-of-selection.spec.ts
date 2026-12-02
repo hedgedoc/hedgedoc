@@ -11,16 +11,16 @@ describe('replace lines of selection', () => {
     const actual = prependLinesOfSelection(
       'a\nb\nc',
       {
-        from: 2
+        from: 2,
       },
-      (line, lineIndexInBlock) => `text_${lineIndexInBlock}_`
+      (line, lineIndexInBlock) => `text_${lineIndexInBlock}_`,
     )
     const expectedChanges: ContentEdits = [
       {
         from: 2,
         to: 2,
-        insert: 'text_0_'
-      }
+        insert: 'text_0_',
+      },
     ]
     expect(actual).toStrictEqual([expectedChanges, { from: 2, to: 10 }])
   })
@@ -29,16 +29,16 @@ describe('replace lines of selection', () => {
     const actual = prependLinesOfSelection(
       '',
       {
-        from: 0
+        from: 0,
       },
-      (line, lineIndexInBlock) => `text_${lineIndexInBlock}_`
+      (line, lineIndexInBlock) => `text_${lineIndexInBlock}_`,
     )
     const expectedChanges: ContentEdits = [
       {
         from: 0,
         to: 0,
-        insert: 'text_0_'
-      }
+        insert: 'text_0_',
+      },
     ]
     expect(actual).toStrictEqual([expectedChanges, { from: 0, to: 7 }])
   })
@@ -48,16 +48,16 @@ describe('replace lines of selection', () => {
       'a\nb\nc',
       {
         from: 2,
-        to: 2
+        to: 2,
       },
-      (line, lineIndexInBlock) => `text_${lineIndexInBlock}_`
+      (line, lineIndexInBlock) => `text_${lineIndexInBlock}_`,
     )
     const expectedChanges: ContentEdits = [
       {
         from: 2,
         to: 2,
-        insert: 'text_0_'
-      }
+        insert: 'text_0_',
+      },
     ]
     expect(actual).toStrictEqual([expectedChanges, { from: 9 }])
   })
@@ -67,26 +67,26 @@ describe('replace lines of selection', () => {
       'a\nb\nc\nd\ne',
       {
         from: 2,
-        to: 6
+        to: 6,
       },
-      (line, lineIndexInBlock) => `${lineIndexInBlock} `
+      (line, lineIndexInBlock) => `${lineIndexInBlock} `,
     )
     const expectedChanges: ContentEdits = [
       {
         from: 2,
         to: 2,
-        insert: '0 '
+        insert: '0 ',
       },
       {
         from: 4,
         to: 4,
-        insert: '1 '
+        insert: '1 ',
       },
       {
         from: 6,
         to: 6,
-        insert: '2 '
-      }
+        insert: '2 ',
+      },
     ]
     expect(actual).toEqual([expectedChanges, { from: 2, to: 13 }])
   })

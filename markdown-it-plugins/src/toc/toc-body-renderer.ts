@@ -5,14 +5,15 @@
  */
 
 import { encode as htmlencode } from 'html-entities'
+
 import { TocAst } from './toc-ast.js'
 import { TocOptions } from './toc-options.js'
 
 /**
  * Renders an HTML listing of the given tree.
  *
- * @param tree The tree that should be represented as HTML tree
- * @param tocOptions additional options that configure the rendering
+ * @param tree The tree that should be represented as HTML tree.
+ * @param tocOptions Additional options that configure the rendering.
  */
 export function renderAstToHtml(tree: TocAst, tocOptions: TocOptions): string {
   if (tree.children.length === 0) {
