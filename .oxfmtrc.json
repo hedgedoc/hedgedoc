@@ -1,11 +1,38 @@
 {
-  "singleQuote": true,
+  "arrowParens": "always",
+  "bracketSameLine": true,
+  "bracketSpacing": true,
+  "endOfLine": "lf",
+  "insertFinalNewline": true,
+  "jsdoc": {
+    "addDefaultToDescription": false,
+    "bracketSpacing": false,
+    "capitalizeDescriptions": true,
+    "commentLineStrategy": "singleLine",
+    "descriptionTag": false,
+    "descriptionWithDot": true,
+    "keepUnparsableExampleIndent": true,
+    "lineWrappingStyle": "balance",
+    "preferCodeFences": true,
+    "separateReturnsFromParam": true,
+    "separateTagGroups": true
+  },
+  "jsxSingleQuote": true,
+  "objectWrap": "preserve",
+  "printWidth": 120,
+  "proseWrap": "preserve",
+  "quoteProps": "as-needed",
   "semi": false,
+  "singleAttributePerLine": false,
+  "singleQuote": true,
+  "sortImports": {
+    "partitionByComment": true
+  },
+  "sortPackageJson": true,
+  "sortTailwindcss": false,
+  "svelte": false,
   "tabWidth": 2,
   "trailingComma": "all",
-  "bracketSpacing": true,
-  "bracketSameLine": true,
-  "arrowParens": "always",
-  "jsxSingleQuote": true,
-  "printWidth": 100
+  "useTabs": false,
+  "vueIndentScriptAndStyle": false
 }
