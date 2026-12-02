@@ -1,37 +1,22 @@
 {
   "$schema": "../node_modules/oxlint/configuration_schema.json",
+  "extends" : [
+    "../.oxlintrc.json"
+  ],
+  "env": {
+    "browser": true
+  },
   "jsPlugins": ["./oxlint-rules/index.mjs"],
   "plugins": [
-    "typescript",
     "react",
     "nextjs",
-    "jsx-a11y",
-    "jest",
-    "oxc"
+    "jsx-a11y"
   ],
   "rules": {
-    "no-debugger": "warn",
-    "typescript/consistent-type-imports": ["error", {
-      "prefer": "type-imports",
-      "disallowTypeAnnotations": false
-    }],
-    "jest/no-disabled-tests": "warn",
-    "jest/no-focused-tests": "error",
-    "jest/no-identical-title": "error",
-    "jest/valid-expect": "error",
     "jest/expect-expect": ["error", {
       "assertFunctionNames": ["expect*", "screen.*", "test*"]
     }],
     "hedgedoc-frontend/translation-keys": "warn",
     "nextjs/no-img-element": "off"
-  },
-  "env": {
-    "browser": true,
-    "jest": true
-  },
-  "options": {
-    "typeAware": true,
-    "typeCheck": true,
-    "maxWarnings": 0
   }
 }

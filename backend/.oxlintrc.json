@@ -1,20 +1,17 @@
 {
   "$schema": "../node_modules/oxlint/configuration_schema.json",
-  "jsPlugins": ["./oxlint-local-rules.js"],
-  "plugins": [
-    "typescript",
-    "jest",
-    "oxc"
+  "extends" : [
+    "../.oxlintrc.json"
   ],
+  "env": {
+    "node": true
+  },
+  "jsPlugins": ["./oxlint-local-rules.js"],
   "rules": {
-    "no-debugger": "warn",
     "jest/expect-expect": ["warn", {
       "assertFunctionNames": ["expect*", "**.expect"]
     }],
-    "hedgedoc-local/correct-logger-context": "error",
-    "typescript/no-unused-vars": ["warn", { "argsIgnorePattern": "^_+$" }],
-    "typescript/return-await": ["error", "always"],
-    "typescript/no-base-to-string": "error"
+    "hedgedoc-local/correct-logger-context": "error"
   },
   "overrides": [
     {
@@ -29,20 +26,6 @@
         "typescript/no-useless-default-assignment": "off",
         "jest/no-standalone-expect": "off"
       }
-    },
-    {
-      "files": ["src/database/**"],
-      "rules": {
-      }
     }
-  ],
-  "env": {
-    "node": true,
-    "jest": true
-  },
-  "options": {
-    "typeAware": true,
-    "typeCheck": true,
-    "maxWarnings": 0
-  }
+  ]
 }
