@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { render, screen } from '@testing-library/react'
+
 import { mockI18n } from '../../../test-utils/mock-i18n'
 import HighlightedCode from './highlighted-code'
-import { render, screen } from '@testing-library/react'
 
 describe('Highlighted Code', () => {
   beforeAll(() => mockI18n())
@@ -21,7 +23,7 @@ describe('Highlighted Code', () => {
         code={'const a = 1'}
         language={'typescript'}
         startLineNumber={1}
-        wrapLines={false}></HighlightedCode>
+        wrapLines={false}></HighlightedCode>,
     )
     expect(await screen.findByTestId('code-highlighter')).toMatchSnapshot()
   })
@@ -33,7 +35,7 @@ describe('Highlighted Code', () => {
 
   it('starts with a specific line', async () => {
     render(
-      <HighlightedCode code={'const a = 1'} startLineNumber={100} language={''} wrapLines={true}></HighlightedCode>
+      <HighlightedCode code={'const a = 1'} startLineNumber={100} language={''} wrapLines={true}></HighlightedCode>,
     )
     expect(await screen.findByTestId('code-highlighter')).toMatchSnapshot()
   })
@@ -44,7 +46,7 @@ describe('Highlighted Code', () => {
         code={'const a = 1'}
         startLineNumber={undefined}
         language={''}
-        wrapLines={true}></HighlightedCode>
+        wrapLines={true}></HighlightedCode>,
     )
     expect(await screen.findByTestId('code-highlighter')).toMatchSnapshot()
   })

@@ -3,15 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { allAppExtensions } from '../../../../extensions/all-app-extensions'
-import { useDarkModeState } from '../../../../hooks/dark-mode/use-dark-mode-state'
-import { FrontmatterLinter } from './frontmatter-linter'
+
 import type { Diagnostic } from '@codemirror/lint'
 import { linter } from '@codemirror/lint'
 import type { Extension } from '@codemirror/state'
 import type { EditorView } from '@codemirror/view'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { allAppExtensions } from '../../../../extensions/all-app-extensions'
+import { useDarkModeState } from '../../../../hooks/dark-mode/use-dark-mode-state'
+import { FrontmatterLinter } from './frontmatter-linter'
 
 /**
  * The Linter interface.
@@ -27,15 +29,15 @@ const createLinterExtension = () =>
     allAppExtensions
       .flatMap((extension) => extension.buildCodeMirrorLinter())
       .concat(new FrontmatterLinter())
-      .flatMap((aLinter) => aLinter.lint(view))
+      .flatMap((aLinter) => aLinter.lint(view)),
   )
 
 /**
- * Creates a codemirror linter that runs all markdown extension linters.
- * Due to a bug in codemirror that breaks the "fix" buttons when switching themes, the extension is recreated if the app switches between dark and light mode.
- * To update translations the t function is also included.
+ * Creates a codemirror linter that runs all markdown extension linters. Due to a bug in codemirror that breaks the
+ * "fix" buttons when switching themes, the extension is recreated if the app switches between dark and light mode. To
+ * update translations the t function is also included.
  *
- * @return The build codemirror linter extension
+ * @returns The build codemirror linter extension
  */
 export const useLinter = (): Extension => {
   const darkModeActivated = useDarkModeState()
@@ -43,6 +45,6 @@ export const useLinter = (): Extension => {
 
   return useMemo(
     () => (darkModeActivated && !!t ? createLinterExtension() : createLinterExtension()),
-    [darkModeActivated, t]
+    [darkModeActivated, t],
   )
 }

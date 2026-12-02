@@ -3,16 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { tocSlugify } from '../../../components/editor-page/table-of-contents/toc-slugify'
-import { EventMarkdownRendererExtension } from '../../../components/markdown-renderer/extensions/_base-classes/event-markdown-renderer-extension'
+
 import type { TocAst } from '@hedgedoc/markdown-it-plugins'
 import { toc } from '@hedgedoc/markdown-it-plugins'
 import equal from 'fast-deep-equal'
 import type MarkdownIt from 'markdown-it'
 
-/**
- * Adds table of content to the markdown rendering.
- */
+import { tocSlugify } from '../../../components/editor-page/table-of-contents/toc-slugify'
+import { EventMarkdownRendererExtension } from '../../../components/markdown-renderer/extensions/_base-classes/event-markdown-renderer-extension'
+
+/** Adds table of content to the markdown rendering. */
 export class TableOfContentsMarkdownExtension extends EventMarkdownRendererExtension {
   public static readonly EVENT_NAME = 'TocChange'
   private lastAst: TocAst | undefined = undefined
@@ -29,7 +29,7 @@ export class TableOfContentsMarkdownExtension extends EventMarkdownRendererExten
         this.lastAst = ast
         this.postAst = true
       },
-      slugify: tocSlugify
+      slugify: tocSlugify,
     })
   }
 

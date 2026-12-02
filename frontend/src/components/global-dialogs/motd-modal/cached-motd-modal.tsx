@@ -6,13 +6,14 @@
  */
 
 import React, { useCallback, useMemo, useState } from 'react'
-import { useMotdContextValue } from '../../motd/motd-context'
 import { useLocalStorage } from 'react-use'
-import { MotdModal } from './motd-modal'
+
+import { LocalStorageKey } from '../../../utils/local-storage-key'
 import { testId } from '../../../utils/test-id'
 import { isTestMode } from '../../../utils/test-modes'
+import { useMotdContextValue } from '../../motd/motd-context'
 import { IGNORE_MOTD } from './local-storage-keys'
-import { LocalStorageKey } from '../../../utils/local-storage-key'
+import { MotdModal } from './motd-modal'
 
 /**
  * Reads the motd from the context and shows it in a modal.
@@ -25,8 +26,8 @@ export const CachedMotdModal: React.FC = () => {
     LocalStorageKey.MOTD_LAST_MODIFIED,
     undefined,
     {
-      raw: true
-    }
+      raw: true,
+    },
   )
 
   const [dismissed, setDismissed] = useState(false)

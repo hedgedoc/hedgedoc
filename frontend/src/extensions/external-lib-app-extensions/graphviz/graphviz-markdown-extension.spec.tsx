@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { render } from '@testing-library/react'
+import React from 'react'
+
 import type { CodeProps } from '../../../components/markdown-renderer/replace-components/code-block-component-replacer'
 import { TestMarkdownRenderer } from '../../../components/markdown-renderer/test-utils/test-markdown-renderer'
 import { mockI18n } from '../../../test-utils/mock-i18n'
 import * as GraphvizFrameModule from '../graphviz/graphviz-frame'
 import { GraphvizMarkdownExtension } from './graphviz-markdown-extension'
-import { render } from '@testing-library/react'
-import React from 'react'
 
 jest.mock('../graphviz/graphviz-frame')
 
@@ -36,7 +38,7 @@ describe('PlantUML markdown extensions', () => {
       <TestMarkdownRenderer
         extensions={[new GraphvizMarkdownExtension()]}
         content={'```graphviz\ngraph {\na -- b\n}\n```'}
-      />
+      />,
     )
     expect(view.container).toMatchSnapshot()
   })

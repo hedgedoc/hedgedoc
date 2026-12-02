@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { NoteInterface } from '@hedgedoc/commons'
 
 export const testNoteId = 'test'
@@ -21,15 +22,15 @@ const mockMetadata = {
   permissions: {
     owner: 'mock',
     shareInterfaceUsers: [],
-    shareInterfaceGroups: []
-  }
+    shareInterfaceGroups: [],
+  },
 }
 
 beforeEach(() => {
   cy.intercept(`api/private/notes/${testNoteId}`, {
     content: '',
     metadata: mockMetadata,
-    editedByAtPosition: []
+    editedByAtPosition: [],
   } as unknown as NoteInterface)
   cy.intercept(`api/private/notes/${testNoteId}/metadata`, mockMetadata)
 })

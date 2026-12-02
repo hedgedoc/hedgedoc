@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { type NoteExploreEntryInterface } from '@hedgedoc/commons'
 import type { PayloadAction } from '@reduxjs/toolkit'
 import { createSlice } from '@reduxjs/toolkit'
+
 import { initialState } from './initial-state'
-import { type NoteExploreEntryInterface } from '@hedgedoc/commons'
 
 const pinnedNotesSlice = createSlice({
   name: 'pinnedNotes',
@@ -26,8 +28,8 @@ const pinnedNotesSlice = createSlice({
       if (state[action.payload] !== undefined) {
         delete state[action.payload]
       }
-    }
-  }
+    },
+  },
 })
 
 export const pinnedNotesActionsCreator = pinnedNotesSlice.actions

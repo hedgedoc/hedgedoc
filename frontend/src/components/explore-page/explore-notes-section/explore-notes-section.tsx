@@ -4,16 +4,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import React, { Fragment, useEffect, useRef } from 'react'
-import { Mode } from '../mode-selection/mode'
+
 import type { NoteType } from '@hedgedoc/commons'
+import { SortMode } from '@hedgedoc/commons'
+import React, { Fragment, useEffect, useRef } from 'react'
+
+import { useUrlParamState } from '../../../hooks/common/use-url-param-state'
+import { Mode } from '../mode-selection/mode'
+import { ModeSelection } from '../mode-selection/mode-selection'
 import { FilterByNoteType } from './filters/filter-by-note-type'
 import { FilterBySearchTerm } from './filters/filter-by-search-term'
-import { useUrlParamState } from '../../../hooks/common/use-url-param-state'
 import { SortButton } from './filters/sort-button'
 import { NotesList } from './notes-list/notes-list'
-import { SortMode } from '@hedgedoc/commons'
-import { ModeSelection } from '../mode-selection/mode-selection'
+
 import styles from './explore-notes-section.module.css'
 
 export interface ExploreNotesSectionProps {
@@ -29,7 +32,7 @@ export const ExploreNotesSection: React.FC<ExploreNotesSectionProps> = ({ mode }
   const [searchFilter, setSearchFilter] = useUrlParamState<string | null>('search', null)
   const [sortMode, setSortMode] = useUrlParamState<SortMode>(
     'sort',
-    mode === Mode.VISITED ? SortMode.LAST_VISITED_DESC : SortMode.UPDATED_AT_DESC
+    mode === Mode.VISITED ? SortMode.LAST_VISITED_DESC : SortMode.UPDATED_AT_DESC,
   )
   const [filterByType, setFilterByType] = useUrlParamState<NoteType | null>('type', null)
   const previousMode = useRef<Mode>(mode)

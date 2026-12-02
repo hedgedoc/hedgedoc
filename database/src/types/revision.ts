@@ -9,35 +9,33 @@ export enum NoteType {
   SLIDE = 'slide',
 }
 
-/**
- * A revision represents the content of a {@link Note} at a specific point in time.
- */
+/** A revision represents the content of a {@link Note} at a specific point in time. */
 export interface Revision {
-  /** The unique id of the revision for internal referencing */
+  /** The unique id of the revision for internal referencing. */
   [FieldNameRevision.uuid]: string
 
-  /** The id of the note that this revision belongs to */
+  /** The id of the note that this revision belongs to. */
   [FieldNameRevision.noteId]: number
 
-  /** The changes between this revision and the previous one in patch file format */
+  /** The changes between this revision and the previous one in patch file format. */
   [FieldNameRevision.patch]: string
 
-  /** The content of the note at this revision */
+  /** The content of the note at this revision. */
   [FieldNameRevision.content]: string
 
-  /** The stored Y.js state for realtime editing */
+  /** The stored Y.js state for realtime editing. */
   [FieldNameRevision.yjsStateVector]: null | Buffer<ArrayBuffer>
 
-  /** Whether the note is a document or presentation at this revision */
+  /** Whether the note is a document or presentation at this revision. */
   [FieldNameRevision.noteType]: NoteType
 
-  /** The extracted note title from this revision */
+  /** The extracted note title from this revision. */
   [FieldNameRevision.title]: string
 
-  /** The extracted description from this revision */
+  /** The extracted description from this revision. */
   [FieldNameRevision.description]: string
 
-  /** Timestamp when this revision was created */
+  /** Timestamp when this revision was created. */
   [FieldNameRevision.createdAt]: string
 }
 

@@ -3,21 +3,20 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Logger } from '../../../utils/logger'
-import { LocalStorageKey } from '../../../utils/local-storage-key'
-import { isDevMode, isTestMode } from '../../../utils/test-modes'
-import { loadDarkMode } from './load-dark-mode'
-import { setUpI18n } from './setupI18n'
-import { loadFromLocalStorage } from '../../../redux/editor-config/methods'
-import { fetchAndSetUser } from '../../login-page/utils/fetch-and-set-user'
-import { loginOrRegisterGuest } from './login-or-register-guest'
+
 import { refreshCsrfToken } from '../../../redux/csrf-token/methods'
+import { loadFromLocalStorage } from '../../../redux/editor-config/methods'
+import { LocalStorageKey } from '../../../utils/local-storage-key'
+import { Logger } from '../../../utils/logger'
+import { isDevMode, isTestMode } from '../../../utils/test-modes'
+import { fetchAndSetUser } from '../../login-page/utils/fetch-and-set-user'
+import { loadDarkMode } from './load-dark-mode'
+import { loginOrRegisterGuest } from './login-or-register-guest'
+import { setUpI18n } from './setupI18n'
 
 const logger = new Logger('Application Loader')
 
-/**
- * Create a custom delay in the loading of the application.
- */
+/** Create a custom delay in the loading of the application. */
 const customDelay: () => Promise<void> = async () => {
   if ((isDevMode || isTestMode) && (window.location.search.startsWith('?customDelay=') || isCustomDelayActive())) {
     return new Promise((resolve) => setTimeout(resolve, 500000000))
@@ -51,39 +50,37 @@ const fetchUserInformation = async (): Promise<void> => {
   }
 }
 
-/**
- * Create a list of tasks, that need to be fulfilled on startup.
- */
+/** Create a list of tasks, that need to be fulfilled on startup. */
 export const createSetUpTaskList = (): InitTask[] => {
   return [
     {
       name: 'Load CSRF token',
-      task: refreshCsrfToken
+      task: refreshCsrfToken,
     },
     {
       name: 'Load dark mode',
-      task: loadDarkMode
+      task: loadDarkMode,
     },
     {
       name: 'Load Translations',
-      task: setUpI18n
+      task: setUpI18n,
     },
     {
       name: 'Fetch user information',
-      task: fetchUserInformation
+      task: fetchUserInformation,
     },
     {
       name: 'Register or login guest user',
-      task: loginOrRegisterGuest
+      task: loginOrRegisterGuest,
     },
     {
       name: 'Load preferences',
-      task: loadFromLocalStorageAsync
+      task: loadFromLocalStorageAsync,
     },
     {
       name: 'Add Delay',
-      task: customDelay
-    }
+      task: customDelay,
+    },
   ]
 }
 

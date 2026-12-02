@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { Element } from 'domhandler'
+import type { ReactElement, ReactHTMLElement } from 'react'
+
 import type { NodeReplacement } from '../../replace-components/component-replacer'
 import { ComponentReplacer, DO_NOT_REPLACE, ReplacerPriority } from '../../replace-components/component-replacer'
 import { NodeToReactTransformer } from './node-to-react-transformer'
-import { Element } from 'domhandler'
-import type { ReactElement, ReactHTMLElement } from 'react'
 
 describe('node to react transformer', () => {
   let nodeToReactTransformer: NodeToReactTransformer
@@ -31,7 +33,7 @@ describe('node to react transformer', () => {
           replace(): NodeReplacement {
             return null
           }
-        })()
+        })(),
       ])
       const translation = nodeToReactTransformer.translateNodeToReactElement(defaultTestSpanElement, 1) as ReactElement
       expect(translation).toEqual(null)
@@ -56,7 +58,7 @@ describe('node to react transformer', () => {
           replace(): NodeReplacement {
             return <span>Replacer X</span>
           }
-        })()
+        })(),
       ])
       const translation = nodeToReactTransformer.translateNodeToReactElement(defaultTestSpanElement, 1) as ReactElement
       expect(translation).toMatchSnapshot()
@@ -81,7 +83,7 @@ describe('node to react transformer', () => {
           replace(): NodeReplacement {
             return <span>Replacer Y</span>
           }
-        })()
+        })(),
       ])
       const translation = nodeToReactTransformer.translateNodeToReactElement(defaultTestSpanElement, 1) as ReactElement
       expect(translation).toMatchSnapshot()
@@ -93,7 +95,7 @@ describe('node to react transformer', () => {
           replace(): NodeReplacement {
             return DO_NOT_REPLACE
           }
-        })()
+        })(),
       ])
       const translation = nodeToReactTransformer.translateNodeToReactElement(defaultTestSpanElement, 1) as ReactElement
 
@@ -107,7 +109,7 @@ describe('node to react transformer', () => {
           replace(): NodeReplacement {
             return <div data-test2={'test2'} />
           }
-        })()
+        })(),
       ])
       const translation = nodeToReactTransformer.translateNodeToReactElement(defaultTestSpanElement, 1) as ReactElement
 
@@ -121,15 +123,15 @@ describe('node to react transformer', () => {
       nodeToReactTransformer.setLineIds([
         {
           id: 1,
-          line: 'test'
-        }
+          line: 'test',
+        },
       ])
     })
 
     it('can calculate a fallback key', () => {
       const result = nodeToReactTransformer.translateNodeToReactElement(
         defaultTestSpanElement,
-        1
+        1,
       ) as ReactHTMLElement<HTMLDivElement>
 
       expect(result.type).toEqual('span')
@@ -143,7 +145,7 @@ describe('node to react transformer', () => {
 
       const result = nodeToReactTransformer.translateNodeToReactElement(
         rootElement,
-        1
+        1,
       ) as ReactHTMLElement<HTMLDivElement>
       const resultSpanTag = (result.props.children as ReactElement[])[1]
 

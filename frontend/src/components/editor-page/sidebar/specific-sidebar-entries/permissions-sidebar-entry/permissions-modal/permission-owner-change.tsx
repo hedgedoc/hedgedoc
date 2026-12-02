@@ -3,12 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useOnInputChange } from '../../../../../../hooks/common/use-on-input-change'
-import { useTranslatedText } from '../../../../../../hooks/common/use-translated-text'
-import { UiIcon } from '../../../../../common/icons/ui-icon'
+
 import React, { useCallback, useMemo, useState } from 'react'
 import { Button, FormControl, InputGroup } from 'react-bootstrap'
 import { Check as IconCheck } from 'react-bootstrap-icons'
+
+import { useOnInputChange } from '../../../../../../hooks/common/use-on-input-change'
+import { useTranslatedText } from '../../../../../../hooks/common/use-translated-text'
+import { UiIcon } from '../../../../../common/icons/ui-icon'
 
 export interface PermissionOwnerChangeProps {
   onConfirmOwnerChange: (newOwner: string) => void

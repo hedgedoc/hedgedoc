@@ -3,6 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback, useRef, useState } from 'react'
+import { useClickAway } from 'react-use'
+
+import { useIsOwner } from '../../../hooks/common/use-is-owner'
 import { AliasesSidebarEntry } from './specific-sidebar-entries/aliases-sidebar-entry/aliases-sidebar-entry'
 import { DeleteNoteSidebarEntry } from './specific-sidebar-entries/delete-note-sidebar-entry/delete-note-sidebar-entry'
 import { ExportSidebarMenu } from './specific-sidebar-entries/export-sidebar-menu/export-sidebar-menu'
@@ -14,15 +19,11 @@ import { PinNoteSidebarEntry } from './specific-sidebar-entries/pin-note-sidebar
 import { RevisionSidebarEntry } from './specific-sidebar-entries/revisions-sidebar-entry/revision-sidebar-entry'
 import { ShareNoteSidebarEntry } from './specific-sidebar-entries/share-note-sidebar-entry/share-note-sidebar-entry'
 import { UsersOnlineSidebarMenu } from './specific-sidebar-entries/users-online-sidebar-menu/users-online-sidebar-menu'
-import styles from './style/sidebar.module.scss'
 import { DocumentSidebarMenuSelection } from './types'
-import React, { useCallback, useRef, useState } from 'react'
-import { useClickAway } from 'react-use'
-import { useIsOwner } from '../../../hooks/common/use-is-owner'
 
-/**
- * Renders the sidebar for the editor.
- */
+import styles from './style/sidebar.module.scss'
+
+/** Renders the sidebar for the editor. */
 export const Sidebar: React.FC = () => {
   const sideBarRef = useRef<HTMLDivElement>(null)
   const [selectedMenu, setSelectedMenu] = useState<DocumentSidebarMenuSelection>(DocumentSidebarMenuSelection.NONE)
@@ -37,7 +38,7 @@ export const Sidebar: React.FC = () => {
       const newValue = selectedMenu === toggleValue ? DocumentSidebarMenuSelection.NONE : toggleValue
       setSelectedMenu(newValue)
     },
-    [selectedMenu]
+    [selectedMenu],
   )
 
   const selectionIsNotNone = selectedMenu !== DocumentSidebarMenuSelection.NONE

@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type MarkdownIt from 'markdown-it'
+
 import type { NodeProcessor } from '../../node-preprocessors/node-processor'
 import { MarkdownRendererExtension } from '../_base-classes/markdown-renderer-extension'
 import { RevealCommentCommandNodePreprocessor } from './process-reveal-comment-nodes'
 import { addSlideSectionsMarkdownItPlugin } from './reveal-sections'
-import type MarkdownIt from 'markdown-it'
 
 /**
  * Adds support for reveal.js to the markdown rendering.

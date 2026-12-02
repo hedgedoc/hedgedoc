@@ -3,8 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { PayloadAction } from '@reduxjs/toolkit'
 import { createSlice } from '@reduxjs/toolkit'
+
 import { initialState } from './initial-state'
 import type { RealtimeStatus, SetRealtimeUsersPayload } from './types'
 
@@ -24,8 +26,8 @@ const realtimeStatusSlice = createSlice({
     },
     resetRealtimeStatus() {
       return initialState
-    }
-  }
+    },
+  },
 })
 
 export const realtimeStatusActionsCreator = realtimeStatusSlice.actions

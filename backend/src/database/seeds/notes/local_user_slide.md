@@ -12,7 +12,7 @@ tags:
 
 Is the divider of slides
 
-----
+---
 
 ### First branch of first the slide
 
@@ -20,7 +20,7 @@ Is the divider of slides
 
 Is the divider of branches
 
-Use the *Space* key to navigate through all slides.
+Use the _Space_ key to navigate through all slides.
 
 ---
 

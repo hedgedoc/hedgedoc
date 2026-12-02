@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { BootstrapIconName } from '../../../components/common/icons/bootstrap-icons'
-import { BlockquoteExtraTagMarkdownExtension } from './blockquote-extra-tag-markdown-extension'
+
 import { Optional } from '@mrdrogdrog/optional'
 import type MarkdownIt from 'markdown-it/lib'
 import type { RuleInline } from 'markdown-it/lib/parser_inline'
 import type StateInline from 'markdown-it/lib/rules_inline/state_inline'
 import type Token from 'markdown-it/lib/token'
+
+import type { BootstrapIconName } from '../../../components/common/icons/bootstrap-icons'
+import { BlockquoteExtraTagMarkdownExtension } from './blockquote-extra-tag-markdown-extension'
 
 export interface QuoteExtraTagValues {
   labelStartIndex: number
@@ -20,15 +22,13 @@ export interface QuoteExtraTagValues {
   value: string
 }
 
-/**
- * Detects the blockquote extra tag syntax `[label=value]` and creates <blockquote-tag> elements.
- */
+/** Detects the blockquote extra tag syntax `[label=value]` and creates <blockquote-tag> elements. */
 export class BlockquoteExtraTagMarkdownItPlugin {
   private static readonly BlockquoteExtraTagRuleName = 'blockquote_extra_tag'
 
   constructor(
     private tagName: string,
-    private icon: BootstrapIconName
+    private icon: BootstrapIconName,
   ) {}
 
   /**
@@ -44,7 +44,7 @@ export class BlockquoteExtraTagMarkdownItPlugin {
   /**
    * Creates a {@link RuleInline markdown-it inline rule} that detects the configured blockquote extra tag.
    *
-   * @return The created inline rule
+   * @returns The created inline rule
    */
   private createInlineRuler(): RuleInline {
     return (state) =>
@@ -58,7 +58,7 @@ export class BlockquoteExtraTagMarkdownItPlugin {
   }
 
   /**
-   * Register the markdown-it renderer that translated `blockquote_tag` tokens into HTML
+   * Register the markdown-it renderer that translated `blockquote_tag` tokens into HTML.
    *
    * @param markdownIt The {@link MarkdownIt markdown-it} in which the render should be registered.
    */
@@ -70,7 +70,7 @@ export class BlockquoteExtraTagMarkdownItPlugin {
       tokens,
       idx,
       options: MarkdownIt.Options,
-      env: unknown
+      env: unknown,
     ) => {
       const token = tokens[idx]
       const innerTokens = token.children
@@ -85,10 +85,11 @@ export class BlockquoteExtraTagMarkdownItPlugin {
   /**
    * Creates a new blockquote extra {@link Token token} using the given values.
    *
-   * @param state The state in which the token should be inserted
-   * @param label The label for the extra token
-   * @param value The value for the extra token that will be inline parsed
-   * @return The generated token
+   * @param state The state in which the token should be inserted.
+   * @param label The label for the extra token.
+   * @param value The value for the extra token that will be inline parsed.
+   *
+   * @returns The generated token
    */
   private createNewBlockquoteExtraTagToken(state: StateInline, label: string, value: string): Token {
     const token = state.push(BlockquoteExtraTagMarkdownItPlugin.BlockquoteExtraTagRuleName, '', 0)
@@ -101,9 +102,10 @@ export class BlockquoteExtraTagMarkdownItPlugin {
   /**
    * Parses the given content using the markdown-it instance of the given state.
    *
-   * @param state The state whose inline parser should be used to parse the given content
-   * @param content The content to parse
-   * @return The generated tokens
+   * @param state The state whose inline parser should be used to parse the given content.
+   * @param content The content to parse.
+   *
+   * @returns The generated tokens
    */
   private static parseInlineContent(state: StateInline, content: string): Token[] {
     const childTokens: Token[] = []
@@ -121,7 +123,7 @@ export class BlockquoteExtraTagMarkdownItPlugin {
   private parseBlockquoteExtraTag(
     line: string,
     startIndex: number,
-    dontSearchAfterIndex: number
+    dontSearchAfterIndex: number,
   ): Optional<QuoteExtraTagValues> {
     if (line[startIndex] !== '[') {
       return Optional.empty()
@@ -151,7 +153,7 @@ export class BlockquoteExtraTagMarkdownItPlugin {
       valueStartIndex,
       valueEndIndex,
       label,
-      value
+      value,
     })
   }
 
@@ -161,7 +163,8 @@ export class BlockquoteExtraTagMarkdownItPlugin {
    * @param line The line in which the tag is.
    * @param startIndex The start index of the tag.
    * @param dontSearchAfterIndex The maximal position for the search.
-   * @return The value part of the blockquote tag
+   *
+   * @returns The value part of the blockquote tag
    */
   private static parseValue(line: string, startIndex: number, dontSearchAfterIndex: number): number | undefined {
     let level = 0
@@ -184,7 +187,8 @@ export class BlockquoteExtraTagMarkdownItPlugin {
    * @param line The line in which the tag is.
    * @param startIndex The start index of the tag.
    * @param dontSearchAfterIndex The maximal position for the search.
-   * @return The label of the blockquote tag.
+   *
+   * @returns The label of the blockquote tag.
    */
   private static parseLabel(line: string, startIndex: number, dontSearchAfterIndex: number): number | undefined {
     for (let pos = startIndex; pos <= dontSearchAfterIndex; pos += 1) {

@@ -3,14 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { NoteDetails } from '../types'
+
 import type { NoteMetadataInterface } from '@hedgedoc/commons'
+
+import type { NoteDetails } from '../types'
 
 /**
  * Builds a {@link NoteDetails} redux state from a note metadata DTO received from the HTTP API.
+ *
  * @param state The previous state to update.
  * @param noteMetadata The updated metadata from the API.
- * @return An updated {@link NoteDetails} redux state.
+ *
+ * @returns An updated {@link NoteDetails} redux state.
  */
 export const buildStateFromMetadataUpdate = (state: NoteDetails, noteMetadata: NoteMetadataInterface): NoteDetails => {
   return {
@@ -23,6 +27,6 @@ export const buildStateFromMetadataUpdate = (state: NoteDetails, noteMetadata: N
     title: noteMetadata.title,
     version: noteMetadata.version,
     createdAt: noteMetadata.createdAt,
-    updatedAt: noteMetadata.updatedAt
+    updatedAt: noteMetadata.updatedAt,
   }
 }

@@ -3,8 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { AllHTMLAttributes } from 'react'
 import React, { useCallback } from 'react'
+
 import { useRendererToEditorCommunicator } from '../../../editor-page/render-context/renderer-to-editor-communicator-context-provider'
 import { CommunicationMessageType } from '../../../render-page/window-post-message-communicator/rendering-message'
 
@@ -15,9 +17,9 @@ export interface JumpAnchorProps extends AllHTMLAttributes<HTMLAnchorElement> {
 /**
  * Renders jump anchors.
  *
- * @param jumpTargetId The target id
+ * @param jumpTargetId The target id.
  * @param children Children rendered into the link.
- * @param props Additional props directly given to the link
+ * @param props Additional props directly given to the link.
  */
 export const JumpAnchor: React.FC<JumpAnchorProps> = ({ jumpTargetId, children, ...props }) => {
   const iframeCommunicator = useRendererToEditorCommunicator()
@@ -25,11 +27,11 @@ export const JumpAnchor: React.FC<JumpAnchorProps> = ({ jumpTargetId, children, 
     (event: React.MouseEvent<HTMLElement, MouseEvent>): void => {
       iframeCommunicator.sendMessageToOtherSide({
         type: CommunicationMessageType.SET_URL_HASH,
-        hash: jumpTargetId
+        hash: jumpTargetId,
       })
       event.preventDefault()
     },
-    [iframeCommunicator, jumpTargetId]
+    [iframeCommunicator, jumpTargetId],
   )
 
   return (

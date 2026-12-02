@@ -5,6 +5,7 @@
  */
 
 import { z } from 'zod'
+
 import { NoteType } from '../../note-frontmatter/index.js'
 
 export const NoteExploreEntrySchema = z
@@ -15,11 +16,7 @@ export const NoteExploreEntrySchema = z
     tags: z.array(z.string()).describe('The tags of the note'),
     owner: z.string().nullable().describe('The owner of the note'),
     lastChangedAt: z.string().datetime().describe('The last time the note was changed'),
-    lastVisitedAt: z
-      .string()
-      .datetime()
-      .nullable()
-      .describe('The last time the note was visited by the current user'),
+    lastVisitedAt: z.string().datetime().nullable().describe('The last time the note was visited by the current user'),
   })
   .describe('DTO for a note entry in the explore page')
 

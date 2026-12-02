@@ -10,9 +10,7 @@ import { AppExtension } from '../../_base-classes/app-extension'
 import { ExtractFirstHeadlineEditorExtension } from './extract-first-headline-editor-extension'
 import { ExtractFirstHeadlineMarkdownExtension } from './extract-first-headline-markdown-extension'
 
-/**
- * Provides first headline extraction
- */
+/** Provides first headline extraction. */
 export class ExtractFirstHeadlineAppExtension extends AppExtension {
   buildMarkdownRendererExtensions(options: MarkdownRendererExtensionOptions): MarkdownRendererExtension[] {
     if (options.rendererType === RendererType.SIMPLE) {

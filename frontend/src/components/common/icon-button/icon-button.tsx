@@ -3,15 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { concatCssClasses } from '../../../utils/concat-css-classes'
-import type { PropsWithDataTestId } from '../../../utils/test-id'
-import { testId } from '../../../utils/test-id'
-import { UiIcon } from '../icons/ui-icon'
-import styles from './icon-button.module.scss'
+
 import React, { useMemo } from 'react'
 import type { ButtonProps } from 'react-bootstrap'
 import { Button } from 'react-bootstrap'
 import type { Icon } from 'react-bootstrap-icons'
+
+import { concatCssClasses } from '../../../utils/concat-css-classes'
+import type { PropsWithDataTestId } from '../../../utils/test-id'
+import { testId } from '../../../utils/test-id'
+import { UiIcon } from '../icons/ui-icon'
+
+import styles from './icon-button.module.scss'
 
 export interface IconButtonProps extends ButtonProps, PropsWithDataTestId {
   icon: Icon
@@ -22,12 +25,12 @@ export interface IconButtonProps extends ButtonProps, PropsWithDataTestId {
 /**
  * A generic {@link Button button} with an icon in it.
  *
- * @param icon Which icon should be used
+ * @param icon Which icon should be used.
  * @param children The children that will be added as the content of the button.
  * @param iconFixedWidth If the icon should be of fixed width.
  * @param border Should the button have a border.
  * @param className Additional class names added to the button.
- * @param iconSize Size of the icon
+ * @param iconSize Size of the icon.
  * @param props Additional props for the button.
  */
 export const IconButton: React.FC<IconButtonProps> = ({
@@ -41,9 +44,9 @@ export const IconButton: React.FC<IconButtonProps> = ({
   const finalClassName = useMemo(
     () =>
       concatCssClasses(styles['btn-icon'], 'd-inline-flex align-items-stretch', className, {
-        [styles['with-border']]: border
+        [styles['with-border']]: border,
       }),
-    [border, className]
+    [border, className],
   )
 
   return (

@@ -3,16 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { store } from '..'
-import { pinnedNotesActionsCreator } from './slice'
 import { getPinnedNotes, setPinnedState } from '../../api/explore'
 import { Logger } from '../../utils/logger'
+import { pinnedNotesActionsCreator } from './slice'
 
 const logger = new Logger('PinnedNotesMethods')
 
-/**
- * Loads the pinned notes from the backend and sets them in the redux store.
- */
+/** Loads the pinned notes from the backend and sets them in the redux store. */
 export const loadPinnedNotes = async (): Promise<void> => {
   try {
     const pinnedNotes = await getPinnedNotes()
@@ -27,7 +26,7 @@ export const loadPinnedNotes = async (): Promise<void> => {
 /**
  * Pins a note both in the backend and in the redux store.
  *
- * @param primaryAlias The primary alias of the note to pin
+ * @param primaryAlias The primary alias of the note to pin.
  */
 export const pinNote = async (primaryAlias: string): Promise<void> => {
   try {
@@ -46,7 +45,7 @@ export const pinNote = async (primaryAlias: string): Promise<void> => {
 /**
  * Unpins a note both in the backend and in the redux store.
  *
- * @param primaryAlias The primary alias of the note to unpin
+ * @param primaryAlias The primary alias of the note to unpin.
  */
 export const unpinNote = async (primaryAlias: string): Promise<void> => {
   try {
@@ -62,8 +61,8 @@ export const unpinNote = async (primaryAlias: string): Promise<void> => {
 /**
  * Sets the pin status of a note both in the backend and in the redux store.
  *
- * @param primaryAlias The primary alias of the note to pin or unpin
- * @param isPinned Whether the note should be pinned or unpinned
+ * @param primaryAlias The primary alias of the note to pin or unpin.
+ * @param isPinned Whether the note should be pinned or unpinned.
  */
 export const setNotePinStatus = async (primaryAlias: string, isPinned: boolean): Promise<void> => {
   if (isPinned) {

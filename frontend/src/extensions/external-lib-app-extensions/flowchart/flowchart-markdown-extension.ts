@@ -7,9 +7,7 @@ import { CodeBlockMarkdownRendererExtension } from '../../../components/markdown
 import { CodeBlockComponentReplacer } from '../../../components/markdown-renderer/replace-components/code-block-component-replacer'
 import { FlowChart } from './flowchart'
 
-/**
- * Adds support for flow charts to the markdown rendering using code fences with "flow" as language.
- */
+/** Adds support for flow charts to the markdown rendering using code fences with "flow" as language. */
 export class FlowchartMarkdownExtension extends CodeBlockMarkdownRendererExtension {
   public buildReplacers(): CodeBlockComponentReplacer[] {
     return [new CodeBlockComponentReplacer(FlowChart, 'flow')]

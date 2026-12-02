@@ -3,16 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { Fragment, useCallback, useState } from 'react'
+import { Trans } from 'react-i18next'
+
 import { setNoteOwner } from '../../../../../../api/permissions'
 import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { setNotePermissionsFromServer } from '../../../../../../redux/note-details/methods'
+import { cypressId } from '../../../../../../utils/cypress-attribute'
 import { useUiNotifications } from '../../../../../notifications/ui-notification-boundary'
 import type { PermissionDisabledProps } from './permission-disabled.prop'
 import { PermissionOwnerChange } from './permission-owner-change'
 import { PermissionOwnerInfo } from './permission-owner-info'
-import React, { Fragment, useCallback, useState } from 'react'
-import { Trans } from 'react-i18next'
-import { cypressId } from '../../../../../../utils/cypress-attribute'
 
 /**
  * Section in the permissions modal for managing the owner of a note.
@@ -42,7 +44,7 @@ export const PermissionSectionOwner: React.FC<PermissionDisabledProps> = ({ disa
           setChangeOwner(false)
         })
     },
-    [noteAlias, showErrorNotificationBuilder]
+    [noteAlias, showErrorNotificationBuilder],
   )
 
   return (

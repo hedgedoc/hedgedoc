@@ -15,7 +15,7 @@ interface ExpiryDates {
 /**
  * Returns the minimal, maximal and default expiry date for new access tokens.
  *
- * @return Memoized expiry dates.
+ * @returns Memoized expiry dates.
  */
 export const useExpiryDates = (): ExpiryDates => {
   return useMemo(() => {
@@ -24,14 +24,14 @@ export const useExpiryDates = (): ExpiryDates => {
       min: today.toISODate(),
       max: today
         .plus({
-          year: 2
+          year: 2,
         })
         .toISODate(),
       default: today
         .plus({
-          year: 1
+          year: 1,
         })
-        .toISODate()
+        .toISODate(),
     }
   }, [])
 }

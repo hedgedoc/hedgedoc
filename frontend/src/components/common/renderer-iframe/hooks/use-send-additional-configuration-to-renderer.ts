@@ -3,15 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { useMemo } from 'react'
+
 import { useApplicationState } from '../../../../hooks/common/use-application-state'
 import { useSendToRenderer } from '../../../render-page/window-post-message-communicator/hooks/use-send-to-renderer'
 import { CommunicationMessageType } from '../../../render-page/window-post-message-communicator/rendering-message'
-import { useMemo } from 'react'
 
 /**
  * Sends additional configuration options (dark mode, line break, etc.) to the renderer.
  *
- * @param rendererReady Defines if the target renderer is ready
+ * @param rendererReady Defines if the target renderer is ready.
  */
 export const useSendAdditionalConfigurationToRenderer = (rendererReady: boolean): void => {
   const darkModePreference = useApplicationState((state) => state.darkMode.darkModePreference)
@@ -24,9 +26,9 @@ export const useSendAdditionalConfigurationToRenderer = (rendererReady: boolean)
         : {
             type: CommunicationMessageType.SET_ADDITIONAL_CONFIGURATION,
             darkModePreference: darkModePreference,
-            newLinesAreBreaks: newlinesAreBreaks
+            newLinesAreBreaks: newlinesAreBreaks,
           }
     }, [darkModePreference, newlinesAreBreaks]),
-    rendererReady
+    rendererReady,
   )
 }

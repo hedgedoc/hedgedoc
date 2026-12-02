@@ -3,9 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import styles from './active-indicator.module.scss'
+
 import React from 'react'
+
 import { useTranslatedText } from '../../../../../hooks/common/use-translated-text'
+
+import styles from './active-indicator.module.scss'
 
 export interface ActiveIndicatorProps {
   active: boolean
@@ -14,7 +17,7 @@ export interface ActiveIndicatorProps {
 /**
  * Renders an indicator corresponding to the given status.
  *
- * @param status The state of the indicator to render
+ * @param status The state of the indicator to render.
  */
 export const ActiveIndicator: React.FC<ActiveIndicatorProps> = ({ active }) => {
   const textActive = useTranslatedText('editor.onlineStatus.active')

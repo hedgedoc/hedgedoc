@@ -5,14 +5,13 @@
  */
 
 import { Card, ListGroup } from 'react-bootstrap'
-import { Trans, useTranslation } from 'react-i18next'
 import { Flag as IconFlag, Tag as IconTag, Github as IconGithub } from 'react-bootstrap-icons'
+import { Trans, useTranslation } from 'react-i18next'
+
 import links from '../../links.json'
 import { ExternalLink } from '../common/links/external-link'
 
-/**
- * The card used in the about page, that shows the project links.
- */
+/** The card used in the about page, that shows the project links. */
 export const ProjectLinks = () => {
   const { t } = useTranslation()
   return (

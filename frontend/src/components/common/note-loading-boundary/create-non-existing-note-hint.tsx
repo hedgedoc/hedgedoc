@@ -3,21 +3,23 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { createNoteWithPrimaryAlias } from '../../../api/notes'
-import { useIsLoggedIn } from '../../../hooks/common/use-is-logged-in'
-import { testId } from '../../../utils/test-id'
-import { UiIcon } from '../icons/ui-icon'
-import { useFrontendConfig } from '../frontend-config-context/use-frontend-config'
+
+import { PermissionLevel } from '@hedgedoc/commons'
 import React, { useCallback, useEffect } from 'react'
 import { Alert, Button } from 'react-bootstrap'
 import {
   ArrowRepeat as IconArrowRepeat,
   CheckCircle as IconCheckCircle,
-  ExclamationTriangle as IconExclamationTriangle
+  ExclamationTriangle as IconExclamationTriangle,
 } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
 import { useAsyncFn } from 'react-use'
-import { PermissionLevel } from '@hedgedoc/commons'
+
+import { createNoteWithPrimaryAlias } from '../../../api/notes'
+import { useIsLoggedIn } from '../../../hooks/common/use-is-logged-in'
+import { testId } from '../../../utils/test-id'
+import { useFrontendConfig } from '../frontend-config-context/use-frontend-config'
+import { UiIcon } from '../icons/ui-icon'
 
 export interface CreateNonExistingNoteHintProps {
   onNoteCreated: () => void
@@ -29,7 +31,7 @@ export interface CreateNonExistingNoteHintProps {
  * When the button was clicked it also shows the progress.
  *
  * @param onNoteCreated A function that will be called after the note was created.
- * @param noteId The wanted id for the note to create
+ * @param noteId The wanted id for the note to create.
  */
 export const CreateNonExistingNoteHint: React.FC<CreateNonExistingNoteHintProps> = ({ onNoteCreated, noteId }) => {
   useTranslation()

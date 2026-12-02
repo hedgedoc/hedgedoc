@@ -7,12 +7,11 @@
 import React, { useCallback, useMemo, useState } from 'react'
 import { Card } from 'react-bootstrap'
 import { Trans } from 'react-i18next'
-import { LocalRegisterForm } from './local-register-form'
-import { LocalRegisterButton } from './local-register-button'
 
-/**
- * Shows a bootstrap card body for the register process that switches from a button to the form.
- */
+import { LocalRegisterButton } from './local-register-button'
+import { LocalRegisterForm } from './local-register-form'
+
+/** Shows a bootstrap card body for the register process that switches from a button to the form. */
 export const LocalRegisterCardBody: React.FC = () => {
   const [showForm, setShowForm] = useState(false)
 

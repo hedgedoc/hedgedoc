@@ -5,11 +5,11 @@
  */
 
 import { logInGuest, registerGuest } from '../../../api/auth/guest'
-import { store } from '../../../redux'
-import { fetchAndSetUser } from '../../login-page/utils/fetch-and-set-user'
-import { Logger } from '../../../utils/logger'
-import { LocalStorageKey } from '../../../utils/local-storage-key'
 import { RateLimitError } from '../../../api/common/api-error'
+import { store } from '../../../redux'
+import { LocalStorageKey } from '../../../utils/local-storage-key'
+import { Logger } from '../../../utils/logger'
+import { fetchAndSetUser } from '../../login-page/utils/fetch-and-set-user'
 
 const logger = new Logger('LoginOrRegisterGuest')
 
@@ -20,7 +20,8 @@ const logger = new Logger('LoginOrRegisterGuest')
  * If there is no guest uuid in local storage, a new guest is registered and logged in.
  * The uuid is stored in local storage afterward.
  *
- * @param ignoreSavedUuid If true, the function will not check for a saved guest uuid in local storage
+ * @param ignoreSavedUuid If true, the function will not check for a saved guest uuid in local storage.
+ *
  * @throws RateLimitError if the rate limit is exceeded back to the application-loader
  */
 export const loginOrRegisterGuest = async (ignoreSavedUuid?: boolean): Promise<void> => {

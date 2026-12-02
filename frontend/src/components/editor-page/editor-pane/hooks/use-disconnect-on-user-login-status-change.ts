@@ -3,14 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useApplicationState } from '../../../../hooks/common/use-application-state'
+
 import type { MessageTransporter } from '@hedgedoc/commons'
 import { useEffect, useRef } from 'react'
 
+import { useApplicationState } from '../../../../hooks/common/use-application-state'
+
 /**
- * Disconnects the given {@link MessageTransporter message transporter} if the user status changes through log-in or log-out.
+ * Disconnects the given {@link MessageTransporter message transporter} if the user status changes through log-in or
+ * log-out.
  *
- * @param messageTransporter the message transporter to disconnect
+ * @param messageTransporter The message transporter to disconnect.
  */
 export const useDisconnectOnUserLoginStatusChange = (messageTransporter: MessageTransporter): void => {
   const previousIsLoggedIn = useRef<boolean | undefined>()

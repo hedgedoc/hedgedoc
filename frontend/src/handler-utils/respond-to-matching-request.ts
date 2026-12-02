@@ -3,14 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { isMockMode, isTestMode } from '../utils/test-modes'
+
 import type { NextApiRequest, NextApiResponse } from 'next'
+
+import { isMockMode, isTestMode } from '../utils/test-modes'
 
 export enum HttpMethod {
   GET = 'GET',
   POST = 'POST',
   PUT = 'PUT',
-  DELETE = 'DELETE'
+  DELETE = 'DELETE',
 }
 
 /**
@@ -22,8 +24,10 @@ export enum HttpMethod {
  * @param res The response object.
  * @param response The response data that will be returned when the HTTP method was the expected one.
  * @param statusCode The status code with which the response will be sent.
- * @param respondMethodNotAllowedOnMismatch If set and the method can't process the request then a 405 will be returned. Used for chaining multiple calls together.
- * @return {@link true} if the HTTP method of the request is the expected one, {@link false} otherwise.
+ * @param respondMethodNotAllowedOnMismatch If set and the method can't process the request then a 405 will be returned.
+ *   Used for chaining multiple calls together.
+ *
+ * @returns {@link true} If the HTTP method of the request is the expected one, {@link false} otherwise.
  */
 export const respondToMatchingRequest = <T>(
   method: HttpMethod,
@@ -31,7 +35,7 @@ export const respondToMatchingRequest = <T>(
   res: NextApiResponse,
   response: T,
   statusCode: number = 200,
-  respondMethodNotAllowedOnMismatch: boolean = true
+  respondMethodNotAllowedOnMismatch: boolean = true,
 ): boolean => {
   if (!isMockMode) {
     res.status(404).send('Mock API is disabled')

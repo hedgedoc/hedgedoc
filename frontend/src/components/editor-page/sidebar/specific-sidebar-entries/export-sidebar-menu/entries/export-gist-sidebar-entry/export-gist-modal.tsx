@@ -3,25 +3,27 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React, { useCallback, useMemo, useState } from 'react'
+import { Button, FormCheck, FormControl, FormGroup, FormLabel, FormText, Modal } from 'react-bootstrap'
+import { Github } from 'react-bootstrap-icons'
+import { Trans, useTranslation } from 'react-i18next'
+
+import { useNoteFilename } from '../../../../../../../hooks/common/use-note-filename'
+import { useNoteMarkdownContent } from '../../../../../../../hooks/common/use-note-markdown-content'
+import { useOnInputChange } from '../../../../../../../hooks/common/use-on-input-change'
+import { useTranslatedText } from '../../../../../../../hooks/common/use-translated-text'
+import { ExternalLink } from '../../../../../../common/links/external-link'
 import type { ModalVisibilityProps } from '../../../../../../common/modals/common-modal'
 import { CommonModal } from '../../../../../../common/modals/common-modal'
-import { Button, FormCheck, FormControl, FormGroup, FormLabel, FormText, Modal } from 'react-bootstrap'
-import { useNoteMarkdownContent } from '../../../../../../../hooks/common/use-note-markdown-content'
-import { useNoteFilename } from '../../../../../../../hooks/common/use-note-filename'
-import { useOnInputChange } from '../../../../../../../hooks/common/use-on-input-change'
-import { Github } from 'react-bootstrap-icons'
 import { useUiNotifications } from '../../../../../../notifications/ui-notification-boundary'
-import { useTranslatedText } from '../../../../../../../hooks/common/use-translated-text'
-import { Trans, useTranslation } from 'react-i18next'
-import { ExternalLink } from '../../../../../../common/links/external-link'
 import { createGist } from './create-gist'
 import { validateToken } from './validate-token'
 
 /**
  * Renders the modal for exporting the note content to a GitHub Gist.
  *
- * @param show true to show the modal, false otherwise.
+ * @param show True to show the modal, false otherwise.
  * @param onHide Callback that is fired when the modal is about to be closed.
  */
 export const ExportGistModal: React.FC<ModalVisibilityProps> = ({ show, onHide }) => {
@@ -36,12 +38,12 @@ export const ExportGistModal: React.FC<ModalVisibilityProps> = ({ show, onHide }
   const textShortName = useTranslatedText('editor.importExport.service.gist.shortName')
   const textModalTitle = useTranslatedText('editor.importExport.export.title', { replace: { service: textService } })
   const textCreateButton = useTranslatedText('editor.importExport.export.createButton', {
-    replace: { shortName: textShortName }
+    replace: { shortName: textShortName },
   })
   const textNotificationButton = useTranslatedText('editor.importExport.export.notificationSuccessButton', {
     replace: {
-      shortName: textShortName
-    }
+      shortName: textShortName,
+    },
   })
   const textFieldPublic = useTranslatedText('editor.importExport.service.gist.makePublic')
   const textTokenLink = useTranslatedText('editor.importExport.service.gist.tokenLink')
@@ -67,12 +69,12 @@ export const ExportGistModal: React.FC<ModalVisibilityProps> = ({ show, onHide }
             icon: Github,
             buttons: [{ label: textNotificationButton, onClick: () => window.open(gistUrl, '_blank') }],
             titleI18nOptions: {
-              replace: { shortName: textShortName }
+              replace: { shortName: textShortName },
             },
             contentI18nOptions: {
-              replace: { service: textService }
-            }
-          }
+              replace: { service: textService },
+            },
+          },
         )
         onHide?.()
       })
@@ -80,8 +82,8 @@ export const ExportGistModal: React.FC<ModalVisibilityProps> = ({ show, onHide }
         showErrorNotificationBuilder(
           'editor.importExport.export.notificationErrorTitle',
           { replace: { shortName: textShortName } },
-          true
-        )
+          true,
+        ),
       )
   }, [
     ghToken,
@@ -94,7 +96,7 @@ export const ExportGistModal: React.FC<ModalVisibilityProps> = ({ show, onHide }
     dispatchUiNotification,
     textNotificationButton,
     textService,
-    onHide
+    onHide,
   ])
 
   return (

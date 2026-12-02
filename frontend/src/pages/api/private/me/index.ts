@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { HttpMethod, respondToMatchingRequest } from '../../../../handler-utils/respond-to-matching-request'
-import type { NextApiRequest, NextApiResponse } from 'next'
+
 import type { LoginUserInfoInterface } from '@hedgedoc/commons'
 import { AuthProviderType } from '@hedgedoc/commons'
+import type { NextApiRequest, NextApiResponse } from 'next'
+
+import { HttpMethod, respondToMatchingRequest } from '../../../../handler-utils/respond-to-matching-request'
 
 const handler = (req: NextApiRequest, res: NextApiResponse): void => {
   const cookieSet = req.headers?.['cookie']?.split(';').find((value) => value.trim() === 'mock-session=1') !== undefined
@@ -19,7 +21,7 @@ const handler = (req: NextApiRequest, res: NextApiResponse): void => {
     photoUrl: '/public/img/avatar.png',
     displayName: 'Mock User',
     authProvider: AuthProviderType.LOCAL,
-    email: 'mock@hedgedoc.test'
+    email: 'mock@hedgedoc.test',
   })
 }
 

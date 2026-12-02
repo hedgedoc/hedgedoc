@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { CheatsheetExtension, CheatsheetEntry } from './cheatsheet-extension'
-import { isCheatsheetMultiEntry } from './cheatsheet-extension'
+
 import React, { useMemo } from 'react'
 import { Button, ButtonGroup, ListGroupItem } from 'react-bootstrap'
 import { Trans } from 'react-i18next'
+
+import type { CheatsheetExtension, CheatsheetEntry } from './cheatsheet-extension'
+import { isCheatsheetMultiEntry } from './cheatsheet-extension'
 
 interface EntrySelectionProps {
   extension: CheatsheetExtension | undefined
@@ -19,9 +21,9 @@ interface EntrySelectionProps {
  * Renders a button group that contains the topics of the given extension.
  * If the extension has no topics then the selection won't be displayed.
  *
- * @param extension The extension whose topics should be displayed
- * @param selectedEntry The currently selected cheatsheet entry that should be displayed as active
- * @param setSelectedEntry A callback that should be executed if a new topic has been selected
+ * @param extension The extension whose topics should be displayed.
+ * @param selectedEntry The currently selected cheatsheet entry that should be displayed as active.
+ * @param setSelectedEntry A callback that should be executed if a new topic has been selected.
  */
 export const TopicSelection: React.FC<EntrySelectionProps> = ({ extension, selectedEntry, setSelectedEntry }) => {
   const listItems = useMemo(() => {

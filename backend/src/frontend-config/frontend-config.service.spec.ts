@@ -3,26 +3,28 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { describe, it, expect } from '@jest/globals';
-import { AuthProviderType, PermissionLevel, PermissionLevelNames } from '@hedgedoc/commons';
-import { ConfigModule, registerAs } from '@nestjs/config';
-import type { TestingModule } from '@nestjs/testing';
-import { Test } from '@nestjs/testing';
-import { URL } from 'url';
 
-import type { AppConfig } from '../config/app.config';
-import type { AuthConfig } from '../config/auth.config';
-import type { CustomizationConfig } from '../config/customization.config';
-import type { ExternalServicesConfig } from '../config/external-services.config';
-import { Loglevel } from '../config/loglevel.enum';
-import type { NoteConfig } from '../config/note.config';
-import { LoggerModule } from '../logger/logger.module';
-import { getServerVersionFromPackageJson } from '../utils/server-version';
-import { FrontendConfigService } from './frontend-config.service';
+import { URL } from 'url'
+
+import { AuthProviderType, PermissionLevel, PermissionLevelNames } from '@hedgedoc/commons'
+import { describe, it, expect } from '@jest/globals'
+import { ConfigModule, registerAs } from '@nestjs/config'
+import type { TestingModule } from '@nestjs/testing'
+import { Test } from '@nestjs/testing'
+
+import type { AppConfig } from '../config/app.config'
+import type { AuthConfig } from '../config/auth.config'
+import type { CustomizationConfig } from '../config/customization.config'
+import type { ExternalServicesConfig } from '../config/external-services.config'
+import { Loglevel } from '../config/loglevel.enum'
+import type { NoteConfig } from '../config/note.config'
+import { LoggerModule } from '../logger/logger.module'
+import { getServerVersionFromPackageJson } from '../utils/server-version'
+import { FrontendConfigService } from './frontend-config.service'
 
 /* oxlint-disable jest/no-conditional-expect */
 describe('FrontendConfigService', () => {
-  const domain = 'http://md.example.com';
+  const domain = 'http://md.example.com'
   const emptyAuthConfig: AuthConfig = {
     allowProfileEdits: true,
     allowChooseUsername: true,
@@ -38,7 +40,7 @@ describe('FrontendConfigService', () => {
     },
     ldap: [],
     oidc: [],
-  };
+  }
 
   describe('getAuthProviders', () => {
     const ldap: AuthConfig['ldap'] = [
@@ -58,7 +60,7 @@ describe('FrontendConfigService', () => {
         tlsCaCerts: ['ldapTestTlsCa'],
         tlsRejectUnauthorized: false,
       },
-    ];
+    ]
     const oidc: AuthConfig['oidc'] = [
       {
         identifier: 'oidcTestIdentifier',
@@ -74,7 +76,7 @@ describe('FrontendConfigService', () => {
         emailField: '',
         enableRegistration: true,
       },
-    ];
+    ]
     for (const [providerType, authConfigConfigured] of [
       ['ldap', ldap],
       ['oidc', oidc],
@@ -89,11 +91,11 @@ describe('FrontendConfigService', () => {
             level: Loglevel.ERROR,
             showTimestamp: false,
           },
-        };
+        }
         const authConfig: AuthConfig = {
           ...emptyAuthConfig,
           [providerType]: authConfigConfigured,
-        };
+        }
         const testingModule: TestingModule = await Test.createTestingModule({
           imports: [
             ConfigModule.forRoot({
@@ -108,10 +110,10 @@ describe('FrontendConfigService', () => {
                       customLogo: null,
                     },
                     urls: {},
-                  };
+                  }
                 }),
                 registerAs('externalServicesConfig', () => {
-                  return {};
+                  return {}
                 }),
                 registerAs('noteConfig', () => {
                   return {
@@ -126,57 +128,53 @@ describe('FrontendConfigService', () => {
                     },
                     revisionRetentionDays: 0,
                     persistInterval: 10,
-                  } as unknown as NoteConfig;
+                  } as unknown as NoteConfig
                 }),
               ],
             }),
             LoggerModule,
           ],
           providers: [FrontendConfigService],
-        }).compile();
-        const service = testingModule.get(FrontendConfigService);
-        const config = await service.getFrontendConfig();
+        }).compile()
+        const service = testingModule.get(FrontendConfigService)
+        const config = await service.getFrontendConfig()
         if (authConfig.local.enableLogin) {
           expect(config.authProviders).toContainEqual({
             type: AuthProviderType.LOCAL,
-          });
+          })
         }
-        expect(
-          config.authProviders.filter((provider) => provider.type === AuthProviderType.LDAP).length,
-        ).toEqual(authConfig.ldap.length);
-        expect(
-          config.authProviders.filter((provider) => provider.type === AuthProviderType.OIDC).length,
-        ).toEqual(authConfig.oidc.length);
+        expect(config.authProviders.filter((provider) => provider.type === AuthProviderType.LDAP).length).toEqual(
+          authConfig.ldap.length,
+        )
+        expect(config.authProviders.filter((provider) => provider.type === AuthProviderType.OIDC).length).toEqual(
+          authConfig.oidc.length,
+        )
         if (authConfig.ldap.length > 0) {
-          expect(
-            config.authProviders.find((provider) => provider.type === AuthProviderType.LDAP),
-          ).toEqual({
+          expect(config.authProviders.find((provider) => provider.type === AuthProviderType.LDAP)).toEqual({
             type: AuthProviderType.LDAP,
             providerName: authConfig.ldap[0].providerName,
             identifier: authConfig.ldap[0].identifier,
             theme: null,
-          });
+          })
         }
         if (authConfig.oidc.length > 0) {
-          expect(
-            config.authProviders.find((provider) => provider.type === AuthProviderType.OIDC),
-          ).toEqual({
+          expect(config.authProviders.find((provider) => provider.type === AuthProviderType.OIDC)).toEqual({
             type: AuthProviderType.OIDC,
             providerName: authConfig.oidc[0].providerName,
             identifier: authConfig.oidc[0].identifier,
             theme: null,
-          });
+          })
         }
-      });
+      })
     }
-  });
+  })
 
-  const maxDocumentLength = 100000;
-  const enableRegister = true;
-  const imageProxy = 'https://imageProxy.example.com';
-  const customName = 'Test Branding Name';
+  const maxDocumentLength = 100000
+  const enableRegister = true
+  const imageProxy = 'https://imageProxy.example.com'
+  const customName = 'Test Branding Name'
 
-  let index = 1;
+  let index = 1
   for (const customLogo of [null, 'https://example.com/logo.png']) {
     for (const privacyLink of [null, 'https://example.com/privacy']) {
       for (const termsOfUseLink of [null, 'https://example.com/terms']) {
@@ -192,7 +190,7 @@ describe('FrontendConfigService', () => {
                   level: Loglevel.ERROR,
                   showTimestamp: false,
                 },
-              };
+              }
               const authConfig: AuthConfig = {
                 ...emptyAuthConfig,
                 local: {
@@ -200,7 +198,7 @@ describe('FrontendConfigService', () => {
                   enableRegister,
                   minimalPasswordStrength: 3,
                 },
-              };
+              }
               const customizationConfig: CustomizationConfig = {
                 branding: {
                   customName: customName,
@@ -211,11 +209,11 @@ describe('FrontendConfigService', () => {
                   termsOfUse: termsOfUseLink,
                   imprint: imprintLink,
                 },
-              };
+              }
               const externalServicesConfig: ExternalServicesConfig = {
                 plantumlServer: plantUmlServer,
                 imageProxy: imageProxy,
-              };
+              }
               const noteConfig: NoteConfig = {
                 forbiddenAliases: [],
                 maxLength: maxDocumentLength,
@@ -229,7 +227,7 @@ describe('FrontendConfigService', () => {
                 },
                 revisionRetentionDays: 0,
                 persistInterval: 10,
-              };
+              }
               const module: TestingModule = await Test.createTestingModule({
                 imports: [
                   ConfigModule.forRoot({
@@ -245,36 +243,28 @@ describe('FrontendConfigService', () => {
                   LoggerModule,
                 ],
                 providers: [FrontendConfigService],
-              }).compile();
+              }).compile()
 
-              const service = module.get(FrontendConfigService);
-              const config = await service.getFrontendConfig();
-              expect(config.allowRegister).toEqual(enableRegister);
-              expect(config.guestAccess).toEqual(noteConfig.permissions.maxGuestLevel);
-              expect(config.branding.name).toEqual(customName);
-              expect(config.branding.logo).toEqual(
-                customLogo !== null ? new URL(customLogo).toString() : null,
-              );
-              expect(config.maxDocumentLength).toEqual(maxDocumentLength);
-              expect(config.plantUmlServer).toEqual(
-                plantUmlServer !== null ? new URL(plantUmlServer).toString() : null,
-              );
-              expect(config.specialUrls.imprint).toEqual(
-                imprintLink !== null ? new URL(imprintLink).toString() : null,
-              );
-              expect(config.specialUrls.privacy).toEqual(
-                privacyLink !== null ? new URL(privacyLink).toString() : null,
-              );
+              const service = module.get(FrontendConfigService)
+              const config = await service.getFrontendConfig()
+              expect(config.allowRegister).toEqual(enableRegister)
+              expect(config.guestAccess).toEqual(noteConfig.permissions.maxGuestLevel)
+              expect(config.branding.name).toEqual(customName)
+              expect(config.branding.logo).toEqual(customLogo !== null ? new URL(customLogo).toString() : null)
+              expect(config.maxDocumentLength).toEqual(maxDocumentLength)
+              expect(config.plantUmlServer).toEqual(plantUmlServer !== null ? new URL(plantUmlServer).toString() : null)
+              expect(config.specialUrls.imprint).toEqual(imprintLink !== null ? new URL(imprintLink).toString() : null)
+              expect(config.specialUrls.privacy).toEqual(privacyLink !== null ? new URL(privacyLink).toString() : null)
               expect(config.specialUrls.termsOfUse).toEqual(
                 termsOfUseLink !== null ? new URL(termsOfUseLink).toString() : null,
-              );
-              expect(config.useImageProxy).toEqual(!!imageProxy);
-              expect(config.version).toEqual(await getServerVersionFromPackageJson());
-            });
-            index += 1;
+              )
+              expect(config.useImageProxy).toEqual(!!imageProxy)
+              expect(config.version).toEqual(await getServerVersionFromPackageJson())
+            })
+            index += 1
           }
         }
       }
     }
   }
-});
+})

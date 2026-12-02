@@ -8,7 +8,8 @@ import { CodeBlockComponentReplacer } from '../../../components/markdown-rendere
 import { VegaLiteChart } from './vega-lite-chart'
 
 /**
- * Adds support for chart rendering using vega lite to the markdown rendering using code fences with "vega-lite" as language.
+ * Adds support for chart rendering using vega lite to the markdown rendering using code fences with "vega-lite" as
+ * language.
  */
 export class VegaLiteMarkdownExtension extends CodeBlockMarkdownRendererExtension {
   public buildReplacers(): CodeBlockComponentReplacer[] {

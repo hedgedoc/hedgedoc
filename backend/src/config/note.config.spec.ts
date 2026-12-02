@@ -3,25 +3,26 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals';
-import { PermissionLevel, PermissionLevelNames } from '@hedgedoc/commons';
-import mockedEnv from 'mocked-env';
 
-import noteConfig from './note.config';
+import { PermissionLevel, PermissionLevelNames } from '@hedgedoc/commons'
+import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals'
+import mockedEnv from 'mocked-env'
+
+import noteConfig from './note.config'
 
 describe('noteConfig', () => {
-  const forbiddenAliases = ['forbidden_1', 'forbidden_2'];
-  const forbiddenAlias = 'single_forbidden_alias';
-  const invalidforbiddenAliases = ['', ''];
-  const maxLength = 1234;
-  const negativeMaxDocumentLength = -123;
-  const floatMaxDocumentLength = 2.71;
-  const invalidMaxDocumentLength = 'not-a-max-document-length';
-  const guestAccess = PermissionLevel.WRITE;
-  const wrongDefaultPermission = 'wrong';
-  const retentionDays = 30;
-  const persistInteval = 15;
-  const publiclyVisible = true;
+  const forbiddenAliases = ['forbidden_1', 'forbidden_2']
+  const forbiddenAlias = 'single_forbidden_alias'
+  const invalidforbiddenAliases = ['', '']
+  const maxLength = 1234
+  const negativeMaxDocumentLength = -123
+  const floatMaxDocumentLength = 2.71
+  const invalidMaxDocumentLength = 'not-a-max-document-length'
+  const guestAccess = PermissionLevel.WRITE
+  const wrongDefaultPermission = 'wrong'
+  const retentionDays = 30
+  const persistInteval = 15
+  const publiclyVisible = true
 
   describe('correctly parses config', () => {
     it('when given correct and complete environment variables', () => {
@@ -38,19 +39,19 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      const config = noteConfig();
-      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length);
-      expect(config.forbiddenAliases).toEqual(forbiddenAliases);
-      expect(config.maxLength).toEqual(maxLength);
-      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.publiclyVisible).toEqual(publiclyVisible);
-      expect(config.permissions.maxGuestLevel).toEqual(guestAccess);
-      expect(config.revisionRetentionDays).toEqual(retentionDays);
-      expect(config.persistInterval).toEqual(persistInteval);
-      restore();
-    });
+      )
+      const config = noteConfig()
+      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length)
+      expect(config.forbiddenAliases).toEqual(forbiddenAliases)
+      expect(config.maxLength).toEqual(maxLength)
+      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.publiclyVisible).toEqual(publiclyVisible)
+      expect(config.permissions.maxGuestLevel).toEqual(guestAccess)
+      expect(config.revisionRetentionDays).toEqual(retentionDays)
+      expect(config.persistInterval).toEqual(persistInteval)
+      restore()
+    })
 
     it('when no HD_NOTE_FORBIDDEN_ALIASES is set', () => {
       const restore = mockedEnv(
@@ -62,16 +63,16 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      const config = noteConfig();
-      expect(config.forbiddenAliases).toHaveLength(0);
-      expect(config.maxLength).toEqual(maxLength);
-      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.publiclyVisible).toEqual(false);
-      expect(config.permissions.maxGuestLevel).toEqual(guestAccess);
-      restore();
-    });
+      )
+      const config = noteConfig()
+      expect(config.forbiddenAliases).toHaveLength(0)
+      expect(config.maxLength).toEqual(maxLength)
+      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.publiclyVisible).toEqual(false)
+      expect(config.permissions.maxGuestLevel).toEqual(guestAccess)
+      restore()
+    })
 
     it('when HD_NOTE_FORBIDDEN_ALIASES is a single item', () => {
       const restore = mockedEnv(
@@ -84,17 +85,17 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      const config = noteConfig();
-      expect(config.forbiddenAliases).toHaveLength(1);
-      expect(config.forbiddenAliases[0]).toEqual(forbiddenAlias);
-      expect(config.maxLength).toEqual(maxLength);
-      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.publiclyVisible).toEqual(false);
-      expect(config.permissions.maxGuestLevel).toEqual(guestAccess);
-      restore();
-    });
+      )
+      const config = noteConfig()
+      expect(config.forbiddenAliases).toHaveLength(1)
+      expect(config.forbiddenAliases[0]).toEqual(forbiddenAlias)
+      expect(config.maxLength).toEqual(maxLength)
+      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.publiclyVisible).toEqual(false)
+      expect(config.permissions.maxGuestLevel).toEqual(guestAccess)
+      restore()
+    })
 
     it('when HD_NOTE_FORBIDDEN_ALIASES has multiple items', () => {
       const restore = mockedEnv(
@@ -107,17 +108,17 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      const config = noteConfig();
-      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length);
-      expect(config.forbiddenAliases).toEqual(forbiddenAliases);
-      expect(config.maxLength).toEqual(maxLength);
-      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.publiclyVisible).toEqual(false);
-      expect(config.permissions.maxGuestLevel).toEqual(guestAccess);
-      restore();
-    });
+      )
+      const config = noteConfig()
+      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length)
+      expect(config.forbiddenAliases).toEqual(forbiddenAliases)
+      expect(config.maxLength).toEqual(maxLength)
+      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.publiclyVisible).toEqual(false)
+      expect(config.permissions.maxGuestLevel).toEqual(guestAccess)
+      restore()
+    })
 
     it('with mixed-case HD_NOTE_FORBIDDEN_ALIASES being transformed to lowercase', () => {
       const restore = mockedEnv(
@@ -130,17 +131,17 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      const config = noteConfig();
-      expect(config.forbiddenAliases).toHaveLength(1);
-      expect(config.forbiddenAliases[0]).toEqual(forbiddenAlias);
-      expect(config.maxLength).toEqual(maxLength);
-      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.publiclyVisible).toEqual(false);
-      expect(config.permissions.maxGuestLevel).toEqual(guestAccess);
-      restore();
-    });
+      )
+      const config = noteConfig()
+      expect(config.forbiddenAliases).toHaveLength(1)
+      expect(config.forbiddenAliases[0]).toEqual(forbiddenAlias)
+      expect(config.maxLength).toEqual(maxLength)
+      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.publiclyVisible).toEqual(false)
+      expect(config.permissions.maxGuestLevel).toEqual(guestAccess)
+      restore()
+    })
 
     it('when no HD_NOTE_MAX_LENGTH is set', () => {
       const restore = mockedEnv(
@@ -152,17 +153,17 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      const config = noteConfig();
-      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length);
-      expect(config.forbiddenAliases).toEqual(forbiddenAliases);
-      expect(config.maxLength).toEqual(100000);
-      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.publiclyVisible).toEqual(false);
-      expect(config.permissions.maxGuestLevel).toEqual(guestAccess);
-      restore();
-    });
+      )
+      const config = noteConfig()
+      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length)
+      expect(config.forbiddenAliases).toEqual(forbiddenAliases)
+      expect(config.maxLength).toEqual(100000)
+      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.publiclyVisible).toEqual(false)
+      expect(config.permissions.maxGuestLevel).toEqual(guestAccess)
+      restore()
+    })
 
     it('when no HD_PERMISSION_DEFAULT_EVERYONE is set', () => {
       const restore = mockedEnv(
@@ -175,17 +176,17 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      const config = noteConfig();
-      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length);
-      expect(config.forbiddenAliases).toEqual(forbiddenAliases);
-      expect(config.maxLength).toEqual(maxLength);
-      expect(config.permissions.default.everyone).toEqual(PermissionLevel.READ);
-      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.READ);
-      expect(config.permissions.default.publiclyVisible).toEqual(false);
-      expect(config.permissions.maxGuestLevel).toEqual(PermissionLevel.READ);
-      restore();
-    });
+      )
+      const config = noteConfig()
+      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length)
+      expect(config.forbiddenAliases).toEqual(forbiddenAliases)
+      expect(config.maxLength).toEqual(maxLength)
+      expect(config.permissions.default.everyone).toEqual(PermissionLevel.READ)
+      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.READ)
+      expect(config.permissions.default.publiclyVisible).toEqual(false)
+      expect(config.permissions.maxGuestLevel).toEqual(PermissionLevel.READ)
+      restore()
+    })
 
     it('when no HD_PERMISSION_DEFAULT_LOGGED_IN is set', () => {
       const restore = mockedEnv(
@@ -197,17 +198,17 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      const config = noteConfig();
-      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length);
-      expect(config.forbiddenAliases).toEqual(forbiddenAliases);
-      expect(config.maxLength).toEqual(maxLength);
-      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.publiclyVisible).toEqual(false);
-      expect(config.permissions.maxGuestLevel).toEqual(guestAccess);
-      restore();
-    });
+      )
+      const config = noteConfig()
+      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length)
+      expect(config.forbiddenAliases).toEqual(forbiddenAliases)
+      expect(config.maxLength).toEqual(maxLength)
+      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.publiclyVisible).toEqual(false)
+      expect(config.permissions.maxGuestLevel).toEqual(guestAccess)
+      restore()
+    })
 
     it('when no HD_PERMISSIONS_MAX_GUEST_LEVEL is set', () => {
       const restore = mockedEnv(
@@ -219,17 +220,17 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      const config = noteConfig();
-      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length);
-      expect(config.forbiddenAliases).toEqual(forbiddenAliases);
-      expect(config.maxLength).toEqual(maxLength);
-      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.publiclyVisible).toEqual(false);
-      expect(config.permissions.maxGuestLevel).toEqual(PermissionLevel.WRITE);
-      restore();
-    });
+      )
+      const config = noteConfig()
+      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length)
+      expect(config.forbiddenAliases).toEqual(forbiddenAliases)
+      expect(config.maxLength).toEqual(maxLength)
+      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.publiclyVisible).toEqual(false)
+      expect(config.permissions.maxGuestLevel).toEqual(PermissionLevel.WRITE)
+      restore()
+    })
 
     it('when no permission variables are set', () => {
       const restore = mockedEnv(
@@ -240,14 +241,14 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      const config = noteConfig();
-      expect(config.permissions.default.everyone).toEqual(PermissionLevel.READ);
-      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.publiclyVisible).toEqual(false);
-      expect(config.permissions.maxGuestLevel).toEqual(PermissionLevel.WRITE);
-      restore();
-    });
+      )
+      const config = noteConfig()
+      expect(config.permissions.default.everyone).toEqual(PermissionLevel.READ)
+      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.publiclyVisible).toEqual(false)
+      expect(config.permissions.maxGuestLevel).toEqual(PermissionLevel.WRITE)
+      restore()
+    })
 
     it('when no HD_NOTE_REVISION_RETENTION_DAYS is set', () => {
       const restore = mockedEnv(
@@ -260,18 +261,18 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      const config = noteConfig();
-      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length);
-      expect(config.forbiddenAliases).toEqual(forbiddenAliases);
-      expect(config.maxLength).toEqual(maxLength);
-      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.publiclyVisible).toEqual(false);
-      expect(config.permissions.maxGuestLevel).toEqual(guestAccess);
-      expect(config.revisionRetentionDays).toEqual(0);
-      restore();
-    });
+      )
+      const config = noteConfig()
+      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length)
+      expect(config.forbiddenAliases).toEqual(forbiddenAliases)
+      expect(config.maxLength).toEqual(maxLength)
+      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.publiclyVisible).toEqual(false)
+      expect(config.permissions.maxGuestLevel).toEqual(guestAccess)
+      expect(config.revisionRetentionDays).toEqual(0)
+      restore()
+    })
 
     it('when no HD_NOTE_PERSIST_INTERVAL is set', () => {
       const restore = mockedEnv(
@@ -284,38 +285,38 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      const config = noteConfig();
-      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length);
-      expect(config.forbiddenAliases).toEqual(forbiddenAliases);
-      expect(config.maxLength).toEqual(maxLength);
-      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE);
-      expect(config.permissions.default.publiclyVisible).toEqual(false);
-      expect(config.persistInterval).toEqual(10);
-      restore();
-    });
-  });
+      )
+      const config = noteConfig()
+      expect(config.forbiddenAliases).toHaveLength(forbiddenAliases.length)
+      expect(config.forbiddenAliases).toEqual(forbiddenAliases)
+      expect(config.maxLength).toEqual(maxLength)
+      expect(config.permissions.default.everyone).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.loggedIn).toEqual(PermissionLevel.WRITE)
+      expect(config.permissions.default.publiclyVisible).toEqual(false)
+      expect(config.persistInterval).toEqual(10)
+      restore()
+    })
+  })
 
   describe('throws error', () => {
-    let spyConsoleError: jest.Spied<typeof console.error>;
-    let spyProcessExit: jest.Mock;
-    let originalProcess: typeof process;
+    let spyConsoleError: jest.Spied<typeof console.error>
+    let spyProcessExit: jest.Mock
+    let originalProcess: typeof process
 
     beforeEach(() => {
-      spyConsoleError = jest.spyOn(console, 'error');
-      spyProcessExit = jest.fn();
-      originalProcess = global.process;
+      spyConsoleError = jest.spyOn(console, 'error')
+      spyProcessExit = jest.fn()
+      originalProcess = global.process
       global.process = {
         ...originalProcess,
         exit: spyProcessExit,
-      } as unknown as typeof global.process;
-    });
+      } as unknown as typeof global.process
+    })
 
     afterEach(() => {
-      global.process = originalProcess;
-      jest.restoreAllMocks();
-    });
+      global.process = originalProcess
+      jest.restoreAllMocks()
+    })
 
     it('when given a non-valid HD_NOTE_FORBIDDEN_ALIASES', async () => {
       const restore = mockedEnv(
@@ -328,17 +329,17 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      noteConfig();
+      )
+      noteConfig()
       expect(spyConsoleError.mock.calls[0][0]).toContain(
         'HD_NOTE_FORBIDDEN_ALIASES[0]: Too small: expected string to have >=1 characters',
-      );
+      )
       expect(spyConsoleError.mock.calls[0][0]).toContain(
         'HD_NOTE_FORBIDDEN_ALIASES[1]: Too small: expected string to have >=1 characters',
-      );
-      expect(spyProcessExit).toHaveBeenCalledWith(1);
-      restore();
-    });
+      )
+      expect(spyProcessExit).toHaveBeenCalledWith(1)
+      restore()
+    })
 
     it('when given a negative HD_NOTE_MAX_LENGTH', async () => {
       const restore = mockedEnv(
@@ -351,14 +352,12 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      noteConfig();
-      expect(spyConsoleError.mock.calls[0][0]).toContain(
-        'HD_NOTE_MAX_LENGTH: Too small: expected number to be >0',
-      );
-      expect(spyProcessExit).toHaveBeenCalledWith(1);
-      restore();
-    });
+      )
+      noteConfig()
+      expect(spyConsoleError.mock.calls[0][0]).toContain('HD_NOTE_MAX_LENGTH: Too small: expected number to be >0')
+      expect(spyProcessExit).toHaveBeenCalledWith(1)
+      restore()
+    })
 
     it('when given a non-integer HD_NOTE_MAX_LENGTH', async () => {
       const restore = mockedEnv(
@@ -371,14 +370,14 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      noteConfig();
+      )
+      noteConfig()
       expect(spyConsoleError.mock.calls[0][0]).toContain(
         'HD_NOTE_MAX_LENGTH: Invalid input: expected int, received number',
-      );
-      expect(spyProcessExit).toHaveBeenCalledWith(1);
-      restore();
-    });
+      )
+      expect(spyProcessExit).toHaveBeenCalledWith(1)
+      restore()
+    })
 
     it('when given a non-number HD_NOTE_MAX_LENGTH', async () => {
       const restore = mockedEnv(
@@ -391,14 +390,14 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      noteConfig();
+      )
+      noteConfig()
       expect(spyConsoleError.mock.calls[0][0]).toContain(
         'HD_NOTE_MAX_LENGTH: Invalid input: expected number, received NaN',
-      );
-      expect(spyProcessExit).toHaveBeenCalledWith(1);
-      restore();
-    });
+      )
+      expect(spyProcessExit).toHaveBeenCalledWith(1)
+      restore()
+    })
 
     it('when given a non-valid HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE', async () => {
       const restore = mockedEnv(
@@ -411,14 +410,14 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      noteConfig();
+      )
+      noteConfig()
       expect(spyConsoleError.mock.calls[0][0]).toContain(
         `HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE: Invalid option: expected one of "${PermissionLevelNames[PermissionLevel.DENY]}"|"${PermissionLevelNames[PermissionLevel.READ]}"|"${PermissionLevelNames[PermissionLevel.WRITE]}"|"${PermissionLevelNames[PermissionLevel.FULL]}"`,
-      );
-      expect(spyProcessExit).toHaveBeenCalledWith(1);
-      restore();
-    });
+      )
+      expect(spyProcessExit).toHaveBeenCalledWith(1)
+      restore()
+    })
 
     it('when given a non-valid HD_NOTE_PERMISSIONS_DEFAULT_LOGGED_IN', async () => {
       const restore = mockedEnv(
@@ -431,14 +430,14 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      noteConfig();
+      )
+      noteConfig()
       expect(spyConsoleError.mock.calls[0][0]).toContain(
         `HD_NOTE_PERMISSIONS_DEFAULT_LOGGED_IN: Invalid option: expected one of "${PermissionLevelNames[PermissionLevel.DENY]}"|"${PermissionLevelNames[PermissionLevel.READ]}"|"${PermissionLevelNames[PermissionLevel.WRITE]}"|"${PermissionLevelNames[PermissionLevel.FULL]}"`,
-      );
-      expect(spyProcessExit).toHaveBeenCalledWith(1);
-      restore();
-    });
+      )
+      expect(spyProcessExit).toHaveBeenCalledWith(1)
+      restore()
+    })
 
     it('when given a non-valid HD_PERMISSIONS_MAX_GUEST_LEVEL', async () => {
       const restore = mockedEnv(
@@ -452,14 +451,14 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      noteConfig();
+      )
+      noteConfig()
       expect(spyConsoleError.mock.calls[0][0]).toContain(
         `HD_NOTE_PERMISSIONS_MAX_GUEST_LEVEL: Invalid option: expected one of "${PermissionLevelNames[PermissionLevel.DENY]}"|"${PermissionLevelNames[PermissionLevel.READ]}"|"${PermissionLevelNames[PermissionLevel.WRITE]}"|"${PermissionLevelNames[PermissionLevel.FULL]}"`,
-      );
-      expect(spyProcessExit).toHaveBeenCalledWith(1);
-      restore();
-    });
+      )
+      expect(spyProcessExit).toHaveBeenCalledWith(1)
+      restore()
+    })
 
     it('when HD_PERMISSIONS_MAX_GUEST_LEVEL is set to deny and HD_PERMISSION_DEFAULT_EVERYONE is set', async () => {
       const restore = mockedEnv(
@@ -473,66 +472,64 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      noteConfig();
+      )
+      noteConfig()
       expect(spyConsoleError.mock.calls[0][0]).toContain(
         `HD_NOTE: 'HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE' is set to '${PermissionLevelNames[PermissionLevel.READ]}', but 'HD_NOTE_PERMISSIONS_MAX_GUEST_LEVEL' is set to '${PermissionLevelNames[PermissionLevel.DENY]}'. This does not work since the default level may not be higher than the maximum guest level.`,
-      );
-      expect(spyProcessExit).toHaveBeenCalledWith(1);
-      restore();
-    });
+      )
+      expect(spyProcessExit).toHaveBeenCalledWith(1)
+      restore()
+    })
 
     describe('more complex permissions', () => {
       describe.each([
         [PermissionLevelNames[PermissionLevel.WRITE], PermissionLevelNames[PermissionLevel.READ]],
         [PermissionLevelNames[PermissionLevel.WRITE], PermissionLevelNames[PermissionLevel.DENY]],
         [PermissionLevelNames[PermissionLevel.READ], PermissionLevelNames[PermissionLevel.DENY]],
-      ])(
-        'check default everyone and logged-in interaction',
-        (everyonePermission, loggedInPermission) => {
-          it(`when HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE is set to ${everyonePermission}, but HD_PERMISSION_DEFAULT_LOGGED_IN is set to ${loggedInPermission}`, async () => {
-            const restore = mockedEnv(
-              {
-                HD_NOTE_FORBIDDEN_ALIASES: forbiddenAliases.join(','),
-                HD_NOTE_MAX_LENGTH: maxLength.toString(),
-                HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE: everyonePermission,
-                HD_NOTE_PERMISSIONS_DEFAULT_LOGGED_IN: loggedInPermission,
-              },
-              {
-                clear: true,
-              },
-            );
-            noteConfig();
-            expect(spyConsoleError.mock.calls[0][0]).toContain(
-              `HD_NOTE: 'HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE' is set to '${everyonePermission}', but 'HD_NOTE_PERMISSIONS_DEFAULT_LOGGED_IN' is set to '${loggedInPermission}'. This would give everyone greater permissions than logged-in users, and is not allowed since it doesn't make sense.`,
-            );
-            restore();
-          });
-        },
-      );
-      describe.each([
-        [PermissionLevelNames[PermissionLevel.READ], PermissionLevelNames[PermissionLevel.DENY]],
-      ])('check default everyone and max guest level full', (defaultEveryone) => {
-        it(`when HD_NOTE_PERMISSIONS_MAX_GUEST_LEVEL is set to ${PermissionLevelNames[PermissionLevel.FULL]} and HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE is set to ${defaultEveryone}`, async () => {
+      ])('check default everyone and logged-in interaction', (everyonePermission, loggedInPermission) => {
+        it(`when HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE is set to ${everyonePermission}, but HD_PERMISSION_DEFAULT_LOGGED_IN is set to ${loggedInPermission}`, async () => {
           const restore = mockedEnv(
             {
               HD_NOTE_FORBIDDEN_ALIASES: forbiddenAliases.join(','),
               HD_NOTE_MAX_LENGTH: maxLength.toString(),
-              HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE: defaultEveryone,
-              HD_NOTE_PERMISSIONS_MAX_GUEST_LEVEL: PermissionLevelNames[PermissionLevel.FULL],
+              HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE: everyonePermission,
+              HD_NOTE_PERMISSIONS_DEFAULT_LOGGED_IN: loggedInPermission,
             },
             {
               clear: true,
             },
-          );
-          noteConfig();
+          )
+          noteConfig()
           expect(spyConsoleError.mock.calls[0][0]).toContain(
-            `'HD_NOTE_PERMISSIONS_MAX_GUEST_LEVEL' is set to '${PermissionLevelNames[PermissionLevel.FULL]}', but 'HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE' is set to '${defaultEveryone}'. This does not allow the guest users to write in the notes they can create.`,
-          );
-          expect(spyProcessExit).toHaveBeenCalledWith(1);
-          restore();
-        });
-      });
+            `HD_NOTE: 'HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE' is set to '${everyonePermission}', but 'HD_NOTE_PERMISSIONS_DEFAULT_LOGGED_IN' is set to '${loggedInPermission}'. This would give everyone greater permissions than logged-in users, and is not allowed since it doesn't make sense.`,
+          )
+          restore()
+        })
+      })
+      describe.each([[PermissionLevelNames[PermissionLevel.READ], PermissionLevelNames[PermissionLevel.DENY]]])(
+        'check default everyone and max guest level full',
+        (defaultEveryone) => {
+          it(`when HD_NOTE_PERMISSIONS_MAX_GUEST_LEVEL is set to ${PermissionLevelNames[PermissionLevel.FULL]} and HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE is set to ${defaultEveryone}`, async () => {
+            const restore = mockedEnv(
+              {
+                HD_NOTE_FORBIDDEN_ALIASES: forbiddenAliases.join(','),
+                HD_NOTE_MAX_LENGTH: maxLength.toString(),
+                HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE: defaultEveryone,
+                HD_NOTE_PERMISSIONS_MAX_GUEST_LEVEL: PermissionLevelNames[PermissionLevel.FULL],
+              },
+              {
+                clear: true,
+              },
+            )
+            noteConfig()
+            expect(spyConsoleError.mock.calls[0][0]).toContain(
+              `'HD_NOTE_PERMISSIONS_MAX_GUEST_LEVEL' is set to '${PermissionLevelNames[PermissionLevel.FULL]}', but 'HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE' is set to '${defaultEveryone}'. This does not allow the guest users to write in the notes they can create.`,
+            )
+            expect(spyProcessExit).toHaveBeenCalledWith(1)
+            restore()
+          })
+        },
+      )
       describe.each([
         [PermissionLevelNames[PermissionLevel.WRITE], PermissionLevelNames[PermissionLevel.READ]],
         [PermissionLevelNames[PermissionLevel.WRITE], PermissionLevelNames[PermissionLevel.DENY]],
@@ -549,16 +546,16 @@ describe('noteConfig', () => {
             {
               clear: true,
             },
-          );
-          noteConfig();
+          )
+          noteConfig()
           expect(spyConsoleError.mock.calls[0][0]).toContain(
             `HD_NOTE: 'HD_NOTE_PERMISSIONS_DEFAULT_EVERYONE' is set to '${defaultEveryone}', but 'HD_NOTE_PERMISSIONS_MAX_GUEST_LEVEL' is set to '${maxGuestLevel}'. This does not work since the default level may not be higher than the maximum guest level.`,
-          );
-          expect(spyProcessExit).toHaveBeenCalledWith(1);
-          restore();
-        });
-      });
-    });
+          )
+          expect(spyProcessExit).toHaveBeenCalledWith(1)
+          restore()
+        })
+      })
+    })
 
     it('when given a negative retention days', async () => {
       const restore = mockedEnv(
@@ -572,14 +569,14 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      noteConfig();
+      )
+      noteConfig()
       expect(spyConsoleError.mock.calls[0][0]).toContain(
         'HD_NOTE_REVISION_RETENTION_DAYS: Too small: expected number to be >=0',
-      );
-      expect(spyProcessExit).toHaveBeenCalledWith(1);
-      restore();
-    });
+      )
+      expect(spyProcessExit).toHaveBeenCalledWith(1)
+      restore()
+    })
 
     it('when given a negative persistence interval', () => {
       const restore = mockedEnv(
@@ -594,13 +591,13 @@ describe('noteConfig', () => {
         {
           clear: true,
         },
-      );
-      noteConfig();
+      )
+      noteConfig()
       expect(spyConsoleError.mock.calls[0][0]).toContain(
         'HD_NOTE_PERSIST_INTERVAL: Too small: expected number to be >=0',
-      );
-      expect(spyProcessExit).toHaveBeenCalledWith(1);
-      restore();
-    });
-  });
-});
+      )
+      expect(spyProcessExit).toHaveBeenCalledWith(1)
+      restore()
+    })
+  })
+})

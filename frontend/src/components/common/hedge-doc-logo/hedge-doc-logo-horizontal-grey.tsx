@@ -3,8 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { LogoSize } from './logo-size'
+
 import React from 'react'
+
+import { LogoSize } from './logo-size'
 
 interface HedgeDocLogoHorizontalGreyProps {
   color: 'dark' | 'light'
@@ -19,7 +21,7 @@ export const HedgeDocLogoHorizontalGrey: React.FC<HedgeDocLogoHorizontalGreyProp
   size = LogoSize.MEDIUM,
   showText = true,
   width = 'auto',
-  className
+  className,
 }) => {
   return (
     <svg

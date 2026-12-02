@@ -3,14 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { useEffect, useMemo } from 'react'
+
 import { useAppTitle } from '../../../hooks/common/use-app-title'
 import { useNoteTitle } from '../../../hooks/common/use-note-title'
 import { useHasMarkdownContentBeenChangedInBackground } from './hooks/use-has-markdown-content-been-changed-in-background'
-import { useEffect, useMemo } from 'react'
 
-/**
- * Sets the note and app title for the browser window
- */
+/** Sets the note and app title for the browser window. */
 export const useNoteAndAppTitle = (): void => {
   const noteTitle = useNoteTitle()
   const appTitle = useAppTitle()

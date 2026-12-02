@@ -3,14 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { CompletionSource } from '@codemirror/autocomplete'
+import { t } from 'i18next'
+
 import type { CheatsheetExtension } from '../../../components/cheatsheet/cheatsheet-extension'
 import { BootstrapLazyIcons } from '../../../components/common/icons/bootstrap-icons'
 import { regexCompletion } from '../../../components/editor-page/editor-pane/autocompletions/regex-completion'
 import type { MarkdownRendererExtension } from '../../../components/markdown-renderer/extensions/_base-classes/markdown-renderer-extension'
 import { AppExtension } from '../../_base-classes/app-extension'
 import { BootstrapIconMarkdownExtension } from './bootstrap-icon-markdown-extension'
-import type { CompletionSource } from '@codemirror/autocomplete'
-import { t } from 'i18next'
 
 const bootstrapIconNames = Object.keys(BootstrapLazyIcons)
 
@@ -21,7 +23,7 @@ export class BootstrapIconAppExtension extends AppExtension {
 
   buildCheatsheetExtensions(): CheatsheetExtension[] {
     return [
-      { i18nKey: 'bootstrapIcon', categoryI18nKey: 'other', readMoreUrl: new URL('https://icons.getbootstrap.com/') }
+      { i18nKey: 'bootstrapIcon', categoryI18nKey: 'other', readMoreUrl: new URL('https://icons.getbootstrap.com/') },
     ]
   }
 
@@ -31,9 +33,9 @@ export class BootstrapIconAppExtension extends AppExtension {
         /:(?:[\w-]+:?)?/,
         bootstrapIconNames.map((icon) => ({
           detail: t('editor.autocompletions.icon') ?? undefined,
-          label: `:bi-${icon}:`
-        }))
-      )
+          label: `:bi-${icon}:`,
+        })),
+      ),
     ]
   }
 }

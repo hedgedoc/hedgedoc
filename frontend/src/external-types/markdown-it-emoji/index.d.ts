@@ -6,12 +6,13 @@
 
 declare module 'markdown-it-emoji' {
   import type MarkdownIt from 'markdown-it/lib'
+
   import type { EmojiOptions } from './interface'
   const markdownItEmoji: MarkdownIt.PluginWithOptions<EmojiOptions>
   const pluginVariations = {
     bare: markdownItEmoji,
     light: markdownItEmoji,
-    full: markdownItEmoji
+    full: markdownItEmoji,
   }
   export = pluginVariations
 }

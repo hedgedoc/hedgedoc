@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { render } from '@testing-library/react'
+
 import { mockI18n } from '../../../test-utils/mock-i18n'
 import { AsyncLoadingBoundary } from './async-loading-boundary'
-import { render } from '@testing-library/react'
 
 describe('Async loading boundary', () => {
   beforeAll(() => mockI18n())
@@ -14,7 +16,7 @@ describe('Async loading boundary', () => {
     const view = render(
       <AsyncLoadingBoundary loading={false} componentName={'test'}>
         children
-      </AsyncLoadingBoundary>
+      </AsyncLoadingBoundary>,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -23,7 +25,7 @@ describe('Async loading boundary', () => {
     const view = render(
       <AsyncLoadingBoundary loading={true} componentName={'test'}>
         children
-      </AsyncLoadingBoundary>
+      </AsyncLoadingBoundary>,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -32,7 +34,7 @@ describe('Async loading boundary', () => {
     const view = render(
       <AsyncLoadingBoundary loading={false} error={new Error('error')} componentName={'test'}>
         children
-      </AsyncLoadingBoundary>
+      </AsyncLoadingBoundary>,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -41,7 +43,7 @@ describe('Async loading boundary', () => {
     const view = render(
       <AsyncLoadingBoundary loading={true} error={new Error('error')} componentName={'test'}>
         children
-      </AsyncLoadingBoundary>
+      </AsyncLoadingBoundary>,
     )
     expect(view.container).toMatchSnapshot()
   })

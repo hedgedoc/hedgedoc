@@ -3,8 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { measurePerformance } from './measure-performance'
+
 import { Mock } from 'ts-mockery'
+
+import { measurePerformance } from './measure-performance'
 
 describe('measure performance', () => {
   it('uses the global performance functions', () => {
@@ -18,8 +20,8 @@ describe('measure performance', () => {
       get: () =>
         Mock.of<Performance>({
           mark: markMock,
-          measure: measureMock
-        })
+          measure: measureMock,
+        }),
     })
     const result = measurePerformance(measurementName, () => {
       return 'value'
@@ -32,7 +34,7 @@ describe('measure performance', () => {
 
   it('runs the task without global performance functions', () => {
     Object.defineProperty(window, 'performance', {
-      get: () => undefined
+      get: () => undefined,
     })
     const result = measurePerformance('measurementName', () => {
       return 'value'

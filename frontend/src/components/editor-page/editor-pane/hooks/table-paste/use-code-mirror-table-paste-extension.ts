@@ -3,20 +3,23 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useApplicationState } from '../../../../../hooks/common/use-application-state'
-import { changeEditorContent } from '../../../change-content-context/use-change-editor-content-callback'
-import { replaceSelection } from '../../tool-bar/formatters/replace-selection'
-import { isCursorInCodeFence } from './codefenceDetection'
-import { convertClipboardTableToMarkdown, isTable } from './table-extractor'
+
 import type { Extension } from '@codemirror/state'
 import { EditorView } from '@codemirror/view'
 import { Optional } from '@mrdrogdrog/optional'
 import { useMemo } from 'react'
 
+import { useApplicationState } from '../../../../../hooks/common/use-application-state'
+import { changeEditorContent } from '../../../change-content-context/use-change-editor-content-callback'
+import { replaceSelection } from '../../tool-bar/formatters/replace-selection'
+import { isCursorInCodeFence } from './codefenceDetection'
+import { convertClipboardTableToMarkdown, isTable } from './table-extractor'
+
 /**
- * Creates a {@link Extension code mirror extension} that handles the smart table detection on paste-from-clipboard events.
+ * Creates a {@link Extension code mirror extension} that handles the smart table detection on paste-from-clipboard
+ * events.
  *
- * @return the created {@link Extension code mirror extension}
+ * @returns The created {@link Extension code mirror extension}
  */
 export const useCodeMirrorTablePasteExtension = (): Extension[] => {
   const smartPaste = useApplicationState((state) => state.editorConfig.smartPaste)
@@ -36,8 +39,8 @@ export const useCodeMirrorTablePasteExtension = (): Extension[] => {
                 .ifPresent((markdownTable) => {
                   changeEditorContent(view, ({ currentSelection }) => replaceSelection(currentSelection, markdownTable))
                 })
-            }
-          })
+            },
+          }),
         ]
       : []
   }, [smartPaste])

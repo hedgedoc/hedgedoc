@@ -3,15 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React from 'react'
+import { useCallback } from 'react'
 import { Form } from 'react-bootstrap'
+
 import { useApplicationState } from '../../../hooks/common/use-application-state'
 import { setEditorIndentSpaces } from '../../../redux/editor-config/methods'
-import { useCallback } from 'react'
 
-/**
- * Input to change the number of spaces that are used for indentation in the editor.
- */
+/** Input to change the number of spaces that are used for indentation in the editor. */
 export const IndentSpacesSettingInput: React.FC = () => {
   const spaces = useApplicationState((state) => state.editorConfig.indentSpaces)
 

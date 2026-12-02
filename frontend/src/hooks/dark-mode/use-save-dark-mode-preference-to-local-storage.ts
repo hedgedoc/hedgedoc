@@ -3,17 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { DarkModePreference } from '../../redux/dark-mode/types'
-import { Logger } from '../../utils/logger'
-import { LocalStorageKey } from '../../utils/local-storage-key'
-import { useApplicationState } from '../common/use-application-state'
+
 import { useEffect } from 'react'
+
+import { DarkModePreference } from '../../redux/dark-mode/types'
+import { LocalStorageKey } from '../../utils/local-storage-key'
+import { Logger } from '../../utils/logger'
+import { useApplicationState } from '../common/use-application-state'
 
 const logger = new Logger('useSaveDarkModeToLocalStorage')
 
-/**
- * Saves the dark mode preference of the user in the browser's local storage.
- */
+/** Saves the dark mode preference of the user in the browser's local storage. */
 export const useSaveDarkModePreferenceToLocalStorage = () => {
   const preference = useApplicationState((state) => state.darkMode.darkModePreference)
   useEffect(() => {

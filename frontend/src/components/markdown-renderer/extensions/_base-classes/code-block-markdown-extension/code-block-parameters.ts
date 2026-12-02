@@ -14,13 +14,14 @@ interface CodeBlockParameters {
 /**
  * Parses the language name and additional parameters from a code block name input.
  *
- * @param text The text to parse
- * @return The parsed parameters
+ * @param text The text to parse.
+ *
+ * @returns The parsed parameters
  */
 export const parseCodeBlockParameters = (text: string): CodeBlockParameters => {
   const parsedText = codeFenceArguments.exec(text)
   return {
     language: parsedText?.[1].trim() ?? '',
-    codeFenceParameters: parsedText?.[2].trim() ?? ''
+    codeFenceParameters: parsedText?.[2].trim() ?? '',
   }
 }

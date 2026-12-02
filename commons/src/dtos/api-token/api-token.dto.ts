@@ -10,14 +10,8 @@ export const ApiTokenSchema = z
   .object({
     label: z.string().describe('The label of the token'),
     keyId: z.string().describe('The id of the token'),
-    createdAt: z
-      .string()
-      .datetime({ offset: false, local: false })
-      .describe('When this token was created'),
-    validUntil: z
-      .string()
-      .datetime({ offset: false, local: false })
-      .describe('How long this token is valid for'),
+    createdAt: z.string().datetime({ offset: false, local: false }).describe('When this token was created'),
+    validUntil: z.string().datetime({ offset: false, local: false }).describe('How long this token is valid for'),
     lastUsedAt: z
       .string()
       .datetime({ offset: false, local: false })

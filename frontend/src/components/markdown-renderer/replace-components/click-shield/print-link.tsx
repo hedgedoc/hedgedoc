@@ -13,6 +13,7 @@ export interface PrintLinkProps {
 /**
  * Renders a link that is only visible in print-mode.
  * This is required as a fallback for clickshield elements.
+ *
  * @param link The link to render.
  */
 export const PrintLink: React.FC<PrintLinkProps> = ({ link }) => {

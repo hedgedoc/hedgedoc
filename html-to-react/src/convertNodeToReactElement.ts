@@ -4,20 +4,22 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { ReactElement } from 'react'
-import { Node } from 'domhandler'
 import { ElementType } from 'domelementtype'
-import { processTextNode } from './elementTypes/ProcessTextNode.js'
-import { processTagNode } from './elementTypes/ProcessTagNode.js'
+import { Node } from 'domhandler'
+import { ReactElement } from 'react'
+
 import { processStyleNode } from './elementTypes/ProcessStyleNode.js'
+import { processTagNode } from './elementTypes/ProcessTagNode.js'
+import { processTextNode } from './elementTypes/ProcessTextNode.js'
 import { NodeToReactElementTransformer } from './NodeToReactElementTransformer.js'
 
 /**
- * Converts a htmlparser2 node to a React element
+ * Converts a htmlparser2 node to a React element.
  *
- * @param {Object} node The htmlparser2 node to convert
- * @param {Number} index The index of the current node
- * @param {Function} transform Transform function to apply to children of the node
+ * @param {Object} node The htmlparser2 node to convert.
+ * @param {Number} index The index of the current node.
+ * @param {Function} transform Transform function to apply to children of the node.
+ *
  * @returns {React.Element}
  */
 export function convertNodeToReactElement(

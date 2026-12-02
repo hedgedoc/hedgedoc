@@ -3,16 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { useSearchParams } from 'next/navigation'
 import type { Dispatch, SetStateAction } from 'react'
 import { useEffect, useRef } from 'react'
 import { useCallback, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
 
 /**
  * Extracts the value of a specified query parameter from the current page's URL.
  * If the parameter is not found, it returns `null`.
  *
  * @param paramName The name of the query parameter to extract.
+ *
  * @returns The value of the query parameter if found, or `null` if not present.
  */
 const extractSearchParam = (paramName: string): string | null => {
@@ -26,12 +28,14 @@ const extractSearchParam = (paramName: string): string | null => {
  * to both the local state and the URL simultaneously. It has the same signature as `useState`.
  *
  * @param paramName The name of the URL search parameter to synchronize with.
- * @param defaultValue The default value for the state if the parameter is not found in the URL. Can be a value or a function returning a value.
+ * @param defaultValue The default value for the state if the parameter is not found in the URL. Can be a value or a
+ *   function returning a value.
+ *
  * @returns A tuple containing the current state value and a function to update it.
  */
 export const useUrlParamState = <T extends string | null = string>(
   paramName: string,
-  defaultValue: T | (() => T)
+  defaultValue: T | (() => T),
 ): [T, Dispatch<SetStateAction<T>>] => {
   const searchParamsReact = useSearchParams()
   const [value, setValue] = useState<T>(() => {
@@ -60,15 +64,15 @@ export const useUrlParamState = <T extends string | null = string>(
         }
         window.history.replaceState(
           {
-            [paramName]: finalValue
+            [paramName]: finalValue,
           },
           '',
-          `?${searchParams}`
+          `?${searchParams}`,
         )
         return finalValue
       })
     },
-    [paramName]
+    [paramName],
   )
 
   useEffect(() => {

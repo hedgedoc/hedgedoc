@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { render } from '@testing-library/react'
+import React from 'react'
+
 import { TestMarkdownRenderer } from '../../../components/markdown-renderer/test-utils/test-markdown-renderer'
 import { mockI18n } from '../../../test-utils/mock-i18n'
 import { EmojiMarkdownRendererExtension } from './emoji-markdown-renderer-extension'
-import { render } from '@testing-library/react'
-import React from 'react'
 
 describe('Emoji Markdown Extension', () => {
   beforeAll(async () => {
@@ -21,14 +23,14 @@ describe('Emoji Markdown Extension', () => {
 
   it('renders an emoji code', () => {
     const view = render(
-      <TestMarkdownRenderer extensions={[new EmojiMarkdownRendererExtension()]} content={':smile:'} />
+      <TestMarkdownRenderer extensions={[new EmojiMarkdownRendererExtension()]} content={':smile:'} />,
     )
     expect(view.container).toMatchSnapshot()
   })
 
   it('renders a skin tone code', () => {
     const view = render(
-      <TestMarkdownRenderer extensions={[new EmojiMarkdownRendererExtension()]} content={':skin-tone-3:'} />
+      <TestMarkdownRenderer extensions={[new EmojiMarkdownRendererExtension()]} content={':skin-tone-3:'} />,
     )
     expect(view.container).toMatchSnapshot()
   })

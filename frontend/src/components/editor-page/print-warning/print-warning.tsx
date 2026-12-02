@@ -8,9 +8,7 @@ import React from 'react'
 import { Alert } from 'react-bootstrap'
 import { Trans } from 'react-i18next'
 
-/**
- * Renders a warning when the user tries to open the print dialog from the browser.
- */
+/** Renders a warning when the user tries to open the print dialog from the browser. */
 export const PrintWarning: React.FC = () => {
   return (
     <div className={'d-none d-print-block'}>

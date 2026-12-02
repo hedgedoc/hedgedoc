@@ -17,8 +17,10 @@ interface GistResponse {
 /**
  * Parses the given GitHub Gist URL to extract the gist ID from it.
  *
- * @param gistUrl The GitHub Gist URL to parse
+ * @param gistUrl The GitHub Gist URL to parse.
+ *
  * @returns The found Gist ID
+ *
  * @throws Error if the URL is not valid or not a plausible Gist URL
  */
 const parseGistId = (gistUrl: string): string => {
@@ -41,14 +43,16 @@ const parseGistId = (gistUrl: string): string => {
  *
  * @param gistUrl Public URL of the Gist.
  * @param token Optional GitHub access token.
+ *
  * @returns Content of the first file.
+ *
  * @throws Error If the URL or GitHub response is invalid, or the request fails.
  */
 export const fetchGist = async (gistUrl: string, token: string): Promise<string> => {
   const gistId = parseGistId(gistUrl)
   const headers: Record<string, string> = {
     Accept: 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28'
+    'X-GitHub-Api-Version': '2022-11-28',
   }
   if (token !== '') {
     headers.Authorization = `Bearer ${token}`
@@ -61,7 +65,7 @@ export const fetchGist = async (gistUrl: string, token: string): Promise<string>
         ? token === ''
           ? 'An access token is required'
           : 'The GitHub access token is invalid'
-        : 'The Gist could not be retrieved'
+        : 'The Gist could not be retrieved',
     )
   }
 

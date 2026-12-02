@@ -3,23 +3,23 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { useRouter } from 'next/navigation'
 import type { FormEvent } from 'react'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { Button, Card, Form } from 'react-bootstrap'
 import { Trans } from 'react-i18next'
 import { useAsync } from 'react-use'
+
 import { cancelPendingUser, confirmPendingUser, getPendingUserInfo } from '../../../api/auth/pending-user'
-import { useRouter } from 'next/navigation'
-import { useUiNotifications } from '../../notifications/ui-notification-boundary'
-import { UsernameLabelField } from '../../common/fields/username-label-field'
+import { useOnInputChange } from '../../../hooks/common/use-on-input-change'
 import { DisplayNameField } from '../../common/fields/display-name-field'
 import { ProfilePictureChoice, ProfilePictureSelectField } from '../../common/fields/profile-picture-select-field'
-import { useOnInputChange } from '../../../hooks/common/use-on-input-change'
+import { UsernameLabelField } from '../../common/fields/username-label-field'
+import { useUiNotifications } from '../../notifications/ui-notification-boundary'
 import { fetchAndSetUser } from '../utils/fetch-and-set-user'
 
-/**
- * The card where a new user can enter their user information.
- */
+/** The card where a new user can enter their user information. */
 export const NewUserCard: React.FC = () => {
   const router = useRouter()
   const { showErrorNotificationBuilder } = useUiNotifications()
@@ -48,12 +48,12 @@ export const NewUserCard: React.FC = () => {
       confirmPendingUser({
         username,
         displayName,
-        profilePicture
+        profilePicture,
       })
         .then(() => fetchAndSetUser())
         .catch(showErrorNotificationBuilder('login.welcome.error'))
     },
-    [pictureChoice, value, username, displayName, showErrorNotificationBuilder]
+    [pictureChoice, value, username, displayName, showErrorNotificationBuilder],
   )
 
   const cancelUserCreation = useCallback(() => {

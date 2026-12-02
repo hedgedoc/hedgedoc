@@ -19,7 +19,7 @@ describe('Intro page', () => {
 
     it("won't show anything if no content was found", () => {
       cy.intercept('/public/intro.md', {
-        statusCode: 404
+        statusCode: 404,
       })
       cy.visitHome()
 

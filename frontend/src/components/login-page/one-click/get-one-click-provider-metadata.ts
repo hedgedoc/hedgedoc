@@ -3,6 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { AuthProviderInterface } from '@hedgedoc/commons'
+import { AuthProviderType } from '@hedgedoc/commons'
 import type { Icon } from 'react-bootstrap-icons'
 import {
   Exclamation as IconExclamation,
@@ -13,12 +16,12 @@ import {
   Paypal as IconPaypal,
   Discord as IconDiscord,
   Facebook as IconFacebook,
-  Mastodon as IconMastodon
+  Mastodon as IconMastodon,
 } from 'react-bootstrap-icons'
+
 import { Logger } from '../../../utils/logger'
-import type { AuthProviderInterface } from '@hedgedoc/commons'
-import { AuthProviderType } from '@hedgedoc/commons'
 import { IconGitlab } from '../../common/icons/additional/icon-gitlab'
+
 import styles from './one-click-login-button.module.scss'
 
 export interface OneClickMetadata {
@@ -34,7 +37,8 @@ const logger = new Logger('GetOneClickProviderMetadata')
  * Returns metadata about the given one-click provider for rendering a relevant login button.
  *
  * @param provider The provider for which to retrieve the metadata.
- * @return Name, icon, URL and CSS class of the given provider for rendering a login button.
+ *
+ * @returns Name, icon, URL and CSS class of the given provider for rendering a login button.
  */
 export const getOneClickProviderMetadata = (provider: AuthProviderInterface): OneClickMetadata => {
   if (provider.type !== AuthProviderType.OIDC) {
@@ -43,7 +47,7 @@ export const getOneClickProviderMetadata = (provider: AuthProviderInterface): On
       name: '',
       icon: IconExclamation,
       className: '',
-      url: '#'
+      url: '#',
     }
   }
   let icon: Icon = IconPersonRolodex
@@ -88,6 +92,6 @@ export const getOneClickProviderMetadata = (provider: AuthProviderInterface): On
     name: provider.providerName,
     icon,
     className,
-    url: `/api/private/auth/oidc/${provider.identifier}`
+    url: `/api/private/auth/oidc/${provider.identifier}`,
   }
 }

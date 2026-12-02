@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { PropsWithDataCypressId } from '../../../utils/cypress-attribute'
+
 import type { RefObject } from 'react'
 import type { Icon } from 'react-bootstrap-icons'
+
+import type { PropsWithDataCypressId } from '../../../utils/cypress-attribute'
 
 export interface SpecificSidebarEntryProps {
   className?: string
@@ -32,7 +34,7 @@ export enum DocumentSidebarMenuSelection {
   NOTE_INFO,
   MEDIA_BROWSER,
   IMPORT,
-  EXPORT
+  EXPORT,
 }
 
 export interface SpecificSidebarMenuProps {

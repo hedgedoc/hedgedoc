@@ -3,15 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { FrontendConfigInterface } from '@hedgedoc/commons'
 import { AuthProviderType, PermissionLevel } from '@hedgedoc/commons'
+import type { NextApiRequest, NextApiResponse } from 'next'
+
 import {
   HttpMethod,
   respondToMatchingRequest,
-  respondToTestRequest
+  respondToTestRequest,
 } from '../../../handler-utils/respond-to-matching-request'
 import { isTestMode } from '../../../utils/test-modes'
-import type { NextApiRequest, NextApiResponse } from 'next'
 
 const initialConfig: FrontendConfigInterface = {
   allowRegister: true,
@@ -19,14 +21,14 @@ const initialConfig: FrontendConfigInterface = {
   allowChooseUsername: true,
   branding: {
     name: 'DEMO Corp',
-    logo: '/public/img/demo.png'
+    logo: '/public/img/demo.png',
   },
   guestAccess: PermissionLevel.WRITE,
   useImageProxy: false,
   specialUrls: {
     privacy: 'https://example.com/privacy',
     termsOfUse: 'https://example.com/termsOfUse',
-    imprint: 'https://example.com/imprint'
+    imprint: 'https://example.com/imprint',
   },
   version: {
     major: isTestMode ? 0 : 2,
@@ -34,27 +36,27 @@ const initialConfig: FrontendConfigInterface = {
     patch: 0,
     preRelease: isTestMode ? undefined : '',
     commit: 'mock',
-    fullString: `${isTestMode ? 0 : 2}.0.0`
+    fullString: `${isTestMode ? 0 : 2}.0.0`,
   },
   plantUmlServer: isTestMode ? 'http://mock-plantuml.local' : 'https://www.plantuml.com/plantuml',
   maxDocumentLength: isTestMode ? 200 : 1000000,
   authProviders: [
     {
-      type: AuthProviderType.LOCAL
+      type: AuthProviderType.LOCAL,
     },
     {
       type: AuthProviderType.LDAP,
       identifier: 'test-ldap',
       providerName: 'Test LDAP',
-      theme: null
+      theme: null,
     },
     {
       type: AuthProviderType.OIDC,
       identifier: 'test-oidc',
       providerName: 'Test OIDC',
-      theme: null
-    }
-  ]
+      theme: null,
+    },
+  ],
 }
 
 let currentConfig: FrontendConfigInterface = initialConfig
@@ -66,13 +68,13 @@ const handler = (req: NextApiRequest, res: NextApiResponse) => {
     res,
     currentConfig,
     200,
-    false
+    false,
   )
   if (!responseSuccessful) {
     respondToTestRequest<FrontendConfigInterface>(req, res, () => {
       currentConfig = {
         ...initialConfig,
-        ...(req.body as FrontendConfigInterface)
+        ...(req.body as FrontendConfigInterface),
       }
       return currentConfig
     })

@@ -5,9 +5,7 @@
  */
 import { useEffect } from 'react'
 
-/**
- * Makes the HTML body transparent.
- */
+/** Makes the HTML body transparent. */
 export const useTransparentBodyBackground = () => {
   useEffect(() => {
     document.body.classList.add('bg-transparent')

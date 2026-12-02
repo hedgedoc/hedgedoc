@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { CommonFieldProps } from './fields'
+
 import React, { useEffect, useMemo } from 'react'
 import { Form } from 'react-bootstrap'
+
 import { useFrontendConfig } from '../frontend-config-context/use-frontend-config'
+import type { CommonFieldProps } from './fields'
 
 interface DisplayNameFieldProps extends CommonFieldProps {
   initialValue?: string
@@ -25,7 +27,7 @@ export const DisplayNameField: React.FC<DisplayNameFieldProps> = ({
   onChange,
   value,
   initialValue,
-  onValidityChange
+  onValidityChange,
 }) => {
   const isValid = useMemo(() => value.trim() !== '' && value !== initialValue, [value, initialValue])
   const profileEditsAllowed = useFrontendConfig().allowProfileEdits

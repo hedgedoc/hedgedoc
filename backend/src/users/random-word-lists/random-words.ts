@@ -195,7 +195,7 @@ export const items = [
   'coasters',
   'thermostat',
   'zipper',
-];
+]
 
 export const adjectives = [
   'aback',
@@ -1331,4 +1331,4 @@ export const adjectives = [
   'zesty',
   'zippy',
   'zonked',
-];
+]

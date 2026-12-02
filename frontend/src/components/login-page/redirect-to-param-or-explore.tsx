@@ -5,6 +5,7 @@
  */
 
 import React from 'react'
+
 import { Redirect } from '../common/redirect'
 import { useGetPostLoginRedirectUrl } from './utils/use-get-post-login-redirect-url'
 

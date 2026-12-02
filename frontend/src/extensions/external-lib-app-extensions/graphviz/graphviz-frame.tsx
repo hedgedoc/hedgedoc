@@ -3,19 +3,22 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { useAsync } from 'react-use'
+
+import { ApplicationErrorAlert } from '../../../components/common/application-error-alert/application-error-alert'
 import { AsyncLoadingBoundary } from '../../../components/common/async-loading-boundary/async-loading-boundary'
 import type { CodeProps } from '../../../components/markdown-renderer/replace-components/code-block-component-replacer'
 import { cypressId } from '../../../utils/cypress-attribute'
 import { Logger } from '../../../utils/logger'
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { useAsync } from 'react-use'
-import { ApplicationErrorAlert } from '../../../components/common/application-error-alert/application-error-alert'
 
 const log = new Logger('GraphvizFrame')
 /**
  * Renders a graphviz diagram.
  *
- * @param code The code for the diagram
+ * @param code The code for the diagram.
+ *
  * @see https://graphviz.org/
  */
 export const GraphvizFrame: React.FC<CodeProps> = ({ code }) => {
@@ -25,7 +28,7 @@ export const GraphvizFrame: React.FC<CodeProps> = ({ code }) => {
   const {
     value: graphvizImport,
     error: libLoadingError,
-    loading: isLibLoading
+    loading: isLibLoading,
   } = useAsync(() => import(/* webpackChunkName: "d3-graphviz" */ 'd3-graphviz'), [])
 
   const showError = useCallback((error: string) => {
@@ -49,7 +52,7 @@ export const GraphvizFrame: React.FC<CodeProps> = ({ code }) => {
       graphvizImport
         .graphviz(container.current, {
           useWorker: false,
-          zoom: false
+          zoom: false,
         })
         .onerror(showError)
         .renderDot(code)

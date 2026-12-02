@@ -3,15 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React, { Fragment } from 'react'
 import { Button } from 'react-bootstrap'
 import { Trans, useTranslation } from 'react-i18next'
+
 import { useApplicationState } from '../../../hooks/common/use-application-state'
 import { UserAvatar } from '../../common/user-avatar/user-avatar'
 
-/**
- * Shows the current avatar and the placeholder for changing it.
- */
+/** Shows the current avatar and the placeholder for changing it. */
 export const AvatarSection: React.FC = () => {
   useTranslation()
   const user = useApplicationState((state) => state.user)

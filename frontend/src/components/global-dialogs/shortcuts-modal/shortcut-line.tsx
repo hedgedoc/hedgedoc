@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { AltKey } from './alt-key'
-import { ModifierKey } from './modifier-key'
+
 import React from 'react'
 import { ListGroup } from 'react-bootstrap'
 import { Trans, useTranslation } from 'react-i18next'
+
+import { AltKey } from './alt-key'
+import { ModifierKey } from './modifier-key'
 
 interface ShortcutLineProps {
   functionNameI18nKey: string
@@ -17,18 +19,18 @@ interface ShortcutLineProps {
 }
 
 /**
- * Renders one shortcut hint for the modal
+ * Renders one shortcut hint for the modal.
  *
- * @param functionNameI18nKey The i18n key of the function name that is associated to the shortcut
- * @param showAltKey Defines if the shortcut requires the alt/option key
- * @param showModifierKey Defines if the shortcut requires the control/command key
- * @param functionKeyCode The actual key of the shortcut
+ * @param functionNameI18nKey The i18n key of the function name that is associated to the shortcut.
+ * @param showAltKey Defines if the shortcut requires the alt/option key.
+ * @param showModifierKey Defines if the shortcut requires the control/command key.
+ * @param functionKeyCode The actual key of the shortcut.
  */
 export const ShortcutLine: React.FC<ShortcutLineProps> = ({
   functionNameI18nKey,
   showAltKey,
   showModifierKey,
-  functionKeyCode
+  functionKeyCode,
 }) => {
   useTranslation()
 

@@ -3,10 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { registerAs } from '@nestjs/config';
-import z from 'zod';
 
-import { Theme } from './theme.enum';
+import { registerAs } from '@nestjs/config'
+import z from 'zod'
+
+import { Theme } from './theme.enum'
 import {
   ensureNoDuplicatesExist,
   parseOptionalBoolean,
@@ -14,8 +15,8 @@ import {
   printConfigErrorAndExit,
   readOptionalFileContents,
   toArrayConfig,
-} from './utils';
-import { buildErrorMessage, extractDescriptionFromZodIssue } from './zod-error-message';
+} from './utils'
+import { buildErrorMessage, extractDescriptionFromZodIssue } from './zod-error-message'
 
 const ldapSchema = z
   .object({
@@ -28,15 +29,9 @@ const ldapSchema = z
     searchFilter: z.string().default('(uid={{username}})').describe('HD_AUTH_LDAP_*_SEARCH_FILTER'),
     searchAttributes: z.array(z.string()).optional().describe('HD_AUTH_LDAP_*_SEARCH_ATTRIBUTES'),
     userIdField: z.string().default('uid').describe('HD_AUTH_LDAP_*_USER_ID_FIELD'),
-    displayNameField: z
-      .string()
-      .default('displayName')
-      .describe('HD_AUTH_LDAP_*_DISPLAY_NAME_FIELD'),
+    displayNameField: z.string().default('displayName').describe('HD_AUTH_LDAP_*_DISPLAY_NAME_FIELD'),
     emailField: z.string().default('mail').describe('HD_AUTH_LDAP_*_EMAIL_FIELD'),
-    profilePictureField: z
-      .string()
-      .default('jpegPhoto')
-      .describe('HD_AUTH_LDAP_*_PROFILE_PICTURE_FIELD'),
+    profilePictureField: z.string().default('jpegPhoto').describe('HD_AUTH_LDAP_*_PROFILE_PICTURE_FIELD'),
     tlsCaCerts: z
       .array(
         z.string({
@@ -45,15 +40,9 @@ const ldapSchema = z
       )
       .optional()
       .describe('HD_AUTH_LDAP_*_TLS_CA_CERTS'),
-    tlsRejectUnauthorized: z
-      .boolean()
-      .default(true)
-      .describe('HD_AUTH_LDAP_*_TLS_REJECT_UNAUTHORIZED'),
+    tlsRejectUnauthorized: z.boolean().default(true).describe('HD_AUTH_LDAP_*_TLS_REJECT_UNAUTHORIZED'),
     tlsSniName: z.string().optional().describe('HD_AUTH_LDAP_*_TLS_SNI_NAME'),
-    tlsAllowPartialTrustChain: z
-      .boolean()
-      .optional()
-      .describe('HD_AUTH_LDAP_*_TLS_ALLOW_PARTIAL_TRUST_CHAIN'),
+    tlsAllowPartialTrustChain: z.boolean().optional().describe('HD_AUTH_LDAP_*_TLS_ALLOW_PARTIAL_TRUST_CHAIN'),
     tlsMinVersion: z
       .enum(['TLSv1', 'TLSv1.1', 'TLSv1.2', 'TLSv1.3'])
       .optional()
@@ -64,23 +53,23 @@ const ldapSchema = z
       .describe('HD_AUTH_LDAP_*_TLS_MAX_VERSION'),
   })
   .superRefine((config, ctx) => {
-    const tlsMin = config.tlsMinVersion?.replace('TLSv', '');
-    const tlsMax = config.tlsMaxVersion?.replace('TLSv', '');
+    const tlsMin = config.tlsMinVersion?.replace('TLSv', '')
+    const tlsMax = config.tlsMaxVersion?.replace('TLSv', '')
     if (tlsMin && tlsMax && tlsMin > tlsMax) {
       ctx.issues.push({
         code: 'custom',
         message: 'TLS min version must be less than or equal to TLS max version',
         input: config,
-      });
+      })
     }
     if ((tlsMin && tlsMin < '1.2') || (tlsMax && tlsMax < '1.2')) {
       ctx.issues.push({
         code: 'custom',
         message: 'For security reasons, consider using TLS version 1.2 or higher',
         input: config,
-      });
+      })
     }
-  });
+  })
 
 const oidcSchema = z.object({
   identifier: z.string().describe('HD_AUTH_OIDC_SERVERS'),
@@ -97,13 +86,10 @@ const oidcSchema = z.object({
   usernameField: z.string().default('preferred_username').describe('HD_AUTH_OIDC_*_USERNAME_FIELD'),
   userIdField: z.string().default('sub').describe('HD_AUTH_OIDC_*_USER_ID_FIELD'),
   displayNameField: z.string().default('name').describe('HD_AUTH_OIDC_*_DISPLAY_NAME_FIELD'),
-  profilePictureField: z
-    .string()
-    .default('picture')
-    .describe('HD_AUTH_OIDC_*_PROFILE_PICTURE_FIELD'),
+  profilePictureField: z.string().default('picture').describe('HD_AUTH_OIDC_*_PROFILE_PICTURE_FIELD'),
   emailField: z.string().default('email').describe('HD_AUTH_OIDC_*_EMAIL_FIELD'),
   enableRegistration: z.boolean().default(true).describe('HD_AUTH_OIDC_*_ENABLE_REGISTRATION'),
-});
+})
 
 const schema = z.object({
   allowProfileEdits: z.boolean().default(true).describe('HD_AUTH_ALLOW_PROFILE_EDITS'),
@@ -125,28 +111,24 @@ const schema = z.object({
   }),
   ldap: z.array(ldapSchema).describe('HD_AUTH_LDAP_*'),
   oidc: z.array(oidcSchema).describe('HD_AUTH_OIDC_*'),
-});
+})
 
-export type AuthConfig = z.infer<typeof schema>;
-export type LdapConfig = z.infer<typeof ldapSchema>;
-export type OidcConfig = z.infer<typeof oidcSchema>;
+export type AuthConfig = z.infer<typeof schema>
+export type LdapConfig = z.infer<typeof ldapSchema>
+export type OidcConfig = z.infer<typeof oidcSchema>
 
 export default registerAs('authConfig', () => {
-  const ldapServers = (process.env.HD_AUTH_LDAP_SERVERS?.split(',') ?? []).map((name) =>
-    name.toUpperCase(),
-  );
-  ensureNoDuplicatesExist('LDAP', ldapServers);
+  const ldapServers = (process.env.HD_AUTH_LDAP_SERVERS?.split(',') ?? []).map((name) => name.toUpperCase())
+  ensureNoDuplicatesExist('LDAP', ldapServers)
 
-  const oidcServers = (process.env.HD_AUTH_OIDC_SERVERS?.split(',') ?? []).map((name) =>
-    name.toUpperCase(),
-  );
-  ensureNoDuplicatesExist('OIDC', oidcServers);
+  const oidcServers = (process.env.HD_AUTH_OIDC_SERVERS?.split(',') ?? []).map((name) => name.toUpperCase())
+  ensureNoDuplicatesExist('OIDC', oidcServers)
 
   const ldapConfig: Partial<LdapConfig>[] = ldapServers.map((name) => {
-    const caFiles = toArrayConfig(process.env[`HD_AUTH_LDAP_${name}_TLS_CERT_PATHS`], ',');
-    let tlsCaCerts = undefined;
+    const caFiles = toArrayConfig(process.env[`HD_AUTH_LDAP_${name}_TLS_CERT_PATHS`], ',')
+    let tlsCaCerts = undefined
     if (caFiles) {
-      tlsCaCerts = caFiles.map((fileName) => readOptionalFileContents(fileName));
+      tlsCaCerts = caFiles.map((fileName) => readOptionalFileContents(fileName))
     }
     return {
       identifier: name.toLowerCase(),
@@ -163,9 +145,7 @@ export default registerAs('authConfig', () => {
       profilePictureField: process.env[`HD_AUTH_LDAP_${name}_PROFILE_PICTURE_FIELD`],
       // Technically this can be (string | undefined)[] | undefined, but an undefined array element tells us that the file is not there and the user input is invalid
       tlsCaCerts: tlsCaCerts as string[] | undefined,
-      tlsRejectUnauthorized: parseOptionalBoolean(
-        process.env[`HD_AUTH_LDAP_${name}_TLS_REJECT_UNAUTHORIZED`],
-      ),
+      tlsRejectUnauthorized: parseOptionalBoolean(process.env[`HD_AUTH_LDAP_${name}_TLS_REJECT_UNAUTHORIZED`]),
       tlsSniName: process.env[`HD_AUTH_LDAP_${name}_TLS_SNI_NAME`],
       tlsAllowPartialTrustChain: parseOptionalBoolean(
         process.env[`HD_AUTH_LDAP_${name}_TLS_ALLOW_PARTIAL_TRUST_CHAIN`],
@@ -174,8 +154,8 @@ export default registerAs('authConfig', () => {
         | 'TLSv1' // This typecast is required since zod validates the input later but TypeScript already expects valid input
         | undefined,
       tlsMaxVersion: process.env[`HD_AUTH_LDAP_${name}_TLS_MAX_VERSION`] as 'TLSv1' | undefined,
-    };
-  });
+    }
+  })
 
   const oidcConfig: Partial<OidcConfig>[] = oidcServers.map((name) => ({
     identifier: name.toLowerCase(),
@@ -194,10 +174,8 @@ export default registerAs('authConfig', () => {
     displayNameField: process.env[`HD_AUTH_OIDC_${name}_DISPLAY_NAME_FIELD`],
     profilePictureField: process.env[`HD_AUTH_OIDC_${name}_PROFILE_PICTURE_FIELD`],
     emailField: process.env[`HD_AUTH_OIDC_${name}_EMAIL_FIELD`],
-    enableRegistration: parseOptionalBoolean(
-      process.env[`HD_AUTH_OIDC_${name}_ENABLE_REGISTRATION`],
-    ),
-  }));
+    enableRegistration: parseOptionalBoolean(process.env[`HD_AUTH_OIDC_${name}_ENABLE_REGISTRATION`]),
+  }))
 
   const authConfig = schema.safeParse({
     allowProfileEdits: parseOptionalBoolean(process.env.HD_AUTH_ALLOW_PROFILE_EDITS),
@@ -210,13 +188,11 @@ export default registerAs('authConfig', () => {
     local: {
       enableLogin: parseOptionalBoolean(process.env.HD_AUTH_LOCAL_ENABLE_LOGIN),
       enableRegister: parseOptionalBoolean(process.env.HD_AUTH_LOCAL_ENABLE_REGISTER),
-      minimalPasswordStrength: parseOptionalNumber(
-        process.env.HD_AUTH_LOCAL_MINIMAL_PASSWORD_STRENGTH,
-      ),
+      minimalPasswordStrength: parseOptionalNumber(process.env.HD_AUTH_LOCAL_MINIMAL_PASSWORD_STRENGTH),
     },
     ldap: ldapConfig,
     oidc: oidcConfig,
-  });
+  })
 
   if (authConfig.error) {
     const errorMessages = authConfig.error.issues.map((issue) =>
@@ -224,9 +200,9 @@ export default registerAs('authConfig', () => {
         ldap: ldapServers,
         oidc: oidcServers,
       }),
-    );
-    const errorMessage = buildErrorMessage(errorMessages);
-    return printConfigErrorAndExit(errorMessage);
+    )
+    const errorMessage = buildErrorMessage(errorMessages)
+    return printConfigErrorAndExit(errorMessage)
   }
-  return authConfig.data;
-});
+  return authConfig.data
+})

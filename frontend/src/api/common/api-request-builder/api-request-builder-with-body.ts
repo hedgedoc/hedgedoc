@@ -16,7 +16,8 @@ export abstract class ApiRequestBuilderWithBody<ResponseType, RequestBodyType> e
    * used during the execution of the request.
    *
    * @param bodyData The data to use as request body.
-   * @return The API request instance itself for chaining.
+   *
+   * @returns The API request instance itself for chaining.
    */
   withBody(bodyData: BodyInit): this {
     this.requestBody = bodyData
@@ -27,7 +28,9 @@ export abstract class ApiRequestBuilderWithBody<ResponseType, RequestBodyType> e
    * Adds a JSON-encoded body part to the API request. This method will set the content-type header appropriately.
    *
    * @param bodyData The data to use as request body. Will get stringified to JSON.
-   * @return The API request instance itself for chaining.
+   *
+   * @returns The API request instance itself for chaining.
+   *
    * @see withBody
    */
   withJsonBody(bodyData: RequestBodyType): this {

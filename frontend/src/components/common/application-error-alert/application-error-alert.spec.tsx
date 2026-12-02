@@ -5,11 +5,12 @@
  */
 
 import { render } from '@testing-library/react'
-import { ApplicationErrorAlert } from './application-error-alert'
+
 import type { AlertIconProps } from './alert-icon'
+import { ApplicationErrorAlert } from './application-error-alert'
 
 jest.mock('./alert-icon', () => ({
-  AlertIcon: (props: AlertIconProps) => `This is a mock for "AlertIcon". Props: ${JSON.stringify(props)}`
+  AlertIcon: (props: AlertIconProps) => `This is a mock for "AlertIcon". Props: ${JSON.stringify(props)}`,
 }))
 
 describe('ApplicationErrorAlert', () => {
@@ -17,7 +18,7 @@ describe('ApplicationErrorAlert', () => {
     const view = render(
       <ApplicationErrorAlert className={'test-class'}>
         <span>Test Child</span>
-      </ApplicationErrorAlert>
+      </ApplicationErrorAlert>,
     )
 
     expect(view.container).toMatchSnapshot()

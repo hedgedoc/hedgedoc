@@ -3,25 +3,27 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { RefObject } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
+
 import type { ScrollState } from '../../../editor-page/synced-scroll/scroll-props'
 import { findLineMarks } from '../../../editor-page/synced-scroll/utils'
 import type { LineMarkerPosition } from '../../../markdown-renderer/extensions/linemarker/types'
-import type { RefObject } from 'react'
-import { useCallback, useEffect, useRef } from 'react'
 
 /**
  * Scrolls the given container to the correct {@link LineMarkerPosition}.
  *
  * @param scrollState The current {@link ScrollState}
  * @param lineMarks An array of the current {@link LineMarkerPosition LineMarkerPositions}.
- * @param contentLineCount The number of lines
- * @param scrollContainer The container to scroll in
+ * @param contentLineCount The number of lines.
+ * @param scrollContainer The container to scroll in.
  */
 export const useScrollToLineMark = (
   scrollState: ScrollState | null,
   lineMarks: LineMarkerPosition[],
   contentLineCount: number,
-  scrollContainer: RefObject<HTMLElement>
+  scrollContainer: RefObject<HTMLElement>,
 ): void => {
   const lastScrollPosition = useRef<number>()
 
@@ -32,10 +34,10 @@ export const useScrollToLineMark = (
       }
       lastScrollPosition.current = targetPosition
       scrollContainer.current.scrollTo({
-        top: targetPosition
+        top: targetPosition,
       })
     },
-    [scrollContainer]
+    [scrollContainer],
   )
 
   useEffect(() => {

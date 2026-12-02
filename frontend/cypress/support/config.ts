@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { AuthProviderType } from '@hedgedoc/commons'
-import { HttpMethod } from '../../src/handler-utils/respond-to-matching-request'
+
 import { IGNORE_MOTD, MOTD_LOCAL_STORAGE_KEY } from '../../src/components/global-dialogs/motd-modal/local-storage-keys'
+import { HttpMethod } from '../../src/handler-utils/respond-to-matching-request'
 
 declare namespace Cypress {
   interface Chainable {
@@ -17,23 +19,23 @@ declare namespace Cypress {
 
 export const branding = {
   name: 'DEMO Corp',
-  logo: '/public/img/demo.png'
+  logo: '/public/img/demo.png',
 }
 
 export const authProviders = [
   {
-    type: AuthProviderType.LOCAL
+    type: AuthProviderType.LOCAL,
   },
   {
     type: AuthProviderType.LDAP,
     identifier: 'test-ldap',
-    providerName: 'Test LDAP'
+    providerName: 'Test LDAP',
   },
   {
     type: AuthProviderType.OIDC,
     identifier: 'test-oidc',
-    providerName: 'Test OIDC'
-  }
+    providerName: 'Test OIDC',
+  },
 ]
 
 export const config = {
@@ -47,17 +49,17 @@ export const config = {
   specialUrls: {
     privacy: 'https://example.com/privacy',
     termsOfUse: 'https://example.com/termsOfUse',
-    imprint: 'https://example.com/imprint'
+    imprint: 'https://example.com/imprint',
   },
   version: {
     major: 0,
     minor: 0,
     patch: 0,
     preRelease: '',
-    commit: 'MOCK'
+    commit: 'MOCK',
   },
   plantumlServer: 'http://mock-plantuml.local',
-  maxDocumentLength: 200
+  maxDocumentLength: 200,
 }
 
 Cypress.Commands.add('loadConfig', (additionalConfig?: Partial<typeof config>) => {
@@ -79,9 +81,9 @@ beforeEach(() => {
 
   cy.intercept('GET', '/public/motd.md', {
     body: '404 Not Found!',
-    statusCode: 404
+    statusCode: 404,
   })
   cy.intercept('HEAD', '/public/motd.md', {
-    statusCode: 404
+    statusCode: 404,
   })
 })

@@ -3,14 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { MarkdownRendererExtension } from '../_base-classes/markdown-renderer-extension'
+
 import type MarkdownIt from 'markdown-it'
 import linkify from 'markdown-it/lib/rules_core/linkify'
 import tlds from 'tlds'
 
-/**
- * A markdown extension that detects plain text URLs and converts them into links.
- */
+import { MarkdownRendererExtension } from '../_base-classes/markdown-renderer-extension'
+
+/** A markdown extension that detects plain text URLs and converts them into links. */
 export class LinkifyFixMarkdownExtension extends MarkdownRendererExtension {
   public configureMarkdownItPost(markdownIt: MarkdownIt): void {
     markdownIt.linkify.tlds(tlds)

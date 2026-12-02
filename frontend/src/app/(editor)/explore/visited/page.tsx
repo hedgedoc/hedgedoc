@@ -5,6 +5,7 @@
  */
 
 import type { NextPage } from 'next'
+
 import { ExploreNotesSection } from '../../../../components/explore-page/explore-notes-section/explore-notes-section'
 import { Mode } from '../../../../components/explore-page/mode-selection/mode'
 

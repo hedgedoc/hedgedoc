@@ -8,6 +8,7 @@
 import type { PropsWithChildren } from 'react'
 import { createContext, useContext } from 'react'
 import React from 'react'
+
 import type { MotdApiResponse } from '../global-dialogs/motd-modal/fetch-motd'
 
 const motdContext = createContext<MotdApiResponse | undefined>(undefined)

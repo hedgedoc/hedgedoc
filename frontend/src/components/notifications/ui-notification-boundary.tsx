@@ -4,17 +4,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Logger } from '../../utils/logger'
-import type { DispatchOptions, UiNotification } from './types'
-import { UiNotifications } from './ui-notifications'
+
 import type { TOptions } from 'i18next'
 import { DateTime } from 'luxon'
 import type { PropsWithChildren } from 'react'
 import React, { createContext, useCallback, useContext, useMemo } from 'react'
 import { ExclamationTriangle as IconExclamationTriangle } from 'react-bootstrap-icons'
 import { useTranslation } from 'react-i18next'
-import { v4 as uuid } from 'uuid'
 import { useMap } from 'react-use'
+import { v4 as uuid } from 'uuid'
+
+import { Logger } from '../../utils/logger'
+import type { DispatchOptions, UiNotification } from './types'
+import { UiNotifications } from './ui-notifications'
 
 const log = new Logger('Notifications')
 
@@ -22,22 +24,20 @@ interface UiNotificationContext {
   dispatchUiNotification: (
     titleI18nKey: string,
     contentI18nKey: string,
-    dispatchOptions: Partial<DispatchOptions>
+    dispatchOptions: Partial<DispatchOptions>,
   ) => void
 
   showErrorNotificationBuilder: (
     messageI18nKey: string,
     messageI18nOptions?: TOptions,
-    showErrorMessage?: boolean
+    showErrorMessage?: boolean,
   ) => (error: Error) => void
 
   dismissNotification: (notificationUuid: string) => void
   pruneNotification: (notificationUuid: string) => void
 }
 
-/**
- * Provides utility functions to manipulate the notifications in the current context.
- */
+/** Provides utility functions to manipulate the notifications in the current context. */
 export const useUiNotifications: () => UiNotificationContext = () => {
   const communicatorFromContext = useContext(uiNotificationContext)
   if (!communicatorFromContext) {
@@ -52,7 +52,7 @@ const uiNotificationContext = createContext<UiNotificationContext | undefined>(u
 /**
  * Provides a UI-notification context for the given children.
  *
- * @param children The children that receive the context
+ * @param children The children that receive the context.
  */
 export const UiNotificationBoundary: React.FC<PropsWithChildren> = ({ children }) => {
   const { t } = useTranslation()
@@ -64,7 +64,7 @@ export const UiNotificationBoundary: React.FC<PropsWithChildren> = ({ children }
     (
       titleI18nKey: string,
       contentI18nKey: string,
-      { icon, durationInSecond, buttons, contentI18nOptions, titleI18nOptions }: Partial<DispatchOptions>
+      { icon, durationInSecond, buttons, contentI18nOptions, titleI18nOptions }: Partial<DispatchOptions>,
     ) => {
       const notificationUuid = uuid()
       setUiNotification(notificationUuid, {
@@ -77,10 +77,10 @@ export const UiNotificationBoundary: React.FC<PropsWithChildren> = ({ children }
         durationInSecond: durationInSecond ?? DEFAULT_DURATION_IN_SECONDS,
         buttons: buttons ?? [],
         icon: icon,
-        uuid: notificationUuid
+        uuid: notificationUuid,
       })
     },
-    [setUiNotification]
+    [setUiNotification],
   )
 
   const showErrorNotificationBuilder = useCallback(
@@ -91,10 +91,10 @@ export const UiNotificationBoundary: React.FC<PropsWithChildren> = ({ children }
           contentI18nOptions: showErrorMessage
             ? { ...messageI18nOptions, errorMessage: error.message }
             : messageI18nOptions,
-          icon: IconExclamationTriangle
+          icon: IconExclamationTriangle,
         })
       },
-    [dispatchUiNotification, t]
+    [dispatchUiNotification, t],
   )
 
   const dismissNotification = useCallback(
@@ -105,7 +105,7 @@ export const UiNotificationBoundary: React.FC<PropsWithChildren> = ({ children }
       }
       setUiNotification(notificationUuid, { ...entry, dismissed: true })
     },
-    [setUiNotification, getUiNotification]
+    [setUiNotification, getUiNotification],
   )
 
   const pruneNotification = useCallback(
@@ -115,7 +115,7 @@ export const UiNotificationBoundary: React.FC<PropsWithChildren> = ({ children }
       }
       removeUiNotification(notificationUuid)
     },
-    [uiNotifications, removeUiNotification]
+    [uiNotifications, removeUiNotification],
   )
 
   const context = useMemo(() => {
@@ -123,7 +123,7 @@ export const UiNotificationBoundary: React.FC<PropsWithChildren> = ({ children }
       dispatchUiNotification: dispatchUiNotification,
       showErrorNotificationBuilder: showErrorNotificationBuilder,
       dismissNotification: dismissNotification,
-      pruneNotification: pruneNotification
+      pruneNotification: pruneNotification,
     }
   }, [dismissNotification, dispatchUiNotification, showErrorNotificationBuilder, pruneNotification])
   return (

@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { NoteType } from './note-type.js'
 import { NoteTextDirection } from './note-text-direction.js'
+import { NoteType } from './note-type.js'
 
 export const defaultNoteFrontmatter = {
   title: '',

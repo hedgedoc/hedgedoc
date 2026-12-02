@@ -8,7 +8,9 @@ declare namespace Cypress {
   interface Chainable {
     /**
      * Custom command to check an external Link.
-     * @example cy.get(a#extern).checkExternalLink('http://example.com')
+     *
+     * @example
+     *   cy.get(a#extern).checkExternalLink('http://example.com')
      */
     checkExternalLink(url: string): Chainable<Element>
   }

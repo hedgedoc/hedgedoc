@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import * as UseDarkModeStateModule from './use-dark-mode-state'
-import { useOutlineButtonVariant } from './use-outline-button-variant'
+
 import { render, screen } from '@testing-library/react'
 import React from 'react'
+
+import * as UseDarkModeStateModule from './use-dark-mode-state'
+import { useOutlineButtonVariant } from './use-outline-button-variant'
 
 jest.mock('./use-dark-mode-state')
 

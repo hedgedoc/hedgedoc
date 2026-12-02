@@ -3,7 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { describe, expect, it } from '@jest/globals'
+
 import { parseNoteFrontmatter } from './parse-note-frontmatter.js'
 
 describe('parseNoteFrontmatter', () => {

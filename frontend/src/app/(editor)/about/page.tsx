@@ -7,19 +7,18 @@
  */
 import type { NextPage } from 'next'
 import React from 'react'
-import { TwoColumnLayout } from '../../../components/layout/two-column-layout'
-import { CustomBranding } from '../../../components/common/custom-branding/custom-branding'
-import { IntroCustomContent } from '../../../components/intro-page/intro-custom-content'
-import { EditorToRendererCommunicatorContextProvider } from '../../../components/editor-page/render-context/editor-to-renderer-communicator-context-provider'
 import { Trans, useTranslation } from 'react-i18next'
+
 import { InstanceVersion } from '../../../components/about-page/instance-version'
+import { MotdCard } from '../../../components/about-page/motd-card'
 import { ProjectLinks } from '../../../components/about-page/project-links'
 import { SocialLinks } from '../../../components/about-page/social-links'
-import { MotdCard } from '../../../components/about-page/motd-card'
+import { CustomBranding } from '../../../components/common/custom-branding/custom-branding'
+import { EditorToRendererCommunicatorContextProvider } from '../../../components/editor-page/render-context/editor-to-renderer-communicator-context-provider'
+import { IntroCustomContent } from '../../../components/intro-page/intro-custom-content'
+import { TwoColumnLayout } from '../../../components/layout/two-column-layout'
 
-/**
- * About page
- */
+/** About page. */
 const AboutPage: NextPage = () => {
   useTranslation()
 

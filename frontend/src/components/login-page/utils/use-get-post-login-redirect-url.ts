@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { useSingleStringUrlParameter } from '../../../hooks/common/use-single-string-url-parameter'
 
 export const DEFAULT_FALLBACK_URL = '/explore/my'

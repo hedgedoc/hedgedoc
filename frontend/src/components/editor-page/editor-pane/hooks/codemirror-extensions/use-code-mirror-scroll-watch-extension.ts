@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { ScrollState } from '../../../synced-scroll/scroll-props'
+
 import type { Extension } from '@codemirror/state'
 import { EditorView } from '@codemirror/view'
 import { useCallback, useMemo } from 'react'
+
+import type { ScrollState } from '../../../synced-scroll/scroll-props'
 
 export type OnScrollCallback = ((scrollState: ScrollState) => void) | undefined
 
@@ -24,7 +26,7 @@ export const extractScrollState = (view: EditorView): ScrollState => {
   const scrolledPercentage = Math.floor(percentageRaw * 100)
   return {
     firstLineInView: line.number,
-    scrolledPercentage
+    scrolledPercentage,
   }
 }
 
@@ -32,8 +34,10 @@ export const extractScrollState = (view: EditorView): ScrollState => {
  * Creates a code mirror extension for the scroll binding.
  * It calculates a {@link ScrollState} and posts it on change.
  *
- * @param onScroll The callback that is used to post {@link ScrollState scroll states} when the editor view is scrolling.
- * @return The extensions that watches the scrolling in the editor.
+ * @param onScroll The callback that is used to post {@link ScrollState scroll states} when the editor view is
+ *   scrolling.
+ *
+ * @returns The extensions that watches the scrolling in the editor.
  */
 export const useCodeMirrorScrollWatchExtension = (onScroll: OnScrollCallback | null): Extension => {
   const onEditorScroll = useCallback(
@@ -43,13 +47,13 @@ export const useCodeMirrorScrollWatchExtension = (onScroll: OnScrollCallback | n
       }
       onScroll(extractScrollState(view))
     },
-    [onScroll]
+    [onScroll],
   )
   return useMemo(
     () =>
       EditorView.domEventHandlers({
-        scroll: (event, view) => onEditorScroll(view)
+        scroll: (event, view) => onEditorScroll(view),
       }),
-    [onEditorScroll]
+    [onEditorScroll],
   )
 }

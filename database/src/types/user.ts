@@ -16,28 +16,28 @@
  * is to allow them to delete their own notes and media files without the need to register an account.
  */
 export interface User {
-  /** The unique id of the user for internal referencing */
+  /** The unique id of the user for internal referencing. */
   [FieldNameUser.id]: number
 
-  /** The user's chosen username or null if it is a guest user */
+  /** The user's chosen username or null if it is a guest user. */
   [FieldNameUser.username]: string | null
 
-  /** The guest user's UUID or null if it is a registered user */
+  /** The guest user's UUID or null if it is a registered user. */
   [FieldNameUser.guestUuid]: string | null
 
-  /** The user's chosen display name */
+  /** The user's chosen display name. */
   [FieldNameUser.displayName]: string
 
-  /** Timestamp when the user was created */
+  /** Timestamp when the user was created. */
   [FieldNameUser.createdAt]: string
 
-  /** URL to the user's profile picture if present */
+  /** URL to the user's profile picture if present. */
   [FieldNameUser.photoUrl]: string | null
 
-  /** The user's email address if present */
+  /** The user's email address if present. */
   [FieldNameUser.email]: string | null
 
-  /** The index which author style (e.g. color) should be used for this user */
+  /** The index which author style (e.g. color) should be used for this user. */
   [FieldNameUser.authorStyle]: number
 }
 
@@ -57,8 +57,5 @@ export const TableUser = 'user'
 export type TypeInsertUser = Omit<User, FieldNameUser.id>
 export type TypeUpdateUser = Pick<
   User,
-  | FieldNameUser.displayName
-  | FieldNameUser.photoUrl
-  | FieldNameUser.email
-  | FieldNameUser.authorStyle
+  FieldNameUser.displayName | FieldNameUser.photoUrl | FieldNameUser.email | FieldNameUser.authorStyle
 >

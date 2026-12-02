@@ -7,9 +7,7 @@ import type { ComponentReplacer } from '../../replace-components/component-repla
 import { MarkdownRendererExtension } from '../_base-classes/markdown-renderer-extension'
 import { ProxyImageReplacer } from './proxy-image-replacer'
 
-/**
- * Adds support for image lightbox and image proxy redirection.
- */
+/** Adds support for image lightbox and image proxy redirection. */
 export class ProxyImageMarkdownExtension extends MarkdownRendererExtension {
   buildReplacers(): ComponentReplacer[] {
     return [new ProxyImageReplacer()]

@@ -5,9 +5,7 @@
  */
 import { RateLimitError } from '../../api/common/api-error'
 
-/**
- * Custom {@link Error} class for the {@link ApplicationLoader}.
- */
+/** Custom {@link Error} class for the {@link ApplicationLoader}. */
 export class ApplicationLoaderError extends Error {
   constructor(taskName: string, originalError: unknown) {
     let message = `The task ${taskName} failed`

@@ -3,10 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Module } from '@nestjs/common';
 
-import { MediaModule } from '../media/media.module';
-import { MediaRedirectController } from './media-redirect.controller';
+import { Module } from '@nestjs/common'
+
+import { MediaModule } from '../media/media.module'
+import { MediaRedirectController } from './media-redirect.controller'
 
 @Module({
   imports: [MediaModule],

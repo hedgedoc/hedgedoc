@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useCodemirrorReferenceContext } from '../../change-content-context/codemirror-reference-context'
+
 import type { Extension } from '@codemirror/state'
 import { EditorView } from '@codemirror/view'
 import { useMemo } from 'react'
+
+import { useCodemirrorReferenceContext } from '../../change-content-context/codemirror-reference-context'
 
 export const useUpdateCodeMirrorReference = (): Extension => {
   const [codeMirrorReference, setCodeMirrorReference] = useCodemirrorReferenceContext()

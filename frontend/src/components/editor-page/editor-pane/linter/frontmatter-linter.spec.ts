@@ -3,16 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { mockI18n } from '../../../../test-utils/mock-i18n'
-import { FrontmatterLinter } from './frontmatter-linter'
+
 import type { Diagnostic } from '@codemirror/lint'
 import { t } from 'i18next'
+
+import { mockI18n } from '../../../../test-utils/mock-i18n'
+import { FrontmatterLinter } from './frontmatter-linter'
 import { mockEditorView } from './mock-editor-view'
 
 const testFrontmatterLinter = (
   editorContent: string,
   expectedDiagnostics: Partial<Diagnostic>,
-  expectedReplacement?: string
+  expectedReplacement?: string,
 ): void => {
   const frontmatterLinter = new FrontmatterLinter()
   const editorView = mockEditorView(editorContent)
@@ -30,8 +32,8 @@ const testFrontmatterLinter = (
       changes: {
         from: calculatedDiagnostics[0].from,
         to: calculatedDiagnostics[0].to,
-        insert: expectedReplacement
-      }
+        insert: expectedReplacement,
+      },
     })
   }
 }
@@ -47,9 +49,9 @@ describe('FrontmatterLinter', () => {
         {
           from: 4,
           to: 11,
-          severity: 'warning'
+          severity: 'warning',
         },
-        'tags:\n- a'
+        'tags:\n- a',
       )
     })
     it('(one, but a number)', () => {
@@ -58,9 +60,9 @@ describe('FrontmatterLinter', () => {
         {
           from: 4,
           to: 11,
-          severity: 'warning'
+          severity: 'warning',
         },
-        'tags:\n- 1'
+        'tags:\n- 1',
       )
     })
     it('(multiple)', () => {
@@ -69,9 +71,9 @@ describe('FrontmatterLinter', () => {
         {
           from: 4,
           to: 16,
-          severity: 'warning'
+          severity: 'warning',
         },
-        'tags:\n- 123\n- a'
+        'tags:\n- 123\n- a',
       )
     })
   })
@@ -85,7 +87,7 @@ describe('FrontmatterLinter', () => {
     testFrontmatterLinter('---\n1\n  2: 3\n---', {
       from: 4,
       to: 12,
-      severity: 'error'
+      severity: 'error',
     })
   })
 })

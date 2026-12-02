@@ -29,7 +29,7 @@ const emojiSkinToneModifierMap = [1, 2, 3, 4, 5].reduce<ShortCodeMap>((reduceObj
 
 export const combinedEmojiData = {
   ...shortCodeMap,
-  ...emojiSkinToneModifierMap
+  ...emojiSkinToneModifierMap,
 }
 
 export const emojiShortcodes = Object.keys(combinedEmojiData)

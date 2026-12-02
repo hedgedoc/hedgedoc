@@ -3,20 +3,20 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { PropsWithChildren } from 'react'
 import { useCallback } from 'react'
 import React, { Fragment } from 'react'
-import { BaseAppBar } from '../../../../../components/layout/app-bar/base-app-bar'
 import { ButtonGroup } from 'react-bootstrap'
 import { Eye as IconEye, FileText as IconFileText, WindowSplit as IconWindowSplit } from 'react-bootstrap-icons'
+
 import { IconButton } from '../../../../../components/common/icon-button/icon-button'
-import { setEditorSplitPosition } from '../../../../../redux/editor-config/methods'
+import { BaseAppBar } from '../../../../../components/layout/app-bar/base-app-bar'
 import { useApplicationState } from '../../../../../hooks/common/use-application-state'
 import { useTranslatedText } from '../../../../../hooks/common/use-translated-text'
+import { setEditorSplitPosition } from '../../../../../redux/editor-config/methods'
 
-/**
- * Extended AppBar for the editor mode that includes buttons to switch between the different editor modes
- */
+/** Extended AppBar for the editor mode that includes buttons to switch between the different editor modes. */
 export const EditorModeExtendedAppBar: React.FC<PropsWithChildren> = ({ children }) => {
   const splitValue = useApplicationState((state) => state.editorConfig.splitPosition)
 

@@ -3,7 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { PermissionLevel } from '@hedgedoc/commons';
+
+import { PermissionLevel } from '@hedgedoc/commons'
 import {
   MediaUploadSchema,
   NoteMetadataSchema,
@@ -11,42 +12,32 @@ import {
   NoteSchema,
   RevisionMetadataSchema,
   RevisionSchema,
-} from '@hedgedoc/commons';
-import {
-  Body,
-  Controller,
-  Delete,
-  Get,
-  Param,
-  Post,
-  Put,
-  UseGuards,
-  UseInterceptors,
-} from '@nestjs/common';
-import { ApiSecurity, ApiTags } from '@nestjs/swagger';
+} from '@hedgedoc/commons'
+import { Body, Controller, Delete, Get, Param, Post, Put, UseGuards, UseInterceptors } from '@nestjs/common'
+import { ApiSecurity, ApiTags } from '@nestjs/swagger'
 
-import { MediaUploadDto } from '../../../dtos/media-upload.dto';
-import { NoteMetadataDto } from '../../../dtos/note-metadata.dto';
-import { NotePermissionsDto } from '../../../dtos/note-permissions.dto';
-import { NoteDto } from '../../../dtos/note.dto';
-import { NoteMediaDeletionDto } from '../../../dtos/note.media-deletion.dto';
-import { RevisionMetadataDto } from '../../../dtos/revision-metadata.dto';
-import { RevisionDto } from '../../../dtos/revision.dto';
-import { GroupsService } from '../../../groups/groups.service';
-import { ConsoleLoggerService } from '../../../logger/console-logger.service';
-import { MediaService } from '../../../media/media.service';
-import { NoteService } from '../../../notes/note.service';
-import { PermissionService } from '../../../permissions/permission.service';
-import { PermissionsGuard } from '../../../permissions/permissions.guard';
-import { RequirePermission } from '../../../permissions/require-permission.decorator';
-import { RevisionsService } from '../../../revisions/revisions.service';
-import { UsersService } from '../../../users/users.service';
-import { MarkdownBody } from '../../utils/decorators/markdown-body.decorator';
-import { OpenApi } from '../../utils/decorators/openapi.decorator';
-import { RequestNoteId } from '../../utils/decorators/request-note-id.decorator';
-import { RequestUserId } from '../../utils/decorators/request-user-id.decorator';
-import { ApiTokenGuard } from '../../utils/guards/api-token.guard';
-import { GetNoteIdInterceptor } from '../../utils/interceptors/get-note-id.interceptor';
+import { MediaUploadDto } from '../../../dtos/media-upload.dto'
+import { NoteMetadataDto } from '../../../dtos/note-metadata.dto'
+import { NotePermissionsDto } from '../../../dtos/note-permissions.dto'
+import { NoteDto } from '../../../dtos/note.dto'
+import { NoteMediaDeletionDto } from '../../../dtos/note.media-deletion.dto'
+import { RevisionMetadataDto } from '../../../dtos/revision-metadata.dto'
+import { RevisionDto } from '../../../dtos/revision.dto'
+import { GroupsService } from '../../../groups/groups.service'
+import { ConsoleLoggerService } from '../../../logger/console-logger.service'
+import { MediaService } from '../../../media/media.service'
+import { NoteService } from '../../../notes/note.service'
+import { PermissionService } from '../../../permissions/permission.service'
+import { PermissionsGuard } from '../../../permissions/permissions.guard'
+import { RequirePermission } from '../../../permissions/require-permission.decorator'
+import { RevisionsService } from '../../../revisions/revisions.service'
+import { UsersService } from '../../../users/users.service'
+import { MarkdownBody } from '../../utils/decorators/markdown-body.decorator'
+import { OpenApi } from '../../utils/decorators/openapi.decorator'
+import { RequestNoteId } from '../../utils/decorators/request-note-id.decorator'
+import { RequestUserId } from '../../utils/decorators/request-user-id.decorator'
+import { ApiTokenGuard } from '../../utils/guards/api-token.guard'
+import { GetNoteIdInterceptor } from '../../utils/interceptors/get-note-id.interceptor'
 
 @UseGuards(ApiTokenGuard, PermissionsGuard)
 @OpenApi(401, 403, 429)
@@ -63,18 +54,15 @@ export class NotesController {
     private mediaService: MediaService,
     private permissionService: PermissionService,
   ) {
-    this.logger.setContext(NotesController.name);
+    this.logger.setContext(NotesController.name)
   }
 
   @RequirePermission(PermissionLevel.FULL)
   @Post()
   @OpenApi(201, 409, 413)
-  async createNote(
-    @RequestUserId() userId: number,
-    @MarkdownBody() text: string,
-  ): Promise<NoteDto> {
-    const newNote = await this.noteService.createNote(text, userId);
-    return await this.noteService.toNoteDto(newNote);
+  async createNote(@RequestUserId() userId: number, @MarkdownBody() text: string): Promise<NoteDto> {
+    const newNote = await this.noteService.createNote(text, userId)
+    return await this.noteService.toNoteDto(newNote)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -88,11 +76,8 @@ export class NotesController {
     },
     404,
   )
-  async getNote(
-    @RequestUserId() _userId: number,
-    @RequestNoteId() noteId: number,
-  ): Promise<NoteDto> {
-    return await this.noteService.toNoteDto(noteId);
+  async getNote(@RequestUserId() _userId: number, @RequestNoteId() noteId: number): Promise<NoteDto> {
+    return await this.noteService.toNoteDto(noteId)
   }
 
   @RequirePermission(PermissionLevel.FULL)
@@ -112,9 +97,9 @@ export class NotesController {
     @Param('newNoteAlias') noteAlias: string,
     @MarkdownBody() text: string,
   ): Promise<NoteDto> {
-    this.logger.debug('Got raw markdown:\n' + text, 'createNamedNote');
-    const noteId = await this.noteService.createNote(text, userId, noteAlias);
-    return await this.noteService.toNoteDto(noteId);
+    this.logger.debug('Got raw markdown:\n' + text, 'createNamedNote')
+    const noteId = await this.noteService.createNote(text, userId, noteAlias)
+    return await this.noteService.toNoteDto(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -126,18 +111,18 @@ export class NotesController {
     @RequestNoteId() noteId: number,
     @Body() noteMediaDeletionDto: NoteMediaDeletionDto,
   ): Promise<void> {
-    const mediaUploads = await this.mediaService.getMediaUploadUuidsByNoteId(noteId);
+    const mediaUploads = await this.mediaService.getMediaUploadUuidsByNoteId(noteId)
     for (const mediaUpload of mediaUploads) {
       if (!noteMediaDeletionDto.keepMedia) {
-        await this.mediaService.deleteFile(mediaUpload);
+        await this.mediaService.deleteFile(mediaUpload)
       } else {
-        await this.mediaService.removeNoteFromMediaUpload(mediaUpload, noteId);
+        await this.mediaService.removeNoteFromMediaUpload(mediaUpload, noteId)
       }
     }
-    this.logger.debug(`Deleting note: ${noteId}`, 'deleteNote');
-    await this.noteService.deleteNote(noteId);
-    this.logger.debug(`Successfully deleted ${noteId}`, 'deleteNote');
-    return;
+    this.logger.debug(`Deleting note: ${noteId}`, 'deleteNote')
+    await this.noteService.deleteNote(noteId)
+    this.logger.debug(`Successfully deleted ${noteId}`, 'deleteNote')
+    return
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -156,9 +141,9 @@ export class NotesController {
     @RequestNoteId() noteId: number,
     @MarkdownBody() text: string,
   ): Promise<NoteDto> {
-    this.logger.debug('Got raw markdown: ' + text, 'updateNote');
-    await this.noteService.updateNote(noteId, text);
-    return await this.noteService.toNoteDto(noteId);
+    this.logger.debug('Got raw markdown: ' + text, 'updateNote')
+    await this.noteService.updateNote(noteId, text)
+    return await this.noteService.toNoteDto(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -172,11 +157,8 @@ export class NotesController {
     },
     404,
   )
-  async getNoteContent(
-    @RequestUserId() userId: number,
-    @RequestNoteId() noteId: number,
-  ): Promise<string> {
-    return await this.noteService.getNoteContent(noteId);
+  async getNoteContent(@RequestUserId() userId: number, @RequestNoteId() noteId: number): Promise<string> {
+    return await this.noteService.getNoteContent(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -191,7 +173,7 @@ export class NotesController {
     404,
   )
   async getNoteMetadata(@RequestNoteId() noteId: number): Promise<NoteMetadataDto> {
-    return await this.noteService.toNoteMetadataDto(noteId);
+    return await this.noteService.toNoteMetadataDto(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -206,7 +188,7 @@ export class NotesController {
     404,
   )
   async getPermissions(@RequestNoteId() noteId: number): Promise<NotePermissionsDto> {
-    return await this.permissionService.getPermissionsDtoForNote(noteId);
+    return await this.permissionService.getPermissionsDtoForNote(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -226,9 +208,9 @@ export class NotesController {
     @Param('userName') username: string,
     @Body('canEdit') canEdit: boolean,
   ): Promise<NotePermissionsDto> {
-    const targetUserId = await this.userService.getUserIdByUsername(username);
-    await this.permissionService.setUserPermission(noteId, targetUserId, canEdit);
-    return await this.permissionService.getPermissionsDtoForNote(noteId);
+    const targetUserId = await this.userService.getUserIdByUsername(username)
+    await this.permissionService.setUserPermission(noteId, targetUserId, canEdit)
+    return await this.permissionService.getPermissionsDtoForNote(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -247,9 +229,9 @@ export class NotesController {
     @RequestNoteId() noteId: number,
     @Param('userName') username: string,
   ): Promise<NotePermissionsDto> {
-    const targetUserId = await this.userService.getUserIdByUsername(username);
-    await this.permissionService.removeUserPermission(noteId, targetUserId);
-    return await this.permissionService.getPermissionsDtoForNote(noteId);
+    const targetUserId = await this.userService.getUserIdByUsername(username)
+    await this.permissionService.removeUserPermission(noteId, targetUserId)
+    return await this.permissionService.getPermissionsDtoForNote(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -269,9 +251,9 @@ export class NotesController {
     @Param('groupName') groupName: string,
     @Body('canEdit') canEdit: boolean,
   ): Promise<NotePermissionsDto> {
-    const groupId = await this.groupService.getGroupIdByName(groupName);
-    await this.permissionService.setGroupPermission(noteId, groupId, canEdit);
-    return await this.permissionService.getPermissionsDtoForNote(noteId);
+    const groupId = await this.groupService.getGroupIdByName(groupName)
+    await this.permissionService.setGroupPermission(noteId, groupId, canEdit)
+    return await this.permissionService.getPermissionsDtoForNote(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -289,9 +271,9 @@ export class NotesController {
     @RequestNoteId() noteId: number,
     @Param('groupName') groupName: string,
   ): Promise<NotePermissionsDto> {
-    const groupId = await this.groupService.getGroupIdByName(groupName);
-    await this.permissionService.removeGroupPermission(noteId, groupId);
-    return await this.permissionService.getPermissionsDtoForNote(noteId);
+    const groupId = await this.groupService.getGroupIdByName(groupName)
+    await this.permissionService.removeGroupPermission(noteId, groupId)
+    return await this.permissionService.getPermissionsDtoForNote(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -305,14 +287,11 @@ export class NotesController {
     },
     404,
   )
-  async changeOwner(
-    @RequestNoteId() noteId: number,
-    @Body('newOwner') newOwner: string,
-  ): Promise<NoteMetadataDto> {
-    const ownerUserId = await this.userService.getUserIdByUsername(newOwner);
-    await this.permissionService.changeOwner(noteId, ownerUserId);
+  async changeOwner(@RequestNoteId() noteId: number, @Body('newOwner') newOwner: string): Promise<NoteMetadataDto> {
+    const ownerUserId = await this.userService.getUserIdByUsername(newOwner)
+    await this.permissionService.changeOwner(noteId, ownerUserId)
 
-    return await this.noteService.toNoteMetadataDto(noteId);
+    return await this.noteService.toNoteMetadataDto(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -330,9 +309,9 @@ export class NotesController {
     @RequestNoteId() noteId: number,
     @Body('newPubliclyVisible') newPubliclyVisible: boolean,
   ): Promise<NoteMetadataDto> {
-    await this.permissionService.changePubliclyVisible(noteId, newPubliclyVisible);
+    await this.permissionService.changePubliclyVisible(noteId, newPubliclyVisible)
 
-    return await this.noteService.toNoteMetadataDto(noteId);
+    return await this.noteService.toNoteMetadataDto(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -348,7 +327,7 @@ export class NotesController {
     404,
   )
   async getNoteRevisions(@RequestNoteId() noteId: number): Promise<RevisionMetadataDto[]> {
-    return await this.revisionsService.getAllRevisionMetadataDto(noteId);
+    return await this.revisionsService.getAllRevisionMetadataDto(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -366,7 +345,7 @@ export class NotesController {
     @Param('revisionUuid') revisionUuid: string,
     @RequestNoteId() noteId: number,
   ): Promise<RevisionDto> {
-    return await this.revisionsService.getRevisionDto(revisionUuid, noteId);
+    return await this.revisionsService.getRevisionDto(revisionUuid, noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -379,7 +358,7 @@ export class NotesController {
     schema: MediaUploadSchema,
   })
   async getNotesMedia(@RequestNoteId() noteId: number): Promise<MediaUploadDto[]> {
-    const mediaUuids = await this.mediaService.getMediaUploadUuidsByNoteId(noteId);
-    return await this.mediaService.getMediaUploadDtosByUuids(mediaUuids);
+    const mediaUuids = await this.mediaService.getMediaUploadUuidsByNoteId(noteId)
+    return await this.mediaService.getMediaUploadDtosByUuids(mediaUuids)
   }
 }

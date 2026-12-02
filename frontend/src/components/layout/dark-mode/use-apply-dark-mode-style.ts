@@ -3,12 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useDarkModeState } from '../../../hooks/dark-mode/use-dark-mode-state'
+
 import { useEffect } from 'react'
 
-/**
- * Applies the dark mode by adding a css class to the body tag.
- */
+import { useDarkModeState } from '../../../hooks/dark-mode/use-dark-mode-state'
+
+/** Applies the dark mode by adding a css class to the body tag. */
 export const useApplyDarkModeStyle = (): void => {
   const darkMode = useDarkModeState()
   useEffect(() => {
@@ -23,6 +23,6 @@ export const useApplyDarkModeStyle = (): void => {
     () => () => {
       window.document.body.dataset.bsTheme = 'light'
     },
-    []
+    [],
   )
 }

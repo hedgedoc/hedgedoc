@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Logger } from '../../../../utils/logger'
+
 import type { ReactElement, RefObject } from 'react'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { Overlay, Tooltip } from 'react-bootstrap'
@@ -11,24 +11,28 @@ import { Trans, useTranslation } from 'react-i18next'
 import { useTimeoutFn } from 'react-use'
 import { v4 as uuid } from 'uuid'
 
+import { Logger } from '../../../../utils/logger'
+
 const log = new Logger('useCopyOverlay')
 
 enum SHOW_STATE {
   SUCCESS,
   ERROR,
-  HIDDEN
+  HIDDEN,
 }
 
 /**
- * Provides a function that writes the given text into the browser clipboard and an {@link Overlay overlay} that is shown when the copy action was successful.
+ * Provides a function that writes the given text into the browser clipboard and an {@link Overlay overlay} that is shown
+ * when the copy action was successful.
  *
- * @param clickComponent The component to which the overlay should be attached
- * @param content The content that should be copied
- * @return the copy function and the overlay
+ * @param clickComponent The component to which the overlay should be attached.
+ * @param content The content that should be copied.
+ *
+ * @returns The copy function and the overlay
  */
 export const useCopyOverlay = (
   clickComponent: RefObject<HTMLElement>,
-  content: string
+  content: string,
 ): [copyToCliphoard: () => void, overlayElement: ReactElement] => {
   useTranslation()
   const [showState, setShowState] = useState<SHOW_STATE>(SHOW_STATE.HIDDEN)
@@ -69,7 +73,7 @@ export const useCopyOverlay = (
         )}
       </Overlay>
     ),
-    [clickComponent, showState, tooltipId]
+    [clickComponent, showState, tooltipId],
   )
 
   return [copyToClipboard, overlayElement]

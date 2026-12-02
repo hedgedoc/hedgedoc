@@ -3,14 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback, useMemo } from 'react'
+import { Form } from 'react-bootstrap'
+import { useTranslation } from 'react-i18next'
+
 import { cypressId } from '../../../utils/cypress-attribute'
 import { Logger } from '../../../utils/logger'
 import { testId } from '../../../utils/test-id'
 import { availableLanguages } from './available-languages'
 import { LanguageOption } from './language-option'
-import React, { useCallback, useMemo } from 'react'
-import { Form } from 'react-bootstrap'
-import { useTranslation } from 'react-i18next'
 
 const log = new Logger('LanguagePicker')
 
@@ -21,18 +23,17 @@ const log = new Logger('LanguagePicker')
  * Therefore, we first need to check if the complete wanted language code is supported by our translations.
  * If not, then we look if we at least have a region independent translation.
  *
- * @param allLanguages all available languages as ISO-639-1 codes
- * @param wantedLanguage an ISO 639-1 standard language code
- * @return The supported language code
+ * @param allLanguages All available languages as ISO-639-1 codes.
+ * @param wantedLanguage An ISO 639-1 standard language code.
+ *
+ * @returns The supported language code
  */
 const findLanguageCode = (allLanguages: string[], wantedLanguage: string): string =>
   allLanguages.find((supportedLanguage) => wantedLanguage === supportedLanguage) ??
   allLanguages.find((supportedLanguage) => wantedLanguage.slice(0, 2) === supportedLanguage) ??
   ''
 
-/**
- * Renders the language picker.
- */
+/** Renders the language picker. */
 export const LanguagePicker: React.FC = () => {
   const { i18n } = useTranslation()
 
@@ -42,7 +43,7 @@ export const LanguagePicker: React.FC = () => {
         .changeLanguage(event.currentTarget.value)
         .catch((error: Error) => log.error('Error while switching language', error))
     },
-    [i18n]
+    [i18n],
   )
 
   const allLanguages = useMemo(() => availableLanguages(), [])
@@ -51,7 +52,7 @@ export const LanguagePicker: React.FC = () => {
 
   const languageOptions = useMemo(
     () => allLanguages.map((language) => <LanguageOption languageCode={language} key={language} />),
-    [allLanguages]
+    [allLanguages],
   )
 
   return (

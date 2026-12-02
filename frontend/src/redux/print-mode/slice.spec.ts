@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { printModeActionsCreator, printModeReducer } from './slice'
 
 describe('printModeReducer', () => {

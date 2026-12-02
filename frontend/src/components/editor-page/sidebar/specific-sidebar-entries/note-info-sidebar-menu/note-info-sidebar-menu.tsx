@@ -3,6 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { Fragment, useCallback } from 'react'
+import { ArrowLeft as IconArrowLeft, GraphUp as IconGraphUp } from 'react-bootstrap-icons'
+import { Trans, useTranslation } from 'react-i18next'
+
+import { concatCssClasses } from '../../../../../utils/concat-css-classes'
 import { cypressId } from '../../../../../utils/cypress-attribute'
 import { SidebarButton } from '../../sidebar-button/sidebar-button'
 import { SidebarMenu } from '../../sidebar-menu/sidebar-menu'
@@ -13,25 +19,22 @@ import { NoteInfoLineCreatedAt } from './note-info-line/note-info-line-created-a
 import { NoteInfoLineUpdatedAt } from './note-info-line/note-info-line-updated-at'
 import { NoteInfoLineUpdatedBy } from './note-info-line/note-info-line-updated-by'
 import { NoteInfoLineWordCount } from './note-info-line/note-info-line-word-count'
-import React, { Fragment, useCallback } from 'react'
-import { ArrowLeft as IconArrowLeft, GraphUp as IconGraphUp } from 'react-bootstrap-icons'
-import { Trans, useTranslation } from 'react-i18next'
+
 import styles from '../../sidebar-button/sidebar-button.module.scss'
-import { concatCssClasses } from '../../../../../utils/concat-css-classes'
 
 /**
  * Renders the note info menu for the sidebar.
  *
- * @param className Additional class names given to the menu button
- * @param menuId The id of the menu
- * @param onClick The callback, that should be called when the menu button is pressed
- * @param selectedMenuId The currently selected menu id
+ * @param className Additional class names given to the menu button.
+ * @param menuId The id of the menu.
+ * @param onClick The callback, that should be called when the menu button is pressed.
+ * @param selectedMenuId The currently selected menu id.
  */
 export const NoteInfoSidebarMenu: React.FC<SpecificSidebarMenuProps> = ({
   className,
   menuId,
   onClick,
-  selectedMenuId
+  selectedMenuId,
 }) => {
   useTranslation()
 

@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { NotePermissionsInterface } from '@hedgedoc/commons'
+
 import { initialState } from '../initial-state'
 import type { NoteDetails } from '../types'
 import { buildStateFromServerPermissions } from './build-state-from-server-permissions'
-import type { NotePermissionsInterface } from '@hedgedoc/commons'
 
 describe('build state from server permissions', () => {
   it('creates a new state with the given permissions', () => {
@@ -16,16 +18,16 @@ describe('build state from server permissions', () => {
       sharedToUsers: [
         {
           username: 'test-user',
-          canEdit: true
-        }
+          canEdit: true,
+        },
       ],
       sharedToGroups: [
         {
           groupName: 'test-group',
-          canEdit: false
-        }
+          canEdit: false,
+        },
       ],
-      publiclyVisible: false
+      publiclyVisible: false,
     }
     expect(buildStateFromServerPermissions(state, permissions)).toStrictEqual({ ...state, permissions: permissions })
   })

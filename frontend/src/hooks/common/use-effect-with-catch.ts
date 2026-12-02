@@ -9,9 +9,10 @@ import { useEffect, useState } from 'react'
 /**
  * Executes a side effects but catches any thrown error.
  *
- * @param effect The side effect to execute
- * @param deps The dependencies of the effect
- * @return The produced error (if occurred)
+ * @param effect The side effect to execute.
+ * @param deps The dependencies of the effect.
+ *
+ * @returns The produced error (if occurred)
  */
 export const useEffectWithCatch = (effect: EffectCallback, deps: DependencyList = []): Error | undefined => {
   const [error, setError] = useState<Error | undefined>(undefined)

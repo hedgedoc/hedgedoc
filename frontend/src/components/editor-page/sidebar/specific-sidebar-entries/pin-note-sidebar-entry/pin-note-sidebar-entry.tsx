@@ -3,22 +3,24 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useApplicationState } from '../../../../../hooks/common/use-application-state'
-import { useIsNotePinned } from '../../../../../hooks/common/use-is-note-pinned'
-import { SidebarButton } from '../../sidebar-button/sidebar-button'
-import type { SpecificSidebarEntryProps } from '../../types'
+
 import React, { useCallback, useState } from 'react'
 import { Pin as IconPin, PinFill as IconPinFill } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
+
+import { useApplicationState } from '../../../../../hooks/common/use-application-state'
+import { useIsNotePinned } from '../../../../../hooks/common/use-is-note-pinned'
+import { setNotePinStatus } from '../../../../../redux/pinned-notes/methods'
 import { WaitSpinner } from '../../../../common/wait-spinner/wait-spinner'
 import { useUiNotifications } from '../../../../notifications/ui-notification-boundary'
-import { setNotePinStatus } from '../../../../../redux/pinned-notes/methods'
+import { SidebarButton } from '../../sidebar-button/sidebar-button'
+import type { SpecificSidebarEntryProps } from '../../types'
 
 /**
  * Sidebar entry button that toggles the pinned status of the current note in the history.
  *
- * @param className CSS classes to add to the sidebar button
- * @param hide true when the sidebar button should be hidden, false otherwise
+ * @param className CSS classes to add to the sidebar button.
+ * @param hide True when the sidebar button should be hidden, false otherwise.
  */
 export const PinNoteSidebarEntry: React.FC<SpecificSidebarEntryProps> = ({ className, hide }) => {
   useTranslation()

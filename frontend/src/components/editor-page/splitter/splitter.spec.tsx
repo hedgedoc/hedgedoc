@@ -3,12 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Splitter } from './splitter'
+
 import { fireEvent, render, screen } from '@testing-library/react'
 import { Mock } from 'ts-mockery'
+
 import * as EditorConfigModule from '../../../redux/editor-config/methods'
-import { mockAppState } from '../../../test-utils/mock-app-state'
 import type { EditorConfig } from '../../../redux/editor-config/types'
+import { mockAppState } from '../../../test-utils/mock-app-state'
+import { Splitter } from './splitter'
 
 jest.mock('../../../hooks/common/use-application-state')
 jest.mock('../../../redux/editor-config/methods')
@@ -57,7 +59,7 @@ describe('Splitter', () => {
 
     it('can change size with mouse', async () => {
       mockAppState({
-        editorConfig: { splitPosition: 50 } as EditorConfig
+        editorConfig: { splitPosition: 50 } as EditorConfig,
       })
       const view = render(<Splitter left={<>left</>} right={<>right</>} />)
       expect(view.container).toMatchSnapshot('mouse initial')
@@ -111,7 +113,7 @@ describe('Splitter', () => {
         force: 0,
         radiusX: 0,
         radiusY: 0,
-        rotationAngle: 0
+        rotationAngle: 0,
       }
 
       fireEvent.touchStart(divider, {})
@@ -121,9 +123,9 @@ describe('Splitter', () => {
         Mock.of<TouchEvent>({
           touches: [
             { ...defaultTouchEvent, clientX: 1920 },
-            { ...defaultTouchEvent, clientX: 200 }
-          ]
-        })
+            { ...defaultTouchEvent, clientX: 200 },
+          ],
+        }),
       )
       fireEvent.touchEnd(moveOverlay)
       expect(setEditorSplitPosition).toHaveBeenCalledWith(100)
@@ -138,9 +140,9 @@ describe('Splitter', () => {
         Mock.of<TouchEvent>({
           touches: [
             { ...defaultTouchEvent, clientX: 0 },
-            { ...defaultTouchEvent, clientX: 100 }
-          ]
-        })
+            { ...defaultTouchEvent, clientX: 100 },
+          ],
+        }),
       )
       fireEvent.touchCancel(moveOverlay)
       expect(setEditorSplitPosition).toHaveBeenCalledWith(0)
@@ -156,9 +158,9 @@ describe('Splitter', () => {
         Mock.of<TouchEvent>({
           touches: [
             { ...defaultTouchEvent, clientX: 500 },
-            { ...defaultTouchEvent, clientX: 900 }
-          ]
-        })
+            { ...defaultTouchEvent, clientX: 900 },
+          ],
+        }),
       )
       fireEvent.touchEnd(moveOverlay)
       expect(setEditorSplitPosition).toHaveBeenCalledWith(expect.closeTo(26, 1))

@@ -7,5 +7,5 @@
 export enum LogoSize {
   SMALL = 32,
   MEDIUM = 64,
-  BIG = 256
+  BIG = 256,
 }

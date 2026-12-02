@@ -9,7 +9,7 @@ describe('profile page', () => {
     cy.intercept(
       {
         url: '/api/private/tokens',
-        method: 'GET'
+        method: 'GET',
       },
       {
         body: [
@@ -18,15 +18,15 @@ describe('profile page', () => {
             keyId: 'cypress',
             createdAt: '2021-11-21T01:11:12+01:00',
             lastUsed: '2021-11-21T01:11:12+01:00',
-            validUntil: '2023-11-21'
-          }
-        ]
-      }
+            validUntil: '2023-11-21',
+          },
+        ],
+      },
     )
     cy.intercept(
       {
         url: '/api/private/tokens',
-        method: 'POST'
+        method: 'POST',
       },
       {
         body: {
@@ -35,20 +35,20 @@ describe('profile page', () => {
           secret: 'c-y-p-r-e-s-s',
           createdAt: '2021-11-21T01:11:12+01:00',
           lastUsed: '2021-11-21T01:11:12+01:00',
-          validUntil: '2023-11-21'
+          validUntil: '2023-11-21',
         },
-        statusCode: 201
-      }
+        statusCode: 201,
+      },
     )
     cy.intercept(
       {
         url: '/api/private/tokens/cypress',
-        method: 'DELETE'
+        method: 'DELETE',
       },
       {
         body: [],
-        statusCode: 204
-      }
+        statusCode: 204,
+      },
     )
     cy.visit('/profile', { retryOnNetworkFailure: true })
   })

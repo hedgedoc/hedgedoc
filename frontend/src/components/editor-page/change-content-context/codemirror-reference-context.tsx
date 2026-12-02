@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { EditorView } from '@codemirror/view'
 import { Optional } from '@mrdrogdrog/optional'
 import type { PropsWithChildren } from 'react'
@@ -17,16 +18,17 @@ const codemirrorReferenceContext = createContext<
 /**
  * Provides the value from the {@link CodeMirrorReference code mirror reference} context.
  *
- * @return The {@link CodeMirrorReference} from the parent context.
+ * @returns The {@link CodeMirrorReference} from the parent context.
  */
 export const useCodemirrorReferenceContext = () => {
   return Optional.ofNullable(useContext(codemirrorReferenceContext)).orElseThrow(
-    () => new Error('No codemirror reference received. Did you forget to use the provider component?')
+    () => new Error('No codemirror reference received. Did you forget to use the provider component?'),
   )
 }
 
 /**
- * Provides a context for the child components that contains a ref to the current code mirror instance and a callback that posts changes to this codemirror.
+ * Provides a context for the child components that contains a ref to the current code mirror instance and a callback
+ * that posts changes to this codemirror.
  */
 export const ChangeEditorContentContextProvider: React.FC<PropsWithChildren<unknown>> = ({ children }) => {
   const [codeMirrorRef, setCodeMirrorRef] = useState<CodeMirrorReference>(undefined)

@@ -5,22 +5,22 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { SettingLine } from '../utils/setting-line'
-import { LigatureSettingButtonGroup } from './ligature-setting-button-group'
-import { LineWrappingSettingButtonGroup } from './line-wrapping-setting-button-group'
-import { SmartPasteSettingButtonGroup } from './smart-paste-setting-button-group'
-import { SyncScrollSettingButtonGroup } from './sync-scroll-setting-button-group'
+
 import React from 'react'
 import { ListGroup } from 'react-bootstrap'
 import { useTranslation } from 'react-i18next'
-import { SpellcheckSettingButtonGroup } from './spellcheck-setting-button-group'
-import { IndentWithTabsSettingButtonGroup } from './indent-with-tabs-setting-button-group'
-import { useApplicationState } from '../../../hooks/common/use-application-state'
-import { IndentSpacesSettingInput } from './indent-spaces-setting-input'
 
-/**
- * Shows the editor preferences.
- */
+import { useApplicationState } from '../../../hooks/common/use-application-state'
+import { SettingLine } from '../utils/setting-line'
+import { IndentSpacesSettingInput } from './indent-spaces-setting-input'
+import { IndentWithTabsSettingButtonGroup } from './indent-with-tabs-setting-button-group'
+import { LigatureSettingButtonGroup } from './ligature-setting-button-group'
+import { LineWrappingSettingButtonGroup } from './line-wrapping-setting-button-group'
+import { SmartPasteSettingButtonGroup } from './smart-paste-setting-button-group'
+import { SpellcheckSettingButtonGroup } from './spellcheck-setting-button-group'
+import { SyncScrollSettingButtonGroup } from './sync-scroll-setting-button-group'
+
+/** Shows the editor preferences. */
 export const EditorSettingsTabContent: React.FC = () => {
   useTranslation()
   const useTabs = useApplicationState((state) => state.editorConfig.indentWithTabs)
