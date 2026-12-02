@@ -126,5 +126,16 @@
     "Protected - Only owner can edit (forbid guests)": "保护 - 仅所有者可编辑（禁止游客查看）",
     "Private - Only owner can view & edit": "私有 - 仅所有者可查看与编辑",
     "changed": "已修改",
-    "created": "已创建"
+    "created": "已创建",
+    "Your editor is out of sync": "Your editor is out of sync",
+    "You typed something while being offline, but we can't sync you up again. Your offline changes will be lost on reload, but a reload is necessary to get you back in sync. So please copy your content into a different window and reload the editor.": "You typed something while being offline, but we can't sync you up again. Your offline changes will be lost on reload, but a reload is necessary to get you back in sync. So please copy your content into a different window and reload the editor.",
+    "Copied!": "Copied!",
+    "Copy Content": "Copy Content",
+    "Reload Editor": "Reload Editor",
+    "External link": "External link",
+    "You've clicked a link that points to an external page.": "You've clicked a link that points to an external page.",
+    "The content of that page is unrelated to HedgeDoc. Do not enter your HedgeDoc credentials there.": "The content of that page is unrelated to HedgeDoc. Do not enter your HedgeDoc credentials there.",
+    "Do you want to continue?": "Do you want to continue?",
+    "Continue to external page": "Continue to external page",
+    "Close": "Close"
 }

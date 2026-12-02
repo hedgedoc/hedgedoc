@@ -1,0 +1,62 @@
+.mobile-symbol-bar {
+  display: none;
+  position: fixed;
+  z-index: 1030;
+  left: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+  overflow-x: auto;
+  background: #fafafa;
+  border-top: 1px solid #ededed;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-symbol-bar.is-visible {
+  display: flex;
+  gap: 4px;
+}
+
+.mobile-symbol-btn {
+  flex: 0 0 auto;
+  min-width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid #e1e1e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  line-height: 34px;
+  cursor: pointer;
+}
+
+.mobile-symbol-btn:active {
+  background: #e9eef3;
+}
+
+body.night .mobile-symbol-bar {
+  background: #1c1c1e;
+  border-top-color: #353538;
+}
+
+body.night .mobile-symbol-btn {
+  background: #1c1c1e;
+  border-color: #353538;
+  color: #5eb7e0;
+}
+
+@media (max-width: 768px) {
+  body.mobile-toolbar-open .ui-edit-area .CodeMirror-scroll {
+    padding-bottom: calc(48px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-symbol-bar {
+    display: none !important;
+  }
+}

@@ -1969,6 +1969,7 @@ __metadata:
     string-loader: "npm:0.0.1"
     toobusy-js: "npm:0.5.1"
     turndown: "npm:7.2.5"
+    turndown-plugin-gfm: "npm:1.0.2"
     uglify-js: "npm:3.19.3"
     umzug: "npm:3.8.3"
     url-loader: "npm:4.1.1"
@@ -16389,6 +16390,13 @@ __metadata:
   dependencies:
     safe-buffer: "npm:^5.0.1"
   checksum: 10/7f0d9ed5c22404072b2ae8edc45c071772affd2ed14a74f03b4e71b4dd1a14c3714d85aed64abcaaee5fec2efc79002ba81155c708f4df65821b444abb0cfade
+  languageName: node
+  linkType: hard
+
+"turndown-plugin-gfm@npm:1.0.2":
+  version: 1.0.2
+  resolution: "turndown-plugin-gfm@npm:1.0.2"
+  checksum: 10/07d8520ad4d272da5b69ed8032bf10c4cf5ff605541da0df1ac2c61bd5e0df6e25cbd8395a4f66e5db03cb2c4421d202feeeebb39c59a0fe45966ffcde3c5564
   languageName: node
   linkType: hard
 

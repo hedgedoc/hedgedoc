@@ -197,6 +197,7 @@
     "spin.js": "4.1.2",
     "string-loader": "0.0.1",
     "turndown": "7.2.5",
+    "turndown-plugin-gfm": "1.0.2",
     "uglify-js": "3.19.3",
     "url-loader": "4.1.1",
     "velocity-animate": "1.5.2",

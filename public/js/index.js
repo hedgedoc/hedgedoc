@@ -81,6 +81,9 @@ import { preventXSS } from './render'
 
 import Editor from './lib/editor'
 
+import { attachMobileToolbar } from './lib/editor/mobile-toolbar'
+import { attachPasteMarkdown } from './lib/editor/paste-markdown'
+import { attachSlashMenu } from './lib/editor/slash-menu'
 import getUIElements from './lib/editor/ui-elements'
 import modeType from './lib/modeType'
 import appState from './lib/appState'
@@ -507,6 +510,8 @@ if (!textit) {
 
 const editorInstance = new Editor()
 const editor = editorInstance.init(textit)
+attachSlashMenu(editor)
+const mobileToolbar = attachMobileToolbar(editor)
 
 // FIXME: global referncing in jquery-textcomplete patch
 window.editor = editor
@@ -1165,6 +1170,9 @@ function changeMode (type) {
     // view
     ui.toolbar.view.addClass('active')
     modeIcon.addClass('fa-pencil')
+  }
+  if (mobileToolbar) {
+    mobileToolbar.sync()
   }
   unlockNavbar()
 }
@@ -3306,9 +3314,6 @@ editorInstance.on('beforeChange', function (cm, change) {
 editorInstance.on('cut', function () {
   // na
 })
-editorInstance.on('paste', function () {
-  // na
-})
 editorInstance.on('changes', function (editor, changes) {
   updateHistory()
   const docLength = editor.getValue().length
@@ -3858,6 +3863,13 @@ let isInCode = false
 function checkInCode () {
   isInCode = checkAbove(matchInCode) || checkInIndentCode()
 }
+
+attachPasteMarkdown(editor, {
+  isInCode: function () {
+    checkInCode()
+    return isInCode
+  }
+})
 
 function checkAbove (method) {
   const cursor = editor.getCursor()

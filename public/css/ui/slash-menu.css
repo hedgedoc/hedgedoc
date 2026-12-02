@@ -1,0 +1,99 @@
+.slash-menu {
+  position: fixed;
+  z-index: 2000;
+  min-width: 232px;
+  max-width: 280px;
+  max-height: 70vh;
+  overflow-y: auto;
+  margin: 4px 0 0;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #e6e8eb;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.slash-menu-sub {
+  z-index: 2001;
+  min-width: 180px;
+  margin: 0;
+}
+
+.slash-menu[hidden] {
+  display: none;
+}
+
+.slash-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #3c4653;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.slash-menu-main {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.slash-menu-icon {
+  width: 22px;
+  margin-right: 8px;
+  color: #66758a;
+  text-align: center;
+}
+
+.slash-menu-chevron {
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+.slash-menu-item.is-active,
+.slash-menu-item:hover {
+  background: #f0f4f8;
+}
+
+.slash-menu-hint,
+.slash-menu-empty {
+  color: #888;
+  font-size: 12px;
+}
+
+.slash-menu-empty {
+  padding: 8px 10px;
+}
+
+body.night .slash-menu {
+  background: #1c1c1e;
+  border-color: #353538;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+body.night .slash-menu-item {
+  color: #eee;
+}
+
+body.night .slash-menu-icon,
+body.night .slash-menu-chevron {
+  color: #9aa0a6;
+}
+
+body.night .slash-menu-item.is-active,
+body.night .slash-menu-item:hover {
+  background: #37373b;
+}
+
+body.night .slash-menu-hint,
+body.night .slash-menu-empty {
+  color: #9aa0a6;
+}
