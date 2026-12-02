@@ -5,7 +5,8 @@
  */
 
 import { AuthProviderType } from '@hedgedoc/commons'
-import { FieldNameIdentity, Identity } from '@hedgedoc/database'
+import type { Identity } from '@hedgedoc/database'
+import { FieldNameIdentity } from '@hedgedoc/database'
 import {
   BadRequestException,
   ForbiddenException,
@@ -16,16 +17,19 @@ import {
 } from '@nestjs/common'
 import { Cron } from '@nestjs/schedule'
 import { createRemoteJWKSet, jwtVerify } from 'jose'
-import { Client, generators, Issuer, UserinfoResponse } from 'openid-client'
+import type { Client, UserinfoResponse } from 'openid-client'
+import { generators, Issuer } from 'openid-client'
 
-import { RequestWithSession } from '../../api/utils/request.type'
-import appConfiguration, { AppConfig } from '../../config/app.config'
-import authConfiguration, { AuthConfig, OidcConfig } from '../../config/auth.config'
+import type { RequestWithSession } from '../../api/utils/request.type'
+import type { AppConfig } from '../../config/app.config'
+import appConfiguration from '../../config/app.config'
+import type { AuthConfig, OidcConfig } from '../../config/auth.config'
+import authConfiguration from '../../config/auth.config'
 import { PendingUserInfoDto } from '../../dtos/pending-user-info.dto'
 import { NotInDBError } from '../../errors/errors'
-import { ConsoleLoggerService } from '../../logger/console-logger.service'
-import { SessionService } from '../../sessions/session.service'
-import { IdentityService } from '../identity.service'
+import type { ConsoleLoggerService } from '../../logger/console-logger.service'
+import type { SessionService } from '../../sessions/session.service'
+import type { IdentityService } from '../identity.service'
 
 interface OidcClientConfigEntry {
   client: Client
@@ -86,23 +90,19 @@ export class OidcService {
     const issuer = useAutodiscover
       ? await Issuer.discover(oidcConfig.issuer)
       : new Issuer({
-          /* oxlint-disable @typescript-eslint/naming-convention */
           issuer: oidcConfig.issuer,
           authorization_endpoint: oidcConfig.authorizeUrl,
           token_endpoint: oidcConfig.tokenUrl,
           userinfo_endpoint: oidcConfig.userinfoUrl,
           end_session_endpoint: oidcConfig.endSessionUrl,
-          /* oxlint-enable @typescript-eslint/naming-convention */
         })
 
     const redirectUri = `${this.appConfig.baseUrl}/api/private/auth/oidc/${oidcConfig.identifier}/callback`
     const client = new issuer.Client({
-      /* oxlint-disable @typescript-eslint/naming-convention */
       client_id: oidcConfig.clientId,
       client_secret: oidcConfig.clientSecret,
       redirect_uris: [redirectUri],
       response_types: ['code'],
-      /* oxlint-enable @typescript-eslint/naming-convention */
     })
     return {
       client,
@@ -153,11 +153,9 @@ export class OidcService {
     const client = clientConfig.client
     return client.authorizationUrl({
       scope: clientConfig.config.scope,
-      /* oxlint-disable @typescript-eslint/naming-convention */
       code_challenge: generators.codeChallenge(code),
       code_challenge_method: 'S256',
       state,
-      /* oxlint-enable @typescript-eslint/naming-convention */
     })
   }
 
@@ -183,7 +181,6 @@ export class OidcService {
     const isAutodiscovered = clientConfig.config.authorizeUrl === undefined
     const callbackMethod = isAutodiscovered ? client.callback.bind(client) : client.oauthCallback.bind(client)
     const tokenSet = await callbackMethod(clientConfig.redirectUri, params, {
-      // oxlint-disable-next-line @typescript-eslint/naming-convention
       code_verifier: code,
       state,
     })

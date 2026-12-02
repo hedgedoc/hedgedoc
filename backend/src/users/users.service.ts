@@ -6,17 +6,19 @@
 
 import { createHash } from 'crypto'
 
-import { AuthProviderType, REGEX_USERNAME } from '@hedgedoc/commons'
-import { FieldNameUser, TableUser, TypeUpdateUser, User } from '@hedgedoc/database'
+import type { AuthProviderType } from '@hedgedoc/commons'
+import { REGEX_USERNAME } from '@hedgedoc/commons'
+import type { TypeUpdateUser, User } from '@hedgedoc/database'
+import { FieldNameUser, TableUser } from '@hedgedoc/database'
 import { BadRequestException, Injectable } from '@nestjs/common'
-import { Knex } from 'knex'
+import type { Knex } from 'knex'
 import { InjectConnection } from 'nest-knexjs'
 import { v4 as uuidv4 } from 'uuid'
 
 import { LoginUserInfoDto } from '../dtos/login-user-info.dto'
 import { UserInfoDto } from '../dtos/user-info.dto'
 import { AlreadyInDBError, GenericDBError, NotInDBError } from '../errors/errors'
-import { ConsoleLoggerService } from '../logger/console-logger.service'
+import type { ConsoleLoggerService } from '../logger/console-logger.service'
 import { dateTimeToDB, getCurrentDateTime } from '../utils/datetime'
 import { generateRandomName } from './random-word-lists/name-randomizer'
 

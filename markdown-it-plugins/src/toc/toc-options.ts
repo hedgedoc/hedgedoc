@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: MIT
  */
 
-import { TocAst } from './toc-ast.js'
+import type { TocAst } from './toc-ast.js'
 
 export type TocOptions = {
   slugify: (name: string, index: number) => string

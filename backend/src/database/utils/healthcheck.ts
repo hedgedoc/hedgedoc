@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { Knex } from 'knex'
+import type { Knex } from 'knex'
 
 /**
  * Checks the health of the database connection using the given Knex.js query builder.

@@ -80,7 +80,7 @@ export const fetchGist = async (gistUrl: string, token: string): Promise<string>
     if (!rawResponse.ok) {
       throw new Error('The complete Gist file could not be retrieved')
     }
-    return rawResponse.text()
+    return await rawResponse.text()
   }
   if (typeof firstFile.content !== 'string') {
     throw new Error('The Gist response does not contain file content')

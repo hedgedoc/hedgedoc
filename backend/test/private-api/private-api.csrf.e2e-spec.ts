@@ -8,7 +8,8 @@ import { describe, it, expect, beforeEach, afterEach } from '@jest/globals'
 import request from 'supertest'
 
 import { PRIVATE_API_PREFIX } from '../../src/app.module'
-import { password1, TestSetup, TestSetupBuilder, username1 } from '../test-setup'
+import type { TestSetup } from '../test-setup'
+import { password1, TestSetupBuilder, username1 } from '../test-setup'
 import { setupAgent } from './utils/setup-agent'
 
 describe('CSRF Protection', () => {

@@ -39,7 +39,7 @@ export const RevisionModalBody = ({ onShowDeleteModal, onHide }: RevisionModal) 
     if (!noteAlias) {
       return []
     }
-    return getAllRevisions(noteAlias)
+    return await getAllRevisions(noteAlias)
   }, [noteAlias])
 
   const revisionLength = revisions?.length ?? 0

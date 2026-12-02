@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { HttpServer } from '@nestjs/common'
+import type { HttpServer } from '@nestjs/common'
 
 import { AliasModule } from '../src/alias/alias.module'
 import { AliasService } from '../src/alias/alias.service'
@@ -22,12 +22,12 @@ import { IdentityService } from '../src/auth/identity.service'
 import { LdapService } from '../src/auth/ldap/ldap.service'
 import { LocalService } from '../src/auth/local/local.service'
 import { OidcService } from '../src/auth/oidc/oidc.service'
-import { AppConfig } from '../src/config/app.config'
-import { AuthConfig } from '../src/config/auth.config'
-import { CustomizationConfig } from '../src/config/customization.config'
-import { DatabaseConfig } from '../src/config/database.config'
-import { ExternalServicesConfig } from '../src/config/external-services.config'
-import { MediaConfig } from '../src/config/media.config'
+import type { AppConfig } from '../src/config/app.config'
+import type { AuthConfig } from '../src/config/auth.config'
+import type { CustomizationConfig } from '../src/config/customization.config'
+import type { DatabaseConfig } from '../src/config/database.config'
+import type { ExternalServicesConfig } from '../src/config/external-services.config'
+import type { MediaConfig } from '../src/config/media.config'
 import { createDefaultMockAppConfig, registerAppConfig } from '../src/config/mock/app.config.mock'
 import { createDefaultMockAuthConfig, registerAuthConfig } from '../src/config/mock/auth.config.mock'
 import {
@@ -42,9 +42,9 @@ import {
 import { createDefaultMockMediaConfig, registerMediaConfig } from '../src/config/mock/media.config.mock'
 import { createDefaultMockNoteConfig, registerNoteConfig } from '../src/config/mock/note.config.mock'
 import { createDefaultMockSecurityConfig, registerSecurityConfig } from '../src/config/mock/security.config.mock'
-import { NoteConfig } from '../src/config/note.config'
-import { SecurityConfig } from '../src/config/security.config'
-import { ApiTokenWithSecretDto } from '../src/dtos/api-token-with-secret.dto'
+import type { NoteConfig } from '../src/config/note.config'
+import type { SecurityConfig } from '../src/config/security.config'
+import type { ApiTokenWithSecretDto } from '../src/dtos/api-token-with-secret.dto'
 import { eventModuleConfig } from '../src/events'
 import { ExploreService } from '../src/explore/explore.service'
 import { FrontendConfigModule } from '../src/frontend-config/frontend-config.module'
@@ -75,11 +75,15 @@ import { getCurrentDateTime } from '../src/utils/datetime'
 
 import { SpecialGroup } from '@hedgedoc/database'
 import { ConfigModule, ConfigService } from '@nestjs/config'
-import { APP_GUARD, APP_INTERCEPTOR, APP_PIPE, RouterModule, Routes } from '@nestjs/core'
+import type { Routes } from '@nestjs/core'
+import { APP_GUARD, APP_INTERCEPTOR, APP_PIPE, RouterModule } from '@nestjs/core'
 import { EventEmitterModule } from '@nestjs/event-emitter'
-import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify'
-import { Test, TestingModule, TestingModuleBuilder } from '@nestjs/testing'
-import knex, { Knex } from 'knex'
+import type { NestFastifyApplication } from '@nestjs/platform-fastify'
+import { FastifyAdapter } from '@nestjs/platform-fastify'
+import type { TestingModule, TestingModuleBuilder } from '@nestjs/testing'
+import { Test } from '@nestjs/testing'
+import type { Knex } from 'knex'
+import knex from 'knex'
 import { KnexModule } from 'nest-knexjs'
 import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod'
 import { types as pgTypes } from 'pg'
@@ -212,7 +216,7 @@ export class TestSetupBuilder {
             password: 'hedgedoc',
             host: process.env.HD_DATABASE_HOST || 'localhost',
             port: parseInt(process.env.HD_DATABASE_PORT || '5432'),
-            // oxlint-disable-next-line @typescript-eslint/naming-convention
+
             application_name: 'HedgeDoc Test Server',
           },
         }

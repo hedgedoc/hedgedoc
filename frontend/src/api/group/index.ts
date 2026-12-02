@@ -19,5 +19,5 @@ import { GetApiRequestBuilder } from '../common/api-request-builder/get-api-requ
  */
 export const getGroup = async (groupName: string): Promise<GroupInfoInterface> => {
   const response = await new GetApiRequestBuilder<GroupInfoInterface>('groups/' + groupName).sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }

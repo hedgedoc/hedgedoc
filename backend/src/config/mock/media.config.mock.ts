@@ -5,10 +5,11 @@
  */
 
 import { MediaBackendType } from '@hedgedoc/commons'
-import { ConfigFactoryKeyHost, registerAs } from '@nestjs/config'
-import { ConfigFactory } from '@nestjs/config/dist/interfaces'
+import type { ConfigFactoryKeyHost } from '@nestjs/config'
+import { registerAs } from '@nestjs/config'
+import type { ConfigFactory } from '@nestjs/config/dist/interfaces'
 
-import { MediaConfig } from '../media.config'
+import type { MediaConfig } from '../media.config'
 
 export function createDefaultMockMediaConfig(): MediaConfig {
   return {

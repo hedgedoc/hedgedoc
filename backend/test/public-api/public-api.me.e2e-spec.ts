@@ -12,8 +12,9 @@ import { describe, it, expect, beforeEach, afterEach } from '@jest/globals'
 import request from 'supertest'
 
 import { PUBLIC_API_PREFIX } from '../../src/app.module'
-import { NoteMetadataDto } from '../../src/dtos/note-metadata.dto'
-import { displayName1, noteAlias1, noteAlias4, TestSetup, TestSetupBuilder, username1 } from '../test-setup'
+import type { NoteMetadataDto } from '../../src/dtos/note-metadata.dto'
+import type { TestSetup } from '../test-setup'
+import { displayName1, noteAlias1, noteAlias4, TestSetupBuilder, username1 } from '../test-setup'
 
 describe('Me', () => {
   let testSetup: TestSetup

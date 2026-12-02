@@ -12,7 +12,6 @@ import type { IdProps } from '../../../components/markdown-renderer/replace-comp
 
 interface VimeoApiResponse {
   // Vimeo uses strange names for their fields. ESLint doesn't like that.
-  // oxlint-disable-next-line camelcase
   thumbnail_large?: string
 }
 

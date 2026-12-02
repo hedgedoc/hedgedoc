@@ -23,7 +23,7 @@ export const getRevision = async (noteId: string, revisionId: string): Promise<R
   const response = await new GetApiRequestBuilder<RevisionInterface>(
     `notes/${noteId}/revisions/${revisionId}`,
   ).sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -39,7 +39,7 @@ export const getAllRevisions = async (noteId: string): Promise<RevisionMetadataI
   const response = await new GetApiRequestBuilder<RevisionMetadataInterface[]>(
     `notes/${noteId}/revisions`,
   ).sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**

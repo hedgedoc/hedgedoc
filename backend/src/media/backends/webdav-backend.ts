@@ -9,10 +9,11 @@ import { URL } from 'url'
 import { MediaBackendType, type FileTypeResult } from '@hedgedoc/commons'
 import { Inject, Injectable } from '@nestjs/common'
 
-import mediaConfiguration, { MediaConfig, WebdavMediaConfig } from '../../config/media.config'
+import type { MediaConfig, WebdavMediaConfig } from '../../config/media.config'
+import mediaConfiguration from '../../config/media.config'
 import { MediaBackendError } from '../../errors/errors'
-import { ConsoleLoggerService } from '../../logger/console-logger.service'
-import { MediaBackend } from '../media-backend.interface'
+import type { ConsoleLoggerService } from '../../logger/console-logger.service'
+import type { MediaBackend } from '../media-backend.interface'
 
 @Injectable()
 export class WebdavBackend implements MediaBackend {
@@ -41,9 +42,9 @@ export class WebdavBackend implements MediaBackend {
     fetch(this.baseUrl, {
       method: 'PROPFIND',
       headers: {
-        Accept: 'text/plain', // oxlint-disable-line @typescript-eslint/naming-convention
-        Authorization: this.authHeader, // oxlint-disable-line @typescript-eslint/naming-convention
-        Depth: '0', // oxlint-disable-line @typescript-eslint/naming-convention
+        Accept: 'text/plain',
+        Authorization: this.authHeader,
+        Depth: '0',
       },
     })
       .then((response) => {
@@ -64,10 +65,10 @@ export class WebdavBackend implements MediaBackend {
         method: 'PUT',
         body: buffer,
         headers: {
-          Authorization: this.authHeader, // oxlint-disable-line @typescript-eslint/naming-convention
-          'Content-Type': 'application/octet-stream', // oxlint-disable-line @typescript-eslint/naming-convention
-          'Content-Length': `${contentLength}`, // oxlint-disable-line @typescript-eslint/naming-convention
-          // oxlint-disable-next-line @typescript-eslint/naming-convention
+          Authorization: this.authHeader,
+          'Content-Type': 'application/octet-stream',
+          'Content-Length': `${contentLength}`,
+
           'If-None-Match': '*', // Don't overwrite already existing files
         },
       }).then((res) => WebdavBackend.checkStatus(res))
@@ -91,7 +92,6 @@ export class WebdavBackend implements MediaBackend {
       await fetch(WebdavBackend.joinURL(this.baseUrl, '/', file), {
         method: 'DELETE',
         headers: {
-          // oxlint-disable-next-line @typescript-eslint/naming-convention
           Authorization: this.authHeader,
         },
       }).then((res) => WebdavBackend.checkStatus(res))

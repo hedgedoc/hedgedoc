@@ -43,6 +43,7 @@ export const ChangePasswordSection: React.FC = () => {
         .withHttpCode(401, 'wrongPassword')
         .withBackendErrorName('PasswordTooWeakError', 'login.register.error.passwordTooWeak', true)
         .orFallbackI18nKey('other')
+      // oxlint-disable-next-line typescript/return-await
       return Promise.reject(new Error(foundI18nKey))
     } finally {
       if (formRef.current) {

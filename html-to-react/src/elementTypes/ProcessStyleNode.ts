@@ -5,8 +5,10 @@
  */
 
 import { isText } from 'domhandler'
-import { isTag, Node } from 'domhandler'
-import React, { ReactElement } from 'react'
+import type { Node } from 'domhandler'
+import { isTag } from 'domhandler'
+import type { ReactElement } from 'react'
+import React from 'react'
 
 import { generatePropsFromAttributes } from '../utils/generatePropsFromAttributes.js'
 

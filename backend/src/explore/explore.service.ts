@@ -4,7 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { NoteType, OptionalSortMode, PermissionLevel, SortMode } from '@hedgedoc/commons'
+import type { NoteType, OptionalSortMode } from '@hedgedoc/commons'
+import { PermissionLevel, SortMode } from '@hedgedoc/commons'
 import {
   FieldNameAlias,
   FieldNameNote,
@@ -25,15 +26,15 @@ import {
   TableVisitedNote,
 } from '@hedgedoc/database'
 import { Injectable } from '@nestjs/common'
-import { Knex } from 'knex'
+import type { Knex } from 'knex'
 import { DateTime } from 'luxon'
 import { InjectConnection } from 'nest-knexjs'
 
 import { NoteExploreEntryDto } from '../dtos/note-explore-entry.dto'
-import { GroupsService } from '../groups/groups.service'
-import { ConsoleLoggerService } from '../logger/console-logger.service'
-import { PermissionService } from '../permissions/permission.service'
-import { RevisionsService } from '../revisions/revisions.service'
+import type { GroupsService } from '../groups/groups.service'
+import type { ConsoleLoggerService } from '../logger/console-logger.service'
+import type { PermissionService } from '../permissions/permission.service'
+import type { RevisionsService } from '../revisions/revisions.service'
 
 export const ENTRIES_PER_PAGE_LIMIT = 20
 
@@ -324,7 +325,6 @@ export class ExploreService {
     )
   }
 
-  // oxlint-disable-next-line @typescript-eslint/explicit-function-return-type
   private joinWithTableVisitedNote(query: Knex.QueryBuilder) {
     return query.leftJoin(
       TableVisitedNote,
@@ -334,7 +334,6 @@ export class ExploreService {
   }
 
   // The correct return type with all joins and selects is very specific and should just be inferred from Knex
-  // oxlint-disable-next-line @typescript-eslint/explicit-function-return-type
   private applyCommonQuery(query: Knex.QueryBuilder, transaction: Knex.Transaction) {
     const subquery = transaction(TableRevision)
       .select(`${FieldNameRevision.uuid}`, `${FieldNameRevision.noteId}`)

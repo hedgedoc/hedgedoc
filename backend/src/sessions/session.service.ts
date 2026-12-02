@@ -4,16 +4,17 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { IncomingMessage } from 'http'
+import type { IncomingMessage } from 'http'
 import { promisify } from 'node:util'
 
 import { fastifyCookie } from '@fastify/cookie'
 import { Inject, Injectable } from '@nestjs/common'
-import { Knex } from 'knex'
+import type { Knex } from 'knex'
 import { InjectConnection } from 'nest-knexjs'
 
-import authConfiguration, { AuthConfig } from '../config/auth.config'
-import { ConsoleLoggerService } from '../logger/console-logger.service'
+import type { AuthConfig } from '../config/auth.config'
+import authConfiguration from '../config/auth.config'
+import type { ConsoleLoggerService } from '../logger/console-logger.service'
 import { HEDGEDOC_SESSION } from '../utils/session'
 import { KnexSessionStore } from './knex-session-store'
 

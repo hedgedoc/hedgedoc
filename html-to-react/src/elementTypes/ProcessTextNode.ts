@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { Node } from 'domhandler'
+import type { Node } from 'domhandler'
 import { isText } from 'domhandler'
 
 /**

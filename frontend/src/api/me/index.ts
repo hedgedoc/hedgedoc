@@ -19,7 +19,7 @@ import { PutApiRequestBuilder } from '../common/api-request-builder/put-api-requ
  */
 export const getMe = async (): Promise<LoginUserInfoInterface> => {
   const response = await new GetApiRequestBuilder<LoginUserInfoInterface>('me').sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -57,5 +57,5 @@ export const updateUser = async (displayName: string | null, email: string | nul
  */
 export const getMyMedia = async (): Promise<MediaUploadInterface[]> => {
   const response = await new GetApiRequestBuilder<MediaUploadInterface[]>('me/media').sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }

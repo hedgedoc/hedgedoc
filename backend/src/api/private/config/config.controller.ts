@@ -7,9 +7,9 @@
 import { Controller, Get } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 
-import { FrontendConfigDto } from '../../../dtos/frontend-config.dto'
-import { FrontendConfigService } from '../../../frontend-config/frontend-config.service'
-import { ConsoleLoggerService } from '../../../logger/console-logger.service'
+import type { FrontendConfigDto } from '../../../dtos/frontend-config.dto'
+import type { FrontendConfigService } from '../../../frontend-config/frontend-config.service'
+import type { ConsoleLoggerService } from '../../../logger/console-logger.service'
 import { OpenApi } from '../../utils/decorators/openapi.decorator'
 
 @ApiTags('config')

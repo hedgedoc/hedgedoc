@@ -7,7 +7,7 @@
 import { createHash } from 'crypto'
 
 import { FieldNameApiToken, TableApiToken } from '@hedgedoc/database'
-import { Knex } from 'knex'
+import type { Knex } from 'knex'
 
 import { dateTimeToDB, dateTimeToISOString, getCurrentDateTime } from '../../utils/datetime'
 

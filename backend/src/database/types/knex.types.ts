@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import {
+import type {
   Alias,
   ApiToken,
   AuthorshipInfo,
@@ -49,9 +49,8 @@ import {
   User,
   UserPinnedNote,
 } from '@hedgedoc/database'
-import { Knex as KnexOriginal } from 'knex'
+import type { Knex as KnexOriginal } from 'knex'
 
-/* oxlint-disable @typescript-eslint/naming-convention */
 declare module 'knex/types/tables.js' {
   interface Tables {
     [TableAlias]: KnexOriginal.CompositeTableType<Alias, Alias, TypeUpdateAlias>
