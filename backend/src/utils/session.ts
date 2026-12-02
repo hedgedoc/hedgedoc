@@ -6,11 +6,11 @@
 
 import fastifyCookie from '@fastify/cookie'
 import fastifySession from '@fastify/session'
-import { INestApplication } from '@nestjs/common'
-import { NestFastifyApplication } from '@nestjs/platform-fastify'
+import type { INestApplication } from '@nestjs/common'
+import type { NestFastifyApplication } from '@nestjs/platform-fastify'
 
-import { AuthConfig } from '../config/auth.config'
-import { KnexSessionStore } from '../sessions/knex-session-store'
+import type { AuthConfig } from '../config/auth.config'
+import type { KnexSessionStore } from '../sessions/knex-session-store'
 
 export const HEDGEDOC_SESSION = 'hedgedoc-session'
 

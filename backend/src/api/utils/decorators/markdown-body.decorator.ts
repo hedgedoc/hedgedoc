@@ -4,12 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import {
-  BadRequestException,
-  createParamDecorator,
-  ExecutionContext,
-  InternalServerErrorException,
-} from '@nestjs/common'
+import type { ExecutionContext } from '@nestjs/common'
+import { BadRequestException, createParamDecorator, InternalServerErrorException } from '@nestjs/common'
 import { ApiBody, ApiConsumes } from '@nestjs/swagger'
 
 /**
@@ -19,7 +15,7 @@ import { ApiBody, ApiConsumes } from '@nestjs/swagger'
  * https://stackoverflow.com/questions/52283713/how-do-i-pass-plain-text-as-my-request-body-using-nestjs.
  */
 // Override naming convention as decorators are in PascalCase
-// oxlint-disable-next-line @typescript-eslint/naming-convention
+
 export const MarkdownBody = createParamDecorator(
   async (_, context: ExecutionContext) => {
     const req = context.switchToHttp().getRequest<import('fastify').FastifyRequest>()

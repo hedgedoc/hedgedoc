@@ -6,9 +6,10 @@
 
 import EventEmitter2, { type Listener } from 'eventemitter2'
 
-import { MessageTransporter } from '../message-transporters/index.js'
-import { Message, MessageType } from '../message-transporters/message.js'
-import { RealtimeDoc } from './realtime-doc.js'
+import type { MessageTransporter } from '../message-transporters/index.js'
+import type { Message } from '../message-transporters/message.js'
+import { MessageType } from '../message-transporters/message.js'
+import type { RealtimeDoc } from './realtime-doc.js'
 
 type EventMap = Record<'synced' | 'desynced', () => void>
 

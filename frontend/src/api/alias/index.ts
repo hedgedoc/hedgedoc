@@ -23,7 +23,7 @@ import { PutApiRequestBuilder } from '../common/api-request-builder/put-api-requ
  */
 export const getAllAliases = async (noteAlias: string): Promise<NoteAliasesInterface> => {
   const response = await new GetApiRequestBuilder<NoteAliasesInterface>(`alias/${noteAlias}`).sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**

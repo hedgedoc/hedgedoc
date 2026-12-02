@@ -6,7 +6,8 @@
 
 import { describe, expect, it } from '@jest/globals'
 
-import { NotePermissionsInterface, SpecialGroup } from '../dtos/index.js'
+import type { NotePermissionsInterface } from '../dtos/index.js'
+import { SpecialGroup } from '../dtos/index.js'
 import { userCanEdit, userIsOwner } from './permissions.js'
 
 describe('Permissions', () => {

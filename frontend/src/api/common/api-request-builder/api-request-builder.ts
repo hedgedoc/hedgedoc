@@ -87,7 +87,7 @@ export abstract class ApiRequestBuilder<ResponseType> {
   }
 
   private async readApiErrorResponseFromBody(response: Response): Promise<ApiErrorResponse | undefined> {
-    return response.json().catch(() => undefined) as Promise<ApiErrorResponse | undefined>
+    return await (response.json().catch(() => undefined) as Promise<ApiErrorResponse | undefined>)
   }
 
   /**

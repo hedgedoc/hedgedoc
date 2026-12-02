@@ -4,7 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { NotePermissionsInterface, SpecialGroup } from '../dtos/index.js'
+import type { NotePermissionsInterface } from '../dtos/index.js'
+import { SpecialGroup } from '../dtos/index.js'
 
 /**
  * Checks if the given user is the owner of a note.

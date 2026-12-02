@@ -4,7 +4,6 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-/* oxlint-disable */
 const {
   AuthProviderType,
   FieldNameAlias,

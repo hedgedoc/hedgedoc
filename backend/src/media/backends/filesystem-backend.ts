@@ -10,11 +10,12 @@ import { join } from 'path'
 import { MediaBackendType, type FileTypeResult } from '@hedgedoc/commons'
 import { Inject, Injectable } from '@nestjs/common'
 
-import mediaConfiguration, { MediaConfig } from '../../config/media.config'
+import type { MediaConfig } from '../../config/media.config'
+import mediaConfiguration from '../../config/media.config'
 import { MediaBackendError } from '../../errors/errors'
-import { ConsoleLoggerService } from '../../logger/console-logger.service'
-import { MediaBackend } from '../media-backend.interface'
-import { MediaFileResponse } from '../media-response.interface'
+import type { ConsoleLoggerService } from '../../logger/console-logger.service'
+import type { MediaBackend } from '../media-backend.interface'
+import type { MediaFileResponse } from '../media-response.interface'
 
 @Injectable()
 export class FilesystemBackend implements MediaBackend {

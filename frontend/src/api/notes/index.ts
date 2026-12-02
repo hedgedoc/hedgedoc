@@ -27,7 +27,7 @@ import { PostApiRequestBuilder } from '../common/api-request-builder/post-api-re
  */
 export const getNote = async (noteAlias: string, baseUrl?: string): Promise<NoteInterface> => {
   const response = await new GetApiRequestBuilder<NoteInterface>('notes/' + noteAlias, baseUrl).sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -39,7 +39,7 @@ export const getNote = async (noteAlias: string, baseUrl?: string): Promise<Note
  */
 export const getNoteMetadata = async (noteAlias: string): Promise<NoteMetadataInterface> => {
   const response = await new GetApiRequestBuilder<NoteMetadataInterface>(`notes/${noteAlias}/metadata`).sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -53,7 +53,7 @@ export const getNotePermissions = async (noteAlias: string): Promise<NotePermiss
   const response = await new GetApiRequestBuilder<NotePermissionsInterface>(
     `notes/${noteAlias}/metadata/permissions`,
   ).sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -67,7 +67,7 @@ export const getNotePermissions = async (noteAlias: string): Promise<NotePermiss
  */
 export const getMediaForNote = async (noteAlias: string): Promise<MediaUploadInterface[]> => {
   const response = await new GetApiRequestBuilder<MediaUploadInterface[]>(`notes/${noteAlias}/media`).sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -84,7 +84,7 @@ export const createNote = async (markdown: string): Promise<NoteInterface> => {
     .withHeader('Content-Type', 'text/markdown')
     .withBody(markdown)
     .sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -102,7 +102,7 @@ export const createNoteWithPrimaryAlias = async (markdown: string, primaryAlias:
     .withHeader('Content-Type', 'text/markdown')
     .withBody(markdown)
     .sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**

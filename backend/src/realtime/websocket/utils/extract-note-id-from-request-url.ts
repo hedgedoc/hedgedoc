@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { IncomingMessage } from 'http'
+import type { IncomingMessage } from 'http'
 
 /**
  * Extracts the note id from the url of the given request.

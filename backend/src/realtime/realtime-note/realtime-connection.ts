@@ -4,10 +4,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { MessageTransporter, YDocSyncServerAdapter } from '@hedgedoc/commons'
+import type { MessageTransporter } from '@hedgedoc/commons'
+import { YDocSyncServerAdapter } from '@hedgedoc/commons'
 import { Logger } from '@nestjs/common'
 
-import { RealtimeNote } from './realtime-note'
+import type { RealtimeNote } from './realtime-note'
 import { RealtimeUserStatusAdapter } from './realtime-user-status-adapter'
 
 /** Manages the connection to a specific client. */

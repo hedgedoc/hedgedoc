@@ -5,9 +5,10 @@
  */
 
 import { AuthProviderType } from '@hedgedoc/commons'
-import { createParamDecorator, ExecutionContext, UnauthorizedException } from '@nestjs/common'
+import type { ExecutionContext } from '@nestjs/common'
+import { createParamDecorator, UnauthorizedException } from '@nestjs/common'
 
-import { CompleteRequest } from '../request.type'
+import type { CompleteRequest } from '../request.type'
 
 type RequestUserIdParameter = {
   forbidGuests?: boolean
@@ -22,7 +23,7 @@ type RequestUserIdParameter = {
  * If no user is present and guests are not allowed, throws {@link UnauthorizedException}.
  * If no user is present and `allowAnonymous` is true, returns `null` without throwing.
  */
-// oxlint-disable-next-line @typescript-eslint/naming-convention
+
 export const RequestUserId = createParamDecorator(
   (data: RequestUserIdParameter = { forbidGuests: false, allowAnonymous: false }, ctx: ExecutionContext) => {
     const request: CompleteRequest = ctx.switchToHttp().getRequest()

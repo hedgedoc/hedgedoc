@@ -9,15 +9,15 @@ import { FieldNameIdentity } from '@hedgedoc/database'
 import { Body, Controller, InternalServerErrorException, Param, Post, Req } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 
-import { IdentityService } from '../../../../auth/identity.service'
-import { LdapService } from '../../../../auth/ldap/ldap.service'
+import type { IdentityService } from '../../../../auth/identity.service'
+import type { LdapService } from '../../../../auth/ldap/ldap.service'
 import { LdapLoginResponseDto } from '../../../../dtos/ldap-login-response.dto'
-import { LdapLoginDto } from '../../../../dtos/ldap-login.dto'
+import type { LdapLoginDto } from '../../../../dtos/ldap-login.dto'
 import { NotInDBError } from '../../../../errors/errors'
-import { ConsoleLoggerService } from '../../../../logger/console-logger.service'
-import { UsersService } from '../../../../users/users.service'
+import type { ConsoleLoggerService } from '../../../../logger/console-logger.service'
+import type { UsersService } from '../../../../users/users.service'
 import { OpenApi } from '../../../utils/decorators/openapi.decorator'
-import { RequestWithSession } from '../../../utils/request.type'
+import type { RequestWithSession } from '../../../utils/request.type'
 
 @ApiTags('auth')
 @Controller('/auth/ldap')

@@ -12,15 +12,15 @@ import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals
 import request from 'supertest'
 
 import { PUBLIC_API_PREFIX } from '../../src/app.module'
-import { NotePermissionsDto } from '../../src/dtos/note-permissions.dto'
+import type { NotePermissionsDto } from '../../src/dtos/note-permissions.dto'
 import { NotInDBError } from '../../src/errors/errors'
+import type { TestSetup } from '../test-setup'
 import {
   anonymousNoteAlias1,
   noteAlias1,
   noteAlias2,
   noteAlias4,
   noteContent1,
-  TestSetup,
   TestSetupBuilder,
   username1,
   username2,

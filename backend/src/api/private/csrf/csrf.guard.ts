@@ -4,8 +4,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { CanActivate, ExecutionContext, Injectable, ForbiddenException } from '@nestjs/common'
-import { Reflector } from '@nestjs/core'
+import type { CanActivate, ExecutionContext } from '@nestjs/common'
+import { Injectable, ForbiddenException } from '@nestjs/common'
+import type { Reflector } from '@nestjs/core'
 import type { FastifyRequest, FastifyReply } from 'fastify'
 
 import { CSRF_EXEMPT_KEY } from '../../utils/decorators/csrf-exempt.decorator'

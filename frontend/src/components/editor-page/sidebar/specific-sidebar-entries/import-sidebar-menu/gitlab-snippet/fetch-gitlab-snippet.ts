@@ -66,5 +66,5 @@ export const fetchGitlabSnippet = async (snippetUrl: string, token: string): Pro
       response.status === 401 ? 'The GitLab access token is invalid' : 'The snippet could not be retrieved',
     )
   }
-  return response.text()
+  return await response.text()
 }

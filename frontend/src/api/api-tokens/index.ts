@@ -19,7 +19,7 @@ import { PostApiRequestBuilder } from '../common/api-request-builder/post-api-re
  */
 export const getAccessTokenList = async (): Promise<ApiTokenInterface[]> => {
   const response = await new GetApiRequestBuilder<ApiTokenInterface[]>('tokens').sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**
@@ -39,7 +39,7 @@ export const postNewAccessToken = async (label: string, validUntil: Date): Promi
       validUntil: validUntil.toISOString(),
     })
     .sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /**

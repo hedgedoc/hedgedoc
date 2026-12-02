@@ -24,7 +24,7 @@ import {
   TableRevisionTag,
 } from '@hedgedoc/database'
 import { createPatch } from 'diff'
-import { Knex } from 'knex'
+import type { Knex } from 'knex'
 
 import { extractRevisionMetadataFromContent } from '../../revisions/utils/extract-revision-metadata-from-content'
 import { dateTimeToDB, getCurrentDateTime } from '../../utils/datetime'

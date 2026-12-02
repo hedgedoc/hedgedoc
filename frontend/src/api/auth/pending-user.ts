@@ -18,7 +18,7 @@ import { PutApiRequestBuilder } from '../common/api-request-builder/put-api-requ
  */
 export const getPendingUserInfo = async (): Promise<PendingUserInfoInterface> => {
   const response = await new GetApiRequestBuilder<PendingUserInfoInterface>('auth/pending-user').sendRequest()
-  return response.asParsedJsonObject()
+  return await response.asParsedJsonObject()
 }
 
 /** Cancels the pending user. */

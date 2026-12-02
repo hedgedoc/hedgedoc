@@ -11,15 +11,15 @@ import {
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common'
-import { HttpException } from '@nestjs/common/exceptions/http.exception'
+import type { HttpException } from '@nestjs/common/exceptions/http.exception'
 import LdapAuth from 'ldapauth-fork'
 
-import authConfiguration, { AuthConfig, LdapConfig } from '../../config/auth.config'
+import type { AuthConfig, LdapConfig } from '../../config/auth.config'
+import authConfiguration from '../../config/auth.config'
 import { PendingLdapUserInfoDto } from '../../dtos/pending-ldap-user-info.dto'
-import { ConsoleLoggerService } from '../../logger/console-logger.service'
+import type { ConsoleLoggerService } from '../../logger/console-logger.service'
 
 const LDAP_ERROR_MAP: Record<string, string> = {
-  /* oxlint-disable @typescript-eslint/naming-convention */
   '530': 'Not Permitted to login at this time',
   '531': 'Not permitted to logon at this workstation',
   '532': 'Password expired',
@@ -29,7 +29,6 @@ const LDAP_ERROR_MAP: Record<string, string> = {
   '773': 'User must reset password',
   '775': 'User account locked',
   default: 'Invalid username/password',
-  /* oxlint-enable @typescript-eslint/naming-convention */
 } as const
 
 @Injectable()
@@ -76,7 +75,6 @@ export class LdapService {
         const exception = this.getLdapException(username, error)
         return reject(exception)
       })
-      // oxlint-disable-next-line @typescript-eslint/no-empty-function
       auth.on('error', () => {}) // Ignore further errors
       auth.authenticate(username, password, (error, userInfo: Record<string, string>) => {
         auth.close(() => {

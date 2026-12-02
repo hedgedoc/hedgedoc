@@ -4,13 +4,15 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { MockedBackendTransportAdapter, YDocSyncServerAdapter } from '@hedgedoc/commons'
-import { FieldNameUser, User } from '@hedgedoc/database'
+import type { YDocSyncServerAdapter } from '@hedgedoc/commons'
+import { MockedBackendTransportAdapter } from '@hedgedoc/commons'
+import type { User } from '@hedgedoc/database'
+import { FieldNameUser } from '@hedgedoc/database'
 import { jest } from '@jest/globals'
 import { Mock } from 'ts-mockery'
 
-import { RealtimeConnection } from '../realtime-connection'
-import { RealtimeNote } from '../realtime-note'
+import type { RealtimeConnection } from '../realtime-connection'
+import type { RealtimeNote } from '../realtime-note'
 import { RealtimeUserStatusAdapter } from '../realtime-user-status-adapter'
 import { MockMessageTransporter } from './mock-message-transporter'
 

@@ -4,8 +4,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { PermissionLevel } from '@hedgedoc/commons'
-import { CustomDecorator, SetMetadata } from '@nestjs/common'
+import type { PermissionLevel } from '@hedgedoc/commons'
+import type { CustomDecorator } from '@nestjs/common'
+import { SetMetadata } from '@nestjs/common'
 
 export const PERMISSION_METADATA_KEY = 'requiredPermission'
 
@@ -16,7 +17,7 @@ export const PERMISSION_METADATA_KEY = 'requiredPermission'
  *
  * @returns The custom decorator action
  */
-// oxlint-disable-next-line @typescript-eslint/naming-convention
+
 export function RequirePermission(permissionLevel: PermissionLevel): CustomDecorator {
   return SetMetadata(PERMISSION_METADATA_KEY, permissionLevel)
 }
