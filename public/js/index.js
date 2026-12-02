@@ -2126,6 +2126,114 @@ ui.infobar.permission.protected.click(function () {
 ui.infobar.delete.click(function () {
   $('.delete-modal').modal('show')
 })
+let accessPasswordRequest = null
+function saveAccessPassword (password) {
+  const messages = $('#accessSettingsModal').data()
+  $('#accessPasswordInput').val('')
+  accessPasswordRequest = $.ajax({
+    url: noteurl + '/access-password',
+    method: 'POST',
+    contentType: 'application/json',
+    data: JSON.stringify({ password })
+  }).done(function (data) {
+    $('#accessPasswordStatus').text(data.hasPassword ? messages.passwordSaved : messages.passwordRemoved)
+    $('#accessPasswordClear').toggle(!!data.hasPassword)
+  }).fail(function () {
+    $('#accessPasswordStatus').text(messages.settingsFailed)
+  }).always(function () {
+    accessPasswordRequest = null
+  })
+  return accessPasswordRequest
+}
+$('.ui-access-settings').click(function (event) {
+  event.preventDefault()
+  const messages = $('#accessSettingsModal').data()
+  $('#accessPasswordStatus').text('')
+  $('#shareLinkStatus').text('')
+  $('#accessPasswordInput').val('')
+  $.getJSON(noteurl + '/access-settings').done(function (data) {
+    $('#accessPasswordStatus').text(data.hasPassword ? messages.passwordSaved : '')
+    $('#accessPasswordClear').toggle(!!data.hasPassword)
+    $('#shareLinkUrl').val(data.shareUrl || '')
+    if (data.shareExpiresAt) {
+      $('#shareLinkStatus').text(data.shareExpiresAt)
+    }
+  }).fail(function () {
+    $('#shareLinkStatus').text(messages.settingsFailed)
+  })
+  $('#accessSettingsModal').modal('show')
+})
+$('#accessPasswordInput').on('keydown', function (event) {
+  if (event.key !== 'Enter') return
+  event.preventDefault()
+  const password = $('#accessPasswordInput').val()
+  if (!password) return
+  saveAccessPassword(password)
+})
+$('#accessPasswordInput').on('blur', function () {
+  const password = $('#accessPasswordInput').val()
+  if (!password) return
+  saveAccessPassword(password)
+})
+$('#accessSettingsModal').on('hide.bs.modal', function () {
+  const password = $('#accessPasswordInput').val()
+  if (password) saveAccessPassword(password)
+})
+$('#accessPasswordClear').click(function () {
+  saveAccessPassword('')
+})
+$('#shareLinkCreate').click(function () {
+  const messages = $('#accessSettingsModal').data()
+  const password = $('#accessPasswordInput').val()
+  const createShareLink = function () {
+    $.ajax({
+      url: noteurl + '/share-link',
+      method: 'POST',
+      contentType: 'application/json',
+      data: JSON.stringify({ days: Number($('#shareDays').val()) })
+    }).done(function (data) {
+      $('#shareLinkUrl').val(data.shareUrl || '')
+      $('#shareLinkStatus').text(data.shareExpiresAt || '')
+    }).fail(function () {
+      $('#shareLinkStatus').text(messages.settingsFailed)
+    })
+  }
+  if (password) {
+    saveAccessPassword(password).done(createShareLink)
+    return
+  }
+  if (accessPasswordRequest) {
+    accessPasswordRequest.done(createShareLink)
+    return
+  }
+  createShareLink()
+})
+$('#shareLinkClear').click(function () {
+  const messages = $('#accessSettingsModal').data()
+  $.ajax({
+    url: noteurl + '/share-link',
+    method: 'DELETE'
+  }).done(function () {
+    $('#shareLinkUrl').val('')
+    $('#shareLinkStatus').text('')
+  }).fail(function () {
+    $('#shareLinkStatus').text(messages.settingsFailed)
+  })
+})
+$('#shareLinkCopy').click(function () {
+  const messages = $('#accessSettingsModal').data()
+  const url = $('#shareLinkUrl').val()
+  if (!url) return
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function () {
+      $('#shareLinkStatus').text(messages.linkCopied)
+    })
+    return
+  }
+  $('#shareLinkUrl').trigger('select')
+  document.execCommand('copy')
+  $('#shareLinkStatus').text(messages.linkCopied)
+})
 $('.ui-delete-modal-confirm').click(function () {
   socket.emit('delete')
 })
@@ -2184,8 +2292,10 @@ function updatePermission (newPermission) {
   ) {
     label += ' <i class="fa fa-caret-down"></i>'
     ui.infobar.permission.label.removeClass('disabled')
+    $('.ui-access-settings, .ui-access-settings-divider').show()
   } else {
     ui.infobar.permission.label.addClass('disabled')
+    $('.ui-access-settings, .ui-access-settings-divider').hide()
   }
   ui.infobar.permission.label.html(label).attr('title', title)
 }
@@ -2247,6 +2357,9 @@ socket.on('info', function (data) {
   switch (data.code) {
     case 403:
       location.href = serverurl + '/403'
+      break
+    case 401:
+      location.reload()
       break
     case 404:
       location.href = serverurl + '/404'

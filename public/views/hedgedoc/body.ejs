@@ -22,6 +22,8 @@
                         <li class="ui-permission-locked"><a><i class="fa fa-lock fa-fw"></i> <%= __('Locked - Only owner can edit') %></a></li>
                         <li class="ui-permission-protected"><a><i class="fa fa-umbrella fa-fw"></i> <%= __('Protected - Only owner can edit (forbid guests)') %></a></li>
                         <li class="ui-permission-private"><a><i class="fa fa-hand-stop-o fa-fw"></i> <%= __('Private - Only owner can view & edit') %></a></li>
+                        <li class="divider ui-access-settings-divider" style="display: none;"></li>
+                        <li class="ui-access-settings" style="display: none;"><a><i class="fa fa-key fa-fw"></i> <%= __('Security and sharing') %></a></li>
                         <li class="divider"></li>
                         <li class="ui-delete-note"><a><i class="fa fa-trash-o fa-fw"></i> Delete this note</a></li>
                     </ul>
@@ -243,6 +245,45 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal"><%= __('Cancel') %></button>
                 <button type="button" class="btn btn-danger ui-delete-modal-confirm"><%= __('Yes, do it!') %></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="accessSettingsModal" tabindex="-1" role="dialog" aria-hidden="true"
+    data-password-saved="<%= __('Password saved.') %>"
+    data-password-removed="<%= __('Password removed.') %>"
+    data-link-copied="<%= __('Link copied.') %>"
+    data-settings-failed="<%= __('Could not update sharing settings.') %>">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title"><%= __('Security and sharing') %></h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="accessPasswordInput"><%= __('Access password') %></label>
+                    <input id="accessPasswordInput" class="form-control" type="password" maxlength="128" autocomplete="new-password" placeholder="<%= __('Press Enter to set the password') %>">
+                    <p class="help-block"><%= __('The password also protects share links. The owner does not need it.') %></p>
+                    <p class="help-block" id="accessPasswordStatus"></p>
+                </div>
+                <button type="button" class="btn btn-default" id="accessPasswordClear" style="display: none;"><%= __('Remove password') %></button>
+                <hr>
+                <div class="form-group">
+                    <label for="shareDays"><%= __('Temporary read-only link') %></label>
+                    <select id="shareDays" class="form-control">
+                        <option value="1"><%= __('1 day') %></option>
+                        <option value="7" selected><%= __('7 days') %></option>
+                        <option value="30"><%= __('30 days') %></option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-primary" id="shareLinkCreate"><%= __('Generate link') %></button>
+                <button type="button" class="btn btn-default" id="shareLinkClear"><%= __('Clear link') %></button>
+                <div class="form-group" style="margin-top: 12px;">
+                    <input id="shareLinkUrl" class="form-control" type="text" readonly>
+                </div>
+                <button type="button" class="btn btn-default" id="shareLinkCopy"><%= __('Copy link') %></button>
+                <p class="help-block" id="shareLinkStatus"></p>
             </div>
         </div>
     </div>

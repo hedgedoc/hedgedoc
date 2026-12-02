@@ -9,7 +9,6 @@ const methodOverride = require('method-override')
 const cookieParser = require('cookie-parser')
 const compression = require('compression')
 const session = require('express-session')
-const SequelizeStore = require('connect-session-sequelize')(session.Store)
 const fs = require('fs')
 const path = require('path')
 const { Server } = require('socket.io')
@@ -98,17 +97,13 @@ const io = new Server(server, {
 
 // others
 const realtime = require('./lib/realtime.js')
+const sessionStore = require('./lib/sessionStore')
 
 // assign socket io to realtime
 realtime.io = io
 
 // methodOverride
 app.use(methodOverride('_method'))
-
-// session store
-const sessionStore = new SequelizeStore({
-  db: models.sequelize
-})
 
 // compression
 app.use(compression())
