@@ -6,15 +6,15 @@
 
 import { URL } from 'url'
 
-import { MediaBackendType, type FileTypeResult } from '@hedgedoc/commons'
+import { MediaBackendType, FileTypeResult } from '@hedgedoc/commons'
 import { Inject, Injectable } from '@nestjs/common'
 import { Client } from 'minio'
 
-import type { MediaConfig, S3MediaConfig } from '../../config/media.config'
+import { MediaConfig, S3MediaConfig } from '../../config/media.config'
 import mediaConfiguration from '../../config/media.config'
 import { MediaBackendError } from '../../errors/errors'
-import type { ConsoleLoggerService } from '../../logger/console-logger.service'
-import type { MediaBackend } from '../media-backend.interface'
+import { ConsoleLoggerService } from '../../logger/console-logger.service'
+import { MediaBackend } from '../media-backend.interface'
 
 @Injectable()
 export class S3Backend implements MediaBackend {

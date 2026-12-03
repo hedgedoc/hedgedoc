@@ -5,14 +5,14 @@
  */
 
 import { AuthProviderType } from '@hedgedoc/commons'
-import type { Identity } from '@hedgedoc/database'
+import { Identity } from '@hedgedoc/database'
 import { FieldNameIdentity } from '@hedgedoc/database'
 import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals'
 import { BadRequestException, NotFoundException } from '@nestjs/common'
-import type { TestingModule } from '@nestjs/testing'
+import { TestingModule } from '@nestjs/testing'
 import { Test } from '@nestjs/testing'
 import * as jose from 'jose'
-import type { JWTPayload } from 'jose'
+import { JWTPayload } from 'jose'
 import { Mock } from 'ts-mockery'
 
 import appConfiguration from '../../config/app.config'

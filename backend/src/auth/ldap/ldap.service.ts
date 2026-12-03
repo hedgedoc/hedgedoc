@@ -11,13 +11,13 @@ import {
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common'
-import type { HttpException } from '@nestjs/common/exceptions/http.exception'
+import { HttpException } from '@nestjs/common/exceptions/http.exception'
 import LdapAuth from 'ldapauth-fork'
 
-import type { AuthConfig, LdapConfig } from '../../config/auth.config'
+import { AuthConfig, LdapConfig } from '../../config/auth.config'
 import authConfiguration from '../../config/auth.config'
 import { PendingLdapUserInfoDto } from '../../dtos/pending-ldap-user-info.dto'
-import type { ConsoleLoggerService } from '../../logger/console-logger.service'
+import { ConsoleLoggerService } from '../../logger/console-logger.service'
 
 const LDAP_ERROR_MAP: Record<string, string> = {
   '530': 'Not Permitted to login at this time',

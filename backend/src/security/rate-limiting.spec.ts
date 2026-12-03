@@ -4,14 +4,14 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { errorResponseBuilderContext } from '@fastify/rate-limit'
+import { errorResponseBuilderContext } from '@fastify/rate-limit'
 import { describe, expect, it } from '@jest/globals'
-import type { FastifyRequest } from 'fastify'
+import { FastifyRequest } from 'fastify'
 import { Mock } from 'ts-mockery'
 
-import type { CompleteRequest } from '../api/utils/request.type'
-import type { SecurityConfig } from '../config/security.config'
-import type { SessionState } from '../sessions/session-state'
+import { CompleteRequest } from '../api/utils/request.type'
+import { SecurityConfig } from '../config/security.config'
+import { SessionState } from '../sessions/session-state'
 import {
   buildRateLimitResponse,
   generateRateLimitKey,

@@ -5,7 +5,7 @@
  */
 
 import { expect } from '@jest/globals'
-import type { Tracker } from 'knex-mock-client'
+import { Tracker } from 'knex-mock-client'
 
 export const IS_FIRST = 1
 

@@ -5,16 +5,16 @@
  */
 
 import { IncomingMessage } from 'node:http'
-import type { Socket } from 'node:net'
+import { Socket } from 'node:net'
 
 import { fastifyCookie } from '@fastify/cookie'
 import { FieldNameSession, TableSession } from '@hedgedoc/database'
 import { describe, it, expect, beforeAll, afterEach } from '@jest/globals'
-import type { Provider } from '@nestjs/common'
+import { Provider } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
-import type { TestingModule } from '@nestjs/testing'
+import { TestingModule } from '@nestjs/testing'
 import { Test } from '@nestjs/testing'
-import type { Tracker } from 'knex-mock-client'
+import { Tracker } from 'knex-mock-client'
 import { Mock } from 'ts-mockery'
 
 import appConfigMock from '../config/mock/app.config.mock'

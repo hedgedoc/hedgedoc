@@ -6,15 +6,15 @@
 
 import { PermissionLevel, PermissionLevelNames } from '@hedgedoc/commons'
 import { describe, it, expect, beforeEach, jest } from '@jest/globals'
-import type { ExecutionContext } from '@nestjs/common'
-import type { Reflector } from '@nestjs/core'
+import { ExecutionContext } from '@nestjs/common'
+import { Reflector } from '@nestjs/core'
 import { Mock } from 'ts-mockery'
 
 import * as ExtractNoteIdOrAliasModule from '../api/utils/extract-note-id-from-request'
-import type { extractNoteIdFromRequest } from '../api/utils/extract-note-id-from-request'
-import type { CompleteRequest } from '../api/utils/request.type'
-import type { ConsoleLoggerService } from '../logger/console-logger.service'
-import type { PermissionService } from './permission.service'
+import { extractNoteIdFromRequest } from '../api/utils/extract-note-id-from-request'
+import { CompleteRequest } from '../api/utils/request.type'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
+import { PermissionService } from './permission.service'
 import { PermissionsGuard } from './permissions.guard'
 import { PERMISSION_METADATA_KEY } from './require-permission.decorator'
 

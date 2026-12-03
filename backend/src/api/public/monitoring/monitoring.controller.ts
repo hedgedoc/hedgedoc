@@ -7,10 +7,10 @@
 import { ServerStatusSchema } from '@hedgedoc/commons'
 import { Controller, Get, HttpCode, HttpStatus, Res } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
-import type { FastifyReply } from 'fastify'
+import { FastifyReply } from 'fastify'
 
-import type { ServerStatusDto } from '../../../dtos/server-status.dto'
-import type { MonitoringService } from '../../../monitoring/monitoring.service'
+import { ServerStatusDto } from '../../../dtos/server-status.dto'
+import { MonitoringService } from '../../../monitoring/monitoring.service'
 import { OpenApi } from '../../utils/decorators/openapi.decorator'
 
 @ApiTags('monitoring')

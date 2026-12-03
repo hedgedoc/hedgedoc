@@ -8,13 +8,13 @@ import { AuthProviderType } from '@hedgedoc/commons'
 import { Body, Controller, Post, Req, UseGuards } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 
-import type { GuestLoginDto } from '../../../../dtos/guest-login.dto'
+import { GuestLoginDto } from '../../../../dtos/guest-login.dto'
 import { GuestRegistrationResponseDto } from '../../../../dtos/guest-registration-response.dto'
-import type { ConsoleLoggerService } from '../../../../logger/console-logger.service'
-import type { UsersService } from '../../../../users/users.service'
+import { ConsoleLoggerService } from '../../../../logger/console-logger.service'
+import { UsersService } from '../../../../users/users.service'
 import { OpenApi } from '../../../utils/decorators/openapi.decorator'
 import { GuestsEnabledGuard } from '../../../utils/guards/guests-enabled.guard'
-import type { RequestWithSession } from '../../../utils/request.type'
+import { RequestWithSession } from '../../../utils/request.type'
 
 @ApiTags('auth')
 @Controller('/auth/guest')

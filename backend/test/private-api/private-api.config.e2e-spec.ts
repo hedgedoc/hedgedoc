@@ -10,7 +10,7 @@ import request from 'supertest'
 
 import { PRIVATE_API_PREFIX } from '../../src/app.module'
 import { getServerVersionFromPackageJson } from '../../src/utils/server-version'
-import type { TestSetup } from '../test-setup'
+import { TestSetup } from '../test-setup'
 import { TestSetupBuilder } from '../test-setup'
 
 describe('Config', () => {

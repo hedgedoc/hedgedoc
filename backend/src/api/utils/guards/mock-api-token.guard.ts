@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { ExecutionContext } from '@nestjs/common'
+import { ExecutionContext } from '@nestjs/common'
 import { Injectable } from '@nestjs/common'
 
-import type { UsersService } from '../../../users/users.service'
-import type { CompleteRequest } from '../request.type'
+import { UsersService } from '../../../users/users.service'
+import { CompleteRequest } from '../request.type'
 
 @Injectable()
 export class MockApiTokenGuard {

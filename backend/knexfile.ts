@@ -6,7 +6,7 @@
 
 
 
-import type { Knex } from 'knex';
+import { Knex } from 'knex';
 
 /** This is used for the Knex CLI to create migrations and a seeded database during development */
 const config: { [key: string]: Knex.Config } = {

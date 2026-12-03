@@ -5,13 +5,13 @@
  */
 
 import { AuthProviderType } from '@hedgedoc/commons'
-import type { CanActivate, ExecutionContext } from '@nestjs/common'
+import { CanActivate, ExecutionContext } from '@nestjs/common'
 import { Injectable } from '@nestjs/common'
 
-import type { ApiTokenService } from '../../../api-token/api-token.service'
+import { ApiTokenService } from '../../../api-token/api-token.service'
 import { NotInDBError, TokenNotValidError } from '../../../errors/errors'
-import type { ConsoleLoggerService } from '../../../logger/console-logger.service'
-import type { CompleteRequest } from '../request.type'
+import { ConsoleLoggerService } from '../../../logger/console-logger.service'
+import { CompleteRequest } from '../request.type'
 
 @Injectable()
 export class ApiTokenGuard implements CanActivate {

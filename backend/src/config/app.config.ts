@@ -6,7 +6,7 @@
 
 import { NoSubdirectoryAllowedError, parseUrl, WrongProtocolError } from '@hedgedoc/commons'
 import { registerAs } from '@nestjs/config'
-import z, { type RefinementCtx } from 'zod'
+import z, { RefinementCtx } from 'zod'
 
 import { Loglevel } from './loglevel.enum'
 import { parseOptionalBoolean, parseOptionalNumber, printConfigErrorAndExit } from './utils'

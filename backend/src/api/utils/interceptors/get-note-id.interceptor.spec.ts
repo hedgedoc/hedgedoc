@@ -4,15 +4,15 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { Note } from '@hedgedoc/database'
+import { Note } from '@hedgedoc/database'
 import { describe, it, expect, beforeEach, jest } from '@jest/globals'
-import type { CallHandler, ExecutionContext } from '@nestjs/common'
-import type { HttpArgumentsHost } from '@nestjs/common/interfaces/features/arguments-host.interface'
-import type { Observable } from 'rxjs'
+import { CallHandler, ExecutionContext } from '@nestjs/common'
+import { HttpArgumentsHost } from '@nestjs/common/interfaces/features/arguments-host.interface'
+import { Observable } from 'rxjs'
 import { Mock } from 'ts-mockery'
 
-import type { NoteService } from '../../../notes/note.service'
-import type { CompleteRequest } from '../request.type'
+import { NoteService } from '../../../notes/note.service'
+import { CompleteRequest } from '../request.type'
 import { GetNoteIdInterceptor } from './get-note-id.interceptor'
 
 describe('get note interceptor', () => {

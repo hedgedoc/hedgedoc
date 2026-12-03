@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { EventMap } from 'eventemitter2'
+import { EventMap } from 'eventemitter2'
 
 export const eventModuleConfig = {
   wildcard: false,

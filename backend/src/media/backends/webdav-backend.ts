@@ -6,14 +6,14 @@
 
 import { URL } from 'url'
 
-import { MediaBackendType, type FileTypeResult } from '@hedgedoc/commons'
+import { MediaBackendType, FileTypeResult } from '@hedgedoc/commons'
 import { Inject, Injectable } from '@nestjs/common'
 
-import type { MediaConfig, WebdavMediaConfig } from '../../config/media.config'
+import { MediaConfig, WebdavMediaConfig } from '../../config/media.config'
 import mediaConfiguration from '../../config/media.config'
 import { MediaBackendError } from '../../errors/errors'
-import type { ConsoleLoggerService } from '../../logger/console-logger.service'
-import type { MediaBackend } from '../media-backend.interface'
+import { ConsoleLoggerService } from '../../logger/console-logger.service'
+import { MediaBackend } from '../media-backend.interface'
 
 @Injectable()
 export class WebdavBackend implements MediaBackend {

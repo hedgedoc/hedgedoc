@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { ExecutionContext } from '@nestjs/common'
+import { ExecutionContext } from '@nestjs/common'
 import { BadRequestException, createParamDecorator, InternalServerErrorException } from '@nestjs/common'
 import { ApiBody, ApiConsumes } from '@nestjs/swagger'
 
@@ -18,6 +18,8 @@ import { ApiBody, ApiConsumes } from '@nestjs/swagger'
 
 export const MarkdownBody = createParamDecorator(
   async (_, context: ExecutionContext) => {
+    // This is required to import the type of fastify's request. This should not interfere with DI.
+    // oxlint-disable-next-line typescript/consistent-type-imports
     const req = context.switchToHttp().getRequest<import('fastify').FastifyRequest>()
     // Here the Content-Type of the http request is checked to be text/markdown
     // because we're dealing with markdown. Technically by now there can be any content which can be encoded.

@@ -8,10 +8,10 @@ import { describe, it, expect, beforeEach, afterEach } from '@jest/globals'
 import request from 'supertest'
 
 import { PUBLIC_API_PREFIX } from '../../src/app.module'
-import type { AliasCreateDto } from '../../src/dtos/alias-create.dto'
-import type { AliasUpdateDto } from '../../src/dtos/alias-update.dto'
+import { AliasCreateDto } from '../../src/dtos/alias-create.dto'
+import { AliasUpdateDto } from '../../src/dtos/alias-update.dto'
 import { NotInDBError } from '../../src/errors/errors'
-import type { TestSetup } from '../test-setup'
+import { TestSetup } from '../test-setup'
 import { noteAlias1, TestSetupBuilder } from '../test-setup'
 import { AliasTestCases } from '../utils'
 

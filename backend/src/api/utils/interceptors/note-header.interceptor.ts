@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { CallHandler, ExecutionContext, NestInterceptor } from '@nestjs/common'
+import { CallHandler, ExecutionContext, NestInterceptor } from '@nestjs/common'
 import { Injectable } from '@nestjs/common'
-import type { Observable } from 'rxjs'
+import { Observable } from 'rxjs'
 
-import type { NoteService } from '../../../notes/note.service'
-import type { CompleteRequest } from '../request.type'
+import { NoteService } from '../../../notes/note.service'
+import { CompleteRequest } from '../request.type'
 
 /**
  * Saves the note identified by the `HedgeDoc-Note` header

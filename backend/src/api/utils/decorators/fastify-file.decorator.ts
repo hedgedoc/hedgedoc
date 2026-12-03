@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { ExecutionContext } from '@nestjs/common'
+import { ExecutionContext } from '@nestjs/common'
 import { BadRequestException, createParamDecorator } from '@nestjs/common'
-import type { FastifyRequest } from 'fastify'
+import { FastifyRequest } from 'fastify'
 
-import type { MulterFile } from '../../../media/multer-file.interface'
+import { MulterFile } from '../../../media/multer-file.interface'
 
 /**
  * Extracts the file from a multipart request (for example POST of an image)

@@ -19,7 +19,7 @@ import {
   ApiTooManyRequestsResponse,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger'
-import type { ZodType } from 'zod'
+import { ZodType } from 'zod'
 
 import {
   badRequestDescription,

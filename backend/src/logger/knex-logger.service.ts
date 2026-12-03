@@ -8,7 +8,8 @@
  */
 import { Injectable } from '@nestjs/common'
 
-import type { ConsoleLoggerService } from './console-logger.service'
+// This is needed for dependency injection for the tests
+import { ConsoleLoggerService } from './console-logger.service'
 
 interface KnexData {
   method: 'first' | 'select'

@@ -6,22 +6,22 @@
 
 import { URL } from 'url'
 
-import type { AuthProviderInterface } from '@hedgedoc/commons'
+import { AuthProviderInterface } from '@hedgedoc/commons'
 import { AuthProviderType } from '@hedgedoc/commons'
 import { Inject, Injectable } from '@nestjs/common'
 
-import type { AuthConfig } from '../config/auth.config'
+import { AuthConfig } from '../config/auth.config'
 import authConfiguration from '../config/auth.config'
-import type { CustomizationConfig } from '../config/customization.config'
+import { CustomizationConfig } from '../config/customization.config'
 import customizationConfiguration from '../config/customization.config'
-import type { ExternalServicesConfig } from '../config/external-services.config'
+import { ExternalServicesConfig } from '../config/external-services.config'
 import externalServicesConfiguration from '../config/external-services.config'
-import type { NoteConfig } from '../config/note.config'
+import { NoteConfig } from '../config/note.config'
 import noteConfiguration from '../config/note.config'
 import { BrandingDto } from '../dtos/branding.dto'
 import { FrontendConfigDto } from '../dtos/frontend-config.dto'
 import { SpecialUrlDto } from '../dtos/special-urls.dto'
-import type { ConsoleLoggerService } from '../logger/console-logger.service'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
 import { getServerVersionFromPackageJson } from '../utils/server-version'
 
 @Injectable()

@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { PipeTransform } from '@nestjs/common'
+import { PipeTransform } from '@nestjs/common'
 import { BadRequestException } from '@nestjs/common'
 import { createZodValidationPipe } from 'nestjs-zod'
-import type { $ZodError } from 'zod/v4/core'
+import { $ZodError } from 'zod/v4/core'
 
-import type { ConsoleLoggerService } from '../logger/console-logger.service'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
 
 export function setupValidationPipe(logger: ConsoleLoggerService): PipeTransform {
   const ZodValidationPipe = createZodValidationPipe({

@@ -5,7 +5,7 @@
  */
 
 import { PermissionLevel } from '@hedgedoc/commons'
-import type { Note } from '@hedgedoc/database'
+import { Note } from '@hedgedoc/database'
 import {
   FieldNameAlias,
   FieldNameNote,
@@ -17,23 +17,23 @@ import {
 } from '@hedgedoc/database'
 import { SpecialGroup } from '@hedgedoc/database'
 import { forwardRef, Inject, Injectable } from '@nestjs/common'
-import type { EventEmitter2 } from '@nestjs/event-emitter'
-import type { Knex } from 'knex'
+import { EventEmitter2 } from '@nestjs/event-emitter'
+import { Knex } from 'knex'
 import { InjectConnection } from 'nest-knexjs'
 
 import { AliasService } from '../alias/alias.service'
-import type { NoteConfig } from '../config/note.config'
+import { NoteConfig } from '../config/note.config'
 import noteConfiguration from '../config/note.config'
 import { NoteMetadataDto } from '../dtos/note-metadata.dto'
 import { NoteDto } from '../dtos/note.dto'
 import { ForbiddenIdError, GenericDBError, MaximumDocumentLengthExceededError, NotInDBError } from '../errors/errors'
-import type { NoteEventMap } from '../events'
+import { NoteEventMap } from '../events'
 import { NoteEvent } from '../events'
 import { GroupsService } from '../groups/groups.service'
-import type { ConsoleLoggerService } from '../logger/console-logger.service'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
 import { PermissionService } from '../permissions/permission.service'
-import type { RealtimeNoteStore } from '../realtime/realtime-note/realtime-note-store'
-import type { RevisionsService } from '../revisions/revisions.service'
+import { RealtimeNoteStore } from '../realtime/realtime-note/realtime-note-store'
+import { RevisionsService } from '../revisions/revisions.service'
 import { dateTimeToDB, dateTimeToISOString, dbToDateTime, getCurrentDateTime } from '../utils/datetime'
 
 @Injectable()

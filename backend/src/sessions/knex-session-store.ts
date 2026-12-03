@@ -4,14 +4,14 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { SessionStore } from '@fastify/session'
-import type { Session } from '@hedgedoc/database'
+import { SessionStore } from '@fastify/session'
+import { Session } from '@hedgedoc/database'
 import { FieldNameSession, TableSession } from '@hedgedoc/database'
-import type { Session as FastifySession } from 'fastify'
-import type { Knex } from 'knex'
+import { Session as FastifySession } from 'fastify'
+import { Knex } from 'knex'
 
 import { dateTimeToDB, dbToDateTime, getCurrentDateTime } from '../utils/datetime'
-import type { SessionState } from './session-state'
+import { SessionState } from './session-state'
 
 export interface SessionStoreOptions {
   /** The time how long a session lives in seconds. */

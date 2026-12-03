@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { NoteType, OptionalSortMode } from '@hedgedoc/commons'
+import { NoteType, OptionalSortMode } from '@hedgedoc/commons'
 import { PermissionLevel, SortMode } from '@hedgedoc/commons'
 import {
   FieldNameAlias,
@@ -26,15 +26,15 @@ import {
   TableVisitedNote,
 } from '@hedgedoc/database'
 import { Injectable } from '@nestjs/common'
-import type { Knex } from 'knex'
+import { Knex } from 'knex'
 import { DateTime } from 'luxon'
 import { InjectConnection } from 'nest-knexjs'
 
 import { NoteExploreEntryDto } from '../dtos/note-explore-entry.dto'
-import type { GroupsService } from '../groups/groups.service'
-import type { ConsoleLoggerService } from '../logger/console-logger.service'
-import type { PermissionService } from '../permissions/permission.service'
-import type { RevisionsService } from '../revisions/revisions.service'
+import { GroupsService } from '../groups/groups.service'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
+import { PermissionService } from '../permissions/permission.service'
+import { RevisionsService } from '../revisions/revisions.service'
 
 export const ENTRIES_PER_PAGE_LIMIT = 20
 

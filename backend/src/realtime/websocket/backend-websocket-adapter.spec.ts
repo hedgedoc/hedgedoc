@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { Message } from '@hedgedoc/commons'
+import { Message } from '@hedgedoc/commons'
 import { ConnectionState, DisconnectReason, DisconnectReasonCode, MessageType } from '@hedgedoc/commons'
 import { describe, it, expect, beforeEach, jest } from '@jest/globals'
 import { Mock } from 'ts-mockery'
-import type { CloseEvent, ErrorEvent, Event, MessageEvent } from 'ws'
+import { CloseEvent, ErrorEvent, Event, MessageEvent } from 'ws'
 import WebSocket from 'ws'
 
 import { BackendWebsocketAdapter } from './backend-websocket-adapter'

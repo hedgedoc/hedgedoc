@@ -7,11 +7,11 @@
 import { Body, Controller, Get, HttpCode, Param, Post } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 
-import type { UserInfoDto } from '../../../dtos/user-info.dto'
+import { UserInfoDto } from '../../../dtos/user-info.dto'
 import { UsernameCheckResponseDto } from '../../../dtos/username-check-response.dto'
-import type { UsernameCheckDto } from '../../../dtos/username-check.dto'
-import type { ConsoleLoggerService } from '../../../logger/console-logger.service'
-import type { UsersService } from '../../../users/users.service'
+import { UsernameCheckDto } from '../../../dtos/username-check.dto'
+import { ConsoleLoggerService } from '../../../logger/console-logger.service'
+import { UsersService } from '../../../users/users.service'
 import { OpenApi } from '../../utils/decorators/openapi.decorator'
 
 @ApiTags('users')

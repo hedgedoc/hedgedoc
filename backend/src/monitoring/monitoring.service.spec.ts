@@ -5,9 +5,9 @@
  */
 
 import { describe, it, expect, beforeEach, jest } from '@jest/globals'
-import type { TestingModule } from '@nestjs/testing'
+import { TestingModule } from '@nestjs/testing'
 import { Test } from '@nestjs/testing'
-import type { Knex } from 'knex'
+import { Knex } from 'knex'
 import { getConnectionToken } from 'nest-knexjs'
 
 import { ConsoleLoggerService } from '../logger/console-logger.service'

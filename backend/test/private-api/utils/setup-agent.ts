@@ -7,7 +7,7 @@
 import request from 'supertest'
 
 import { PRIVATE_API_PREFIX } from '../../../src/app.module'
-import type { TestSetup } from '../../test-setup'
+import { TestSetup } from '../../test-setup'
 import { password1, password2, username1, username2 } from '../../test-setup'
 
 /**

@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { Message, MessageTransporter, RealtimeUser } from '@hedgedoc/commons'
+import { Message, MessageTransporter, RealtimeUser } from '@hedgedoc/commons'
 import { MessageType } from '@hedgedoc/commons'
-import type { Listener } from 'eventemitter2'
+import { Listener } from 'eventemitter2'
 
 export type OtherAdapterCollector = () => RealtimeUserStatusAdapter[]
 

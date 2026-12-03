@@ -4,16 +4,16 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { BlockBlobClient, ContainerClient, StorageSharedKeyCredential } from '@azure/storage-blob'
+import { BlockBlobClient, ContainerClient, StorageSharedKeyCredential } from '@azure/storage-blob'
 import { BlobSASPermissions, BlobServiceClient, generateBlobSASQueryParameters } from '@azure/storage-blob'
-import { MediaBackendType, type FileTypeResult } from '@hedgedoc/commons'
+import { MediaBackendType, FileTypeResult } from '@hedgedoc/commons'
 import { Inject, Injectable } from '@nestjs/common'
 
-import type { AzureMediaConfig, MediaConfig } from '../../config/media.config'
+import { AzureMediaConfig, MediaConfig } from '../../config/media.config'
 import mediaConfiguration from '../../config/media.config'
 import { MediaBackendError } from '../../errors/errors'
-import type { ConsoleLoggerService } from '../../logger/console-logger.service'
-import type { MediaBackend } from '../media-backend.interface'
+import { ConsoleLoggerService } from '../../logger/console-logger.service'
+import { MediaBackend } from '../media-backend.interface'
 
 @Injectable()
 export class AzureBackend implements MediaBackend {

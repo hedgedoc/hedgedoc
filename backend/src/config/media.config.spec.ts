@@ -8,7 +8,7 @@ import { MediaBackendType } from '@hedgedoc/commons'
 import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals'
 import mockedEnv from 'mocked-env'
 
-import type {
+import {
   AzureMediaConfig,
   FilesystemMediaConfig,
   ImgurMediaConfig,
