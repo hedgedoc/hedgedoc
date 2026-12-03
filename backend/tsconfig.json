@@ -18,6 +18,7 @@
     "allowJs": true,
     "module": "esnext",
     "moduleResolution": "bundler",
-    "rewriteRelativeImportExtensions": true
-  }
+    "rewriteRelativeImportExtensions": true,
+  },
+  "exclude": ["./jest.config.cjs", "./dist"]
 }

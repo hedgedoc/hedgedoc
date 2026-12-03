@@ -147,7 +147,7 @@ describe('toc', () => {
     const callback = jest.fn()
     const markdownIt = new MarkdownIt().use(toc, { callback })
     markdownIt.render(simpleContent)
-    expect(callback).toBeCalledWith({
+    expect(callback).toHaveBeenCalledWith({
       children: [
         {
           children: [

@@ -1,9 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
-/*
- * SPDX-FileCopyrightText: 2022 The HedgeDoc developers (see AUTHORS file)
- *
- * SPDX-License-Identifier: MIT
- */
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`markdown-it-task-lists renders bullet correctly 1`] = `
 "<ul class="contains-task-list">

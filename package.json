@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "dotenv-cli": "11.0.0",
+    "jest": "30.5.0",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2001",

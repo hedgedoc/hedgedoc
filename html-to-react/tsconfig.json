@@ -20,5 +20,5 @@
     "jsx": "react"
   },
   "include": ["./src"],
-  "exclude": ["./dist", "**/*.spec.*"]
+  "exclude": ["./dist", "**/*.spec.*", "./jest.config.cjs"]
 }
