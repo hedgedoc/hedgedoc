@@ -2,7 +2,9 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "module": "CommonJS",
-    "moduleResolution": "Node"
+    "moduleResolution": "Node",
+    "rootDir": "."
   },
+  "include": ["src/**/*", "knexfile.ts"],
   "exclude": ["node_modules", "test", "dist", "**/*spec.ts"]
 }
