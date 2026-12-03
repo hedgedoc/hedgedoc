@@ -5,6 +5,8 @@
  */
 
 import type { NoteInterface } from '@hedgedoc/commons'
+import { describe, it, expect, beforeEach, afterEach } from '@jest/globals'
+import type { jest as JestTypes } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 import { Fragment } from 'react'
 import { Mock } from 'ts-mockery'
@@ -87,7 +89,7 @@ describe('Note loading boundary', () => {
 
   const mockSetNoteInRedux = (
     expectedNote: NoteInterface,
-  ): jest.Spied<typeof setNoteDataFromServerModule.setNoteDataFromServer> => {
+  ): JestTypes.Spied<typeof setNoteDataFromServerModule.setNoteDataFromServer> => {
     return jest.spyOn(setNoteDataFromServerModule, 'setNoteDataFromServer').mockImplementation((givenNote) => {
       expect(givenNote).toBe(expectedNote)
     })

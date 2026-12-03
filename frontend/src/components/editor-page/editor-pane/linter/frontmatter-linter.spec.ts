@@ -5,6 +5,7 @@
  */
 
 import type { Diagnostic } from '@codemirror/lint'
+import { describe, it, expect, beforeAll, jest } from '@jest/globals'
 import { t } from 'i18next'
 
 import { mockI18n } from '../../../../test-utils/mock-i18n'
@@ -28,13 +29,15 @@ const testFrontmatterLinter = (
     expect(calculatedDiagnostics[0].actions).toHaveLength(1)
     expect(calculatedDiagnostics[0].actions?.[0].name).toEqual(t('editor.linter.defaultAction'))
     calculatedDiagnostics[0].actions?.[0].apply(editorView, calculatedDiagnostics[0].from, calculatedDiagnostics[0].to)
-    expect(spy).toHaveBeenCalledWith({
-      changes: {
-        from: calculatedDiagnostics[0].from,
-        to: calculatedDiagnostics[0].to,
-        insert: expectedReplacement,
+    expect(spy.mock.calls).toContainEqual([
+      {
+        changes: {
+          from: calculatedDiagnostics[0].from,
+          to: calculatedDiagnostics[0].to,
+          insert: expectedReplacement,
+        },
       },
-    })
+    ])
   }
 }
 

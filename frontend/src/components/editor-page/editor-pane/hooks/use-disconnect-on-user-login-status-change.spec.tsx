@@ -5,6 +5,8 @@
  */
 
 import type { LoginUserInfoInterface, MessageTransporter } from '@hedgedoc/commons'
+import { describe, it, expect, beforeEach } from '@jest/globals'
+import type { jest as JestTypes } from '@jest/globals'
 import { render } from '@testing-library/react'
 import React, { Fragment } from 'react'
 import { Mock } from 'ts-mockery'
@@ -26,7 +28,7 @@ describe('use logout on user change', () => {
     })
   }
 
-  let disconnectCallback: jest.Mock
+  let disconnectCallback: JestTypes.Mock
   let messageTransporter: MessageTransporter
 
   beforeEach(() => {

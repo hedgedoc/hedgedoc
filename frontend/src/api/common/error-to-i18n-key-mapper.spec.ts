@@ -3,6 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+import { describe, it, expect } from '@jest/globals'
+
 import { ApiError } from './api-error'
 import { ErrorToI18nKeyMapper } from './error-to-i18n-key-mapper'
 

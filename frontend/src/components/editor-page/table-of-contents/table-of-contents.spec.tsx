@@ -5,6 +5,7 @@
  */
 
 import type { TocAst } from '@hedgedoc/markdown-it-plugins'
+import { describe, it, expect, beforeAll } from '@jest/globals'
 import { render } from '@testing-library/react'
 
 import * as UseSingleStringUrlParameterMock from '../../../hooks/common/use-single-string-url-parameter'

@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect, beforeEach } from '@jest/globals'
 import { renderHook } from '@testing-library/react'
 import * as ReactI18NextModule from 'react-i18next'
 import type { UseTranslationResponse } from 'react-i18next'
@@ -16,7 +17,7 @@ jest.mock('react-i18next')
 describe('useTranslatedText', () => {
   const mockTranslation = 'mockTranslation'
   const mockKey = 'mockKey'
-  const translateFunction = jest.fn(() => mockTranslation)
+  const translateFunction = jest.fn<(key: string, options?: object) => string>(() => mockTranslation)
 
   beforeEach(() => {
     const useTranslateMock = Mock.of({

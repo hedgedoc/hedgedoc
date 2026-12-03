@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect } from '@jest/globals'
+
 import { addLink } from './add-link'
 import type { ContentEdits } from './types/changes'
 

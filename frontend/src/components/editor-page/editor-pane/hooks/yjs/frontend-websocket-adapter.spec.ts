@@ -6,6 +6,7 @@
 
 import type { Message } from '@hedgedoc/commons'
 import { ConnectionState, DisconnectReasonCode, MessageType } from '@hedgedoc/commons'
+import { describe, it, expect, jest } from '@jest/globals'
 import { Mock } from 'ts-mockery'
 
 import { FrontendWebsocketAdapter } from './frontend-websocket-adapter'

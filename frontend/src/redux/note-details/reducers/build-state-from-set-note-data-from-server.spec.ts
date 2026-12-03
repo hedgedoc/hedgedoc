@@ -6,6 +6,7 @@
 
 import { NoteTextDirection, NoteType } from '@hedgedoc/commons'
 import type { NoteInterface } from '@hedgedoc/commons'
+import { describe, it, expect, beforeAll, afterAll } from '@jest/globals'
 import { Mock } from 'ts-mockery'
 
 import * as buildStateFromUpdatedMarkdownContentModule from '../build-state-from-updated-markdown-content'

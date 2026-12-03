@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect } from '@jest/globals'
 import { render } from '@testing-library/react'
 
 import { HtmlToReact } from './html-to-react'

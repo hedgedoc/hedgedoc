@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect, beforeEach } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 
 import { RendererType } from '../../render-page/window-post-message-communicator/rendering-message'
@@ -55,7 +56,9 @@ jest.mock('./hooks/use-send-scroll-state', () => ({
 }))
 
 describe('RendererIframe', () => {
-  beforeEach(() => unsetMessageTarget.mockClear())
+  beforeEach(() => {
+    unsetMessageTarget.mockClear()
+  })
 
   it('includes security sandboxing attributes for the iframe', () => {
     render(<RendererIframe markdownContentLines={[]} rendererType={RendererType.DOCUMENT} />)
