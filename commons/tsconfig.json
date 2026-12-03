@@ -1,17 +1,11 @@
 {
+  "extends": "../tsconfig.library.json",
   "compilerOptions": {
-    "removeComments": true,
-    "preserveConstEnums": true,
     "lib": [
       "esnext",
       "dom"
     ],
-    "declaration": true,
-    "strict": true,
     "rootDir": ".",
-    "forceConsistentCasingInFileNames": true,
-    "esModuleInterop": true,
-    "sourceMap": true,
     "typeRoots": ["./types", "../node_modules/@types"],
     "module": "ESNext",
     "moduleResolution": "bundler",
