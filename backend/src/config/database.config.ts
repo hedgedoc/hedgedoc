@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { ConnectionOptions } from 'tls'
+import { ConnectionOptions } from 'tls'
 
 import { registerAs } from '@nestjs/config'
-import type { Knex } from 'knex'
+import { Knex } from 'knex'
 import { types as pgTypes } from 'pg'
 import z from 'zod'
 

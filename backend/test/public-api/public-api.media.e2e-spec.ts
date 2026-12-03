@@ -11,10 +11,10 @@ import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals
 import request from 'supertest'
 
 import { PUBLIC_API_PREFIX } from '../../src/app.module'
-import type { MediaUploadDto } from '../../src/dtos/media-upload.dto'
+import { MediaUploadDto } from '../../src/dtos/media-upload.dto'
 import { ConsoleLoggerService } from '../../src/logger/console-logger.service'
 import { getCurrentDateTime, isoStringToDateTime } from '../../src/utils/datetime'
-import type { TestSetup } from '../test-setup'
+import { TestSetup } from '../test-setup'
 import { noteAlias1, TestSetupBuilder, username1 } from '../test-setup'
 import { ensureDeleted } from '../utils'
 

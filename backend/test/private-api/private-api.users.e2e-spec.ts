@@ -8,7 +8,7 @@ import { describe, it, expect, beforeEach, afterEach } from '@jest/globals'
 import request from 'supertest'
 
 import { PRIVATE_API_PREFIX } from '../../src/app.module'
-import type { TestSetup } from '../test-setup'
+import { TestSetup } from '../test-setup'
 import { displayName1, displayName2, TestSetupBuilder, username1, username2 } from '../test-setup'
 import { extendAgentWithCsrf } from './utils/setup-agent'
 

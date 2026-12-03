@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { LoggerService } from '@nestjs/common'
+import { LoggerService } from '@nestjs/common'
 import { Inject, Injectable, Optional, Scope } from '@nestjs/common'
 import { isObject } from '@nestjs/common/utils/shared.utils'
 import { blue, cyanBright, green, magentaBright, red, yellow } from 'cli-color'
 
-import type { AppConfig } from '../config/app.config'
+import { AppConfig } from '../config/app.config'
 import appConfiguration from '../config/app.config'
 import { Loglevel } from '../config/loglevel.enum'
 import { needToLog } from '../config/utils'

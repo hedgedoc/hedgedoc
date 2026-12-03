@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { Message } from '@hedgedoc/commons'
+import { Message } from '@hedgedoc/commons'
 import { MessageType, RealtimeDoc } from '@hedgedoc/commons'
 import { Logger } from '@nestjs/common'
-import type { EventMap, Listener } from 'eventemitter2'
+import { EventMap, Listener } from 'eventemitter2'
 import { EventEmitter2 } from 'eventemitter2'
 
-import type { RealtimeConnection } from './realtime-connection'
+import { RealtimeConnection } from './realtime-connection'
 
 export interface RealtimeNoteEventMap extends EventMap {
   destroy: () => void

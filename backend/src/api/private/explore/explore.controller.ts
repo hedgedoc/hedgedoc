@@ -4,18 +4,18 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { OptionalSortMode } from '@hedgedoc/commons'
+import { OptionalSortMode } from '@hedgedoc/commons'
 import { NoteType, SortMode } from '@hedgedoc/commons'
 import { BadRequestException, Body, Controller, Get, Param, Put, Query, Res, UseGuards } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
-import { type FastifyReply } from 'fastify'
+import { FastifyReply } from 'fastify'
 
 import { SessionGuard } from '../../../auth/session.guard'
-import type { NoteExploreEntryDto } from '../../../dtos/note-explore-entry.dto'
-import type { NotePinStatusDto } from '../../../dtos/note-pin-status.dto'
-import type { ExploreService } from '../../../explore/explore.service'
-import type { ConsoleLoggerService } from '../../../logger/console-logger.service'
-import type { NoteService } from '../../../notes/note.service'
+import { NoteExploreEntryDto } from '../../../dtos/note-explore-entry.dto'
+import { NotePinStatusDto } from '../../../dtos/note-pin-status.dto'
+import { ExploreService } from '../../../explore/explore.service'
+import { ConsoleLoggerService } from '../../../logger/console-logger.service'
+import { NoteService } from '../../../notes/note.service'
 import { OpenApi } from '../../utils/decorators/openapi.decorator'
 import { RequestUserId } from '../../utils/decorators/request-user-id.decorator'
 

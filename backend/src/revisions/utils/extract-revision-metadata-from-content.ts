@@ -9,7 +9,7 @@ import {
   extractFirstHeading,
   extractFrontmatter,
   generateNoteTitle,
-  type NoteFrontmatter,
+  NoteFrontmatter,
   NoteType,
   parseNoteFrontmatter,
 } from '@hedgedoc/commons'

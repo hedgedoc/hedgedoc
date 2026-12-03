@@ -6,18 +6,18 @@
 
 import { randomBytes } from 'node:crypto'
 
-import type { ApiToken } from '@hedgedoc/database'
+import { ApiToken } from '@hedgedoc/database'
 import { FieldNameApiToken, TableApiToken } from '@hedgedoc/database'
 import { Injectable } from '@nestjs/common'
 import { Cron, Timeout } from '@nestjs/schedule'
-import type { Knex } from 'knex'
-import type { DateTime } from 'luxon'
+import { Knex } from 'knex'
+import { DateTime } from 'luxon'
 import { InjectConnection } from 'nest-knexjs'
 
 import { ApiTokenWithSecretDto } from '../dtos/api-token-with-secret.dto'
 import { ApiTokenDto } from '../dtos/api-token.dto'
 import { NotInDBError, TokenNotValidError, TooManyTokensError } from '../errors/errors'
-import type { ConsoleLoggerService } from '../logger/console-logger.service'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
 import { dateTimeToDB, dateTimeToISOString, dbToDateTime, getCurrentDateTime } from '../utils/datetime'
 import { bufferToBase64Url, checkTokenEquality, hashApiToken } from '../utils/password'
 

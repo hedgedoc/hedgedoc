@@ -9,11 +9,11 @@ import { UnauthorizedException } from '@nestjs/common'
 import { errors as oidcErrors } from 'openid-client'
 import { Mock } from 'ts-mockery'
 
-import type { IdentityService } from '../../../../auth/identity.service'
-import type { OidcService } from '../../../../auth/oidc/oidc.service'
-import type { ConsoleLoggerService } from '../../../../logger/console-logger.service'
-import type { UsersService } from '../../../../users/users.service'
-import type { RequestWithSession } from '../../../utils/request.type'
+import { IdentityService } from '../../../../auth/identity.service'
+import { OidcService } from '../../../../auth/oidc/oidc.service'
+import { ConsoleLoggerService } from '../../../../logger/console-logger.service'
+import { UsersService } from '../../../../users/users.service'
+import { RequestWithSession } from '../../../utils/request.type'
 import { OidcController } from './oidc.controller'
 
 describe('OidcController', () => {

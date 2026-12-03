@@ -9,11 +9,11 @@ import { URLSearchParams } from 'url'
 import { MediaBackendType } from '@hedgedoc/commons'
 import { Inject, Injectable } from '@nestjs/common'
 
-import type { ImgurMediaConfig, MediaConfig } from '../../config/media.config'
+import { ImgurMediaConfig, MediaConfig } from '../../config/media.config'
 import mediaConfiguration from '../../config/media.config'
 import { MediaBackendError } from '../../errors/errors'
-import type { ConsoleLoggerService } from '../../logger/console-logger.service'
-import type { MediaBackend } from '../media-backend.interface'
+import { ConsoleLoggerService } from '../../logger/console-logger.service'
+import { MediaBackend } from '../media-backend.interface'
 
 type UploadResult = {
   data: {

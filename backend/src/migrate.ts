@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { INestApplication } from '@nestjs/common'
-import type { Knex } from 'knex'
+import { INestApplication } from '@nestjs/common'
+import { Knex } from 'knex'
 import { getConnectionToken } from 'nest-knexjs'
 
-import type { ConsoleLoggerService } from './logger/console-logger.service'
+import { ConsoleLoggerService } from './logger/console-logger.service'
 
 interface CompletedMigration {
   name: string

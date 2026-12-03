@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { ConfigFactoryKeyHost } from '@nestjs/config'
+import { ConfigFactoryKeyHost } from '@nestjs/config'
 import { registerAs } from '@nestjs/config'
-import type { ConfigFactory } from '@nestjs/config/dist/interfaces'
+import { ConfigFactory } from '@nestjs/config/dist/interfaces'
 
-import type { SecurityConfig } from '../security.config'
+import { SecurityConfig } from '../security.config'
 
 export function createDefaultMockSecurityConfig(): SecurityConfig {
   return {

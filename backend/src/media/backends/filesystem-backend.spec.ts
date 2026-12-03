@@ -10,9 +10,9 @@ import { MediaBackendType } from '@hedgedoc/commons'
 import { describe, it, expect, beforeAll, beforeEach, jest } from '@jest/globals'
 import { Mock } from 'ts-mockery'
 
-import type { MediaConfig } from '../../config/media.config'
+import { MediaConfig } from '../../config/media.config'
 import { MediaBackendError } from '../../errors/errors'
-import type { ConsoleLoggerService } from '../../logger/console-logger.service'
+import { ConsoleLoggerService } from '../../logger/console-logger.service'
 import { FilesystemBackend } from './filesystem-backend'
 
 jest.mock('fs', () => ({

@@ -7,11 +7,11 @@
 import { promises as fs } from 'fs'
 
 import { describe, it, expect, beforeEach, afterEach } from '@jest/globals'
-import type request from 'supertest'
+import request from 'supertest'
 
 import { PRIVATE_API_PREFIX } from '../../src/app.module'
 import { NotInDBError } from '../../src/errors/errors'
-import type { TestSetup } from '../test-setup'
+import { TestSetup } from '../test-setup'
 import { displayName1, displayName2, TestSetupBuilder, username1, username2 } from '../test-setup'
 import { setupAgent } from './utils/setup-agent'
 

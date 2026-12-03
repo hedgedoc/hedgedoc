@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { errorResponseBuilderContext } from '@fastify/rate-limit'
-import type { FastifyRequest } from 'fastify'
+import { errorResponseBuilderContext } from '@fastify/rate-limit'
+import { FastifyRequest } from 'fastify'
 
-import type { RequestWithSession } from '../api/utils/request.type'
-import type { SecurityConfig } from '../config/security.config'
+import { RequestWithSession } from '../api/utils/request.type'
+import { SecurityConfig } from '../config/security.config'
 
 interface RateLimitConfig {
   max?: number

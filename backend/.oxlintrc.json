@@ -11,7 +11,10 @@
     "jest/expect-expect": ["warn", {
       "assertFunctionNames": ["expect*", "**.expect"]
     }],
-    "hedgedoc-local/correct-logger-context": "error"
+    "hedgedoc-local/correct-logger-context": "error",
+    "typescript/consistent-type-imports": ["error", {
+      "prefer": "no-type-imports"
+    }]
   },
   "overrides": [
     {

@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { ExecutionContext } from '@nestjs/common'
+import { ExecutionContext } from '@nestjs/common'
 import { createParamDecorator, InternalServerErrorException } from '@nestjs/common'
 
-import type { CompleteRequest } from '../request.type'
+import { CompleteRequest } from '../request.type'
 
 /**
  * Extracts the {@link Note} object from a request.

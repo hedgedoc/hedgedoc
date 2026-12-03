@@ -6,11 +6,11 @@
 
 import { FieldNameAlias, TableAlias } from '@hedgedoc/database'
 import { describe, it, expect, beforeAll, beforeEach, afterEach, jest } from '@jest/globals'
-import type { Provider } from '@nestjs/common'
+import { Provider } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { EventEmitter2 } from '@nestjs/event-emitter'
-import { Test, type TestingModule } from '@nestjs/testing'
-import type { Tracker } from 'knex-mock-client'
+import { Test, TestingModule } from '@nestjs/testing'
+import { Tracker } from 'knex-mock-client'
 
 import appConfigMock from '../config/mock/app.config.mock'
 import authConfigMock from '../config/mock/auth.config.mock'
@@ -26,7 +26,7 @@ import {
   NotInDBError,
   PrimaryAliasDeletionForbiddenError,
 } from '../errors/errors'
-import type { NoteEventMap } from '../events'
+import { NoteEventMap } from '../events'
 import { LoggerModule } from '../logger/logger.module'
 import { AliasService } from './alias.service'
 
