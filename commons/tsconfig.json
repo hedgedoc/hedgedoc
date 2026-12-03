@@ -22,5 +22,5 @@
     "declarationDir": "./dist"
   },
   "include": ["./src", "./types"],
-  "exclude": ["./dist", "**/*.spec.ts"]
+  "exclude": ["./dist", "**/*.spec.ts", "./jest.config.cjs"]
 }

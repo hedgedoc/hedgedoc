@@ -100,36 +100,5 @@
     "tsconfig-paths": "4.2.0",
     "tsx": "4.23.13",
     "typescript": "5.9.3"
-  },
-  "jest": {
-    "moduleFileExtensions": [
-      "js",
-      "json",
-      "ts"
-    ],
-    "rootDir": "src",
-    "testRegex": ".spec.ts$",
-    "transform": {
-      "^.+\\.(t|j)s$": [
-        "ts-jest",
-        {
-          "tsconfig": "jest.tsconfig.json",
-          "diagnostics": {
-            "ignoreCodes": [
-              151002
-            ]
-          }
-        }
-      ]
-    },
-    "transformIgnorePatterns": [
-      "/node_modules/(?!domhandler|domelementtype)/"
-    ],
-    "coverageDirectory": "../coverage",
-    "testEnvironment": "node",
-    "reporters": [
-      "default",
-      "github-actions"
-    ]
   }
 }
