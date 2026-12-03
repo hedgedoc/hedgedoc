@@ -97,6 +97,8 @@ path = [
     "markdown-it-plugins/tsconfig.*.json",
     "pnpm-lock.yaml",
     "renovate.json",
+    "tsconfig.base.json",
+    "tsconfig.library.json",
     "turbo.json",
 ]
 precedence = "aggregate"
