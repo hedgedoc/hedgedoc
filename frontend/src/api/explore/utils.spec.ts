@@ -5,6 +5,7 @@
  */
 
 import { NoteType, SortMode } from '@hedgedoc/commons'
+import { describe, it, expect } from '@jest/globals'
 
 import { createURLSearchParams } from './utils'
 

@@ -5,6 +5,7 @@
  */
 
 import type { NotePermissionsInterface } from '@hedgedoc/commons'
+import { describe, it, expect } from '@jest/globals'
 
 import { initialState } from '../initial-state'
 import type { NoteDetails } from '../types'

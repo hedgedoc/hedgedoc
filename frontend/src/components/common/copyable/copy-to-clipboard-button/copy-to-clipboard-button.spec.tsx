@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect, beforeAll, afterAll } from '@jest/globals'
+import type { jest as JestTypes } from '@jest/globals'
 import { act, render, screen } from '@testing-library/react'
 import React from 'react'
 import * as uuidModule from 'uuid'
@@ -46,7 +48,7 @@ describe('Copy to clipboard button', () => {
     expect(view.container).toMatchSnapshot('renders copy button with tooltip')
   }
 
-  const mockClipboard = (copyIsSuccessful: boolean): jest.Mock => {
+  const mockClipboard = (copyIsSuccessful: boolean): JestTypes.Mock => {
     const writeTextToClipboardSpy = jest.fn(() =>
       copyIsSuccessful ? Promise.resolve() : Promise.reject(new Error('mocked clipboard failed')),
     )

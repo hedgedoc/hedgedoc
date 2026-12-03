@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect, beforeEach } from '@jest/globals'
 import MarkdownIt from 'markdown-it/lib'
 
 import { replaceAsciinemaLinkMarkdownItPlugin } from './replace-asciinema-link'

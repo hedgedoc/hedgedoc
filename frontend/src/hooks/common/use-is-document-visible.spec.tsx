@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect } from '@jest/globals'
 import { fireEvent, render } from '@testing-library/react'
 import React, { Fragment } from 'react'
 

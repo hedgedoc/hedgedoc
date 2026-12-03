@@ -3,6 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+import { describe, it, expect } from '@jest/globals'
+
 import { isCursorInCodeFence } from './codefenceDetection'
 
 describe('Check whether cursor is in codefence', () => {

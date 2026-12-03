@@ -9,6 +9,7 @@ import type {
   NoteGroupPermissionEntryInterface,
   NoteUserPermissionEntryInterface,
 } from '@hedgedoc/commons'
+import { describe, it, expect, beforeAll, afterAll } from '@jest/globals'
 import { render } from '@testing-library/react'
 import type { PropsWithChildren } from 'react'
 import React from 'react'
@@ -51,7 +52,9 @@ const mockedCommonAppState = {
 
 describe('app bar', () => {
   beforeAll(mockI18n)
-  afterAll(() => jest.restoreAllMocks())
+  afterAll(() => {
+    jest.restoreAllMocks()
+  })
 
   it('contains note title when editor is synced', () => {
     mockAppState({

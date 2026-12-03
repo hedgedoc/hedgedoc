@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 
 import { mockI18n } from '../../../test-utils/mock-i18n'
