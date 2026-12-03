@@ -17,6 +17,18 @@ SPDX-FileCopyrightText = "2022 The HedgeDoc developers (see AUTHORS file)"
 SPDX-License-Identifier = "AGPL-3.0-only"
 
 [[annotations]]
+path = "markdown-it-plugins/src/task-lists/__snapshots__/index.test.ts.snap"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2022 The HedgeDoc developers (see AUTHORS file)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "markdown-it-plugins/src/toc/__snapshots__/index.test.ts.snap"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Original: (c) 2018 Fabio Zendhi Nagao / Modifications: (c) 2022 The HedgeDoc developers (see AUTHORS file)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
 path = [
     "docs/content/images/hedgedoc_logo_**.svg",
     "docs/content/images/logo.svg",
@@ -56,10 +68,12 @@ path = [
     ".nvmrc",
     ".turbo/config.json",
     "backend/jest-e2e.json",
-    "backend/jest.tsconfig.json",
+    "backend/jest.config.cjs",
     "backend/nest-cli.json",
     "backend/public/**.md",
     "backend/tsconfig.build.json",
+    "backend/tsconfig.test.json",
+    "commons/jest.config.cjs",
     "commons/tsconfig.test.json",
     "database/tsconfig.*.json",
     "docker/.env",
@@ -77,7 +91,9 @@ path = [
     "frontend/public/public/**",
     "frontend/public/public/img/highres.jpg",
     "frontend/public/robots.txt",
+    "html-to-react/jest.config.cjs",
     "html-to-react/tsconfig.test.json",
+    "markdown-it-plugins/jest.config.cjs",
     "markdown-it-plugins/tsconfig.*.json",
     "pnpm-lock.yaml",
     "renovate.json",
