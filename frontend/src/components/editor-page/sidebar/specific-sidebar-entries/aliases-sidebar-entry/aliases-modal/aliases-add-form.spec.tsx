@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect, beforeEach, afterAll } from '@jest/globals'
 import { act, render, type RenderResult, screen } from '@testing-library/react'
 import testEvent from '@testing-library/user-event'
 import React from 'react'

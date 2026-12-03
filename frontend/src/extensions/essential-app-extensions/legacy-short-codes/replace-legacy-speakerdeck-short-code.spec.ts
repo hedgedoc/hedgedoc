@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect } from '@jest/globals'
 import MarkdownIt from 'markdown-it'
 
 import { legacySpeakerdeckShortCode } from './replace-legacy-speakerdeck-short-code'

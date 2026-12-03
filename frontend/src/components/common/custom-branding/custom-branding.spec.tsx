@@ -5,6 +5,7 @@
  */
 
 import type { FrontendConfigInterface } from '@hedgedoc/commons'
+import { describe, it, expect } from '@jest/globals'
 import { render } from '@testing-library/react'
 import { Mock } from 'ts-mockery'
 

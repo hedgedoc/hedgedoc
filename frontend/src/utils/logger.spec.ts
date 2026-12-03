@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect, beforeEach, afterEach } from '@jest/globals'
+import type { jest as JestTypes } from '@jest/globals'
 import { Settings } from 'luxon'
 import { Mock } from 'ts-mockery'
 
@@ -25,11 +27,11 @@ describe('Logger', () => {
   let originalNow: () => number
   let dateShift = 0
 
-  let infoLogMock: jest.SpyInstance
-  let warnLogMock: jest.SpyInstance
-  let errorLogMock: jest.SpyInstance
-  let debugLogMock: jest.SpyInstance
-  let defaultLogMock: jest.SpyInstance
+  let infoLogMock: JestTypes.Spied<typeof console.info>
+  let warnLogMock: JestTypes.Spied<typeof console.warn>
+  let errorLogMock: JestTypes.Spied<typeof console.error>
+  let debugLogMock: JestTypes.Spied<typeof console.debug>
+  let defaultLogMock: JestTypes.Spied<typeof console.log>
   let isLocalStorageAccessDenied = false
 
   const mockLocalStorage = () => {

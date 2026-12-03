@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect, jest } from '@jest/globals'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { Heart as IconHeart } from 'react-bootstrap-icons'
 

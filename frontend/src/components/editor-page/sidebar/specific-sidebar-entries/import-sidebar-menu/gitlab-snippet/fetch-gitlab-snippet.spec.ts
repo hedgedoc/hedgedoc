@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals'
+
 import { fetchGitlabSnippet } from './fetch-gitlab-snippet'
 
 describe('fetchGitlabSnippet', () => {
@@ -16,7 +18,7 @@ describe('fetchGitlabSnippet', () => {
   }
 
   beforeEach(() => {
-    global.fetch = jest.fn()
+    global.fetch = jest.fn<typeof fetch>()
   })
 
   afterEach(() => {

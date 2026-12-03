@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals'
+
 import { fetchGist } from './fetch-gist'
 
 describe('fetchGist', () => {
@@ -17,7 +19,7 @@ describe('fetchGist', () => {
   }
 
   beforeEach(() => {
-    global.fetch = jest.fn()
+    global.fetch = jest.fn<typeof fetch>()
   })
 
   afterEach(() => {

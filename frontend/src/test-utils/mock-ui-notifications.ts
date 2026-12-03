@@ -10,7 +10,7 @@ jest.mock('../components/notifications/ui-notification-boundary')
 /** Mocks the {@link useUiNotifications} hook with stub functions for tests. */
 export const mockUiNotifications = () => {
   jest.spyOn(useUiNotificationsModule, 'useUiNotifications').mockReturnValue({
-    showErrorNotificationBuilder: jest.fn(),
+    showErrorNotificationBuilder: jest.fn(() => jest.fn()),
     dismissNotification: jest.fn(),
     dispatchUiNotification: jest.fn(),
     pruneNotification: jest.fn(),

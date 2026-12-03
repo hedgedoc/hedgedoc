@@ -20,8 +20,8 @@
     "incremental": true,
     "types": [
       "node",
-      "@testing-library/jest-dom",
-      "@types/jest"
+      "@testing-library/jest-dom/jest-globals",
+      "jest"
     ],
     "plugins": [
       {

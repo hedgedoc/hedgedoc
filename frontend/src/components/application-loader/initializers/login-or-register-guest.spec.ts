@@ -5,6 +5,7 @@
  */
 
 import { AuthProviderType } from '@hedgedoc/commons'
+import { describe, it, expect, beforeAll, beforeEach, afterAll, jest } from '@jest/globals'
 import { Mock } from 'ts-mockery'
 
 import { store } from '../../../redux'

@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect } from '@jest/globals'
 import { renderHook, waitFor } from '@testing-library/react'
 
 import type { CheatsheetSearchIndexEntry } from './use-cheatsheet-search'

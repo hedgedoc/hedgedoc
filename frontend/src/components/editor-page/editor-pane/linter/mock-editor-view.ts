@@ -6,6 +6,7 @@
 
 import type { EditorState, Text } from '@codemirror/state'
 import type { EditorView } from '@codemirror/view'
+import { jest } from '@jest/globals'
 import { Mock } from 'ts-mockery'
 
 /**

@@ -5,6 +5,7 @@
  */
 
 import type { Diagnostic } from '@codemirror/lint'
+import { describe, it, expect, beforeAll } from '@jest/globals'
 
 import { mockI18n } from '../../../../test-utils/mock-i18n'
 import { mockEditorView } from './mock-editor-view'

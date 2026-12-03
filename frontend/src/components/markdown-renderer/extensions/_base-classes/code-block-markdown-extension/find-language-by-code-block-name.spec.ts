@@ -5,6 +5,7 @@
  */
 
 import type { LanguageDescription } from '@codemirror/language'
+import { describe, it, expect } from '@jest/globals'
 import { Mock } from 'ts-mockery'
 
 import { findLanguageByCodeBlockName } from './find-language-by-code-block-name'

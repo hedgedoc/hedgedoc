@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect, beforeAll, afterEach } from '@jest/globals'
+import type { jest as JestTypes } from '@jest/globals'
 import * as useMediaQuery from '@restart/hooks/useMediaQuery'
 import { render, screen } from '@testing-library/react'
 import type * as flowchartJsModule from 'flowchart.js'
@@ -40,7 +42,7 @@ describe('Flowchart', () => {
     jest.restoreAllMocks()
   })
 
-  const mockFlowchartDraw = (): jest.Mock<void, Parameters<flowchartJsModule.Instance['drawSVG']>> => {
+  const mockFlowchartDraw = (): JestTypes.Mock<flowchartJsModule.Instance['drawSVG']> => {
     const drawSvg = jest.fn((container: HTMLElement | string) => {
       if (typeof container === 'string') {
         throw new Error('HTMLElement expected')

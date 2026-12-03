@@ -7,6 +7,7 @@
 import { AuthProviderType, PermissionLevel } from '@hedgedoc/commons'
 import type { FrontendConfigInterface, NoteInterface, NoteMetadataInterface } from '@hedgedoc/commons'
 import { waitForOtherPromisesToFinish } from '@hedgedoc/commons'
+import { describe, it, expect, beforeAll, beforeEach, afterEach } from '@jest/globals'
 import { act, render, screen, waitFor } from '@testing-library/react'
 import { Mock } from 'ts-mockery'
 

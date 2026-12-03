@@ -3,6 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+import { describe, it, expect, beforeEach } from '@jest/globals'
+
 import { LineContentToLineIdMapper } from './line-content-to-line-id-mapper'
 
 describe('line id mapper', () => {

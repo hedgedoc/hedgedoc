@@ -5,6 +5,7 @@
  */
 
 import type { EditorState, SelectionRange } from '@codemirror/state'
+import { describe, it, expect } from '@jest/globals'
 import { Mock } from 'ts-mockery'
 
 import { extractSelectedText } from './extract-selected-text'

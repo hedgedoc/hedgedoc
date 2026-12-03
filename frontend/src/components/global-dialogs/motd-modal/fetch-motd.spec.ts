@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect, beforeAll, beforeEach, afterEach, jest } from '@jest/globals'
 import { Mock } from 'ts-mockery'
 
 import { LocalStorageKey } from '../../../utils/local-storage-key'
@@ -21,7 +22,7 @@ describe('fetch motd', () => {
     jest.resetModules()
   })
   beforeAll(() => {
-    global.fetch = jest.fn()
+    global.fetch = jest.fn<typeof fetch>()
   })
 
   const mockFetch = (

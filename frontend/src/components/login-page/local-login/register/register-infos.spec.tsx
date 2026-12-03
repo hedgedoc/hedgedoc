@@ -6,6 +6,7 @@
 
 import type { FrontendConfigInterface } from '@hedgedoc/commons'
 import { PermissionLevel } from '@hedgedoc/commons'
+import { describe, it, expect, beforeAll, beforeEach } from '@jest/globals'
 import { render } from '@testing-library/react'
 
 import { mockI18n } from '../../../../test-utils/mock-i18n'
