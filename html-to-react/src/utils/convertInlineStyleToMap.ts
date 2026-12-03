@@ -18,6 +18,8 @@ export function convertInlineStyleToMap(inlineStyle = ''): Record<string, string
   const statements: string[] = []
   let i = -1
   let offset = 0
+  // Unquoted url(...) may contain ';', as in a data URI. Don't split there.
+  let parenDepth = 0
   do {
     i++
     let curr = inlineStyle[i]
@@ -33,7 +35,17 @@ export function convertInlineStyleToMap(inlineStyle = ''): Record<string, string
       continue
     }
 
-    if (curr === ';' && prev !== '\\') {
+    if (curr === '(' && prev !== '\\') {
+      parenDepth++
+      continue
+    }
+
+    if (curr === ')' && prev !== '\\' && parenDepth > 0) {
+      parenDepth--
+      continue
+    }
+
+    if (curr === ';' && prev !== '\\' && parenDepth === 0) {
       statements.push(inlineStyle.slice(offset, i))
       offset = i + 1
       continue
