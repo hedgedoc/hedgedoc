@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { ApiTokenWithSecretInterface } from '@hedgedoc/commons'
+import { ApiTokenWithSecretInterface } from '@hedgedoc/commons'
 import { describe, it, expect, beforeEach, afterEach } from '@jest/globals'
-import type request from 'supertest'
+import request from 'supertest'
 
 import { PRIVATE_API_PREFIX } from '../../src/app.module'
 import { dateTimeToISOString, getCurrentDateTime } from '../../src/utils/datetime'
-import type { TestSetup } from '../test-setup'
+import { TestSetup } from '../test-setup'
 import { TestSetupBuilder } from '../test-setup'
 import { setupAgent } from './utils/setup-agent'
 

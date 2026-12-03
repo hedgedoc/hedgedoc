@@ -6,20 +6,20 @@
 
 import { promisify } from 'node:util'
 
-import type { AuthProviderType } from '@hedgedoc/commons'
+import { AuthProviderType } from '@hedgedoc/commons'
 import { Body, Controller, Delete, Get, InternalServerErrorException, Put, Req, UseGuards } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 
 import { SessionGuard } from '../../../auth/session.guard'
-import type { LoginUserInfoDto } from '../../../dtos/login-user-info.dto'
-import type { MediaUploadDto } from '../../../dtos/media-upload.dto'
-import type { ConsoleLoggerService } from '../../../logger/console-logger.service'
-import type { MediaService } from '../../../media/media.service'
-import type { UsersService } from '../../../users/users.service'
+import { LoginUserInfoDto } from '../../../dtos/login-user-info.dto'
+import { MediaUploadDto } from '../../../dtos/media-upload.dto'
+import { ConsoleLoggerService } from '../../../logger/console-logger.service'
+import { MediaService } from '../../../media/media.service'
+import { UsersService } from '../../../users/users.service'
 import { OpenApi } from '../../utils/decorators/openapi.decorator'
 import { RequestUserId } from '../../utils/decorators/request-user-id.decorator'
 import { SessionAuthProvider } from '../../utils/decorators/session-authprovider.decorator'
-import type { RequestWithSession } from '../../utils/request.type'
+import { RequestWithSession } from '../../utils/request.type'
 
 @UseGuards(SessionGuard)
 @OpenApi(401, 403, 429)

@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { OnApplicationBootstrap, OnApplicationShutdown } from '@nestjs/common'
+import { OnApplicationBootstrap, OnApplicationShutdown } from '@nestjs/common'
 import { Inject, Injectable } from '@nestjs/common'
 
-import type { AppConfig } from '../config/app.config'
+import { AppConfig } from '../config/app.config'
 import appConfiguration from '../config/app.config'
-import type { ConsoleLoggerService } from '../logger/console-logger.service'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
 import { isDevMode } from '../utils/dev-mode'
 import { getServerVersionFromPackageJson } from '../utils/server-version'
 import { PRIVATE_API_PATH, PUBLIC_API_PATH } from '../utils/swagger'

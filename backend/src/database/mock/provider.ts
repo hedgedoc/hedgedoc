@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { Provider } from '@nestjs/common'
+import { Provider } from '@nestjs/common'
 import knex from 'knex'
-import type { Tracker } from 'knex-mock-client'
+import { Tracker } from 'knex-mock-client'
 import { createTracker, MockClient } from 'knex-mock-client'
 
 import { extendKnexQueryBuilder } from '../extend-knex-query-builder'

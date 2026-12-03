@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { PermissionLevel } from '@hedgedoc/commons'
-import type { CustomDecorator } from '@nestjs/common'
+import { PermissionLevel } from '@hedgedoc/commons'
+import { CustomDecorator } from '@nestjs/common'
 import { SetMetadata } from '@nestjs/common'
 
 export const PERMISSION_METADATA_KEY = 'requiredPermission'

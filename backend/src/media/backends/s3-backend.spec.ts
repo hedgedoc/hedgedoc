@@ -7,11 +7,11 @@
 import { MediaBackendType } from '@hedgedoc/commons'
 import { describe, it, expect, beforeEach, jest } from '@jest/globals'
 import * as MinioModule from 'minio'
-import type { Client, ClientOptions } from 'minio'
+import { Client, ClientOptions } from 'minio'
 import { Mock } from 'ts-mockery'
 
-import type { MediaConfig } from '../../config/media.config'
-import type { ConsoleLoggerService } from '../../logger/console-logger.service'
+import { MediaConfig } from '../../config/media.config'
+import { ConsoleLoggerService } from '../../logger/console-logger.service'
 import { S3Backend } from './s3-backend'
 
 jest.mock('minio')

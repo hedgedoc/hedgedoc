@@ -7,10 +7,10 @@
 import { promises as fs } from 'fs'
 
 import { expect } from '@jest/globals'
-import type request from 'supertest'
+import request from 'supertest'
 
 import { PUBLIC_API_PREFIX } from '../src/app.module'
-import type { NotePermissionsDto } from '../src/dtos/note-permissions.dto'
+import { NotePermissionsDto } from '../src/dtos/note-permissions.dto'
 
 export const DefaultTestAlias = 'an-alias'
 export const DefaultMixedCaseTestAlias = 'aN-aLiAS'

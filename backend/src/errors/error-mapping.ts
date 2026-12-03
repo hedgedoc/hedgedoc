@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { ArgumentsHost, HttpServer } from '@nestjs/common'
+import { ArgumentsHost, HttpServer } from '@nestjs/common'
 import {
   BadRequestException,
   Catch,
@@ -15,14 +15,14 @@ import {
   PayloadTooLargeException,
   UnauthorizedException,
 } from '@nestjs/common'
-import type { HttpException } from '@nestjs/common/exceptions/http.exception'
+import { HttpException } from '@nestjs/common/exceptions/http.exception'
 import { BaseExceptionFilter } from '@nestjs/core'
 import { ZodSerializationException } from 'nestjs-zod'
 import { ZodError } from 'zod'
 
-import type { ConsoleLoggerService } from '../logger/console-logger.service'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
 import { ErrorWithContextDetails } from './errors'
-import type { HttpExceptionObject } from './http-exception-object'
+import { HttpExceptionObject } from './http-exception-object'
 import { buildHttpExceptionObject } from './http-exception-object'
 
 type HttpExceptionConstructor = (object: HttpExceptionObject) => HttpException

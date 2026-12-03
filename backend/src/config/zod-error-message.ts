@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { type $ZodIssue } from 'zod/v4/core'
+import { $ZodIssue } from 'zod/v4/core'
 
 /**
  * Converts a camelCase string to snake_case.

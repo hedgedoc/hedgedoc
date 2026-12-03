@@ -5,15 +5,15 @@
  */
 
 import { PermissionLevel } from '@hedgedoc/commons'
-import type { CanActivate, ExecutionContext } from '@nestjs/common'
+import { CanActivate, ExecutionContext } from '@nestjs/common'
 import { forwardRef, Inject, Injectable } from '@nestjs/common'
-import type { Reflector } from '@nestjs/core'
+import { Reflector } from '@nestjs/core'
 
 import { extractNoteIdFromRequest } from '../api/utils/extract-note-id-from-request'
-import type { CompleteRequest } from '../api/utils/request.type'
-import type { ConsoleLoggerService } from '../logger/console-logger.service'
+import { CompleteRequest } from '../api/utils/request.type'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
 import { NoteService } from '../notes/note.service'
-import type { PermissionService } from './permission.service'
+import { PermissionService } from './permission.service'
 import { PERMISSION_METADATA_KEY } from './require-permission.decorator'
 
 /**

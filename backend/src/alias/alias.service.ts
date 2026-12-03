@@ -7,18 +7,18 @@
 import { randomBytes } from 'node:crypto'
 
 import { ALIAS_REGEX } from '@hedgedoc/commons'
-import type { Alias } from '@hedgedoc/database'
+import { Alias } from '@hedgedoc/database'
 import { FieldNameAlias, TableAlias } from '@hedgedoc/database'
 import { Inject, Injectable } from '@nestjs/common'
-import type { EventEmitter2 } from '@nestjs/event-emitter'
+import { EventEmitter2 } from '@nestjs/event-emitter'
 import base32Encode from 'base32-encode'
-import type { Knex } from 'knex'
+import { Knex } from 'knex'
 import { InjectConnection } from 'nest-knexjs'
 
 import noteConfiguration from '../config/note.config'
-import type { NoteConfig } from '../config/note.config'
+import { NoteConfig } from '../config/note.config'
 import { AliasDto } from '../dtos/alias.dto'
-import type { NoteAliasesDto } from '../dtos/note-aliases.dto'
+import { NoteAliasesDto } from '../dtos/note-aliases.dto'
 import {
   AlreadyInDBError,
   ForbiddenIdError,
@@ -26,9 +26,9 @@ import {
   NotInDBError,
   PrimaryAliasDeletionForbiddenError,
 } from '../errors/errors'
-import type { NoteEventMap } from '../events'
+import { NoteEventMap } from '../events'
 import { NoteEvent } from '../events'
-import type { ConsoleLoggerService } from '../logger/console-logger.service'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
 
 type AliasAndIsPrimary = Pick<Alias, FieldNameAlias.alias | FieldNameAlias.isPrimary>
 

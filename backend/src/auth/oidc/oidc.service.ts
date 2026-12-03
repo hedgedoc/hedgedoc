@@ -5,7 +5,7 @@
  */
 
 import { AuthProviderType } from '@hedgedoc/commons'
-import type { Identity } from '@hedgedoc/database'
+import { Identity } from '@hedgedoc/database'
 import { FieldNameIdentity } from '@hedgedoc/database'
 import {
   BadRequestException,
@@ -17,19 +17,19 @@ import {
 } from '@nestjs/common'
 import { Cron } from '@nestjs/schedule'
 import { createRemoteJWKSet, jwtVerify } from 'jose'
-import type { Client, UserinfoResponse } from 'openid-client'
+import { Client, UserinfoResponse } from 'openid-client'
 import { generators, Issuer } from 'openid-client'
 
-import type { RequestWithSession } from '../../api/utils/request.type'
-import type { AppConfig } from '../../config/app.config'
+import { RequestWithSession } from '../../api/utils/request.type'
+import { AppConfig } from '../../config/app.config'
 import appConfiguration from '../../config/app.config'
-import type { AuthConfig, OidcConfig } from '../../config/auth.config'
+import { AuthConfig, OidcConfig } from '../../config/auth.config'
 import authConfiguration from '../../config/auth.config'
 import { PendingUserInfoDto } from '../../dtos/pending-user-info.dto'
 import { NotInDBError } from '../../errors/errors'
-import type { ConsoleLoggerService } from '../../logger/console-logger.service'
-import type { SessionService } from '../../sessions/session.service'
-import type { IdentityService } from '../identity.service'
+import { ConsoleLoggerService } from '../../logger/console-logger.service'
+import { SessionService } from '../../sessions/session.service'
+import { IdentityService } from '../identity.service'
 
 interface OidcClientConfigEntry {
   client: Client

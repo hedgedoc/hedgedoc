@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { AliasCreateInterface, AliasUpdateInterface } from '@hedgedoc/commons'
+import { AliasCreateInterface, AliasUpdateInterface } from '@hedgedoc/commons'
 import { SpecialGroup } from '@hedgedoc/database'
 import { describe, it, expect, beforeEach, afterEach } from '@jest/globals'
 import request from 'supertest'
 
 import { PRIVATE_API_PREFIX } from '../../src/app.module'
-import type { TestSetup } from '../test-setup'
+import { TestSetup } from '../test-setup'
 import { noteAlias1, password3, TestSetupBuilder, username3 } from '../test-setup'
 import { AliasTestCases, DefaultTestAlias } from '../utils'
 import { extendAgentWithCsrf, setupAgent } from './utils/setup-agent'

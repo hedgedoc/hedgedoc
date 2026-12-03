@@ -5,12 +5,12 @@
  */
 
 import { Injectable } from '@nestjs/common'
-import type { Knex } from 'knex'
+import { Knex } from 'knex'
 import { InjectConnection } from 'nest-knexjs'
 
 import { checkDatabaseHealthWithKnex } from '../database/utils/healthcheck'
 import { ServerStatusDto } from '../dtos/server-status.dto'
-import type { ConsoleLoggerService } from '../logger/console-logger.service'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
 import { getServerVersionFromPackageJson } from '../utils/server-version'
 
 @Injectable()

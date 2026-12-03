@@ -5,8 +5,8 @@
  */
 
 import { ConnectionState } from '@hedgedoc/commons'
-import type { TransportAdapter, DisconnectReasonCode, Message, MessageType } from '@hedgedoc/commons'
-import type { CloseEvent, MessageEvent } from 'ws'
+import { TransportAdapter, DisconnectReasonCode, Message, MessageType } from '@hedgedoc/commons'
+import { CloseEvent, MessageEvent } from 'ws'
 import WebSocket from 'ws'
 
 /** Implements a transport adapter that communicates using a nodejs socket. */

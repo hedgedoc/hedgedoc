@@ -4,17 +4,17 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { FieldNameUser, User } from '@hedgedoc/database'
+import { FieldNameUser, User } from '@hedgedoc/database'
 import { Body, Controller, Delete, Get, Param, Post, UseGuards } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
-import type { DateTime } from 'luxon'
+import { DateTime } from 'luxon'
 
-import type { ApiTokenService } from '../../../api-token/api-token.service'
+import { ApiTokenService } from '../../../api-token/api-token.service'
 import { SessionGuard } from '../../../auth/session.guard'
-import type { ApiTokenCreateDto } from '../../../dtos/api-token-create.dto'
-import type { ApiTokenWithSecretDto } from '../../../dtos/api-token-with-secret.dto'
-import type { ApiTokenDto } from '../../../dtos/api-token.dto'
-import type { ConsoleLoggerService } from '../../../logger/console-logger.service'
+import { ApiTokenCreateDto } from '../../../dtos/api-token-create.dto'
+import { ApiTokenWithSecretDto } from '../../../dtos/api-token-with-secret.dto'
+import { ApiTokenDto } from '../../../dtos/api-token.dto'
+import { ConsoleLoggerService } from '../../../logger/console-logger.service'
 import { isoStringToDateTime } from '../../../utils/datetime'
 import { OpenApi } from '../../utils/decorators/openapi.decorator'
 import { RequestUserId } from '../../utils/decorators/request-user-id.decorator'

@@ -5,10 +5,10 @@
  */
 
 import { AuthProviderType } from '@hedgedoc/commons'
-import type { ExecutionContext } from '@nestjs/common'
+import { ExecutionContext } from '@nestjs/common'
 import { createParamDecorator, UnauthorizedException } from '@nestjs/common'
 
-import type { CompleteRequest } from '../request.type'
+import { CompleteRequest } from '../request.type'
 
 type RequestUserIdParameter = {
   forbidGuests?: boolean

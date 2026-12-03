@@ -5,19 +5,19 @@
  */
 
 import { AuthProviderType } from '@hedgedoc/commons'
-import type { Identity } from '@hedgedoc/database'
+import { Identity } from '@hedgedoc/database'
 import { FieldNameIdentity, TableIdentity } from '@hedgedoc/database'
 import { Inject, Injectable } from '@nestjs/common'
-import type { Knex } from 'knex'
+import { Knex } from 'knex'
 import { InjectConnection } from 'nest-knexjs'
 
-import type { AuthConfig } from '../config/auth.config'
+import { AuthConfig } from '../config/auth.config'
 import AuthConfiguration from '../config/auth.config'
-import type { PendingUserConfirmationDto } from '../dtos/pending-user-confirmation.dto'
-import type { PendingUserInfoDto } from '../dtos/pending-user-info.dto'
+import { PendingUserConfirmationDto } from '../dtos/pending-user-confirmation.dto'
+import { PendingUserInfoDto } from '../dtos/pending-user-info.dto'
 import { GenericDBError, NotInDBError } from '../errors/errors'
-import type { ConsoleLoggerService } from '../logger/console-logger.service'
-import type { UsersService } from '../users/users.service'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
+import { UsersService } from '../users/users.service'
 import { dateTimeToDB, getCurrentDateTime } from '../utils/datetime'
 
 @Injectable()

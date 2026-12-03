@@ -5,13 +5,13 @@
  */
 
 import { AuthProviderType } from '@hedgedoc/commons'
-import type { Session } from '@hedgedoc/database'
+import { Session } from '@hedgedoc/database'
 import { FieldNameSession, TableSession } from '@hedgedoc/database'
 import { describe, it, expect, beforeAll, beforeEach, afterEach, jest } from '@jest/globals'
-import type { Session as FastifySession } from 'fastify'
-import type { Knex } from 'knex'
+import { Session as FastifySession } from 'fastify'
+import { Knex } from 'knex'
 import knex from 'knex'
-import type { Tracker } from 'knex-mock-client'
+import { Tracker } from 'knex-mock-client'
 import { createTracker, MockClient } from 'knex-mock-client'
 
 import { expectBindings } from '../database/mock/expect-bindings'

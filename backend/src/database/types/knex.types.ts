@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type {
+import {
   Alias,
   ApiToken,
   AuthorshipInfo,
@@ -49,7 +49,7 @@ import type {
   User,
   UserPinnedNote,
 } from '@hedgedoc/database'
-import type { Knex as KnexOriginal } from 'knex'
+import { Knex as KnexOriginal } from 'knex'
 
 declare module 'knex/types/tables.js' {
   interface Tables {

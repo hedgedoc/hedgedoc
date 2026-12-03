@@ -4,15 +4,15 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { User } from '@hedgedoc/database'
+import { User } from '@hedgedoc/database'
 import { FieldNameUser, TableUser } from '@hedgedoc/database'
 import { describe, it, expect, beforeAll, afterEach, jest } from '@jest/globals'
-import type { Provider } from '@nestjs/common'
+import { Provider } from '@nestjs/common'
 import { BadRequestException } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
-import type { TestingModule } from '@nestjs/testing'
+import { TestingModule } from '@nestjs/testing'
 import { Test } from '@nestjs/testing'
-import type { Tracker } from 'knex-mock-client'
+import { Tracker } from 'knex-mock-client'
 import * as uuidModule from 'uuid'
 
 import appConfigMock from '../config/mock/app.config.mock'

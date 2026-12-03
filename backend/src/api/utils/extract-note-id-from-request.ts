@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { NoteService } from '../../notes/note.service'
-import type { CompleteRequest } from './request.type'
+import { NoteService } from '../../notes/note.service'
+import { CompleteRequest } from './request.type'
 
 export async function extractNoteIdFromRequest(
   request: CompleteRequest,

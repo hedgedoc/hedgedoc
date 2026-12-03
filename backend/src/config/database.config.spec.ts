@@ -7,7 +7,7 @@
 import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals'
 import mockedEnv from 'mocked-env'
 
-import type { MariadbDatabaseConfig, PostgresDatabaseConfig, SqliteDatabaseConfig } from './database.config'
+import { MariadbDatabaseConfig, PostgresDatabaseConfig, SqliteDatabaseConfig } from './database.config'
 import databaseConfig, { getKnexConfig } from './database.config'
 import { TEST_CERT_FILE_CONTENT } from './shared-test-data'
 import * as utilsModule from './utils'
