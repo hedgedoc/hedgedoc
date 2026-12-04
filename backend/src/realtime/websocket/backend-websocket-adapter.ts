@@ -3,14 +3,23 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ConnectionState, DisconnectReasonCode, Message, MessageType } from '@hedgedoc/commons';
+import {
+  ConnectionState,
+  DisconnectReason,
+  DisconnectReasonCode,
+  Message,
+  MessageType,
+} from '@hedgedoc/commons';
 import type { TransportAdapter } from '@hedgedoc/commons';
+import { Logger } from '@nestjs/common';
 import WebSocket, { CloseEvent, MessageEvent } from 'ws';
 
 /**
  * Implements a transport adapter that communicates using a nodejs socket.
  */
 export class BackendWebsocketAdapter implements TransportAdapter {
+  private readonly logger = new Logger(BackendWebsocketAdapter.name);
+
   constructor(private socket: WebSocket) {}
 
   bindOnCloseEvent(handler: (reason?: DisconnectReasonCode) => void): () => void {
@@ -38,13 +47,24 @@ export class BackendWebsocketAdapter implements TransportAdapter {
   }
 
   bindOnMessageEvent(handler: (value: Message<MessageType>) => void): () => void {
-    function adjustedHandler(message: MessageEvent): void {
+    const adjustedHandler = (message: MessageEvent): void => {
       if (typeof message.data !== 'string') {
         return;
       }
 
-      handler(JSON.parse(message.data) as Message<MessageType>);
-    }
+      try {
+        handler(JSON.parse(message.data) as Message<MessageType>);
+      } catch (error: unknown) {
+        this.logger.error(
+          `Error while processing realtime message: ${(error as Error).message}`,
+          (error as Error).stack,
+        );
+        this.socket.close(
+          DisconnectReasonCode.INTERNAL_ERROR,
+          DisconnectReason[DisconnectReasonCode.INTERNAL_ERROR],
+        );
+      }
+    };
 
     this.socket.addEventListener('message', adjustedHandler);
     return () => {

@@ -101,6 +101,40 @@ describe('Backend websocket adapter', () => {
     expect(mockedSocket.removeEventListener).toHaveBeenCalledWith('message', modifiedHandler);
   });
 
+  it('closes the socket instead of throwing if a message cannot be processed', () => {
+    const handler = jest.fn((message: Message<MessageType>) => {
+      if (message.type === MessageType.NOTE_CONTENT_UPDATE) {
+        throw new Error('Unexpected end of array');
+      }
+    });
+
+    let modifiedHandler:
+      | ((event: CloseEvent | Event | ErrorEvent | MessageEvent) => void)
+      | {
+          handleEvent(event: CloseEvent | Event | ErrorEvent | MessageEvent): void;
+        } = jest.fn();
+    jest.spyOn(mockedSocket, 'addEventListener').mockImplementation((event, handler_) => {
+      modifiedHandler = handler_;
+    });
+
+    sut.bindOnMessageEvent(handler);
+    const onMessage = modifiedHandler;
+
+    expect(() => onMessage(Mock.of<MessageEvent>({ data: 'not json' }))).not.toThrow();
+    expect(handler).toHaveBeenCalledTimes(0);
+    expect(mockedSocket.close).toHaveBeenCalledTimes(1);
+    expect(mockedSocket.close).toHaveBeenLastCalledWith(
+      DisconnectReasonCode.INTERNAL_ERROR,
+      DisconnectReason[DisconnectReasonCode.INTERNAL_ERROR],
+    );
+
+    expect(() =>
+      onMessage(Mock.of<MessageEvent>({ data: '{"type":"NOTE_CONTENT_UPDATE","payload":[255]}' })),
+    ).not.toThrow();
+    expect(handler).toHaveBeenCalledTimes(1);
+    expect(mockedSocket.close).toHaveBeenCalledTimes(2);
+  });
+
   it('can disconnect the socket', () => {
     sut.disconnect();
     expect(mockedSocket.close).toHaveBeenCalled();
