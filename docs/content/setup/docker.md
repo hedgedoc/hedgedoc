@@ -49,6 +49,76 @@ After executing `docker-compose up`, HedgeDoc should be available at [http://loc
 You can now continue to configure your container with environment variables.
 Check out [the configuration docs](../configuration.md) for more details.
 
+## Docker secrets
+
+HedgeDoc can read selected configuration values from [Docker secrets](https://docs.docker.com/compose/how-tos/use-secrets/).
+This allows you to keep passwords, client secrets and database connection strings out of the `docker-compose.yml` file.
+
+Docker secrets are mounted as files below `/run/secrets`. HedgeDoc looks for a fixed set of file names there and reads the
+file contents verbatim. The secret files must therefore use these exact, case-sensitive names and should not end with a
+trailing newline. Values read from Docker secrets take precedence over the configuration file and environment variables.
+
+For example, store the database connection string in `secrets/dbURL` and the session secret in `secrets/sessionsecret`,
+then reference them from your compose file:
+
+```yaml
+services:
+  app:
+    image: quay.io/hedgedoc/hedgedoc:1.12.3
+    environment:
+      - CMD_DOMAIN=localhost
+      - CMD_URL_ADDPORT=true
+    secrets:
+      - dbURL
+      - sessionsecret
+    volumes:
+      - uploads:/hedgedoc/public/uploads
+    ports:
+      - "3000:3000"
+    restart: always
+
+secrets:
+  dbURL:
+    file: ./secrets/dbURL
+  sessionsecret:
+    file: ./secrets/sessionsecret
+```
+
+HedgeDoc does not use the common `CMD_*_FILE` environment variable pattern. Only the following secret file names are read:
+
+| configuration option                    | secret file name             |
+|-----------------------------------------|------------------------------|
+| `dbURL`                                 | `dbURL`                      |
+| `sessionSecret`                         | `sessionsecret`              |
+| `sslKeyPath`                            | `sslkeypath`                 |
+| `sslCertPath`                           | `sslcertpath`                |
+| `sslCAPath`                             | `sslcapath`                  |
+| `dhParamPath`                           | `dhparampath`                |
+| `s3.accessKeyId`                        | `s3_acccessKeyId`            |
+| `s3.secretAccessKey`                    | `s3_secretAccessKey`         |
+| `azure.connectionString`                | `azure_connectionString`     |
+| `facebook.clientID`                     | `facebook_clientID`          |
+| `facebook.clientSecret`                 | `facebook_clientSecret`      |
+| `twitter.consumerKey`                   | `twitter_consumerKey`        |
+| `twitter.consumerSecret`                | `twitter_consumerSecret`     |
+| `github.clientID`                       | `github_clientID`            |
+| `github.clientSecret`                   | `github_clientSecret`        |
+| `gitlab.clientID`                       | `gitlab_clientID`            |
+| `gitlab.clientSecret`                   | `gitlab_clientSecret`        |
+| `mattermost.clientID`                   | `mattermost_clientID`        |
+| `mattermost.clientSecret`               | `mattermost_clientSecret`    |
+| `dropbox.clientID`                      | `dropbox_clientID`           |
+| `dropbox.clientSecret`                  | `dropbox_clientSecret`       |
+| `dropbox.appKey`                        | `dropbox_appKey`             |
+| `google.clientID`                       | `google_clientID`            |
+| `google.clientSecret`                   | `google_clientSecret`        |
+| `google.hostedDomain`                   | `google_hostedDomain`        |
+| `imgur`                                 | `imgur_clientid`             |
+| `oauth2.clientID`                       | `oauth2_clientID`            |
+| `oauth2.clientSecret`                   | `oauth2_clientSecret`        |
+
+Restart HedgeDoc after changing a secret so the new file contents are read.
+
 ## File Permissions
 
 By default, HedgeDoc will change the permissions of the uploads directory to

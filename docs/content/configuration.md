@@ -5,6 +5,10 @@ You can choose to configure HedgeDoc with either a config file or with environme
 Environment variables take precedence over configurations from the config files. They generally start with `CMD_` for
 our own options, but we also list node-specific options you can configure this way.
 
+When running HedgeDoc in Docker, selected sensitive options can alternatively be supplied as Docker secrets. Values read
+from Docker secrets take precedence over both the configuration file and environment variables. See
+[Docker secrets](setup/docker.md#docker-secrets) for the supported file names and an example.
+
 - Environment variables are processed in [
   `lib/config/environment.js`](https://github.com/hedgedoc/hedgedoc/tree/master/lib/config/environment.js) which makes it
   the first place to look if anything is missing or not obvious from this document. The default values are defined in [
