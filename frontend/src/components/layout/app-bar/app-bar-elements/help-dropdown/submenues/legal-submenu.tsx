@@ -3,17 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { DropdownHeader } from '../dropdown-header'
-import { TranslatedDropdownItem } from '../translated-dropdown-item'
+
 import type { ReactElement } from 'react'
 import React, { Fragment } from 'react'
 import { Dropdown } from 'react-bootstrap'
 import { useTranslation } from 'react-i18next'
-import { useFrontendConfig } from '../../../../../common/frontend-config-context/use-frontend-config'
 
-/**
- * Renders the legal submenu for the help dropdown.
- */
+import { useFrontendConfig } from '../../../../../common/frontend-config-context/use-frontend-config'
+import { DropdownHeader } from '../dropdown-header'
+import { TranslatedDropdownItem } from '../translated-dropdown-item'
+
+/** Renders the legal submenu for the help dropdown. */
 export const LegalSubmenu: React.FC = (): null | ReactElement => {
   useTranslation()
   const specialUrls = useFrontendConfig().specialUrls

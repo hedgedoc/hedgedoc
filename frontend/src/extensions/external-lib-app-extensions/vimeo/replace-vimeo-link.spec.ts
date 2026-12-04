@@ -3,8 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { replaceVimeoLinkMarkdownItPlugin } from './replace-vimeo-link'
+
+import { describe, it, expect, beforeEach } from '@jest/globals'
 import MarkdownIt from 'markdown-it'
+
+import { replaceVimeoLinkMarkdownItPlugin } from './replace-vimeo-link'
 
 describe('Replace vimeo link', () => {
   let markdownIt: MarkdownIt
@@ -14,7 +17,7 @@ describe('Replace vimeo link', () => {
       html: false,
       breaks: true,
       langPrefix: '',
-      typographer: true
+      typographer: true,
     })
     markdownIt.use(replaceVimeoLinkMarkdownItPlugin)
   })

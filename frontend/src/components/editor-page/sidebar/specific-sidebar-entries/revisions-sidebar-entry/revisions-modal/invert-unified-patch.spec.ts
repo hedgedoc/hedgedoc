@@ -3,8 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { invertUnifiedPatch } from './invert-unified-patch'
+
+import { describe, it, expect } from '@jest/globals'
 import { parsePatch } from 'diff'
+
+import { invertUnifiedPatch } from './invert-unified-patch'
 
 describe('invert unified patch', () => {
   it('inverts a patch correctly', () => {

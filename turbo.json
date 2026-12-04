@@ -1,5 +1,9 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [
+    "tsconfig.base.json",
+    "tsconfig.library.json"
+  ],
   "globalPassThroughEnv": [
     "NODE_ENV",
     "DEBUG",

@@ -3,6 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { t } from 'i18next'
+
 import type { CheatsheetExtension } from '../../../components/cheatsheet/cheatsheet-extension'
 import type { Linter } from '../../../components/editor-page/editor-pane/linter/linter'
 import { SingleLineRegexLinter } from '../../../components/editor-page/editor-pane/linter/single-line-regex-linter'
@@ -10,11 +13,8 @@ import type { MarkdownRendererExtension } from '../../../components/markdown-ren
 import { AppExtension } from '../../_base-classes/app-extension'
 import { legacyVimeoRegex } from './replace-legacy-vimeo-short-code'
 import { VimeoMarkdownExtension } from './vimeo-markdown-extension'
-import { t } from 'i18next'
 
-/**
- * Adds vimeo video embeddings to the markdown renderer.
- */
+/** Adds vimeo video embeddings to the markdown renderer. */
 export class VimeoAppExtension extends AppExtension {
   buildMarkdownRendererExtensions(): MarkdownRendererExtension[] {
     return [new VimeoMarkdownExtension()]
@@ -25,8 +25,8 @@ export class VimeoAppExtension extends AppExtension {
       new SingleLineRegexLinter(
         legacyVimeoRegex,
         t('editor.linter.shortcode', { shortcode: 'Vimeo' }),
-        (match: string) => `https://player.vimeo.com/video/${match}`
-      )
+        (match: string) => `https://player.vimeo.com/video/${match}`,
+      ),
     ]
   }
 

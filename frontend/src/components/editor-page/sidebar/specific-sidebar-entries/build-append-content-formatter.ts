@@ -3,12 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { ContentFormatter } from '../../change-content-context/use-change-editor-content-callback'
 
 /**
  * Builds an editor formatter that appends imported content to a note.
  *
  * @param content Content to append.
+ *
  * @returns Formatter that inserts the content at the end of the current document.
  */
 export const buildAppendContentFormatter = (content: string): ContentFormatter => {
@@ -19,10 +21,10 @@ export const buildAppendContentFormatter = (content: string): ContentFormatter =
         {
           from: markdownContent.length,
           to: markdownContent.length,
-          insert: contentWithSeparator
-        }
+          insert: contentWithSeparator,
+        },
       ],
-      undefined
+      undefined,
     ]
   }
 }

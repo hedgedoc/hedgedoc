@@ -3,7 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { NoteType, SortMode } from '@hedgedoc/commons'
+import { describe, it, expect } from '@jest/globals'
+
 import { createURLSearchParams } from './utils'
 
 describe('createURLSearchParams', () => {

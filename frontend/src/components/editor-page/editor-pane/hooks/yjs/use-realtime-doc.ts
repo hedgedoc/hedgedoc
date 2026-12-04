@@ -9,7 +9,7 @@ import { useEffect, useMemo } from 'react'
 /**
  * Creates a new {@link RealtimeDoc y-doc}.
  *
- * @return The created {@link RealtimeDoc y-doc}
+ * @returns The created {@link RealtimeDoc y-doc}
  */
 export const useRealtimeDoc = (): RealtimeDoc => {
   const doc = useMemo(() => new RealtimeDoc(), [])

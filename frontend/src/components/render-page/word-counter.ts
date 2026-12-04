@@ -15,7 +15,8 @@ const EXCLUDED_CLASSES = ['katex-mathml']
  * excluded from counting.
  *
  * @param node The node to test.
- * @return {@link true} if the node should be excluded, {@link false} otherwise.
+ *
+ * @returns {@link true} If the node should be excluded, {@link false} otherwise.
  */
 const isExcludedTag = (node: Element | ChildNode): boolean => {
   return EXCLUDED_TAGS.includes(node.nodeName.toLowerCase())
@@ -26,7 +27,8 @@ const isExcludedTag = (node: Element | ChildNode): boolean => {
  * so that it should be excluded.
  *
  * @param node The node to test.
- * @return {@link true} if the node should be excluded, {@link false} otherwise.
+ *
+ * @returns {@link true} If the node should be excluded, {@link false} otherwise.
  */
 const isExcludedClass = (node: Element | ChildNode): boolean => {
   return EXCLUDED_CLASSES.some((excludedClass) => (node as HTMLElement).classList?.contains(excludedClass))
@@ -37,7 +39,8 @@ const isExcludedClass = (node: Element | ChildNode): boolean => {
  * nodes. Child nodes will recursively be counted as well.
  *
  * @param node The node whose content's words should be counted.
- * @return The number of words counted in this node and its children.
+ *
+ * @returns The number of words counted in this node and its children.
  */
 export const countWords = (node: Element | ChildNode): number => {
   if (!node.textContent || isExcludedTag(node) || isExcludedClass(node)) {

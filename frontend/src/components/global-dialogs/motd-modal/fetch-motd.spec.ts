@@ -3,9 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { fetchMotd } from './fetch-motd'
+
+import { describe, it, expect, beforeAll, beforeEach, afterEach, jest } from '@jest/globals'
 import { Mock } from 'ts-mockery'
+
 import { LocalStorageKey } from '../../../utils/local-storage-key'
+import { fetchMotd } from './fetch-motd'
 
 describe('fetch motd', () => {
   const baseUrl = 'https://example.org/'
@@ -19,13 +22,13 @@ describe('fetch motd', () => {
     jest.resetModules()
   })
   beforeAll(() => {
-    global.fetch = jest.fn()
+    global.fetch = jest.fn<typeof fetch>()
   })
 
   const mockFetch = (
     responseText: string,
     lastModified: string | null,
-    etag?: string | null
+    etag?: string | null,
   ): jest.Spied<typeof fetch> => {
     return jest.spyOn(global, 'fetch').mockImplementation((url: RequestInfo | URL) => {
       if (url !== motdUrl) {
@@ -36,11 +39,11 @@ describe('fetch motd', () => {
           headers: Mock.of<Headers>({
             get: (name: string) => {
               return name === 'Last-Modified' ? lastModified : name === 'etag' ? (etag ?? null) : null
-            }
+            },
           }),
           text: () => Promise.resolve(responseText),
-          status: 200
-        })
+          status: 200,
+        }),
       )
     })
   }
@@ -49,9 +52,9 @@ describe('fetch motd', () => {
     jest.spyOn(global, 'fetch').mockImplementation(() =>
       Promise.resolve(
         Mock.of<Response>({
-          status: 404
-        })
-      )
+          status: 404,
+        }),
+      ),
     )
   }
 
@@ -61,7 +64,7 @@ describe('fetch motd', () => {
       const result = fetchMotd(baseUrl)
       await expect(result).resolves.toStrictEqual({
         motdText: 'mocked motd',
-        lastModified: 'yesterday-modified'
+        lastModified: 'yesterday-modified',
       })
     })
     it('will return the etag if last-modified is not returned', async () => {
@@ -69,7 +72,7 @@ describe('fetch motd', () => {
       const result = fetchMotd(baseUrl)
       await expect(result).resolves.toStrictEqual({
         motdText: 'mocked motd',
-        lastModified: 'yesterday-etag'
+        lastModified: 'yesterday-etag',
       })
     })
     it('will prefer the last-modified header over the etag', async () => {
@@ -77,7 +80,7 @@ describe('fetch motd', () => {
       const result = fetchMotd(baseUrl)
       await expect(result).resolves.toStrictEqual({
         motdText: 'mocked motd',
-        lastModified: 'yesterday-last'
+        lastModified: 'yesterday-last',
       })
     })
     it('will return an empty value if neither the last-modified value nor the etag is returned', async () => {
@@ -92,7 +95,7 @@ describe('fetch motd', () => {
     const result = fetchMotd(baseUrl)
     await expect(result).resolves.toStrictEqual({
       motdText: 'mocked motd',
-      lastModified: 'yesterday'
+      lastModified: 'yesterday',
     })
   })
 
@@ -102,7 +105,7 @@ describe('fetch motd', () => {
     const result = fetchMotd(baseUrl)
     await expect(result).resolves.toStrictEqual({
       motdText: 'mocked motd',
-      lastModified: 'yesterday'
+      lastModified: 'yesterday',
     })
   })
 

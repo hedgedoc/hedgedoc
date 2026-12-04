@@ -3,22 +3,23 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Module } from '@nestjs/common';
 
-import { AliasModule } from '../../alias/alias.module';
-import { ApiTokenModule } from '../../api-token/api-token.module';
-import { GroupsModule } from '../../groups/groups.module';
-import { MediaModule } from '../../media/media.module';
-import { MonitoringModule } from '../../monitoring/monitoring.module';
-import { NoteModule } from '../../notes/note.module';
-import { PermissionsModule } from '../../permissions/permissions.module';
-import { RevisionsModule } from '../../revisions/revisions.module';
-import { UsersModule } from '../../users/users.module';
-import { AliasController } from './alias/alias.controller';
-import { MeController } from './me/me.controller';
-import { MediaController } from './media/media.controller';
-import { MonitoringController } from './monitoring/monitoring.controller';
-import { NotesController } from './notes/notes.controller';
+import { Module } from '@nestjs/common'
+
+import { AliasModule } from '../../alias/alias.module'
+import { ApiTokenModule } from '../../api-token/api-token.module'
+import { GroupsModule } from '../../groups/groups.module'
+import { MediaModule } from '../../media/media.module'
+import { MonitoringModule } from '../../monitoring/monitoring.module'
+import { NoteModule } from '../../notes/note.module'
+import { PermissionsModule } from '../../permissions/permissions.module'
+import { RevisionsModule } from '../../revisions/revisions.module'
+import { UsersModule } from '../../users/users.module'
+import { AliasController } from './alias/alias.controller'
+import { MeController } from './me/me.controller'
+import { MediaController } from './media/media.controller'
+import { MonitoringController } from './monitoring/monitoring.controller'
+import { NotesController } from './notes/notes.controller'
 
 @Module({
   imports: [
@@ -32,12 +33,6 @@ import { NotesController } from './notes/notes.controller';
     PermissionsModule,
     NoteModule,
   ],
-  controllers: [
-    AliasController,
-    MeController,
-    NotesController,
-    MediaController,
-    MonitoringController,
-  ],
+  controllers: [AliasController, MeController, NotesController, MediaController, MonitoringController],
 })
 export class PublicApiModule {}

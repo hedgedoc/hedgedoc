@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: MIT
  */
 
+import { describe, expect, it } from '@jest/globals'
 import MarkdownIt from 'markdown-it/lib/index.js'
 
 import { imageSize } from './index.js'
-import { describe, expect, it } from '@jest/globals'
 
 describe('markdown-it-imsize', function () {
   const md = new MarkdownIt({

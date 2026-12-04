@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: MIT
  */
 
-import { TocAst } from './toc-ast.js'
+import type { TocAst } from './toc-ast.js'
 
 export type TocOptions = {
   slugify: (name: string, index: number) => string
@@ -25,9 +25,7 @@ function defaultSlugify(name: string) {
   return encodeURIComponent(String(name).trim().toLowerCase().replace(/\s+/g, '-'))
 }
 
-/**
- * The default options for the toc plugin.
- */
+/** The default options for the toc plugin. */
 export const defaultOptions: TocOptions = {
   uniqueSlugStartIndex: 0,
   containerClass: 'table-of-contents',

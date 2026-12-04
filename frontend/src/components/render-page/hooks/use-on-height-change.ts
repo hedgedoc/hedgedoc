@@ -10,12 +10,12 @@ import { useEffect, useRef, useState } from 'react'
 /**
  * Monitors the height of the referenced {@link HTMLElement} and executes the callback on change.
  *
- * @param elementRef The reference that contains the element to watch
- * @param onHeightChange The callback that should be executed if the height changes
+ * @param elementRef The reference that contains the element to watch.
+ * @param onHeightChange The callback that should be executed if the height changes.
  */
 export const useOnHeightChange = (
   elementRef: RefObject<HTMLElement>,
-  onHeightChange: undefined | ((value: number) => void)
+  onHeightChange: undefined | ((value: number) => void),
 ): void => {
   const [rendererSize, setRendererSize] = useState<number>(0)
   const lastPostedSize = useRef<number>(0)

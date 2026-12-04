@@ -3,15 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { MockedBackendTransportAdapter, YDocSyncServerAdapter } from '@hedgedoc/commons';
-import { FieldNameUser, User } from '@hedgedoc/database';
-import { jest } from '@jest/globals';
-import { Mock } from 'ts-mockery';
 
-import { RealtimeConnection } from '../realtime-connection';
-import { RealtimeNote } from '../realtime-note';
-import { RealtimeUserStatusAdapter } from '../realtime-user-status-adapter';
-import { MockMessageTransporter } from './mock-message-transporter';
+import { YDocSyncServerAdapter } from '@hedgedoc/commons'
+import { MockedBackendTransportAdapter } from '@hedgedoc/commons'
+import { User } from '@hedgedoc/database'
+import { FieldNameUser } from '@hedgedoc/database'
+import { jest } from '@jest/globals'
+import { Mock } from 'ts-mockery'
+
+import { RealtimeConnection } from '../realtime-connection'
+import { RealtimeNote } from '../realtime-note'
+import { RealtimeUserStatusAdapter } from '../realtime-user-status-adapter'
+import { MockMessageTransporter } from './mock-message-transporter'
 
 enum RealtimeUserState {
   WITHOUT,
@@ -19,71 +22,66 @@ enum RealtimeUserState {
   WITH_READONLY,
 }
 
-/**
- * Creates a mocked {@link RealtimeConnection realtime connection}.
- */
+/** Creates a mocked {@link RealtimeConnection realtime connection}. */
 export class MockConnectionBuilder {
-  private userId: number;
-  private username: string | null;
-  private displayName: string;
-  private authorStyle: number;
-  private includeRealtimeUserStatus: RealtimeUserState = RealtimeUserState.WITHOUT;
+  private userId: number
+  private username: string | null
+  private displayName: string
+  private authorStyle: number
+  private includeRealtimeUserStatus: RealtimeUserState = RealtimeUserState.WITHOUT
 
   constructor(private readonly realtimeNote: RealtimeNote) {}
 
   /**
    * Defines that the user who belongs to the connection is a guest.
    *
-   * @param userId the user id of the guest user, not the guestUuid
-   * @param styleIndex the authorStyle of the mocked user
+   * @param userId The user id of the guest user, not the guestUuid.
+   * @param styleIndex The authorStyle of the mocked user.
    */
   public withGuestUser(userId: number, styleIndex = 0): this {
-    this.userId = userId;
-    this.username = null;
-    this.displayName = `Guest ${userId}`;
-    this.authorStyle = styleIndex;
-    return this;
+    this.userId = userId
+    this.username = null
+    this.displayName = `Guest ${userId}`
+    this.authorStyle = styleIndex
+    return this
   }
 
   /**
    * Defines that the user who belongs to this connection is a logged-in user.
    *
-   * @param userId the userId of the mocked user
-   * @param styleIndex the authorStyle of the mocked user
+   * @param userId The userId of the mocked user.
+   * @param styleIndex The authorStyle of the mocked user.
    */
   public withLoggedInUser(userId: number, styleIndex = 0): this {
-    this.userId = userId;
-    this.username = `logged-in-${userId}`;
-    this.displayName = `Logged-in user ${userId}`;
-    this.authorStyle = styleIndex;
-    return this;
+    this.userId = userId
+    this.username = `logged-in-${userId}`
+    this.displayName = `Logged-in user ${userId}`
+    this.authorStyle = styleIndex
+    return this
   }
 
-  /**
-   * Defines that the connection should contain a {@link RealtimeUserStatusAdapter} that is accepting cursor updates.
-   */
+  /** Defines that the connection should contain a {@link RealtimeUserStatusAdapter} that is accepting cursor updates. */
   public withAcceptingRealtimeUserStatus(): this {
-    this.includeRealtimeUserStatus = RealtimeUserState.WITH_READWRITE;
-    return this;
+    this.includeRealtimeUserStatus = RealtimeUserState.WITH_READWRITE
+    return this
   }
 
-  /**
-   * Defines that the connection should contain a {@link RealtimeUserStatusAdapter} that is declining cursor updates.
-   */
+  /** Defines that the connection should contain a {@link RealtimeUserStatusAdapter} that is declining cursor updates. */
   public withDecliningRealtimeUserStatus(): this {
-    this.includeRealtimeUserStatus = RealtimeUserState.WITH_READONLY;
-    return this;
+    this.includeRealtimeUserStatus = RealtimeUserState.WITH_READONLY
+    return this
   }
 
   /**
    * Creates a new connection based on the given configuration.
    *
    * @returns The constructed mocked connection
+   *
    * @throws Error if neither withGuestUser nor withLoggedInUser has been called.
    */
   public build(): RealtimeConnection {
-    const transporter = new MockMessageTransporter();
-    transporter.setAdapter(new MockedBackendTransportAdapter(''));
+    const transporter = new MockMessageTransporter()
+    transporter.setAdapter(new MockedBackendTransportAdapter(''))
     const realtimeUserStateAdapter: RealtimeUserStatusAdapter =
       this.includeRealtimeUserStatus === RealtimeUserState.WITHOUT
         ? Mock.of<RealtimeUserStatusAdapter>({})
@@ -91,21 +89,18 @@ export class MockConnectionBuilder {
             this.username,
             this.displayName,
             this.authorStyle,
-            () =>
-              this.realtimeNote
-                .getConnections()
-                .map((connection) => connection.getRealtimeUserStateAdapter()),
+            () => this.realtimeNote.getConnections().map((connection) => connection.getRealtimeUserStateAdapter()),
             transporter,
             () => this.includeRealtimeUserStatus === RealtimeUserState.WITH_READWRITE,
-          );
+          )
 
     const mockUser = Mock.of<User>({
       [FieldNameUser.username]: this.username,
       [FieldNameUser.displayName]: this.displayName,
       [FieldNameUser.id]: this.userId,
       [FieldNameUser.authorStyle]: this.authorStyle,
-    });
-    const yDocSyncServerAdapter = Mock.of<YDocSyncServerAdapter>({});
+    })
+    const yDocSyncServerAdapter = Mock.of<YDocSyncServerAdapter>({})
 
     const connection = Mock.of<RealtimeConnection>({
       getUserId: jest.fn(() => mockUser[FieldNameUser.id]),
@@ -116,15 +111,15 @@ export class MockConnectionBuilder {
       getTransporter: jest.fn(() => transporter),
       getRealtimeUserStateAdapter: () => realtimeUserStateAdapter,
       getRealtimeNote: () => this.realtimeNote,
-    });
+    })
 
-    transporter.on('disconnected', () => this.realtimeNote.removeClient(connection));
+    transporter.on('disconnected', () => this.realtimeNote.removeClient(connection))
 
-    this.realtimeNote.addClient(connection);
+    this.realtimeNote.addClient(connection)
 
-    transporter.markAsReady();
-    jest.advanceTimersByTime(0);
+    transporter.markAsReady()
+    jest.advanceTimersByTime(0)
 
-    return connection;
+    return connection
   }
 }

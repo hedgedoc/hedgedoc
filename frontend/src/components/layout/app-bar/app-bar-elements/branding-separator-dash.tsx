@@ -3,12 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useBrandingDetails } from '../../../common/custom-branding/use-branding-details'
+
 import React from 'react'
 
-/**
- * Renders a long dash if branding is configured.
- */
+import { useBrandingDetails } from '../../../common/custom-branding/use-branding-details'
+
+/** Renders a long dash if branding is configured. */
 export const BrandingSeparatorDash: React.FC = () => {
   const branding = useBrandingDetails()
 

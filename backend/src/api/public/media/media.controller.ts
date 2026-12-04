@@ -3,33 +3,25 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { MediaUploadSchema, PermissionLevel } from '@hedgedoc/commons';
-import {
-  BadRequestException,
-  Controller,
-  Delete,
-  Get,
-  Param,
-  Post,
-  UseGuards,
-  UseInterceptors,
-} from '@nestjs/common';
-import { ApiBody, ApiConsumes, ApiHeader, ApiSecurity, ApiTags } from '@nestjs/swagger';
 
-import { MediaUploadDto } from '../../../dtos/media-upload.dto';
-import { PermissionError } from '../../../errors/errors';
-import { ConsoleLoggerService } from '../../../logger/console-logger.service';
-import { MediaService } from '../../../media/media.service';
-import { MulterFile } from '../../../media/multer-file.interface';
-import { PermissionService } from '../../../permissions/permission.service';
-import { PermissionsGuard } from '../../../permissions/permissions.guard';
-import { RequirePermission } from '../../../permissions/require-permission.decorator';
-import { FastifyFile } from '../../utils/decorators/fastify-file.decorator';
-import { OpenApi } from '../../utils/decorators/openapi.decorator';
-import { RequestNoteId } from '../../utils/decorators/request-note-id.decorator';
-import { RequestUserId } from '../../utils/decorators/request-user-id.decorator';
-import { ApiTokenGuard } from '../../utils/guards/api-token.guard';
-import { NoteHeaderInterceptor } from '../../utils/interceptors/note-header.interceptor';
+import { MediaUploadSchema, PermissionLevel } from '@hedgedoc/commons'
+import { BadRequestException, Controller, Delete, Get, Param, Post, UseGuards, UseInterceptors } from '@nestjs/common'
+import { ApiBody, ApiConsumes, ApiHeader, ApiSecurity, ApiTags } from '@nestjs/swagger'
+
+import { MediaUploadDto } from '../../../dtos/media-upload.dto'
+import { PermissionError } from '../../../errors/errors'
+import { ConsoleLoggerService } from '../../../logger/console-logger.service'
+import { MediaService } from '../../../media/media.service'
+import { MulterFile } from '../../../media/multer-file.interface'
+import { PermissionService } from '../../../permissions/permission.service'
+import { PermissionsGuard } from '../../../permissions/permissions.guard'
+import { RequirePermission } from '../../../permissions/require-permission.decorator'
+import { FastifyFile } from '../../utils/decorators/fastify-file.decorator'
+import { OpenApi } from '../../utils/decorators/openapi.decorator'
+import { RequestNoteId } from '../../utils/decorators/request-note-id.decorator'
+import { RequestUserId } from '../../utils/decorators/request-user-id.decorator'
+import { ApiTokenGuard } from '../../utils/guards/api-token.guard'
+import { NoteHeaderInterceptor } from '../../utils/interceptors/note-header.interceptor'
 
 @UseGuards(ApiTokenGuard)
 @OpenApi(401, 403, 429)
@@ -42,7 +34,7 @@ export class MediaController {
     private mediaService: MediaService,
     private permissionsService: PermissionService,
   ) {
-    this.logger.setContext(MediaController.name);
+    this.logger.setContext(MediaController.name)
   }
 
   @Post()
@@ -81,46 +73,38 @@ export class MediaController {
     @RequestNoteId() noteId: number,
   ): Promise<MediaUploadDto> {
     if (file === undefined) {
-      throw new BadRequestException('Request does not contain a file');
+      throw new BadRequestException('Request does not contain a file')
     }
     this.logger.debug(
       `Received filename '${file.originalname}' for note '${noteId}' from user '${userId}'`,
       'uploadMedia',
-    );
-    const uploadUuid = await this.mediaService.saveFile(
-      file.originalname,
-      file.buffer,
-      userId,
-      noteId,
-    );
-    return await this.mediaService.getMediaUploadDtoByUuid(uploadUuid);
+    )
+    const uploadUuid = await this.mediaService.saveFile(file.originalname, file.buffer, userId, noteId)
+    return await this.mediaService.getMediaUploadDtoByUuid(uploadUuid)
   }
 
   @Get(':uuid')
   @OpenApi(200, 404, 500)
-  async getMedia(
-    @RequestUserId() userId: number,
-    @Param('uuid') uuid: string,
-  ): Promise<MediaUploadDto> {
+  async getMedia(@RequestUserId() userId: number, @Param('uuid') uuid: string): Promise<MediaUploadDto> {
     if (!(await this.mediaService.canUserAccessUpload(userId, uuid))) {
-      throw new PermissionError('You do not have permission to access this media upload.');
+      throw new PermissionError('You do not have permission to access this media upload.')
     }
-    return await this.mediaService.getMediaUploadDtoByUuid(uuid);
+    return await this.mediaService.getMediaUploadDtoByUuid(uuid)
   }
 
   @Delete(':uuid')
   @OpenApi(204, 404, 500)
   async deleteMedia(@RequestUserId() userId: number, @Param('uuid') uuid: string): Promise<void> {
     if (await this.permissionsService.checkMediaDeletePermission(userId, uuid)) {
-      this.logger.debug(`Deleting '${uuid}' for user '${userId}'`, 'deleteMedia');
-      await this.mediaService.deleteFile(uuid);
-      return;
+      this.logger.debug(`Deleting '${uuid}' for user '${userId}'`, 'deleteMedia')
+      await this.mediaService.deleteFile(uuid)
+      return
     }
 
     this.logger.warn(
       `${userId} tried to delete '${uuid}', but is not the owner of upload or connected note`,
       'deleteMedia',
-    );
-    throw new PermissionError(`Neither file '${uuid}' nor a linked note is owned by the user`);
+    )
+    throw new PermissionError(`Neither file '${uuid}' nor a linked note is owned by the user`)
   }
 }

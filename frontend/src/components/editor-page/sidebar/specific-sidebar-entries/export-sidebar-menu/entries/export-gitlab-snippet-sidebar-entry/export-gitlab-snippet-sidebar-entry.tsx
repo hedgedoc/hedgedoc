@@ -3,16 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React, { Fragment } from 'react'
-import { SidebarButton } from '../../../../sidebar-button/sidebar-button'
-import { useBooleanState } from '../../../../../../../hooks/common/use-boolean-state'
 import { Trans, useTranslation } from 'react-i18next'
+
+import { useBooleanState } from '../../../../../../../hooks/common/use-boolean-state'
 import { IconGitlab } from '../../../../../../common/icons/additional/icon-gitlab'
+import { SidebarButton } from '../../../../sidebar-button/sidebar-button'
 import { ExportGitlabSnippetModal } from './export-gitlab-snippet-modal'
 
-/**
- * Renders the sidebar entry for exporting the note content to a GitLab snippet.
- */
+/** Renders the sidebar entry for exporting the note content to a GitLab snippet. */
 export const ExportGitlabSnippetSidebarEntry: React.FC = () => {
   useTranslation()
   const [showModal, setShowModal, setHideModal] = useBooleanState(false)

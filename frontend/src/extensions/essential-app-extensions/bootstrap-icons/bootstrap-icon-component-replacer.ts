@@ -3,16 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { Element } from 'domhandler'
+import React from 'react'
+
 import { isBootstrapIconName } from '../../../components/common/icons/bootstrap-icons'
 import { LazyBootstrapIcon } from '../../../components/common/icons/lazy-bootstrap-icon'
 import type { NodeReplacement } from '../../../components/markdown-renderer/replace-components/component-replacer'
 import {
   ComponentReplacer,
-  DO_NOT_REPLACE
+  DO_NOT_REPLACE,
 } from '../../../components/markdown-renderer/replace-components/component-replacer'
 import { BootstrapIconMarkdownExtension } from './bootstrap-icon-markdown-extension'
-import type { Element } from 'domhandler'
-import React from 'react'
 
 /**
  * Replaces a bootstrap icon tag with the bootstrap icon react component.

@@ -3,14 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { isDevMode, isTestMode } from './test-modes'
-import { LocalStorageKey } from './local-storage-key'
+
 import { DateTime } from 'luxon'
 import pico from 'picocolors'
 
-/**
- * Simple logger that prefixes messages with a timestamp and a name.
- */
+import { LocalStorageKey } from './local-storage-key'
+import { isDevMode, isTestMode } from './test-modes'
+
+/** Simple logger that prefixes messages with a timestamp and a name. */
 export class Logger {
   private readonly scope: string
   private readonly debugLoggingEnabled: boolean
@@ -31,7 +31,7 @@ export class Logger {
   /**
    * Logs a debug message.
    *
-   * @param data data to log
+   * @param data Data to log.
    */
   debug(...data: unknown[]): void {
     if (this.debugLoggingEnabled) {
@@ -42,7 +42,7 @@ export class Logger {
   /**
    * Logs a normal informative message.
    *
-   * @param data data to log
+   * @param data Data to log.
    */
   info(...data: unknown[]): void {
     this.log(console.info, ...data)
@@ -51,7 +51,7 @@ export class Logger {
   /**
    * Logs a warning.
    *
-   * @param data data to log
+   * @param data Data to log.
    */
   warn(...data: unknown[]): void {
     this.log(console.warn, ...data)
@@ -60,7 +60,7 @@ export class Logger {
   /**
    * Logs an error.
    *
-   * @param data data to log
+   * @param data Data to log.
    */
   error(...data: unknown[]): void {
     this.log(console.error, ...data)

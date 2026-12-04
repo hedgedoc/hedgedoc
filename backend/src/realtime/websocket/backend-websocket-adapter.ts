@@ -3,70 +3,70 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ConnectionState, DisconnectReasonCode, Message, MessageType } from '@hedgedoc/commons';
-import type { TransportAdapter } from '@hedgedoc/commons';
-import WebSocket, { CloseEvent, MessageEvent } from 'ws';
 
-/**
- * Implements a transport adapter that communicates using a nodejs socket.
- */
+import { ConnectionState } from '@hedgedoc/commons'
+import { TransportAdapter, DisconnectReasonCode, Message, MessageType } from '@hedgedoc/commons'
+import { CloseEvent, MessageEvent } from 'ws'
+import WebSocket from 'ws'
+
+/** Implements a transport adapter that communicates using a nodejs socket. */
 export class BackendWebsocketAdapter implements TransportAdapter {
   constructor(private socket: WebSocket) {}
 
   bindOnCloseEvent(handler: (reason?: DisconnectReasonCode) => void): () => void {
     function callback(event: CloseEvent): void {
-      handler(event.code);
+      handler(event.code)
     }
-    this.socket.addEventListener('close', callback);
+    this.socket.addEventListener('close', callback)
     return () => {
-      this.socket.removeEventListener('close', callback);
-    };
+      this.socket.removeEventListener('close', callback)
+    }
   }
 
   bindOnConnectedEvent(handler: () => void): () => void {
-    this.socket.addEventListener('open', handler);
+    this.socket.addEventListener('open', handler)
     return () => {
-      this.socket.removeEventListener('open', handler);
-    };
+      this.socket.removeEventListener('open', handler)
+    }
   }
 
   bindOnErrorEvent(handler: () => void): () => void {
-    this.socket.addEventListener('error', handler);
+    this.socket.addEventListener('error', handler)
     return () => {
-      this.socket.removeEventListener('error', handler);
-    };
+      this.socket.removeEventListener('error', handler)
+    }
   }
 
   bindOnMessageEvent(handler: (value: Message<MessageType>) => void): () => void {
     function adjustedHandler(message: MessageEvent): void {
       if (typeof message.data !== 'string') {
-        return;
+        return
       }
 
-      handler(JSON.parse(message.data) as Message<MessageType>);
+      handler(JSON.parse(message.data) as Message<MessageType>)
     }
 
-    this.socket.addEventListener('message', adjustedHandler);
+    this.socket.addEventListener('message', adjustedHandler)
     return () => {
-      this.socket.removeEventListener('message', adjustedHandler);
-    };
+      this.socket.removeEventListener('message', adjustedHandler)
+    }
   }
 
   disconnect(): void {
-    this.socket.close();
+    this.socket.close()
   }
 
   getConnectionState(): ConnectionState {
     if (this.socket.readyState === WebSocket.OPEN) {
-      return ConnectionState.CONNECTED;
+      return ConnectionState.CONNECTED
     } else if (this.socket.readyState === WebSocket.CONNECTING) {
-      return ConnectionState.CONNECTING;
+      return ConnectionState.CONNECTING
     } else {
-      return ConnectionState.DISCONNECTED;
+      return ConnectionState.DISCONNECTED
     }
   }
 
   send(value: Message<MessageType>): void {
-    this.socket.send(JSON.stringify(value));
+    this.socket.send(JSON.stringify(value))
   }
 }

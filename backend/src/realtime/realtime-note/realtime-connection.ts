@@ -3,31 +3,32 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { MessageTransporter, YDocSyncServerAdapter } from '@hedgedoc/commons';
-import { Logger } from '@nestjs/common';
 
-import { RealtimeNote } from './realtime-note';
-import { RealtimeUserStatusAdapter } from './realtime-user-status-adapter';
+import { MessageTransporter } from '@hedgedoc/commons'
+import { YDocSyncServerAdapter } from '@hedgedoc/commons'
+import { Logger } from '@nestjs/common'
 
-/**
- * Manages the connection to a specific client.
- */
+import { RealtimeNote } from './realtime-note'
+import { RealtimeUserStatusAdapter } from './realtime-user-status-adapter'
+
+/** Manages the connection to a specific client. */
 export class RealtimeConnection {
-  protected readonly logger = new Logger(RealtimeConnection.name);
-  private readonly transporter: MessageTransporter;
-  private readonly yDocSyncAdapter: YDocSyncServerAdapter;
-  private readonly realtimeUserStateAdapter: RealtimeUserStatusAdapter;
+  protected readonly logger = new Logger(RealtimeConnection.name)
+  private readonly transporter: MessageTransporter
+  private readonly yDocSyncAdapter: YDocSyncServerAdapter
+  private readonly realtimeUserStateAdapter: RealtimeUserStatusAdapter
 
   /**
    * Instantiates the connection wrapper.
    *
    * @param messageTransporter The message transporter that handles the communication with the client.
-   * @param userId The id of the user of the client
-   * @param username The username of the user of the client
-   * @param displayName The displayName of the user of the client
-   * @param authorStyle The authorStyle of the user of the client
-   * @param realtimeNote The {@link RealtimeNote} that the client connected to
-   * @param acceptEdits If edits by this connection should be accepted
+   * @param userId The id of the user of the client.
+   * @param username The username of the user of the client.
+   * @param displayName The displayName of the user of the client.
+   * @param authorStyle The authorStyle of the user of the client.
+   * @param realtimeNote The {@link RealtimeNote} that the client connected to.
+   * @param acceptEdits If edits by this connection should be accepted.
+   *
    * @throws Error if the socket is not open
    */
   constructor(
@@ -39,98 +40,91 @@ export class RealtimeConnection {
     private realtimeNote: RealtimeNote,
     public acceptEdits: boolean,
   ) {
-    this.transporter = messageTransporter;
+    this.transporter = messageTransporter
 
     this.transporter.on('disconnected', () => {
-      realtimeNote.removeClient(this);
-    });
-    this.yDocSyncAdapter = new YDocSyncServerAdapter(
-      this.transporter,
-      realtimeNote.getRealtimeDoc(),
-      () => acceptEdits,
-    );
+      realtimeNote.removeClient(this)
+    })
+    this.yDocSyncAdapter = new YDocSyncServerAdapter(this.transporter, realtimeNote.getRealtimeDoc(), () => acceptEdits)
     this.realtimeUserStateAdapter = new RealtimeUserStatusAdapter(
       this.username ?? null,
       this.displayName,
       this.authorStyle,
-      () =>
-        this.realtimeNote
-          .getConnections()
-          .map((connection) => connection.getRealtimeUserStateAdapter()),
+      () => this.realtimeNote.getConnections().map((connection) => connection.getRealtimeUserStateAdapter()),
       this.getTransporter(),
       () => acceptEdits,
-    );
+    )
   }
 
   /**
    * Returns the realtime user state adapter of this connection.
    *
-   * @returns the realtime user state adapter
+   * @returns The realtime user state adapter
    */
   public getRealtimeUserStateAdapter(): RealtimeUserStatusAdapter {
-    return this.realtimeUserStateAdapter;
+    return this.realtimeUserStateAdapter
   }
 
   /**
    * Returns the message transporter of this connection.
    *
-   * @returns the message transporter
+   * @returns The message transporter
    */
   public getTransporter(): MessageTransporter {
-    return this.transporter;
+    return this.transporter
   }
 
   /**
    * Returns the YDoc sync adapter of this connection.
    *
-   * @returns the YDoc sync adapter
+   * @returns The YDoc sync adapter
    */
   public getSyncAdapter(): YDocSyncServerAdapter {
-    return this.yDocSyncAdapter;
+    return this.yDocSyncAdapter
   }
 
   /**
    * Returns the user id of the user of this connection.
    *
-   * @returns the user id
+   * @returns The user id
    */
   public getUserId(): number {
-    return this.userId;
+    return this.userId
   }
 
   /**
    * Returns the display name of the user of this connection.
    *
-   * @returns the display name
+   * @returns The display name
    */
   public getDisplayName(): string {
-    return this.displayName;
+    return this.displayName
   }
 
   /**
    * Returns the username of the user of this connection.
    *
-   * @returns the username or null for guest users
+   * @returns The username or null for guest users
    */
   public getUsername(): string | null {
-    return this.username;
+    return this.username
   }
 
   /**
    * Returns the author style of the user of this connection.
    *
-   * @returns the author style
+   * @returns The author style
    */
   public getAuthorStyle(): number {
-    return this.authorStyle;
+    return this.authorStyle
   }
 
   /**
    * Returns the realtime note that this connection is connected to.
    *
-   * @returns the realtime note
+   * @returns The realtime note
    */
   public getRealtimeNote(): RealtimeNote {
-    return this.realtimeNote;
+    return this.realtimeNote
   }
 }

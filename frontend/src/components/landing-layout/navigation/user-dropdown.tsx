@@ -3,21 +3,21 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useApplicationState } from '../../../hooks/common/use-application-state'
-import { useOutlineButtonVariant } from '../../../hooks/dark-mode/use-outline-button-variant'
-import { cypressId } from '../../../utils/cypress-attribute'
-import { UiIcon } from '../../common/icons/ui-icon'
-import { SignOutDropdownButton } from './sign-out-dropdown-button'
+
 import Link from 'next/link'
 import React from 'react'
 import { Dropdown } from 'react-bootstrap'
 import { Gear as IconGear, InfoCircle as IconInfoCircle } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
-import { UserAvatar } from '../../common/user-avatar/user-avatar'
 
-/**
- * Renders a dropdown menu with user-relevant actions.
- */
+import { useApplicationState } from '../../../hooks/common/use-application-state'
+import { useOutlineButtonVariant } from '../../../hooks/dark-mode/use-outline-button-variant'
+import { cypressId } from '../../../utils/cypress-attribute'
+import { UiIcon } from '../../common/icons/ui-icon'
+import { UserAvatar } from '../../common/user-avatar/user-avatar'
+import { SignOutDropdownButton } from './sign-out-dropdown-button'
+
+/** Renders a dropdown menu with user-relevant actions. */
 export const UserDropdown: React.FC = () => {
   useTranslation()
   const user = useApplicationState((state) => state.user)

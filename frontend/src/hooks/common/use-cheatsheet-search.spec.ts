@@ -3,9 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { describe, it, expect } from '@jest/globals'
+import { renderHook, waitFor } from '@testing-library/react'
+
 import type { CheatsheetSearchIndexEntry } from './use-cheatsheet-search'
 import { useCheatsheetSearch } from './use-cheatsheet-search'
-import { renderHook, waitFor } from '@testing-library/react'
 
 describe('useDocumentSearch', () => {
   const searchEntries: CheatsheetSearchIndexEntry[] = [
@@ -14,27 +17,27 @@ describe('useDocumentSearch', () => {
       extensionId: 'test1',
       title: 'title1',
       description: 'description1',
-      example: 'example1'
+      example: 'example1',
     },
     {
       id: 'test2',
       extensionId: 'test2',
       title: 'title2 sub',
       description: 'description2',
-      example: 'example2'
+      example: 'example2',
     },
     {
       id: 'test3',
       extensionId: 'test3',
       title: 'title3 sub',
       description: 'description3',
-      example: 'example3'
-    }
+      example: 'example3',
+    },
   ]
 
   it('returns all entries if no search term is given', async () => {
     const { result } = renderHook((searchTerm: string) => useCheatsheetSearch(searchEntries, searchTerm), {
-      initialProps: ''
+      initialProps: '',
     })
 
     await waitFor(() => expect(result.current).toStrictEqual(searchEntries))
@@ -42,7 +45,7 @@ describe('useDocumentSearch', () => {
 
   it('results no entries if nothing has been found', async () => {
     const { result } = renderHook((searchTerm: string) => useCheatsheetSearch(searchEntries, searchTerm), {
-      initialProps: 'Foo'
+      initialProps: 'Foo',
     })
 
     await waitFor(() => expect(result.current).toHaveLength(0))
@@ -50,7 +53,7 @@ describe('useDocumentSearch', () => {
 
   it('returns multiple entries if matching', async () => {
     const { result } = renderHook((searchTerm: string) => useCheatsheetSearch(searchEntries, searchTerm), {
-      initialProps: 'sub'
+      initialProps: 'sub',
     })
 
     await waitFor(() => expect(result.current).toHaveLength(2))

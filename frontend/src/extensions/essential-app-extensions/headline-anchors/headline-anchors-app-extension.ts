@@ -9,9 +9,7 @@ import type { MarkdownRendererExtensionOptions } from '../../_base-classes/app-e
 import { AppExtension } from '../../_base-classes/app-extension'
 import { HeadlineAnchorsMarkdownRendererExtension } from './headline-anchors-markdown-renderer-extension'
 
-/**
- * Provides anchor links for headlines
- */
+/** Provides anchor links for headlines. */
 export class HeadlineAnchorsAppExtension extends AppExtension {
   buildMarkdownRendererExtensions(options: MarkdownRendererExtensionOptions): MarkdownRendererExtension[] {
     return options.rendererType === RendererType.DOCUMENT ? [new HeadlineAnchorsMarkdownRendererExtension()] : []

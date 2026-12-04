@@ -3,23 +3,24 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { NoSubdirectoryAllowedError, parseUrl, WrongProtocolError } from '@hedgedoc/commons';
-import { registerAs } from '@nestjs/config';
-import z, { type RefinementCtx } from 'zod';
 
-import { Loglevel } from './loglevel.enum';
-import { parseOptionalBoolean, parseOptionalNumber, printConfigErrorAndExit } from './utils';
-import { buildErrorMessage, extractDescriptionFromZodIssue } from './zod-error-message';
+import { NoSubdirectoryAllowedError, parseUrl, WrongProtocolError } from '@hedgedoc/commons'
+import { registerAs } from '@nestjs/config'
+import z, { RefinementCtx } from 'zod'
+
+import { Loglevel } from './loglevel.enum'
+import { parseOptionalBoolean, parseOptionalNumber, printConfigErrorAndExit } from './utils'
+import { buildErrorMessage, extractDescriptionFromZodIssue } from './zod-error-message'
 
 /**
- * Validates that a given URL is valid, uses the HTTP or HTTPS protocol, and does not end with a slash
+ * Validates that a given URL is valid, uses the HTTP or HTTPS protocol, and does not end with a slash.
  *
  * @param value The URL string to validate.
  * @param ctx The Zod refinement context.
  */
 function validateUrl(value: string | undefined, ctx: RefinementCtx): void {
   if (!value) {
-    return z.NEVER;
+    return z.NEVER
   }
   try {
     if (!parseUrl(value).isPresent()) {
@@ -28,8 +29,8 @@ function validateUrl(value: string | undefined, ctx: RefinementCtx): void {
         message: "Can't parse as URL",
         input: value,
         format: 'url',
-      });
-      return z.NEVER;
+      })
+      return z.NEVER
     }
   } catch (error) {
     if (error instanceof NoSubdirectoryAllowedError) {
@@ -38,16 +39,16 @@ function validateUrl(value: string | undefined, ctx: RefinementCtx): void {
         message: 'must not contain a subdirectory',
         input: value,
         format: 'url',
-      });
+      })
     } else if (error instanceof WrongProtocolError) {
       ctx.issues.push({
         code: 'invalid_format',
         message: 'protocol must be HTTP or HTTPS',
         input: value,
         format: 'url',
-      });
+      })
     } else {
-      throw error;
+      throw error
     }
   }
 }
@@ -55,16 +56,9 @@ function validateUrl(value: string | undefined, ctx: RefinementCtx): void {
 const schema = z
   .object({
     baseUrl: z.string().superRefine(validateUrl).describe('HD_BASE_URL'),
-    rendererBaseUrl: z
-      .string()
-      .superRefine(validateUrl)
-      .default('')
-      .describe('HD_RENDERER_BASE_URL'),
+    rendererBaseUrl: z.string().superRefine(validateUrl).default('').describe('HD_RENDERER_BASE_URL'),
     backendPort: z.number().positive().int().max(65535).default(3000).describe('HD_BACKEND_PORT'),
-    backendBindIp: z
-      .union([z.ipv4(), z.ipv6()])
-      .default('127.0.0.1')
-      .describe('HD_BACKEND_BIND_IP'),
+    backendBindIp: z.union([z.ipv4(), z.ipv6()]).default('127.0.0.1').describe('HD_BACKEND_BIND_IP'),
     log: z.object({
       level: z
         .enum(Object.values(Loglevel) as [Loglevel, ...Loglevel[]])
@@ -76,12 +70,12 @@ const schema = z
   .transform((data) => {
     // Handle the default reference for rendererBaseUrl
     if (data.rendererBaseUrl === '') {
-      data.rendererBaseUrl = data.baseUrl;
+      data.rendererBaseUrl = data.baseUrl
     }
-    return data;
-  });
+    return data
+  })
 
-export type AppConfig = z.infer<typeof schema>;
+export type AppConfig = z.infer<typeof schema>
 
 export default registerAs('appConfig', () => {
   const appConfig = schema.safeParse({
@@ -93,13 +87,11 @@ export default registerAs('appConfig', () => {
       level: process.env.HD_LOG_LEVEL,
       showTimestamp: parseOptionalBoolean(process.env.HD_LOG_SHOW_TIMESTAMP),
     },
-  });
+  })
   if (appConfig.error) {
-    const errorMessages = appConfig.error.issues.map((issue) =>
-      extractDescriptionFromZodIssue(issue, 'HD'),
-    );
-    const errorMessage = buildErrorMessage(errorMessages);
-    return printConfigErrorAndExit(errorMessage);
+    const errorMessages = appConfig.error.issues.map((issue) => extractDescriptionFromZodIssue(issue, 'HD'))
+    const errorMessage = buildErrorMessage(errorMessages)
+    return printConfigErrorAndExit(errorMessage)
   }
-  return appConfig.data;
-});
+  return appConfig.data
+})

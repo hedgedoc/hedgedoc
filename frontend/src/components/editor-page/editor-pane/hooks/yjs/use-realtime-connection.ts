@@ -3,6 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { DisconnectReasonCode, MessageTransporter, MockedBackendTransportAdapter } from '@hedgedoc/commons'
+import type { Listener } from 'eventemitter2'
+import { useCallback, useEffect, useMemo, useRef } from 'react'
+
 import { useApplicationState } from '../../../../../hooks/common/use-application-state'
 import { getGlobalState } from '../../../../../redux'
 import { setRealtimeConnectionState } from '../../../../../redux/realtime/methods'
@@ -10,9 +15,6 @@ import { Logger } from '../../../../../utils/logger'
 import { isMockMode } from '../../../../../utils/test-modes'
 import { FrontendWebsocketAdapter } from './frontend-websocket-adapter'
 import { useWebsocketUrl } from './use-websocket-url'
-import { DisconnectReasonCode, MessageTransporter, MockedBackendTransportAdapter } from '@hedgedoc/commons'
-import type { Listener } from 'eventemitter2'
-import { useCallback, useEffect, useMemo, useRef } from 'react'
 
 const logger = new Logger('websocket connection')
 const WEBSOCKET_RECONNECT_INTERVAL = 2000
@@ -21,7 +23,7 @@ const WEBSOCKET_RECONNECT_MAX_DURATION = 5000
 /**
  * Creates a {@link MessageTransporter message transporter} that handles the realtime communication with the backend.
  *
- * @return the created connection handler
+ * @returns The created connection handler
  */
 export const useRealtimeConnection = (): MessageTransporter => {
   const websocketUrl = useWebsocketUrl()
@@ -34,7 +36,7 @@ export const useRealtimeConnection = (): MessageTransporter => {
       if (isMockMode) {
         logger.debug('Creating Loopback connection...')
         messageTransporter.setAdapter(
-          new MockedBackendTransportAdapter(getGlobalState().noteDetails?.markdownContent.plain ?? '')
+          new MockedBackendTransportAdapter(getGlobalState().noteDetails?.markdownContent.plain ?? ''),
         )
       } else if (websocketUrl) {
         logger.debug(`Connecting to ${websocketUrl.toString()}`)
@@ -47,7 +49,7 @@ export const useRealtimeConnection = (): MessageTransporter => {
               reconnectCount.current += 1
               connect()
             },
-            Math.min(timeout, WEBSOCKET_RECONNECT_MAX_DURATION)
+            Math.min(timeout, WEBSOCKET_RECONNECT_MAX_DURATION),
           )
         })
         socket.addEventListener('open', () => {
@@ -55,7 +57,7 @@ export const useRealtimeConnection = (): MessageTransporter => {
         })
       }
     },
-    [messageTransporter, websocketUrl]
+    [messageTransporter, websocketUrl],
   )
 
   const isConnected = useApplicationState((state) => state.realtimeStatus.isConnected)
@@ -108,8 +110,8 @@ export const useRealtimeConnection = (): MessageTransporter => {
         setRealtimeConnectionState(false)
       },
       {
-        objectify: true
-      }
+        objectify: true,
+      },
     ) as Listener
 
     return () => {

@@ -3,12 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Controller, Get, Res } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
-import type { FastifyReply } from 'fastify';
 
-import { OpenApi } from '../../utils/decorators/openapi.decorator';
-import { CsrfTokenDto } from '../../../dtos/csrf-token.dto';
+import { Controller, Get, Res } from '@nestjs/common'
+import { ApiTags } from '@nestjs/swagger'
+import { FastifyReply } from 'fastify'
+
+import { CsrfTokenDto } from '../../../dtos/csrf-token.dto'
+import { OpenApi } from '../../utils/decorators/openapi.decorator'
 
 @ApiTags('csrf')
 @Controller('csrf')
@@ -18,9 +19,9 @@ export class CsrfController {
   @Get('token')
   @OpenApi(200)
   getToken(@Res({ passthrough: true }) res: FastifyReply): CsrfTokenDto {
-    const token = res.generateCsrf();
+    const token = res.generateCsrf()
     return CsrfTokenDto.create({
       token,
-    });
+    })
   }
 }

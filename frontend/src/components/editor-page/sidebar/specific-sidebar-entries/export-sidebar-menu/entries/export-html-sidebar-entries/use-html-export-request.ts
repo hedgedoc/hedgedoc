@@ -4,17 +4,19 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { useBaseUrl } from '../../../../../../../hooks/common/use-base-url'
-import { useApplicationState } from '../../../../../../../hooks/common/use-application-state'
-import { useEditorToRendererCommunicator } from '../../../../../render-context/editor-to-renderer-communicator-context-provider'
-import { CommunicationMessageType } from '../../../../../../render-page/window-post-message-communicator/rendering-message'
 import { useCallback } from 'react'
+
+import { useApplicationState } from '../../../../../../../hooks/common/use-application-state'
+import { useBaseUrl } from '../../../../../../../hooks/common/use-base-url'
 import { useNoteTitle } from '../../../../../../../hooks/common/use-note-title'
+import { CommunicationMessageType } from '../../../../../../render-page/window-post-message-communicator/rendering-message'
+import { useEditorToRendererCommunicator } from '../../../../../render-context/editor-to-renderer-communicator-context-provider'
 
 /**
- * Common hook to request the HTML export from the iframe and downloading the response HTML as a file
+ * Common hook to request the HTML export from the iframe and downloading the response HTML as a file.
  *
- * @param withStyles true to request a HTML export with inlined images and stylesheets, false for unstyled HTML
+ * @param withStyles True to request a HTML export with inlined images and stylesheets, false for unstyled HTML.
+ *
  * @returns A onClick handler to use for a button to initialize the export
  */
 export const useHtmlExportRequest = (withStyles: boolean) => {
@@ -30,12 +32,12 @@ export const useHtmlExportRequest = (withStyles: boolean) => {
         type: CommunicationMessageType.EXPORT_HTML_REQUEST,
         noteUrl: `${baseUrl}n/${primaryAlias}`,
         noteTitle: title,
-        withStyles
+        withStyles,
       })
     }
   }, [editorToRendererCommunicator, rendererReady, baseUrl, primaryAlias, withStyles, title])
 
   return {
-    onClick
+    onClick,
   }
 }

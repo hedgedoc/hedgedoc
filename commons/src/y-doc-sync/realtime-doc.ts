@@ -3,8 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import EventEmitter2, { type EventMap } from 'eventemitter2'
-import { applyUpdate, Doc, encodeStateAsUpdate, encodeStateVector, Text as YText } from 'yjs'
+import type { Text as YText } from 'yjs'
+import { applyUpdate, Doc, encodeStateAsUpdate, encodeStateVector } from 'yjs'
 
 const MARKDOWN_CONTENT_CHANNEL_NAME = 'markdownContent'
 
@@ -12,9 +14,7 @@ export interface RealtimeDocEvents extends EventMap {
   update: (update: number[], origin: unknown) => void
 }
 
-/**
- * This is the implementation of {@link Doc YDoc} which includes additional handlers for message sending and receiving.
- */
+/** This is the implementation of {@link Doc YDoc} which includes additional handlers for message sending and receiving. */
 export class RealtimeDoc extends EventEmitter2<RealtimeDocEvents> {
   private doc: Doc = new Doc()
   private readonly docUpdateListener: (update: Uint8Array, origin: unknown) => void
@@ -24,8 +24,8 @@ export class RealtimeDoc extends EventEmitter2<RealtimeDocEvents> {
    *
    * The new instance is filled with the given initial content.
    *
-   * @param initialTextContent the initial text content of the {@link Doc YDoc}
-   * @param initialYjsState the initial yjs state. If provided this will be used instead of the text content
+   * @param initialTextContent The initial text content of the {@link Doc YDoc}
+   * @param initialYjsState The initial yjs state. If provided this will be used instead of the text content.
    */
   constructor(initialTextContent?: string, initialYjsState?: number[]) {
     super()
@@ -44,7 +44,7 @@ export class RealtimeDoc extends EventEmitter2<RealtimeDocEvents> {
   /**
    * Extracts the {@link YText text channel} that contains the markdown code.
    *
-   * @return The markdown channel
+   * @returns The markdown channel
    */
   public getMarkdownContentChannel(): YText {
     return this.doc.getText(MARKDOWN_CONTENT_CHANNEL_NAME)
@@ -55,7 +55,7 @@ export class RealtimeDoc extends EventEmitter2<RealtimeDocEvents> {
    *
    * Please be aware that the return of this method may be very quickly outdated.
    *
-   * @return The current note content.
+   * @returns The current note content.
    */
   public getCurrentContent(): string {
     // oxlint-disable-next-line @typescript-eslint/no-base-to-string
@@ -65,11 +65,11 @@ export class RealtimeDoc extends EventEmitter2<RealtimeDocEvents> {
   /**
    * Encodes the current state of the doc as update so it can be applied to other y-docs.
    *
-   * @param encodedTargetStateVector The current state vector of the other y-doc. If provided the update will contain only the differences.
+   * @param encodedTargetStateVector The current state vector of the other y-doc. If provided the update will contain
+   *   only the differences.
    */
   public encodeStateAsUpdate(encodedTargetStateVector?: number[]): number[] {
-    const update =
-      encodedTargetStateVector !== undefined ? new Uint8Array(encodedTargetStateVector) : undefined
+    const update = encodedTargetStateVector !== undefined ? new Uint8Array(encodedTargetStateVector) : undefined
     return Array.from(encodeStateAsUpdate(this.doc, update))
   }
 
@@ -81,8 +81,8 @@ export class RealtimeDoc extends EventEmitter2<RealtimeDocEvents> {
   /**
    * Applies an update to the y-doc.
    *
-   * @param payload The update to apply
-   * @param origin A reference that triggered the update
+   * @param payload The update to apply.
+   * @param origin A reference that triggered the update.
    */
   public applyUpdate(payload: number[], origin: unknown): void {
     applyUpdate(this.doc, new Uint8Array(payload), origin)

@@ -22,7 +22,8 @@ import { TableOfContentsAppExtension } from './table-of-contents/table-of-conten
 import { TaskListCheckboxAppExtension } from './task-list/task-list-checkbox-app-extension'
 
 /**
- * Contains all app extensions that are adding essential features or additional features developed by the HedgeDoc maintainers.
+ * Contains all app extensions that are adding essential features or additional features developed by the HedgeDoc
+ * maintainers.
  */
 export const essentialAppExtensions = [
   new AlertAppExtension(),
@@ -41,5 +42,5 @@ export const essentialAppExtensions = [
   new TableOfContentsAppExtension(),
   new TaskListCheckboxAppExtension(),
   new HeadlineAnchorsAppExtension(),
-  new LegacySequenceDiagramAppExtension()
+  new LegacySequenceDiagramAppExtension(),
 ]

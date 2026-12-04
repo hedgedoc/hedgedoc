@@ -3,19 +3,22 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { NoteTextDirection, NoteType } from '@hedgedoc/commons'
+import type { NoteInterface } from '@hedgedoc/commons'
+import { describe, it, expect, beforeAll, afterAll } from '@jest/globals'
+import { Mock } from 'ts-mockery'
+
 import * as buildStateFromUpdatedMarkdownContentModule from '../build-state-from-updated-markdown-content'
 import type { NoteDetails } from '../types'
 import { buildStateFromServerInterface } from './build-state-from-set-note-data-from-server'
-import { NoteTextDirection, NoteType } from '@hedgedoc/commons'
-import { Mock } from 'ts-mockery'
-import type { NoteInterface } from '@hedgedoc/commons'
 
 jest.mock('../build-state-from-updated-markdown-content')
 
 describe('build state from set note data from server', () => {
   const buildStateFromUpdatedMarkdownContentMock = jest.spyOn(
     buildStateFromUpdatedMarkdownContentModule,
-    'buildStateFromUpdatedMarkdownContent'
+    'buildStateFromUpdatedMarkdownContent',
   )
   const mockedNoteDetails = Mock.of<NoteDetails>()
 
@@ -42,21 +45,21 @@ describe('build state from set note data from server', () => {
           sharedToGroups: [
             {
               canEdit: true,
-              groupName: 'groupName'
-            }
+              groupName: 'groupName',
+            },
           ],
           sharedToUsers: [
             {
               canEdit: true,
-              username: 'shareusername'
-            }
+              username: 'shareusername',
+            },
           ],
-          publiclyVisible: false
+          publiclyVisible: false,
         },
         tags: ['tag'],
         title: 'title',
         updatedAt: '2020-05-25T09:08:34.123',
-        lastUpdatedBy: 'updateusername'
+        lastUpdatedBy: 'updateusername',
       },
       editedByAtPosition: [
         {
@@ -64,9 +67,9 @@ describe('build state from set note data from server', () => {
           createdAt: 'createdAt',
           startPosition: 9,
           updatedAt: 'updatedAt',
-          username: 'userName'
-        }
-      ]
+          username: 'userName',
+        },
+      ],
     }
 
     const convertedNoteDetails: NoteDetails = {
@@ -86,8 +89,8 @@ describe('build state from set note data from server', () => {
           autoSlide: 0,
           autoSlideStoppable: true,
           backgroundTransition: 'fade',
-          slideNumber: false
-        }
+          slideNumber: false,
+        },
       },
       startOfContentLineOffset: 0,
       title: 'title',
@@ -95,7 +98,7 @@ describe('build state from set note data from server', () => {
       markdownContent: {
         plain: 'line1\nline2',
         lines: ['line1', 'line2'],
-        lineStartIndexes: [0, 6]
+        lineStartIndexes: [0, 6],
       },
       firstHeading: '',
       rawFrontmatter: '',
@@ -111,17 +114,17 @@ describe('build state from set note data from server', () => {
         sharedToGroups: [
           {
             canEdit: true,
-            groupName: 'groupName'
-          }
+            groupName: 'groupName',
+          },
         ],
         sharedToUsers: [
           {
             canEdit: true,
-            username: 'shareusername'
-          }
+            username: 'shareusername',
+          },
         ],
-        publiclyVisible: false
-      }
+        publiclyVisible: false,
+      },
     }
 
     const result = buildStateFromServerInterface(noteInterface)

@@ -3,15 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { TestMarkdownRenderer } from '../../../components/markdown-renderer/test-utils/test-markdown-renderer'
-import { BootstrapIconMarkdownExtension } from './bootstrap-icon-markdown-extension'
+
+import { describe, it, expect } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 import React from 'react'
+
+import { TestMarkdownRenderer } from '../../../components/markdown-renderer/test-utils/test-markdown-renderer'
+import { BootstrapIconMarkdownExtension } from './bootstrap-icon-markdown-extension'
 
 describe('bootstrap icon markdown extension', () => {
   it('renders correct icon', async () => {
     const view = render(
-      <TestMarkdownRenderer extensions={[new BootstrapIconMarkdownExtension()]} content={':bi-alarm:'} />
+      <TestMarkdownRenderer extensions={[new BootstrapIconMarkdownExtension()]} content={':bi-alarm:'} />,
     )
     await screen.findByTestId('lazy-bootstrap-icon-alarm')
     expect(view.container).toMatchSnapshot()
@@ -24,7 +27,7 @@ describe('bootstrap icon markdown extension', () => {
 
   it("doesn't render invalid icon", () => {
     const view = render(
-      <TestMarkdownRenderer extensions={[new BootstrapIconMarkdownExtension()]} content={':bi-INVALIDICONNAME:'} />
+      <TestMarkdownRenderer extensions={[new BootstrapIconMarkdownExtension()]} content={':bi-INVALIDICONNAME:'} />,
     )
     expect(view.container).toMatchSnapshot()
   })

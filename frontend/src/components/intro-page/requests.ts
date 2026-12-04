@@ -8,13 +8,14 @@ import { defaultConfig } from '../../api/common/default-config'
 /**
  * Get the intro.md contents from the public directory.
  *
- * @return The content of intro.md
- * @throws {Error} if the content can't be fetched
+ * @returns The content of intro.md
+ *
+ * @throws {Error} If the content can't be fetched
  */
 export const fetchFrontPageContent = async (): Promise<string> => {
   const response = await fetch('/public/intro.md', {
     ...defaultConfig,
-    method: 'GET'
+    method: 'GET',
   })
   if (response.status !== 200) {
     throw new Error('Error fetching intro content')

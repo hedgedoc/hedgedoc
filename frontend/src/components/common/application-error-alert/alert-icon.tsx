@@ -13,7 +13,7 @@ export interface AlertIconProps {
 /**
  * Renders the icon used in the {@link ApplicationAlert}.
  *
- * @param className The class name attribute that should be added to the SVG
+ * @param className The class name attribute that should be added to the SVG.
  */
 export const AlertIcon: React.FC<AlertIconProps> = ({ className }) => {
   return (

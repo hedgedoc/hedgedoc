@@ -3,14 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { Optional } from '@mrdrogdrog/optional'
+import { isText, type Text, type Element } from 'domhandler'
+
 import type { NodeReplacement } from '../../../components/markdown-renderer/replace-components/component-replacer'
 import {
   ComponentReplacer,
-  DO_NOT_REPLACE
+  DO_NOT_REPLACE,
 } from '../../../components/markdown-renderer/replace-components/component-replacer'
 import { BlockquoteExtraTagMarkdownExtension } from './blockquote-extra-tag-markdown-extension'
-import { Optional } from '@mrdrogdrog/optional'
-import { isText, type Text, type Element } from 'domhandler'
 
 /**
  * Replaces <blockquote-tag> elements with "color" as label and a valid color as content
@@ -23,7 +25,8 @@ export class BlockquoteColorExtraTagReplacer extends ComponentReplacer {
     return Optional.of(element)
       .filter(
         (element) =>
-          element.tagName === BlockquoteExtraTagMarkdownExtension.tagName && element.attribs?.['data-label'] === 'color'
+          element.tagName === BlockquoteExtraTagMarkdownExtension.tagName &&
+          element.attribs?.['data-label'] === 'color',
       )
       .map((element) => element.children[0])
       .filter(isText)

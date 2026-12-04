@@ -3,13 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { describe, expect, it, beforeAll, jest, afterAll } from '@jest/globals'
+
 import { MessageTransporter } from '../message-transporters/index.js'
-import { Message, MessageType } from '../message-transporters/message.js'
+import type { Message } from '../message-transporters/message.js'
+import { MessageType } from '../message-transporters/message.js'
 import { InMemoryConnectionTransportAdapter } from './in-memory-connection-transport-adapter.js'
 import { RealtimeDoc } from './realtime-doc.js'
 import { YDocSyncClientAdapter } from './y-doc-sync-client-adapter.js'
 import { YDocSyncServerAdapter } from './y-doc-sync-server-adapter.js'
-import { describe, expect, it, beforeAll, jest, afterAll } from '@jest/globals'
 
 describe('y-doc-sync-adapter', () => {
   beforeAll(() => {
@@ -112,17 +115,9 @@ describe('y-doc-sync-adapter', () => {
     const yDocSyncAdapter1 = new YDocSyncClientAdapter(messageTransporterClient1, docClient1)
     const yDocSyncAdapter2 = new YDocSyncClientAdapter(messageTransporterClient2, docClient2)
 
-    const yDocSyncAdapterServerTo1 = new YDocSyncServerAdapter(
-      messageTransporterServerTo1,
-      docServer,
-      () => true,
-    )
+    const yDocSyncAdapterServerTo1 = new YDocSyncServerAdapter(messageTransporterServerTo1, docServer, () => true)
 
-    const yDocSyncAdapterServerTo2 = new YDocSyncServerAdapter(
-      messageTransporterServerTo2,
-      docServer,
-      () => true,
-    )
+    const yDocSyncAdapterServerTo2 = new YDocSyncServerAdapter(messageTransporterServerTo2, docServer, () => true)
 
     const waitForClient1Sync = new Promise<void>((resolve) => {
       yDocSyncAdapter1.doAsSoonAsSynced(() => {
@@ -172,12 +167,7 @@ describe('y-doc-sync-adapter', () => {
     yDocSyncAdapter1.requestDocumentState()
     yDocSyncAdapter2.requestDocumentState()
 
-    await Promise.all([
-      waitForClient1Sync,
-      waitForClient2Sync,
-      waitForServerTo11Sync,
-      waitForServerTo21Sync,
-    ])
+    await Promise.all([waitForClient1Sync, waitForClient2Sync, waitForServerTo11Sync, waitForServerTo21Sync])
 
     textClient1.insert(0, 'test2')
     textClient1.insert(0, 'test3')

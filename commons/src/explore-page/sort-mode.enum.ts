@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 export enum SortMode {
   TITLE_ASC = 'title_asc',
   TITLE_DESC = 'title_desc',

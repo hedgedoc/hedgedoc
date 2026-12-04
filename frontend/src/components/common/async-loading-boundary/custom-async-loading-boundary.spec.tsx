@@ -3,9 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { describe, it, expect, beforeAll } from '@jest/globals'
+import { render } from '@testing-library/react'
+
 import { mockI18n } from '../../../test-utils/mock-i18n'
 import { CustomAsyncLoadingBoundary } from './custom-async-loading-boundary'
-import { render } from '@testing-library/react'
 
 describe('Custom error async loading boundary', () => {
   beforeAll(() => mockI18n())
@@ -14,7 +17,7 @@ describe('Custom error async loading boundary', () => {
     const view = render(
       <CustomAsyncLoadingBoundary loading={false} errorComponent={'error'} loadingComponent={'wait'}>
         children
-      </CustomAsyncLoadingBoundary>
+      </CustomAsyncLoadingBoundary>,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -23,7 +26,7 @@ describe('Custom error async loading boundary', () => {
     const view = render(
       <CustomAsyncLoadingBoundary loading={true} errorComponent={'error'} loadingComponent={'wait'}>
         children
-      </CustomAsyncLoadingBoundary>
+      </CustomAsyncLoadingBoundary>,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -36,7 +39,7 @@ describe('Custom error async loading boundary', () => {
         errorComponent={'error'}
         loadingComponent={'wait'}>
         children
-      </CustomAsyncLoadingBoundary>
+      </CustomAsyncLoadingBoundary>,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -49,7 +52,7 @@ describe('Custom error async loading boundary', () => {
         errorComponent={'error'}
         loadingComponent={'wait'}>
         children
-      </CustomAsyncLoadingBoundary>
+      </CustomAsyncLoadingBoundary>,
     )
     expect(view.container).toMatchSnapshot()
   })

@@ -3,16 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { useMemo } from 'react'
+
 import { useApplicationState } from '../../../../../hooks/common/use-application-state'
 import { useBaseUrl } from '../../../../../hooks/common/use-base-url'
 import { isMockMode } from '../../../../../utils/test-modes'
-import { useMemo } from 'react'
 
 const LOCAL_FALLBACK_URL = 'ws://localhost:8080/realtime/'
 
-/**
- * Provides the URL for the realtime endpoint.
- */
+/** Provides the URL for the realtime endpoint. */
 export const useWebsocketUrl = (): URL | null => {
   const noteAlias = useApplicationState((state) => state.noteDetails?.primaryAlias)
   const baseUrl = useBaseUrl()

@@ -3,11 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { describe, it, expect, beforeEach } from '@jest/globals'
+import { render } from '@testing-library/react'
+import React, { Fragment } from 'react'
+
 import * as UseIsDocumentVisibleModule from '../../../../hooks/common/use-is-document-visible'
 import * as UseNoteMarkdownContent from '../../../../hooks/common/use-note-markdown-content'
 import { useHasMarkdownContentBeenChangedInBackground } from './use-has-markdown-content-been-changed-in-background'
-import { render } from '@testing-library/react'
-import React, { Fragment } from 'react'
 
 jest.mock('../../../../hooks/common/use-is-document-visible')
 jest.mock('../../../../hooks/common/use-note-markdown-content')

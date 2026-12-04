@@ -3,7 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { GuestRegistrationResponseSchema } from '@hedgedoc/commons';
-import { createZodDto } from 'nestjs-zod';
+
+import { GuestRegistrationResponseSchema } from '@hedgedoc/commons'
+import { createZodDto } from 'nestjs-zod'
 
 export class GuestRegistrationResponseDto extends createZodDto(GuestRegistrationResponseSchema) {}

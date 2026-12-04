@@ -4,26 +4,29 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { MAX_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, MIN_USERNAME_LENGTH } from '@hedgedoc/commons'
 import type { NextPage } from 'next'
 import type { FormEvent } from 'react'
 import React, { useCallback, useMemo, useState } from 'react'
 import { Button, Form } from 'react-bootstrap'
 import { Trans, useTranslation } from 'react-i18next'
-import { useUiNotifications } from '../../../notifications/ui-notification-boundary'
-import type { ApiError } from '../../../../api/common/api-error'
+
 import { doLocalRegister } from '../../../../api/auth/local'
+import type { ApiError } from '../../../../api/common/api-error'
 import { useOnInputChange } from '../../../../hooks/common/use-on-input-change'
-import { UsernameLabelField } from '../../../common/fields/username-label-field'
 import { DisplayNameField } from '../../../common/fields/display-name-field'
 import { NewPasswordField } from '../../../common/fields/new-password-field'
 import { PasswordAgainField } from '../../../common/fields/password-again-field'
-import { RegisterInfos } from './register-infos'
-import { RegisterError } from './register-error'
+import { UsernameLabelField } from '../../../common/fields/username-label-field'
+import { useUiNotifications } from '../../../notifications/ui-notification-boundary'
 import { fetchAndSetUser } from '../../utils/fetch-and-set-user'
-import { MAX_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, MIN_USERNAME_LENGTH } from '@hedgedoc/commons'
+import { RegisterError } from './register-error'
+import { RegisterInfos } from './register-infos'
 
 /**
- * Renders the registration process with fields for username, display name, password, password retype and information about terms and conditions.
+ * Renders the registration process with fields for username, display name, password, password retype and information
+ * about terms and conditions.
  */
 export const LocalRegisterForm: NextPage = () => {
   useTranslation()
@@ -44,7 +47,7 @@ export const LocalRegisterForm: NextPage = () => {
         .catch((error: ApiError) => setError(error))
       event.preventDefault()
     },
-    [username, displayName, password, dispatchUiNotification]
+    [username, displayName, password, dispatchUiNotification],
   )
 
   const ready = useMemo(() => {

@@ -3,6 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { describe, it, expect } from '@jest/globals'
+
 import { findSlideForLine } from './slide-line-mapping'
 
 describe('findSlideForLine', () => {
@@ -16,7 +19,7 @@ describe('findSlideForLine', () => {
     '----',
     '# Slide 2.2',
     '---',
-    '# Slide 3'
+    '# Slide 3',
   ]
 
   it('returns the first slide for the first line', () => {

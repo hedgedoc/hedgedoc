@@ -3,12 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import KatexFrame from './katex-frame'
+
+import { describe, it, expect, beforeEach, afterAll } from '@jest/globals'
 import { render } from '@testing-library/react'
 import type { KatexOptions } from 'katex'
 import { default as KatexDefault } from 'katex'
 import type { PropsWithChildren } from 'react'
 import React from 'react'
+
+import KatexFrame from './katex-frame'
 
 jest.mock('katex')
 
@@ -20,7 +23,7 @@ jest.mock('../../../components/common/application-error-alert/application-error-
       Children:
       <div>{children}</div>
     </div>
-  )
+  ),
 }))
 
 describe('katex frame', () => {
@@ -35,7 +38,7 @@ describe('katex frame', () => {
 <span>
   <span>tex: ${tex}</span>
   <span>block: ${String(options?.displayMode)}</span>
-</span>`
+</span>`,
     )
   })
 

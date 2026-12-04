@@ -3,12 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useTranslatedText } from '../../../hooks/common/use-translated-text'
-import type { PropsWithDataTestId } from '../../../utils/test-id'
+
 import React, { useCallback } from 'react'
 import type { ButtonProps } from 'react-bootstrap'
 import { Button } from 'react-bootstrap'
 import { Trans } from 'react-i18next'
+
+import { useTranslatedText } from '../../../hooks/common/use-translated-text'
+import type { PropsWithDataTestId } from '../../../utils/test-id'
 
 type DarkModeToggleButtonProps = Omit<ButtonProps, 'onSelect'> &
   PropsWithDataTestId & {
@@ -22,12 +24,13 @@ type DarkModeToggleButtonProps = Omit<ButtonProps, 'onSelect'> &
 /**
  * A button that is used in a toggle group to change settings.
  *
- * @param settingI18nKey The partial i18n key in the "settings" namespace for the setting
- * @param selected Defines if the button should be rendered as selected
- * @param onSelect Callback that is executed when the button is selected
- * @param value The value of the button that is sent back through the onSelect callback
- * @param props Other button props
- * @constructor
+ * @class
+ *
+ * @param settingI18nKey The partial i18n key in the "settings" namespace for the setting.
+ * @param selected Defines if the button should be rendered as selected.
+ * @param onSelect Callback that is executed when the button is selected.
+ * @param value The value of the button that is sent back through the onSelect callback.
+ * @param props Other button props.
  */
 export const SettingsToggleButton = ({
   i18nKeyLabel,

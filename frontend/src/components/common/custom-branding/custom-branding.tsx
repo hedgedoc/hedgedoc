@@ -3,10 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { concatCssClasses } from '../../../utils/concat-css-classes'
-import styles from './branding.module.scss'
-import { useBrandingDetails } from './use-branding-details'
+
 import React, { useMemo } from 'react'
+
+import { concatCssClasses } from '../../../utils/concat-css-classes'
+import { useBrandingDetails } from './use-branding-details'
+
+import styles from './branding.module.scss'
 
 export interface BrandingProps {
   inline?: boolean
@@ -26,16 +29,15 @@ export const CustomBranding: React.FC<BrandingProps> = ({ inline = false }) => {
       concatCssClasses({
         [styles['regular-size']]: !inline,
         [styles['inline-logo']]: inline && branding && !!branding.logo,
-        [styles['inline-text']]: inline && branding && !branding.logo
+        [styles['inline-text']]: inline && branding && !branding.logo,
       }),
-    [inline, branding]
+    [inline, branding],
   )
 
   if (!branding) {
     return null
   } else if (branding.logo) {
     return (
-      /* oxlint-disable-next-line @next/next/no-img-element */
       <img
         src={branding.logo}
         alt={branding.name !== null ? branding.name : undefined}

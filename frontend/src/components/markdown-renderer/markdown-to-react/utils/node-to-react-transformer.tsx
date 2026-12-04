@@ -3,24 +3,27 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { LinemarkerMarkdownExtension } from '../../extensions/linemarker/linemarker-markdown-extension'
-import type { LineWithId } from '../../extensions/linemarker/types'
-import type {
-  ComponentReplacer,
-  NodeReplacement,
-  ValidReactDomElement
-} from '../../replace-components/component-replacer'
-import { DO_NOT_REPLACE } from '../../replace-components/component-replacer'
+
 import { convertNodeToReactElement } from '@hedgedoc/html-to-react'
 import { Optional } from '@mrdrogdrog/optional'
 import type { Element, Node } from 'domhandler'
 import { isTag } from 'domhandler'
 import React from 'react'
 
+import { LinemarkerMarkdownExtension } from '../../extensions/linemarker/linemarker-markdown-extension'
+import type { LineWithId } from '../../extensions/linemarker/types'
+import type {
+  ComponentReplacer,
+  NodeReplacement,
+  ValidReactDomElement,
+} from '../../replace-components/component-replacer'
+import { DO_NOT_REPLACE } from '../../replace-components/component-replacer'
+
 type LineIndexPair = [startLineIndex: number, endLineIndex: number]
 
 /**
- * Converts {@link Node domhandler nodes} to react elements by using direct translation or {@link ComponentReplacer replacers}.
+ * Converts {@link Node domhandler nodes} to react elements by using direct translation or
+ * {@link ComponentReplacer replacers}.
  */
 export class NodeToReactTransformer {
   private lineIds: LineWithId[] = []
@@ -46,9 +49,7 @@ export class NodeToReactTransformer {
     }
   }
 
-  /**
-   * Resets all replacers before rendering.
-   */
+  /** Resets all replacers before rendering. */
   public resetReplacers(): void {
     this.replacers.forEach((replacer) => replacer.reset())
   }
@@ -58,7 +59,8 @@ export class NodeToReactTransformer {
    *
    * @param node The {@link Node DOM node} that should be translated.
    * @param index The index of the node within its parents child list.
-   * @return the created react element
+   *
+   * @returns The created react element
    */
   public translateNodeToReactElement(node: Node, index: number | string): ValidReactDomElement {
     return isTag(node)
@@ -71,7 +73,8 @@ export class NodeToReactTransformer {
    *
    * @param element The {@link Element DOM element} that should be translated.
    * @param index The index of the element within its parents child list.
-   * @return the created react element
+   *
+   * @returns The created react element
    */
   private translateElementToReactElement(element: Element, index: number | string): ValidReactDomElement {
     const elementKey = this.calculateUniqueKey(element).orElseGet(() => `-${index}`)
@@ -85,7 +88,7 @@ export class NodeToReactTransformer {
     } else {
       return React.cloneElement(replacement, {
         ...(replacement.props as Record<string, unknown>),
-        key: elementKey
+        key: elementKey,
       })
     }
   }
@@ -94,7 +97,8 @@ export class NodeToReactTransformer {
    * Calculates the unique key for the given {@link Element}.
    *
    * @param element The element for which the unique key should be calculated.
-   * @return An {@link Optional} that contains the unique key or is empty if no key could be found.
+   *
+   * @returns An {@link Optional} that contains the unique key or is empty if no key could be found.
    */
   private calculateUniqueKey(element: Element): Optional<string> {
     if (!element.attribs) {
@@ -104,7 +108,7 @@ export class NodeToReactTransformer {
     return Optional.ofNullable(element.prev)
       .map((lineMarker) => NodeToReactTransformer.extractLineIndexFromLineMarker(lineMarker))
       .map(([startLineIndex, endLineIndex]) =>
-        NodeToReactTransformer.convertMarkdownItLineIndexesToInternalLineIndexes(startLineIndex, endLineIndex)
+        NodeToReactTransformer.convertMarkdownItLineIndexesToInternalLineIndexes(startLineIndex, endLineIndex),
       )
       .flatMap((adjustedLineIndexes) => this.findLineIdsByIndex(adjustedLineIndexes))
       .map(([startLine, endLine]) => `${startLine.id}_${endLine.id}`)
@@ -115,8 +119,9 @@ export class NodeToReactTransformer {
    * replaced with another react element or not.
    *
    * @param element The {@link Element} that should be checked.
-   * @param elementKey The unique key for the element
-   * @return The replacement or {@link DO_NOT_REPLACE} if the element shouldn't be replaced with a custom component.
+   * @param elementKey The unique key for the element.
+   *
+   * @returns The replacement or {@link DO_NOT_REPLACE} if the element shouldn't be replaced with a custom component.
    */
   private findElementReplacement(element: Element, elementKey: string): NodeReplacement {
     const transformer = this.translateNodeToReactElement.bind(this)
@@ -136,7 +141,8 @@ export class NodeToReactTransformer {
    * and which the node after the marker starts.
    *
    * @param lineMarker The line marker that saves a start and end line index.
-   * @return the extracted line indexes
+   *
+   * @returns The extracted line indexes
    */
   private static extractLineIndexFromLineMarker(lineMarker: Node): LineIndexPair | undefined {
     if (!isTag(lineMarker) || lineMarker.tagName !== LinemarkerMarkdownExtension.tagName || !lineMarker.attribs) {
@@ -161,26 +167,29 @@ export class NodeToReactTransformer {
   /**
    * Converts markdown-it line indexes to internal line indexes.
    * The differences are:
-   *   - Markdown it starts to count at 1, but we start at 0
-   *   - Line indexes in markdown-it are start(inclusive) to end(exclusive). But we need start(inclusive) to end(inclusive).
    *
-   * @param startLineIndex The start line index from markdown it
-   * @param endLineIndex The end line index from markdown it
-   * @return The adjusted start and end line index
+   * - Markdown it starts to count at 1, but we start at 0
+   * - Line indexes in markdown-it are start(inclusive) to end(exclusive). But we need start(inclusive) to end(inclusive).
+   *
+   * @param startLineIndex The start line index from markdown it.
+   * @param endLineIndex The end line index from markdown it.
+   *
+   * @returns The adjusted start and end line index
    */
   private static convertMarkdownItLineIndexesToInternalLineIndexes(
     startLineIndex: number,
-    endLineIndex: number
+    endLineIndex: number,
   ): LineIndexPair {
     return [startLineIndex - 1, endLineIndex - 2]
   }
 
   /**
-   * Renders the given node without any replacement
+   * Renders the given node without any replacement.
    *
-   * @param node The node to render
-   * @param key The unique key for the node
-   * @return The rendered {@link ValidReactDomElement}
+   * @param node The node to render.
+   * @param key The unique key for the node.
+   *
+   * @returns The rendered {@link ValidReactDomElement}
    */
   private renderNativeNode = (node: Element, key: string): ValidReactDomElement => {
     if (node.attribs === undefined) {

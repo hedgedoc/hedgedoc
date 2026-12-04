@@ -3,16 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback, useMemo, useRef, useState } from 'react'
+import { Button } from 'react-bootstrap'
+import { Upload as IconUpload } from 'react-bootstrap-icons'
+import { Trans, useTranslation } from 'react-i18next'
+
 import { UiIcon } from '../../../components/common/icons/ui-icon'
 import { acceptedMimeTypes } from '../../../components/common/upload-image-mimetypes'
 import { cypressId } from '../../../utils/cypress-attribute'
 import { useOnImageUpload } from './hooks/use-on-image-upload'
 import { usePlaceholderSizeStyle } from './hooks/use-placeholder-size-style'
+
 import styles from './image-placeholder.module.scss'
-import React, { useCallback, useMemo, useRef, useState } from 'react'
-import { Button } from 'react-bootstrap'
-import { Upload as IconUpload } from 'react-bootstrap-icons'
-import { Trans, useTranslation } from 'react-i18next'
 
 export interface PlaceholderImageFrameProps {
   alt?: string
@@ -26,12 +29,12 @@ export interface PlaceholderImageFrameProps {
 /**
  * Shows a placeholder for an actual image with the possibility to upload images via button or drag'n'drop.
  *
- * @param alt The alt text of the image. Will be shown in the placeholder
- * @param title The title text of the image. Will be shown in the placeholder
- * @param width The width of the placeholder
- * @param height The height of the placeholder
- * @param lineIndex The index of the line in the markdown content where the placeholder is defined
- * @param placeholderIndexInLine The index of the placeholder in the markdown line
+ * @param alt The alt text of the image. Will be shown in the placeholder.
+ * @param title The title text of the image. Will be shown in the placeholder.
+ * @param width The width of the placeholder.
+ * @param height The height of the placeholder.
+ * @param lineIndex The index of the line in the markdown content where the placeholder is defined.
+ * @param placeholderIndexInLine The index of the placeholder in the markdown line.
  */
 export const ImagePlaceholder: React.FC<PlaceholderImageFrameProps> = ({
   alt,
@@ -39,7 +42,7 @@ export const ImagePlaceholder: React.FC<PlaceholderImageFrameProps> = ({
   width,
   height,
   lineIndex,
-  placeholderIndexInLine
+  placeholderIndexInLine,
 }) => {
   useTranslation()
   const fileInputReference = useRef<HTMLInputElement>(null)
@@ -54,7 +57,7 @@ export const ImagePlaceholder: React.FC<PlaceholderImageFrameProps> = ({
         onImageUpload(event.dataTransfer.files[0])
       }
     },
-    [onImageUpload]
+    [onImageUpload],
   )
 
   const onDragOverHandler = useCallback((event: React.DragEvent<HTMLSpanElement>) => {
@@ -74,7 +77,7 @@ export const ImagePlaceholder: React.FC<PlaceholderImageFrameProps> = ({
       }
       onImageUpload(fileList[0])
     },
-    [onImageUpload]
+    [onImageUpload],
   )
 
   const uploadButtonClicked = useCallback(() => fileInputReference.current?.click(), [])

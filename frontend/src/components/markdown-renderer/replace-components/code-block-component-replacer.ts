@@ -3,23 +3,26 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { NodeReplacement } from './component-replacer'
-import { ComponentReplacer, DO_NOT_REPLACE } from './component-replacer'
+
 import type { Element } from 'domhandler'
 import type { FunctionComponent } from 'react'
 import React from 'react'
+
+import type { NodeReplacement } from './component-replacer'
+import { ComponentReplacer, DO_NOT_REPLACE } from './component-replacer'
 
 export interface CodeProps {
   code: string
 }
 
 /**
- * Checks if the given checked node is a code block with a specific language attribute and creates an react-element that receives the code.
+ * Checks if the given checked node is a code block with a specific language attribute and creates an react-element that
+ * receives the code.
  */
 export class CodeBlockComponentReplacer extends ComponentReplacer {
   constructor(
     private component: FunctionComponent<CodeProps>,
-    private language: string
+    private language: string,
   ) {
     super()
   }
@@ -34,7 +37,8 @@ export class CodeBlockComponentReplacer extends ComponentReplacer {
    *
    * @param element The {@link Element} to check.
    * @param language The language that code block should be assigned to.
-   * @return The text content or undefined if the element isn't a code block or has the wrong language attribute.
+   *
+   * @returns The text content or undefined if the element isn't a code block or has the wrong language attribute.
    */
   public static extractTextFromCodeNode(element: Element, language: string): string | undefined {
     return element.name === 'code' && element.attribs['data-highlight-language'] === language && element.children[0]

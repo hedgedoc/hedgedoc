@@ -3,13 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { describe, it, expect, beforeAll, afterAll } from '@jest/globals'
+import { render } from '@testing-library/react'
+import React from 'react'
+
 import type { CodeProps } from '../../../components/markdown-renderer/replace-components/code-block-component-replacer'
 import { TestMarkdownRenderer } from '../../../components/markdown-renderer/test-utils/test-markdown-renderer'
 import { mockI18n } from '../../../test-utils/mock-i18n'
 import * as AbcFrameModule from './abc-frame'
 import { AbcjsMarkdownExtension } from './abcjs-markdown-extension'
-import { render } from '@testing-library/react'
-import React from 'react'
 
 jest.mock('./abc-frame')
 
@@ -38,7 +41,7 @@ describe('AbcJs Markdown Extension', () => {
         content={
           '```abc\nX:1\\nT:Speed the Plough\\nM:4/4\\nC:Trad.\\nK:G\\n|:GABc dedB|dedB dedB|c2ec B2dB|c2A2 A2BA|\\nGABc dedB|dedB dedB|c2ec B2dB|A2F2 G4:|\\n|:g2gf gdBd|g2f2 e2d2|c2ec B2dB|c2A2 A2df|\\ng2gf g2Bd|g2f2 e2d2|c2ec B2dB|A2F2 G4:|\n```'
         }
-      />
+      />,
     )
     expect(view.container).toMatchSnapshot()
   })

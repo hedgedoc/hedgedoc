@@ -9,11 +9,13 @@ import {
   CaretLeft as IconCaretLeftEmpty,
   CaretLeftFill as IconCaretLeft,
   CaretRight as IconCaretRightEmpty,
-  CaretRightFill as IconCaretRight
+  CaretRightFill as IconCaretRight,
 } from 'react-bootstrap-icons'
-import styles from './caret.module.scss'
-import { UiIcon } from '../../common/icons/ui-icon'
+
 import { concatCssClasses } from '../../../utils/concat-css-classes'
+import { UiIcon } from '../../common/icons/ui-icon'
+
+import styles from './caret.module.scss'
 
 interface CaretProps {
   left: boolean
@@ -24,9 +26,9 @@ interface CaretProps {
 /**
  * Renders the caret icon which is used for scroll-clicking through the list of pinned notes.
  *
- * @param active true if the caret is active (clickable), false otherwise
- * @param left true if the caret points to the left, false if it points to the right
- * @param onClick Handler for the click event
+ * @param active True if the caret is active (clickable), false otherwise.
+ * @param left True if the caret points to the left, false if it points to the right.
+ * @param onClick Handler for the click event.
  */
 export const Caret: React.FC<CaretProps> = ({ active, left, onClick }) => {
   const activeIcon = useMemo(() => (left ? IconCaretLeft : IconCaretRight), [left])
@@ -37,7 +39,7 @@ export const Caret: React.FC<CaretProps> = ({ active, left, onClick }) => {
       onClick={active ? onClick : undefined}
       disabled={!active}
       className={concatCssClasses('unstyled-button', {
-        [styles.active]: active
+        [styles.active]: active,
       })}>
       <UiIcon icon={active ? activeIcon : inactiveIcon} size={2} />
     </button>

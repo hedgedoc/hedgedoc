@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { SlideState } from '../../../markdown-renderer/hooks/use-reveal'
 
 const horizontalSlideSeparator = /^\s*---\s*$/
@@ -11,8 +12,8 @@ const verticalSlideSeparator = /^\s*----\s*$/
 /**
  * Maps a markdown source line to the reveal.js slide coordinates that contain it.
  *
- * @param markdownContentLines The rendered markdown lines without frontmatter
- * @param lineNumber The 1-based markdown line number without frontmatter
+ * @param markdownContentLines The rendered markdown lines without frontmatter.
+ * @param lineNumber The 1-based markdown line number without frontmatter.
  */
 export const findSlideForLine = (markdownContentLines: string[], lineNumber: number): SlideState => {
   let indexHorizontal = 0

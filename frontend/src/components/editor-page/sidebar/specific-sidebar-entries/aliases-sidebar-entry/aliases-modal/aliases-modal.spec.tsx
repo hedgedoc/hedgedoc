@@ -3,16 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { describe, it, expect, beforeEach, afterAll } from '@jest/globals'
+import { render } from '@testing-library/react'
+import type { PropsWithChildren } from 'react'
+import React from 'react'
+
 import { mockI18n } from '../../../../../../test-utils/mock-i18n'
+import { mockUiNotifications } from '../../../../../../test-utils/mock-ui-notifications'
 import type { CommonModalProps } from '../../../../../common/modals/common-modal'
 import * as CommonModalModule from '../../../../../common/modals/common-modal'
 import * as AliasesAddFormModule from './aliases-add-form'
 import * as AliasesListModule from './aliases-list'
 import { AliasesModal } from './aliases-modal'
-import { render } from '@testing-library/react'
-import type { PropsWithChildren } from 'react'
-import React from 'react'
-import { mockUiNotifications } from '../../../../../../test-utils/mock-ui-notifications'
 
 jest.mock('./aliases-list')
 jest.mock('./aliases-add-form')

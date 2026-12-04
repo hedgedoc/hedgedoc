@@ -3,7 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { LdapLoginSchema } from '@hedgedoc/commons';
-import { createZodDto } from 'nestjs-zod';
+
+import { LdapLoginSchema } from '@hedgedoc/commons'
+import { createZodDto } from 'nestjs-zod'
 
 export class LdapLoginDto extends createZodDto(LdapLoginSchema) {}

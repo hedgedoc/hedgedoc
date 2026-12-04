@@ -3,15 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useMemo } from 'react'
+import { Incognito as IconIncognito } from 'react-bootstrap-icons'
+import { Trans, useTranslation } from 'react-i18next'
+
+import { useTranslatedText } from '../../../../../../hooks/common/use-translated-text'
+import { GuestUserAvatar } from '../../../../../common/user-avatar/guest-user-avatar'
 import { UserAvatarForUsername } from '../../../../../common/user-avatar/user-avatar-for-username'
 import { createCursorCssClass } from '../../../../editor-pane/codemirror-extensions/remote-cursors/create-cursor-css-class'
 import { ActiveIndicator } from '../active-indicator'
+
 import styles from './user-line.module.scss'
-import React, { useMemo } from 'react'
-import { Trans, useTranslation } from 'react-i18next'
-import { Incognito as IconIncognito } from 'react-bootstrap-icons'
-import { useTranslatedText } from '../../../../../../hooks/common/use-translated-text'
-import { GuestUserAvatar } from '../../../../../common/user-avatar/guest-user-avatar'
 
 export interface UserLineProps {
   username: string | null
@@ -24,11 +27,11 @@ export interface UserLineProps {
 /**
  * Represents a user in the realtime activity status.
  *
- * @param username The username of the user to show
- * @param color The color of the user's edits
- * @param status The user's current online status
- * @param displayName The actual name that should be displayed
- * @param own defines if this user line renders the own user or another one
+ * @param username The username of the user to show.
+ * @param color The color of the user's edits.
+ * @param status The user's current online status.
+ * @param displayName The actual name that should be displayed.
+ * @param own Defines if this user line renders the own user or another one.
  */
 export const UserLine: React.FC<UserLineProps> = ({ username, displayName, active, own = false, color }) => {
   useTranslation()

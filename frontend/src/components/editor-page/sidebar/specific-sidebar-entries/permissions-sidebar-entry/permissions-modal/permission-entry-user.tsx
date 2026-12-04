@@ -3,22 +3,24 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { removeUserPermission, setUserPermission } from '../../../../../../api/permissions'
-import { getUserInfo } from '../../../../../../api/users'
-import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
-import { setNotePermissionsFromServer } from '../../../../../../redux/note-details/methods'
-import { useUiNotifications } from '../../../../../notifications/ui-notification-boundary'
-import type { PermissionDisabledProps } from './permission-disabled.prop'
-import { PermissionEntryButtons, PermissionType } from './permission-entry-buttons'
+
 import type { NoteUserPermissionEntryInterface } from '@hedgedoc/commons'
 import { PermissionLevel, SpecialGroup } from '@hedgedoc/commons'
 import React, { useCallback, useMemo } from 'react'
 import { useAsync } from 'react-use'
-import { PermissionInconsistentAlert } from './permission-inconsistent-alert'
-import { useGetSpecialPermissions } from './hooks/use-get-special-permissions'
+
+import { ErrorToI18nKeyMapper } from '../../../../../../api/common/error-to-i18n-key-mapper'
+import { removeUserPermission, setUserPermission } from '../../../../../../api/permissions'
+import { getUserInfo } from '../../../../../../api/users'
+import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
+import { setNotePermissionsFromServer } from '../../../../../../redux/note-details/methods'
 import { AsyncLoadingBoundary } from '../../../../../common/async-loading-boundary/async-loading-boundary'
 import { UserAvatar } from '../../../../../common/user-avatar/user-avatar'
-import { ErrorToI18nKeyMapper } from '../../../../../../api/common/error-to-i18n-key-mapper'
+import { useUiNotifications } from '../../../../../notifications/ui-notification-boundary'
+import { useGetSpecialPermissions } from './hooks/use-get-special-permissions'
+import type { PermissionDisabledProps } from './permission-disabled.prop'
+import { PermissionEntryButtons, PermissionType } from './permission-entry-buttons'
+import { PermissionInconsistentAlert } from './permission-inconsistent-alert'
 
 export interface PermissionEntryUserProps {
   entry: NoteUserPermissionEntryInterface
@@ -32,7 +34,7 @@ export interface PermissionEntryUserProps {
  */
 export const PermissionEntryUser: React.FC<PermissionEntryUserProps & PermissionDisabledProps> = ({
   entry,
-  disabled
+  disabled,
 }) => {
   const noteAlias = useApplicationState((state) => state.noteDetails?.primaryAlias)
   const { showErrorNotificationBuilder } = useUiNotifications()
@@ -43,7 +45,7 @@ export const PermissionEntryUser: React.FC<PermissionEntryUserProps & Permission
     () =>
       (!!everyonePermission && everyonePermission.canEdit && !entry.canEdit) ||
       (!!loggedInPermission && loggedInPermission.canEdit && !entry.canEdit),
-    [everyonePermission, loggedInPermission, entry]
+    [everyonePermission, loggedInPermission, entry],
   )
 
   const onRemoveEntry = useCallback(() => {

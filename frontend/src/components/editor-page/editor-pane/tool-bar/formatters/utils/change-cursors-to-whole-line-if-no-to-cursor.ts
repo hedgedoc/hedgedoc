@@ -6,16 +6,19 @@
 import type { CursorSelection } from '../types/cursor-selection'
 
 /**
- * If the given cursor selection has no to position then the selection will be changed to cover the whole line of the from-cursor.
+ * If the given cursor selection has no to position then the selection will be changed to cover the whole line of the
+ * from-cursor.
  *
- * @param markdownContent The markdown content that is used to calculate the start and end position of the line
- * @param selection The selection that is in the line whose start and end index should be calculated
- * @return The corrected selection if no to-cursor is present or the unmodified selection otherwise
+ * @param markdownContent The markdown content that is used to calculate the start and end position of the line.
+ * @param selection The selection that is in the line whose start and end index should be calculated.
+ *
+ * @returns The corrected selection if no to-cursor is present or the unmodified selection otherwise
+ *
  * @throws Error if the line, that the from-cursor is referring to, doesn't exist.
  */
 export const changeCursorsToWholeLineIfNoToCursor = (
   markdownContent: string,
-  selection: CursorSelection
+  selection: CursorSelection,
 ): CursorSelection => {
   if (selection.to !== undefined) {
     return selection
@@ -26,7 +29,7 @@ export const changeCursorsToWholeLineIfNoToCursor = (
 
   return {
     from: newFrom,
-    to: newTo
+    to: newTo,
   }
 }
 
@@ -34,9 +37,10 @@ export const changeCursorsToWholeLineIfNoToCursor = (
  * Finds the position of the first character after the nearest
  * new line before the given start position.
  *
- * @param content The content that should be looked through
- * @param startPosition The position from which the search should start
- * @return The found new line character or the start of the content if no new line could be found
+ * @param content The content that should be looked through.
+ * @param startPosition The position from which the search should start.
+ *
+ * @returns The found new line character or the start of the content if no new line could be found
  */
 export const searchForStartOfLine = (content: string, startPosition: number): number => {
   const adjustedStartPosition = Math.min(Math.max(0, startPosition), content.length)
@@ -53,9 +57,10 @@ export const searchForStartOfLine = (content: string, startPosition: number): nu
  * Finds the position of the last character before the nearest
  * new line after the given start position.
  *
- * @param content The content that should be looked through
- * @param startPosition The position from which the search should start
- * @return The found new line character or the end of the content if no new line could be found
+ * @param content The content that should be looked through.
+ * @param startPosition The position from which the search should start.
+ *
+ * @returns The found new line character or the end of the content if no new line could be found
  */
 export const searchForEndOfLine = (content: string, startPosition: number): number => {
   const adjustedStartPosition = Math.min(Math.max(0, startPosition), content.length)

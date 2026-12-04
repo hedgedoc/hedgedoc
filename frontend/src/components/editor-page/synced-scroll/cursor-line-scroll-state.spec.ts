@@ -3,6 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { describe, it, expect } from '@jest/globals'
+
 import { buildCursorLineScrollState } from './cursor-line-scroll-state'
 
 describe('buildCursorLineScrollState', () => {

@@ -3,14 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { CategoryCard } from './category-card'
-import { ShortcutLine } from './shortcut-line'
+
 import React from 'react'
 import { Container } from 'react-bootstrap'
 
-/**
- * Renders a list of shortcuts usable in HedgeDoc.
- */
+import { CategoryCard } from './category-card'
+import { ShortcutLine } from './shortcut-line'
+
+/** Renders a list of shortcuts usable in HedgeDoc. */
 export const ShortcutsContent: React.FC = () => {
   return (
     <Container>

@@ -3,14 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { RealtimeDoc } from '../y-doc-sync/index.js'
 import { ConnectionState } from './message-transporter.js'
-import { Message, MessageType } from './message.js'
-import { TransportAdapter } from './transport-adapter.js'
+import type { Message } from './message.js'
+import { MessageType } from './message.js'
+import type { TransportAdapter } from './transport-adapter.js'
 
-/**
- * Provides a transport adapter that simulates a connection with a real HedgeDoc realtime backend.
- */
+/** Provides a transport adapter that simulates a connection with a real HedgeDoc realtime backend. */
 export class MockedBackendTransportAdapter implements TransportAdapter {
   private readonly doc: RealtimeDoc
 

@@ -3,19 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { CompletionSource } from '@codemirror/autocomplete'
+
 import type { CheatsheetExtension } from '../../../components/cheatsheet/cheatsheet-extension'
 import {
   basicCompletion,
-  codeFenceRegex
+  codeFenceRegex,
 } from '../../../components/editor-page/editor-pane/autocompletions/basic-completion'
 import type { MarkdownRendererExtension } from '../../../components/markdown-renderer/extensions/_base-classes/markdown-renderer-extension'
 import { AppExtension } from '../../_base-classes/app-extension'
 import { MermaidMarkdownExtension } from './mermaid-markdown-extension'
-import type { CompletionSource } from '@codemirror/autocomplete'
 
-/**
- * Adds support for chart rendering using mermaid to the markdown renderer.
- */
+/** Adds support for chart rendering using mermaid to the markdown renderer. */
 export class MermaidAppExtension extends AppExtension {
   buildMarkdownRendererExtensions(): MarkdownRendererExtension[] {
     return [new MermaidMarkdownExtension()]

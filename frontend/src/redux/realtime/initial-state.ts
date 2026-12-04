@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { RealtimeStatus } from './types'
 
 export const initialState: RealtimeStatus = {
@@ -11,6 +12,6 @@ export const initialState: RealtimeStatus = {
   onlineUsers: [],
   ownUser: {
     displayName: '',
-    styleIndex: 0
-  }
+    styleIndex: 0,
+  },
 }

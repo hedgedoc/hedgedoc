@@ -3,8 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { BlockquoteExtraTagMarkdownItPlugin } from './blockquote-extra-tag-markdown-it-plugin'
+
+import { describe, it, expect, beforeEach } from '@jest/globals'
 import MarkdownIt from 'markdown-it'
+
+import { BlockquoteExtraTagMarkdownItPlugin } from './blockquote-extra-tag-markdown-it-plugin'
 
 describe('Quote extra syntax parser', () => {
   let markdownIt: MarkdownIt
@@ -14,14 +17,14 @@ describe('Quote extra syntax parser', () => {
       html: false,
       breaks: true,
       langPrefix: '',
-      typographer: true
+      typographer: true,
     })
     new BlockquoteExtraTagMarkdownItPlugin('abc', 'markdown').registerRule(markdownIt)
   })
 
   it('should parse a valid tag', () => {
     expect(markdownIt.renderInline('[abc=markdown]')).toEqual(
-      '<app-blockquote-tag data-label=\'abc\' data-icon="markdown">markdown</app-blockquote-tag>'
+      '<app-blockquote-tag data-label=\'abc\' data-icon="markdown">markdown</app-blockquote-tag>',
     )
   })
 

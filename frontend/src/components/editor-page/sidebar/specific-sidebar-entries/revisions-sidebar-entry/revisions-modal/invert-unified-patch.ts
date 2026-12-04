@@ -9,8 +9,9 @@ import type { StructuredPatchHunk, StructuredPatch } from 'diff'
  * Inverts a given unified patch.
  * A patch that e.g. adds a line, will remove it then.
  *
- * @param structuredPatch The patch to invert
- * @return The inverted patch
+ * @param structuredPatch The patch to invert.
+ *
+ * @returns The inverted patch
  */
 export const invertUnifiedPatch = (structuredPatch: StructuredPatch): StructuredPatch => {
   const { oldFileName, newFileName, oldHeader, newHeader, hunks, index } = structuredPatch
@@ -30,7 +31,7 @@ export const invertUnifiedPatch = (structuredPatch: StructuredPatch): Structured
         } else {
           return line
         }
-      })
+      }),
     }
   })
 
@@ -40,6 +41,6 @@ export const invertUnifiedPatch = (structuredPatch: StructuredPatch): Structured
     newFileName: oldFileName,
     newHeader: oldHeader,
     oldFileName: newFileName,
-    oldHeader: newHeader
+    oldHeader: newHeader,
   }
 }

@@ -3,16 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback } from 'react'
+import { Button, Modal } from 'react-bootstrap'
+import { Trans, useTranslation } from 'react-i18next'
+
 import { deleteUser } from '../../../api/me'
+import { refreshCsrfToken } from '../../../redux/csrf-token/methods'
 import { clearUser } from '../../../redux/user/methods'
 import { CountdownButton } from '../../common/countdown-button/countdown-button'
 import type { ModalVisibilityProps } from '../../common/modals/common-modal'
 import { CommonModal } from '../../common/modals/common-modal'
 import { useUiNotifications } from '../../notifications/ui-notification-boundary'
-import React, { useCallback } from 'react'
-import { Button, Modal } from 'react-bootstrap'
-import { Trans, useTranslation } from 'react-i18next'
-import { refreshCsrfToken } from '../../../redux/csrf-token/methods'
 
 /**
  * Confirmation modal for deleting your account.
@@ -34,7 +36,7 @@ export const AccountDeletionModal: React.FC<ModalVisibilityProps> = ({ show, onH
         dispatchUiNotification(
           'preferences.account.actions.deleteUser.notificationTitle',
           'preferences.account.actions.deleteUser.notificationText',
-          {}
+          {},
         )
       })
       .catch(showErrorNotificationBuilder('preferences.account.actions.deleteUser.failed'))

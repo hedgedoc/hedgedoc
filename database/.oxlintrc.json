@@ -1,15 +1,9 @@
 {
   "$schema": "../node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "oxc"
+  "extends": [
+    "../.oxlintrc.json"
   ],
   "env": {
     "node": true
-  },
-  "options": {
-    "typeAware": true,
-    "typeCheck": true,
-    "maxWarnings": 0
   }
 }

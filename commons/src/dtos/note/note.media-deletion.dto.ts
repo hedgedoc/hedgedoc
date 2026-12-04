@@ -8,9 +8,7 @@ import { z } from 'zod'
 
 export const NoteMediaDeletionSchema = z
   .object({
-    keepMedia: z
-      .boolean()
-      .describe('Indicates whether existing media uploads for the note should be kept'),
+    keepMedia: z.boolean().describe('Indicates whether existing media uploads for the note should be kept'),
   })
   .describe('DTO for deleting a note with the option to remove associated uploads as well')
 

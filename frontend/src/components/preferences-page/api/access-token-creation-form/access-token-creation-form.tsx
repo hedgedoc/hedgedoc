@@ -3,6 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { ApiTokenWithSecretInterface } from '@hedgedoc/commons'
+import type { ChangeEvent } from 'react'
+import React, { Fragment, useCallback, useMemo, useState } from 'react'
+import { Form } from 'react-bootstrap'
+import { useTranslation } from 'react-i18next'
+
 import { AccessTokenCreatedModal } from '../access-token-created-modal'
 import type { AccessTokenUpdateProps } from '../access-tokens-section'
 import { AccessTokenCreationFormExpiryField } from './access-token-creation-form-expiry-field'
@@ -10,11 +17,6 @@ import { AccessTokenCreationFormLabelField } from './access-token-creation-form-
 import { AccessTokenCreationFormSubmitButton } from './access-token-creation-form-submit-button'
 import { useExpiryDates } from './hooks/use-expiry-dates'
 import { useOnCreateToken } from './hooks/use-on-create-token'
-import type { ChangeEvent } from 'react'
-import React, { Fragment, useCallback, useMemo, useState } from 'react'
-import { Form } from 'react-bootstrap'
-import { useTranslation } from 'react-i18next'
-import type { ApiTokenWithSecretInterface } from '@hedgedoc/commons'
 
 interface NewTokenFormValues {
   label: string
@@ -33,7 +35,7 @@ export const AccessTokenCreationForm: React.FC<AccessTokenUpdateProps> = ({ onUp
   const formValuesInitialState = useMemo(() => {
     return {
       expiryDate: expiryDates.default,
-      label: ''
+      label: '',
     }
   }, [expiryDates])
 
@@ -52,7 +54,7 @@ export const AccessTokenCreationForm: React.FC<AccessTokenUpdateProps> = ({ onUp
     setFormValues((previousValues) => {
       return {
         ...previousValues,
-        expiryDate: event.target.value
+        expiryDate: event.target.value,
       }
     })
   }, [])
@@ -61,7 +63,7 @@ export const AccessTokenCreationForm: React.FC<AccessTokenUpdateProps> = ({ onUp
     setFormValues((previousValues) => {
       return {
         ...previousValues,
-        label: event.target.value
+        label: event.target.value,
       }
     })
   }, [])

@@ -3,12 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from '@nestjs/common';
-import { Observable } from 'rxjs';
 
-import { NoteService } from '../../../notes/note.service';
-import { extractNoteIdFromRequest } from '../extract-note-id-from-request';
-import { CompleteRequest } from '../request.type';
+import { CallHandler, ExecutionContext, NestInterceptor } from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
+import { Observable } from 'rxjs'
+
+import { NoteService } from '../../../notes/note.service'
+import { extractNoteIdFromRequest } from '../extract-note-id-from-request'
+import { CompleteRequest } from '../request.type'
 
 /**
  * Saves the note identified by the `noteAlias` URL parameter
@@ -19,11 +21,11 @@ export class GetNoteIdInterceptor implements NestInterceptor {
   constructor(private noteService: NoteService) {}
 
   async intercept<T>(context: ExecutionContext, next: CallHandler): Promise<Observable<T>> {
-    const request: CompleteRequest = context.switchToHttp().getRequest();
-    const noteId = await extractNoteIdFromRequest(request, this.noteService);
+    const request: CompleteRequest = context.switchToHttp().getRequest()
+    const noteId = await extractNoteIdFromRequest(request, this.noteService)
     if (noteId !== undefined) {
-      request.noteId = noteId;
+      request.noteId = noteId
     }
-    return next.handle();
+    return next.handle()
   }
 }

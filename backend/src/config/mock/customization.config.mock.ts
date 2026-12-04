@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ConfigFactoryKeyHost, registerAs } from '@nestjs/config';
-import { ConfigFactory } from '@nestjs/config/dist/interfaces';
 
-import { CustomizationConfig } from '../customization.config';
+import { ConfigFactoryKeyHost } from '@nestjs/config'
+import { registerAs } from '@nestjs/config'
+import { ConfigFactory } from '@nestjs/config/dist/interfaces'
+
+import { CustomizationConfig } from '../customization.config'
 
 export function createDefaultMockCustomizationConfig(): CustomizationConfig {
   return {
@@ -19,13 +21,13 @@ export function createDefaultMockCustomizationConfig(): CustomizationConfig {
       termsOfUse: 'https://md.example.org/test/termsOfUse',
       imprint: 'https://md.example.org/test/imprint',
     },
-  };
+  }
 }
 
 export function registerCustomizationConfig(
   customizationConfig: CustomizationConfig,
 ): ConfigFactory<CustomizationConfig> & ConfigFactoryKeyHost<CustomizationConfig> {
-  return registerAs('customizationConfig', (): CustomizationConfig => customizationConfig);
+  return registerAs('customizationConfig', (): CustomizationConfig => customizationConfig)
 }
 
-export default registerCustomizationConfig(createDefaultMockCustomizationConfig());
+export default registerCustomizationConfig(createDefaultMockCustomizationConfig())

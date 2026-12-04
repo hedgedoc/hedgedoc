@@ -3,6 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import useResizeObserver from '@react-hook/resize-observer'
+import React, { useMemo, useRef, useState } from 'react'
+
 import { cypressId } from '../../../../utils/cypress-attribute'
 import type { ScrollProps } from '../../../editor-page/synced-scroll/scroll-props'
 import { useApplyDarkModeStyle } from '../../../layout/dark-mode/use-apply-dark-mode-style'
@@ -17,9 +21,8 @@ import { useTransparentBodyBackground } from '../../hooks/use-transparent-body-b
 import { RendererType } from '../../window-post-message-communicator/rendering-message'
 import type { CommonMarkdownRendererProps, HeightChangeRendererProps } from '../common-markdown-renderer-props'
 import { DocumentTocSidebar } from './document-toc-sidebar'
+
 import styles from './markdown-document.module.scss'
-import useResizeObserver from '@react-hook/resize-observer'
-import React, { useMemo, useRef, useState } from 'react'
 
 export type DocumentMarkdownRendererProps = CommonMarkdownRendererProps & ScrollProps & HeightChangeRendererProps
 
@@ -27,12 +30,12 @@ export type DocumentMarkdownRendererProps = CommonMarkdownRendererProps & Scroll
  * Renders a Markdown document and handles scrolling, yaml metadata and a floating table of contents.
  *
  * @param onMakeScrollSource The callback to call if a change of the scroll source is requested-
- * @param baseUrl The base url for the renderer
+ * @param baseUrl The base url for the renderer.
  * @param markdownContentLines The current content of the Markdown document.
  * @param onScroll The callback to call if the renderer is scrolling.
  * @param scrollState The current {@link ScrollState}
- * @param onHeightChange The callback to call if the height of the document changes
- * @param newlinesAreBreaks Defines if the provided markdown content should treat new lines as breaks
+ * @param onHeightChange The callback to call if the height of the document changes.
+ * @param newlinesAreBreaks Defines if the provided markdown content should treat new lines as breaks.
  */
 export const DocumentMarkdownRenderer: React.FC<DocumentMarkdownRendererProps> = ({
   onMakeScrollSource,
@@ -41,7 +44,7 @@ export const DocumentMarkdownRenderer: React.FC<DocumentMarkdownRendererProps> =
   onScroll,
   scrollState,
   onHeightChange,
-  newLinesAreBreaks
+  newLinesAreBreaks,
 }) => {
   const rendererRef = useRef<HTMLDivElement | null>(null)
   useOnHeightChange(rendererRef, onHeightChange)
@@ -56,7 +59,7 @@ export const DocumentMarkdownRenderer: React.FC<DocumentMarkdownRendererProps> =
     rendererRef,
     contentLineCount,
     scrollState ?? null,
-    onScroll ?? null
+    onScroll ?? null,
   )
 
   const markdownBodyRef = useRef<HTMLDivElement>(null)
@@ -67,7 +70,7 @@ export const DocumentMarkdownRenderer: React.FC<DocumentMarkdownRendererProps> =
     RendererType.DOCUMENT,
     // We need memoization of the linemarker extension in this hook to avoid  it being rebuilt on each rerender.
     // oxlint-disable-next-line react/refs, react/preserve-manual-memoization
-    useMemo(() => [new LinemarkerMarkdownExtension((values) => (currentLineMarkers.current = values))], [])
+    useMemo(() => [new LinemarkerMarkdownExtension((values) => (currentLineMarkers.current = values))], []),
   )
   // Preserve the existing synchronous parser-to-scroll mapping without restructuring rendering.
   // oxlint-disable-next-line react/refs

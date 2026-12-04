@@ -10,19 +10,20 @@ const TASK_REGEX = /^(\s*(?:[-*+]|\d+[.)]) )(\[[ xX]?])/
 /**
  * Checks if the given markdown content contains a task list checkbox at the given line index.
  *
- * @param markdownContent The content that should be checked
- * @param lineIndex The index of the line that should be checked for a task list checkbox
- * @return An {@link Optional} that contains the start and end index of the found checkbox
+ * @param markdownContent The content that should be checked.
+ * @param lineIndex The index of the line that should be checked for a task list checkbox.
+ *
+ * @returns An {@link Optional} that contains the start and end index of the found checkbox
  */
 export const findCheckBox = (
   markdownContent: string,
-  lineIndex: number
+  lineIndex: number,
 ): Optional<[startIndex: number, endIndex: number]> => {
   const lines = markdownContent.split('\n')
   const lineStartIndex = findStartIndexOfLine(lines, lineIndex)
   return Optional.ofNullable(TASK_REGEX.exec(lines[lineIndex])).map(([, beforeCheckbox, oldCheckbox]) => [
     lineStartIndex + beforeCheckbox.length,
-    lineStartIndex + beforeCheckbox.length + oldCheckbox.length
+    lineStartIndex + beforeCheckbox.length + oldCheckbox.length,
   ])
 }
 

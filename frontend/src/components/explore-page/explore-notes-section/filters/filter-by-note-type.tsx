@@ -4,14 +4,15 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import React, { useCallback, useMemo } from 'react'
 import { NoteType } from '@hedgedoc/commons'
+import React, { useCallback, useMemo } from 'react'
 import { ButtonGroup, Dropdown, DropdownButton } from 'react-bootstrap'
-import { NoteTypeIcon } from '../../../common/note-type-icon/note-type-icon'
+import { Funnel as IconFunnel } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
+
 import { useTranslatedText } from '../../../../hooks/common/use-translated-text'
 import { UiIcon } from '../../../common/icons/ui-icon'
-import { Funnel as IconFunnel } from 'react-bootstrap-icons'
+import { NoteTypeIcon } from '../../../common/note-type-icon/note-type-icon'
 
 export interface FilterByNoteTypeProps {
   value: NoteType | null
@@ -19,9 +20,9 @@ export interface FilterByNoteTypeProps {
 }
 
 /**
- * Renders the dropdown button for the selection menu of the note type filter
+ * Renders the dropdown button for the selection menu of the note type filter.
  *
- * @param value The currently selected note type. If null, the dropdown button shows the initial label
+ * @param value The currently selected note type. If null, the dropdown button shows the initial label.
  * @param onChange Callback for the change event of the dropdown button. The new note type is passed as a parameter.
  */
 export const FilterByNoteType: React.FC<FilterByNoteTypeProps> = ({ value, onChange }) => {
@@ -41,9 +42,9 @@ export const FilterByNoteType: React.FC<FilterByNoteTypeProps> = ({ value, onCha
           <NoteTypeIcon noteType={NoteType.SLIDE} className={'me-2'} />
           <Trans i18nKey={'explore.filters.byType.slides'} />
         </>
-      )
+      ),
     }),
-    []
+    [],
   )
 
   const onClickDropdownItem = useCallback(
@@ -54,7 +55,7 @@ export const FilterByNoteType: React.FC<FilterByNoteTypeProps> = ({ value, onCha
         onChange(eventKey as NoteType)
       }
     },
-    [onChange]
+    [onChange],
   )
 
   return (

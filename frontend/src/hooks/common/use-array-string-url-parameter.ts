@@ -9,8 +9,9 @@ import { useMemo } from 'react'
 /**
  * Extracts the parameter from the router expected to be an array of values.
  *
- * @param parameter The parameter to extract
- * @return An array of values extracted from the router.
+ * @param parameter The parameter to extract.
+ *
+ * @returns An array of values extracted from the router.
  */
 export const useArrayStringUrlParameter = (parameter: string): string[] => {
   const router = useSearchParams()

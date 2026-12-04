@@ -5,20 +5,24 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { PropsWithChildren } from 'react'
+import React, { createContext, useContext, useEffect, useMemo } from 'react'
+
 import { ORIGIN, useBaseUrl } from '../../../hooks/common/use-base-url'
 import { useSingleStringUrlParameter } from '../../../hooks/common/use-single-string-url-parameter'
 import { RendererToEditorCommunicator } from '../../render-page/window-post-message-communicator/renderer-to-editor-communicator'
 import { CommunicationMessageType } from '../../render-page/window-post-message-communicator/rendering-message'
-import type { PropsWithChildren } from 'react'
-import React, { createContext, useContext, useEffect, useMemo } from 'react'
 
 const RendererToEditorCommunicatorContext = createContext<RendererToEditorCommunicator | undefined>(undefined)
 
 /**
- * Provides the {@link RendererToEditorCommunicator renderer to editor iframe communicator} that is set by a {@link RendererToEditorCommunicatorContextProvider context provider}.
+ * Provides the {@link RendererToEditorCommunicator renderer to editor iframe communicator} that is set by a
+ * {@link RendererToEditorCommunicatorContextProvider context provider}.
  *
- * @return the received communicator
- * @throws {Error} if no communicator was received
+ * @returns The received communicator
+ *
+ * @throws {Error} If no communicator was received
  */
 export const useRendererToEditorCommunicator = (): RendererToEditorCommunicator => {
   const communicatorFromContext = useContext(RendererToEditorCommunicatorContext)
@@ -46,13 +50,14 @@ export const RendererToEditorCommunicatorContextProvider: React.FC<PropsWithChil
     currentCommunicator.registerEventListener()
     currentCommunicator.enableCommunication()
     currentCommunicator.sendMessageToOtherSide({
-      type: CommunicationMessageType.RENDERER_READY
+      type: CommunicationMessageType.RENDERER_READY,
     })
     return () => currentCommunicator?.unregisterEventListener()
   }, [communicator, editorUrl])
 
   /**
-   * Provides a {@link RendererToEditorCommunicator renderer to editor communicator} for the child components via Context.
+   * Provides a {@link RendererToEditorCommunicator renderer to editor communicator} for the child components via
+   * Context.
    */
   return (
     <RendererToEditorCommunicatorContext.Provider value={communicator}>

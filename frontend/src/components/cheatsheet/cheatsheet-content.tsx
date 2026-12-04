@@ -3,20 +3,21 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback, useState } from 'react'
+import { Col, ListGroup, Row } from 'react-bootstrap'
+import { Trans } from 'react-i18next'
+
 import { CategoryAccordion } from './category-accordion'
 import { CheatsheetEntryPane } from './cheatsheet-entry-pane'
 import type { CheatsheetExtension, CheatsheetEntry } from './cheatsheet-extension'
 import { isCheatsheetMultiEntry } from './cheatsheet-extension'
 import { CheatsheetSearch } from './cheatsheet-search'
-import styles from './cheatsheet.module.scss'
 import { TopicSelection } from './topic-selection'
-import React, { useCallback, useState } from 'react'
-import { Col, ListGroup, Row } from 'react-bootstrap'
-import { Trans } from 'react-i18next'
 
-/**
- * Renders the tab content for the cheatsheet.
- */
+import styles from './cheatsheet.module.scss'
+
+/** Renders the tab content for the cheatsheet. */
 export const CheatsheetContent: React.FC = () => {
   const [visibleExtensions, setVisibleExtensions] = useState<CheatsheetExtension[]>([])
   const [selectedExtension, setSelectedExtension] = useState<CheatsheetExtension>()

@@ -8,12 +8,12 @@ import { useEffect } from 'react'
 /**
  * Registers event listener for pointer movement and pointer release on the window object.
  *
- * @param onPointerMovement is triggered if the user moves the pointer over the window
- * @param onPointerRelease is triggered if the pointer is released (touch end or mouse up)
+ * @param onPointerMovement Is triggered if the user moves the pointer over the window.
+ * @param onPointerRelease Is triggered if the pointer is released (touch end or mouse up)
  */
 export const useBindPointerMovementEventOnWindow = (
   onPointerMovement: (event: MouseEvent | TouchEvent) => void,
-  onPointerRelease: () => void
+  onPointerRelease: () => void,
 ): void => {
   useEffect(() => {
     const pointerMovement = onPointerMovement

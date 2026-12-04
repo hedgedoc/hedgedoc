@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { useEffect } from 'react'
+
 import { useEditorToRendererCommunicator } from '../../../editor-page/render-context/editor-to-renderer-communicator-context-provider'
 import type { CommunicationMessages, RendererToEditorMessageType } from '../rendering-message'
 import type { Handler } from '../window-post-message-communicator'
-import { useEffect } from 'react'
 
 type EditorMessageHandler<MESSAGE_TYPE extends RendererToEditorMessageType> = Handler<
   CommunicationMessages,
@@ -21,7 +23,7 @@ type EditorMessageHandler<MESSAGE_TYPE extends RendererToEditorMessageType> = Ha
  */
 export const useEditorReceiveHandler = <MESSAGE_TYPE extends RendererToEditorMessageType>(
   messageType: MESSAGE_TYPE,
-  handler: EditorMessageHandler<MESSAGE_TYPE>
+  handler: EditorMessageHandler<MESSAGE_TYPE>,
 ): void => {
   const editorToRendererCommunicator = useEditorToRendererCommunicator()
   useEffect(() => {

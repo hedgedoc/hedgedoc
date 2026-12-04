@@ -3,6 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { useMemo } from 'react'
+
 import { allAppExtensions } from '../../../extensions/all-app-extensions'
 import { useFrontendConfig } from '../../common/frontend-config-context/use-frontend-config'
 import type { RendererType } from '../../render-page/window-post-message-communicator/rendering-message'
@@ -13,20 +16,21 @@ import { LinkAdjustmentMarkdownExtension } from '../extensions/link-replacer/lin
 import { LinkifyFixMarkdownExtension } from '../extensions/linkify-fix/linkify-fix-markdown-extension'
 import { UploadIndicatingImageFrameMarkdownExtension } from '../extensions/upload-indicating-image-frame/upload-indicating-image-frame-markdown-extension'
 import { useExtensionEventEmitter } from './use-extension-event-emitter'
-import { useMemo } from 'react'
 
 /**
- * Provides a list of {@link MarkdownRendererExtension markdown extensions} that is a combination of the common extensions and the given additional.
+ * Provides a list of {@link MarkdownRendererExtension markdown extensions} that is a combination of the common
+ * extensions and the given additional.
  *
  * @param baseUrl The base url for the {@link LinkAdjustmentMarkdownExtension}
- * @param rendererType The type of the renderer that uses the extensions
- * @param additionalExtensions The additional extensions that should be included in the list
- * @return The created list of markdown extensions
+ * @param rendererType The type of the renderer that uses the extensions.
+ * @param additionalExtensions The additional extensions that should be included in the list.
+ *
+ * @returns The created list of markdown extensions
  */
 export const useMarkdownExtensions = (
   baseUrl: string,
   rendererType: RendererType,
-  additionalExtensions: MarkdownRendererExtension[]
+  additionalExtensions: MarkdownRendererExtension[],
 ): MarkdownRendererExtension[] => {
   const extensionEventEmitter = useExtensionEventEmitter()
   const frontendConfig = useFrontendConfig()
@@ -39,15 +43,15 @@ export const useMarkdownExtensions = (
         extension.buildMarkdownRendererExtensions({
           frontendConfig: frontendConfig,
           eventEmitter: extensionEventEmitter,
-          rendererType
-        })
+          rendererType,
+        }),
       ),
       ...additionalExtensions,
       new UploadIndicatingImageFrameMarkdownExtension(),
       new LinkAdjustmentMarkdownExtension(baseUrl),
       new LinkifyFixMarkdownExtension(),
       new DebuggerMarkdownExtension(),
-      new ProxyImageMarkdownExtension()
+      new ProxyImageMarkdownExtension(),
     ]
   }, [additionalExtensions, baseUrl, extensionEventEmitter, frontendConfig, rendererType])
 }

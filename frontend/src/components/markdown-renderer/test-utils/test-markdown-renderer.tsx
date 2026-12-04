@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useMemo } from 'react'
+
 import { StoreProvider } from '../../../redux/store-provider'
 import type { MarkdownRendererExtension } from '../extensions/_base-classes/markdown-renderer-extension'
 import { MarkdownToReact } from '../markdown-to-react/markdown-to-react'
-import React, { useMemo } from 'react'
 
 export interface SimpleMarkdownRendererProps {
   content: string

@@ -3,45 +3,38 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { PermissionLevel } from '@hedgedoc/commons';
+
+import { PermissionLevel } from '@hedgedoc/commons'
+import { Note } from '@hedgedoc/database'
 import {
   FieldNameAlias,
   FieldNameNote,
   FieldNameRevision,
   FieldNameVisitedNote,
-  Note,
   TableAlias,
   TableNote,
   TableVisitedNote,
-} from '@hedgedoc/database';
-import { SpecialGroup } from '@hedgedoc/database';
-import { forwardRef, Inject, Injectable } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { Knex } from 'knex';
-import { InjectConnection } from 'nest-knexjs';
+} from '@hedgedoc/database'
+import { SpecialGroup } from '@hedgedoc/database'
+import { forwardRef, Inject, Injectable } from '@nestjs/common'
+import { EventEmitter2 } from '@nestjs/event-emitter'
+import { Knex } from 'knex'
+import { InjectConnection } from 'nest-knexjs'
 
-import { AliasService } from '../alias/alias.service';
-import noteConfiguration, { NoteConfig } from '../config/note.config';
-import { NoteMetadataDto } from '../dtos/note-metadata.dto';
-import { NoteDto } from '../dtos/note.dto';
-import {
-  ForbiddenIdError,
-  GenericDBError,
-  MaximumDocumentLengthExceededError,
-  NotInDBError,
-} from '../errors/errors';
-import { NoteEvent, NoteEventMap } from '../events';
-import { GroupsService } from '../groups/groups.service';
-import { ConsoleLoggerService } from '../logger/console-logger.service';
-import { PermissionService } from '../permissions/permission.service';
-import { RealtimeNoteStore } from '../realtime/realtime-note/realtime-note-store';
-import { RevisionsService } from '../revisions/revisions.service';
-import {
-  dateTimeToDB,
-  dateTimeToISOString,
-  dbToDateTime,
-  getCurrentDateTime,
-} from '../utils/datetime';
+import { AliasService } from '../alias/alias.service'
+import { NoteConfig } from '../config/note.config'
+import noteConfiguration from '../config/note.config'
+import { NoteMetadataDto } from '../dtos/note-metadata.dto'
+import { NoteDto } from '../dtos/note.dto'
+import { ForbiddenIdError, GenericDBError, MaximumDocumentLengthExceededError, NotInDBError } from '../errors/errors'
+import { NoteEventMap } from '../events'
+import { NoteEvent } from '../events'
+import { GroupsService } from '../groups/groups.service'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
+import { PermissionService } from '../permissions/permission.service'
+import { RealtimeNoteStore } from '../realtime/realtime-note/realtime-note-store'
+import { RevisionsService } from '../revisions/revisions.service'
+import { dateTimeToDB, dateTimeToISOString, dbToDateTime, getCurrentDateTime } from '../utils/datetime'
 
 @Injectable()
 export class NoteService {
@@ -61,29 +54,30 @@ export class NoteService {
     private realtimeNoteStore: RealtimeNoteStore,
     private eventEmitter: EventEmitter2<NoteEventMap>,
   ) {
-    this.logger.setContext(NoteService.name);
+    this.logger.setContext(NoteService.name)
   }
 
   /**
-   * Get all notes owned by a user
+   * Get all notes owned by a user.
    *
-   * @param userId The id of the user who owns the notes
+   * @param userId The id of the user who owns the notes.
+   *
    * @returns Array of notes owned by the user
    */
   async getUserNoteIds(userId: number): Promise<number[]> {
-    const result = await this.knex(TableNote)
-      .select(FieldNameNote.id)
-      .where(FieldNameNote.ownerId, userId);
-    return result.map((row) => row[FieldNameNote.id]);
+    const result = await this.knex(TableNote).select(FieldNameNote.id).where(FieldNameNote.ownerId, userId)
+    return result.map((row) => row[FieldNameNote.id])
   }
 
   /**
-   * Creates a new note
+   * Creates a new note.
    *
-   * @param noteContent The content of the new note, in most cases an empty string
-   * @param givenAlias An optional alias the note should have
-   * @param ownerUserId The owner of the note
+   * @param noteContent The content of the new note, in most cases an empty string.
+   * @param givenAlias An optional alias the note should have.
+   * @param ownerUserId The owner of the note.
+   *
    * @returns The id of the newly created note
+   *
    * @throws AlreadyInDBError if a note with the requested id or aliases already exists
    * @throws ForbiddenIdError if the requested id or aliases is forbidden
    * @throws MaximumDocumentLengthExceededError if the noteContent is longer than the maxDocumentLength
@@ -92,14 +86,12 @@ export class NoteService {
   async createNote(noteContent: string, ownerUserId: number, givenAlias?: string): Promise<number> {
     // Ensures that a new note doesn't violate application constraints
     if (noteContent.length > this.noteConfig.maxLength) {
-      throw new MaximumDocumentLengthExceededError();
+      throw new MaximumDocumentLengthExceededError()
     }
     return await this.knex.transaction(async (transaction) => {
       // Create note itself in the database
-      const createdAt = dateTimeToDB(getCurrentDateTime());
-      const createdNotes: Pick<Note, FieldNameNote.id>[] | number[] = await transaction(
-        TableNote,
-      ).insert(
+      const createdAt = dateTimeToDB(getCurrentDateTime())
+      const createdNotes: Pick<Note, FieldNameNote.id>[] | number[] = await transaction(TableNote).insert(
         {
           [FieldNameNote.ownerId]: ownerUserId,
           [FieldNameNote.version]: 2,
@@ -107,99 +99,95 @@ export class NoteService {
           [FieldNameNote.publiclyVisible]: this.noteConfig.permissions.default.publiclyVisible,
         },
         [FieldNameNote.id],
-      );
+      )
 
       if (createdNotes.length !== 1) {
         throw new GenericDBError(
           'The note could not be created in the database',
           this.logger.getContext(),
           'createNote',
-        );
+        )
       }
 
-      const noteId =
-        typeof createdNotes[0] === 'number' ? createdNotes[0] : createdNotes[0][FieldNameNote.id];
+      const noteId = typeof createdNotes[0] === 'number' ? createdNotes[0] : createdNotes[0][FieldNameNote.id]
 
-      this.logger.debug(`Creating new note '${noteId}' for '${ownerUserId}' at '${createdAt}'`);
+      this.logger.debug(`Creating new note '${noteId}' for '${ownerUserId}' at '${createdAt}'`)
 
       if (givenAlias !== undefined) {
-        await this.aliasService.ensureAliasIsAvailable(givenAlias, transaction);
+        await this.aliasService.ensureAliasIsAvailable(givenAlias, transaction)
       }
-      const newAlias =
-        givenAlias === undefined ? this.aliasService.generateRandomAlias() : givenAlias;
-      await this.aliasService.addAlias(noteId, newAlias, transaction);
+      const newAlias = givenAlias === undefined ? this.aliasService.generateRandomAlias() : givenAlias
+      await this.aliasService.addAlias(noteId, newAlias, transaction)
 
-      await this.revisionsService.createRevision(noteId, noteContent, true, transaction);
+      await this.revisionsService.createRevision(noteId, noteContent, true, transaction)
 
-      const everyoneDefaultAccessLevel = this.noteConfig.permissions.default.everyone;
-      const loggedInUsersDefaultAccessLevel = this.noteConfig.permissions.default.loggedIn;
+      const everyoneDefaultAccessLevel = this.noteConfig.permissions.default.everyone
+      const loggedInUsersDefaultAccessLevel = this.noteConfig.permissions.default.loggedIn
 
       if (everyoneDefaultAccessLevel !== PermissionLevel.DENY) {
-        const everyoneAccessGroupId = await this.groupsService.getGroupIdByName(
-          SpecialGroup.EVERYONE,
-          transaction,
-        );
+        const everyoneAccessGroupId = await this.groupsService.getGroupIdByName(SpecialGroup.EVERYONE, transaction)
         await this.permissionService.setGroupPermission(
           noteId,
           everyoneAccessGroupId,
           everyoneDefaultAccessLevel === PermissionLevel.WRITE,
           transaction,
-        );
+        )
       }
 
       if (loggedInUsersDefaultAccessLevel !== PermissionLevel.DENY) {
         const loggedInUsersAccessGroupId = await this.groupsService.getGroupIdByName(
           SpecialGroup.LOGGED_IN,
           transaction,
-        );
+        )
         await this.permissionService.setGroupPermission(
           noteId,
           loggedInUsersAccessGroupId,
           loggedInUsersDefaultAccessLevel === PermissionLevel.WRITE,
           transaction,
-        );
+        )
       }
 
-      return noteId;
-    });
+      return noteId
+    })
   }
 
   /**
-   * Gets the current content of the note
+   * Gets the current content of the note.
    *
-   * @param noteId the note to use
-   * @param transaction The optional database transaction to use
-   * @returns the content of the note
+   * @param noteId The note to use.
+   * @param transaction The optional database transaction to use.
+   *
+   * @returns The content of the note
+   *
    * @throws NotInDBError the note is not found in the database
    */
   async getNoteContent(noteId: number, transaction?: Knex): Promise<string> {
-    const realtimeContent = this.realtimeNoteStore
-      .find(noteId)
-      ?.getRealtimeDoc()
-      .getCurrentContent();
+    const realtimeContent = this.realtimeNoteStore.find(noteId)?.getRealtimeDoc().getCurrentContent()
     if (realtimeContent) {
-      this.logger.debug(`Found realtime note for note '${noteId}'`);
-      return realtimeContent;
+      this.logger.debug(`Found realtime note for note '${noteId}'`)
+      return realtimeContent
     }
 
-    const latestRevision = await this.revisionsService.getLatestRevision(noteId, transaction);
-    return latestRevision.content;
+    const latestRevision = await this.revisionsService.getLatestRevision(noteId, transaction)
+    return latestRevision.content
   }
 
   /**
-   * Gets a note's id by their aliases
+   * Gets a note's id by their aliases.
    *
-   * @param alias the alias
-   * @param transaction The optional database transaction to use
-   * @returns the note id
+   * @param alias The alias.
+   * @param transaction The optional database transaction to use.
+   *
+   * @returns The note id
+   *
    * @throws NotInDBError if there is no note with this alias
    * @throws ForbiddenIdError if the requested note with the alias is forbidden
    */
   async getNoteIdByAlias(alias: string, transaction?: Knex): Promise<number> {
-    const dbActor = transaction ?? this.knex;
-    const isForbidden = this.aliasService.isAliasForbidden(alias);
+    const dbActor = transaction ?? this.knex
+    const isForbidden = this.aliasService.isAliasForbidden(alias)
     if (isForbidden) {
-      throw new ForbiddenIdError(`The alias '${alias}' is forbidden by the administrator.`);
+      throw new ForbiddenIdError(`The alias '${alias}' is forbidden by the administrator.`)
     }
 
     const note = await dbActor(TableAlias)
@@ -207,125 +195,118 @@ export class NoteService {
       // @ts-ignore
       .whereEqualLowercase(FieldNameAlias.alias, alias)
       .join(TableNote, `${TableNote}.${FieldNameNote.id}`, `${TableAlias}.${FieldNameAlias.noteId}`)
-      .first();
+      .first()
 
     if (note === undefined) {
-      const message = `Could not find note '${alias}'`;
-      this.logger.debug(message, 'getNoteIdByAlias');
-      throw new NotInDBError(message);
+      const message = `Could not find note '${alias}'`
+      this.logger.debug(message, 'getNoteIdByAlias')
+      throw new NotInDBError(message)
     }
-    this.logger.debug(`Found note '${alias}'`, 'getNoteIdByAlias');
-    return note[FieldNameNote.id];
+    this.logger.debug(`Found note '${alias}'`, 'getNoteIdByAlias')
+    return note[FieldNameNote.id]
   }
 
   /**
-   * Deletes a note
+   * Deletes a note.
    *
-   * @param noteId Id of the note to delete
+   * @param noteId Id of the note to delete.
+   *
    * @throws NotInDBError if there is no note with this id
    */
   async deleteNote(noteId: Note[FieldNameNote.id]): Promise<void> {
-    this.eventEmitter.emit(NoteEvent.DELETION, noteId);
-    const numberOfDeletedNotes = await this.knex(TableNote)
-      .where(FieldNameNote.id, noteId)
-      .delete();
+    this.eventEmitter.emit(NoteEvent.DELETION, noteId)
+    const numberOfDeletedNotes = await this.knex(TableNote).where(FieldNameNote.id, noteId).delete()
     if (numberOfDeletedNotes === 0) {
-      throw new NotInDBError(`There is no note with the given id to delete.`);
+      throw new NotInDBError(`There is no note with the given id to delete.`)
     }
   }
 
   /**
    * Updates the content of a note
-   * The realtime connection is closed in beforehand to ensure that realtime editing does not interfere with the update
+   * The realtime connection is closed in beforehand to ensure that realtime editing does not interfere with the update.
    *
-   * @param noteId the note id
-   * @param noteContent the new content
+   * @param noteId The note id.
+   * @param noteContent The new content.
+   *
    * @throws NotInDBError if there is no note with this id or aliases
    */
   async updateNote(noteId: number, noteContent: string): Promise<void> {
-    this.logger.debug(`Updating note content for note '${noteId}': ${noteContent}`, 'updateNote');
-    this.eventEmitter.emit(NoteEvent.CLOSE_REALTIME, noteId);
-    await this.revisionsService.createRevision(noteId, noteContent);
+    this.logger.debug(`Updating note content for note '${noteId}': ${noteContent}`, 'updateNote')
+    this.eventEmitter.emit(NoteEvent.CLOSE_REALTIME, noteId)
+    await this.revisionsService.createRevision(noteId, noteContent)
   }
 
   /**
    * Builds a NoteMetadataDto for a note
-   * This method is a wrapper around the innerToNoteMetadataDto method to ensure a single transaction is used
+   * This method is a wrapper around the innerToNoteMetadataDto method to ensure a single transaction is used.
    *
-   * @param noteId The id of the note to get the metadata for
-   * @param transaction The optional database transaction to use
+   * @param noteId The id of the note to get the metadata for.
+   * @param transaction The optional database transaction to use.
+   *
    * @returns The built NoteMetadataDto
    */
   async toNoteMetadataDto(noteId: number, transaction?: Knex): Promise<NoteMetadataDto> {
     if (transaction === undefined) {
       return await this.knex.transaction(async (newTransaction) => {
-        return await this.innerToNoteMetadataDto(noteId, newTransaction);
-      });
+        return await this.innerToNoteMetadataDto(noteId, newTransaction)
+      })
     }
-    return await this.innerToNoteMetadataDto(noteId, transaction);
+    return await this.innerToNoteMetadataDto(noteId, transaction)
   }
 
   /**
-   * Builds a NoteMetadataDto for a note
+   * Builds a NoteMetadataDto for a note.
    *
-   * @param noteId The id of the note to get the metadata for
-   * @param transaction The database transaction to use
+   * @param noteId The id of the note to get the metadata for.
+   * @param transaction The database transaction to use.
+   *
    * @returns The built NoteMetadataDto
+   *
    * @throws NotInDBError if the note does not exist or has no primary alias
    */
-  private async innerToNoteMetadataDto(
-    noteId: number,
-    transaction: Knex,
-  ): Promise<NoteMetadataDto> {
-    const aliases = await this.aliasService.getAllAliases(noteId, transaction);
-    const noteAliases = this.aliasService.toNoteAliasesDto(aliases);
+  private async innerToNoteMetadataDto(noteId: number, transaction: Knex): Promise<NoteMetadataDto> {
+    const aliases = await this.aliasService.getAllAliases(noteId, transaction)
+    const noteAliases = this.aliasService.toNoteAliasesDto(aliases)
     const note = await transaction(TableNote)
       .select(FieldNameNote.createdAt, FieldNameNote.version)
       .where(FieldNameNote.id, noteId)
-      .first();
+      .first()
     if (note === undefined) {
       throw new NotInDBError(
         `The note '${noteAliases.primaryAlias}' does not exist.`,
         this.logger.getContext(),
         'toNoteMetadataDto',
-      );
+      )
     }
-    const createdAtString = note[FieldNameNote.createdAt];
-    const version = note[FieldNameNote.version];
-    const createdAt = dateTimeToISOString(dbToDateTime(createdAtString));
+    const createdAtString = note[FieldNameNote.createdAt]
+    const version = note[FieldNameNote.version]
+    const createdAt = dateTimeToISOString(dbToDateTime(createdAtString))
 
-    const latestRevision = await this.revisionsService.getLatestRevision(noteId, transaction);
-    const tags = await this.revisionsService.getTagsByRevisionUuid(
-      latestRevision[FieldNameRevision.uuid],
-      transaction,
-    );
-    const permissions = await this.permissionService.getPermissionsDtoForNote(noteId, transaction);
+    const latestRevision = await this.revisionsService.getLatestRevision(noteId, transaction)
+    const tags = await this.revisionsService.getTagsByRevisionUuid(latestRevision[FieldNameRevision.uuid], transaction)
+    const permissions = await this.permissionService.getPermissionsDtoForNote(noteId, transaction)
 
     const updateUsers = await this.revisionsService.getRevisionUserInfo(
       latestRevision[FieldNameRevision.uuid],
       transaction,
-    );
-    this.logger.debug(`Retrieved ${updateUsers.users.length} users`, 'innerToNoteMetadataDto');
-    updateUsers.users.sort(
-      (a, b) => dbToDateTime(a.createdAt).toMillis() - dbToDateTime(b.createdAt).toMillis(),
-    );
+    )
+    this.logger.debug(`Retrieved ${updateUsers.users.length} users`, 'innerToNoteMetadataDto')
+    updateUsers.users.sort((a, b) => dbToDateTime(a.createdAt).toMillis() - dbToDateTime(b.createdAt).toMillis())
 
-    const updatedAt = dateTimeToISOString(
-      dbToDateTime(latestRevision[FieldNameRevision.createdAt]),
-    );
+    const updatedAt = dateTimeToISOString(dbToDateTime(latestRevision[FieldNameRevision.createdAt]))
 
-    let lastUpdatedBy;
-    let editedBy;
+    let lastUpdatedBy
+    let editedBy
     if (updateUsers.users.length > 0) {
-      const lastEdit = updateUsers.users[0];
-      lastUpdatedBy = lastEdit.username;
-      editedBy = updateUsers.users.map((user) => user.username);
+      const lastEdit = updateUsers.users[0]
+      lastUpdatedBy = lastEdit.username
+      editedBy = updateUsers.users.map((user) => user.username)
     } else {
-      lastUpdatedBy = permissions.owner;
-      editedBy = permissions.owner ? [permissions.owner] : [];
+      lastUpdatedBy = permissions.owner
+      editedBy = permissions.owner ? [permissions.owner] : []
     }
 
-    this.logger.debug(`updatedAt ${updatedAt}`, 'innerToNoteMetadataDto');
+    this.logger.debug(`updatedAt ${updatedAt}`, 'innerToNoteMetadataDto')
 
     return NoteMetadataDto.create({
       // We're expanding a DTO here which is technically a class - in this case this is fine.
@@ -340,13 +321,14 @@ export class NoteService {
       version,
       updatedAt,
       lastUpdatedBy,
-    });
+    })
   }
 
   /**
-   * Gets the note data for the note DTO
+   * Gets the note data for the note DTO.
    *
-   * @param noteId The id of the note to transform
+   * @param noteId The id of the note to transform.
+   *
    * @returns The built NoteDto
    */
   async toNoteDto(noteId: number): Promise<NoteDto> {
@@ -355,18 +337,18 @@ export class NoteService {
         content: await this.getNoteContent(noteId, transaction),
         metadata: await this.toNoteMetadataDto(noteId, transaction),
         editedByAtPosition: [],
-      });
-    });
+      })
+    })
   }
 
   /**
-   * Marks a note as visited by a user
+   * Marks a note as visited by a user.
    *
-   * @param noteId The id of the visited note
-   * @param userId The id of the visiting user
+   * @param noteId The id of the visited note.
+   * @param userId The id of the visiting user.
    */
   async markNoteAsVisited(noteId: number, userId: number): Promise<void> {
-    const now = dateTimeToDB(getCurrentDateTime());
+    const now = dateTimeToDB(getCurrentDateTime())
     await this.knex(TableVisitedNote)
       .insert({
         [FieldNameVisitedNote.noteId]: noteId,
@@ -374,6 +356,6 @@ export class NoteService {
         [FieldNameVisitedNote.visitedAt]: now,
       })
       .onConflict([FieldNameVisitedNote.noteId, FieldNameVisitedNote.userId])
-      .merge();
+      .merge()
   }
 }

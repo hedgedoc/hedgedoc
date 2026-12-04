@@ -3,33 +3,36 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { describe, it, expect, beforeAll, afterEach } from '@jest/globals';
-import { Provider } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
-import { Test, TestingModule } from '@nestjs/testing';
-import { FieldNameSession, TableSession } from '@hedgedoc/database';
-import { fastifyCookie } from '@fastify/cookie';
-import type { Tracker } from 'knex-mock-client';
-import { IncomingMessage } from 'node:http';
-import { Socket } from 'node:net';
-import { Mock } from 'ts-mockery';
 
-import appConfigMock from '../config/mock/app.config.mock';
-import { createDefaultMockAuthConfig, registerAuthConfig } from '../config/mock/auth.config.mock';
-import { mockKnexDb } from '../database/mock/provider';
-import { mockSelect } from '../database/mock/mock-queries';
-import { LoggerModule } from '../logger/logger.module';
-import { HEDGEDOC_SESSION } from '../utils/session';
-import { SessionService } from './session.service';
+import { IncomingMessage } from 'node:http'
+import { Socket } from 'node:net'
+
+import { fastifyCookie } from '@fastify/cookie'
+import { FieldNameSession, TableSession } from '@hedgedoc/database'
+import { describe, it, expect, beforeAll, afterEach } from '@jest/globals'
+import { Provider } from '@nestjs/common'
+import { ConfigModule } from '@nestjs/config'
+import { TestingModule } from '@nestjs/testing'
+import { Test } from '@nestjs/testing'
+import { Tracker } from 'knex-mock-client'
+import { Mock } from 'ts-mockery'
+
+import appConfigMock from '../config/mock/app.config.mock'
+import { createDefaultMockAuthConfig, registerAuthConfig } from '../config/mock/auth.config.mock'
+import { mockSelect } from '../database/mock/mock-queries'
+import { mockKnexDb } from '../database/mock/provider'
+import { LoggerModule } from '../logger/logger.module'
+import { HEDGEDOC_SESSION } from '../utils/session'
+import { SessionService } from './session.service'
 
 describe('SessionService', () => {
-  let service: SessionService;
-  let tracker: Tracker;
-  let knexProvider: Provider;
-  const authConfig = createDefaultMockAuthConfig();
+  let service: SessionService
+  let tracker: Tracker
+  let knexProvider: Provider
+  const authConfig = createDefaultMockAuthConfig()
 
   beforeAll(async () => {
-    [tracker, knexProvider] = mockKnexDb();
+    ;[tracker, knexProvider] = mockKnexDb()
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [SessionService, knexProvider],
@@ -40,24 +43,24 @@ describe('SessionService', () => {
           load: [appConfigMock, registerAuthConfig(authConfig)],
         }),
       ],
-    }).compile();
+    }).compile()
 
-    service = module.get<SessionService>(SessionService);
-  });
+    service = module.get<SessionService>(SessionService)
+  })
 
   afterEach(() => {
-    tracker.reset();
-  });
+    tracker.reset()
+  })
 
   it('getSessionStore', () => {
-    const store = service.getFastifySessionStore();
-    expect(store).toBeDefined();
-  });
+    const store = service.getFastifySessionStore()
+    expect(store).toBeDefined()
+  })
 
   describe('getUserIdForSessionId', () => {
     it('returns the correct user id for session id', async () => {
-      const testSessionId = 'testSessionId';
-      const testUserId = 1337;
+      const testSessionId = 'testSessionId'
+      const testUserId = 1337
       mockSelect(
         tracker,
         [],
@@ -80,44 +83,40 @@ describe('SessionService', () => {
             [FieldNameSession.expiresAt]: '2099-12-31 00:00:00',
           },
         ],
-      );
-      const result = await service.getUserIdForSessionId(testSessionId);
-      expect(result).toEqual(testUserId);
-    });
+      )
+      const result = await service.getUserIdForSessionId(testSessionId)
+      expect(result).toEqual(testUserId)
+    })
     it('returns undefined for non-valid session id', async () => {
-      const testSessionId = 'non-valid-session-id';
-      mockSelect(tracker, [], TableSession, [FieldNameSession.id, FieldNameSession.expiresAt], []);
-      const result = await service.getUserIdForSessionId(testSessionId);
-      expect(result).toBeUndefined();
-    });
-  });
+      const testSessionId = 'non-valid-session-id'
+      mockSelect(tracker, [], TableSession, [FieldNameSession.id, FieldNameSession.expiresAt], [])
+      const result = await service.getUserIdForSessionId(testSessionId)
+      expect(result).toBeUndefined()
+    })
+  })
 
   describe('extractSessionIdFromRequest', () => {
-    const mockSocket = Mock.of<Socket>();
-    const sessionId = 'testSessionId';
+    const mockSocket = Mock.of<Socket>()
+    const sessionId = 'testSessionId'
     it('returns null if no cookie header is set', () => {
-      const testRequest = new IncomingMessage(mockSocket);
-      expect(service.extractSessionIdFromRequest(testRequest)).toBeNull();
-    });
+      const testRequest = new IncomingMessage(mockSocket)
+      expect(service.extractSessionIdFromRequest(testRequest)).toBeNull()
+    })
     it('returns empty Optional if cookie is malformed', async () => {
-      const testRequest = new IncomingMessage(mockSocket);
-      testRequest.headers.cookie = fastifyCookie.serialize(HEDGEDOC_SESSION, 'foo', {});
-      expect(() => service.extractSessionIdFromRequest(testRequest)).toThrow(Error);
-    });
+      const testRequest = new IncomingMessage(mockSocket)
+      testRequest.headers.cookie = fastifyCookie.serialize(HEDGEDOC_SESSION, 'foo', {})
+      expect(() => service.extractSessionIdFromRequest(testRequest)).toThrow(Error)
+    })
     it('returns empty Optional if cookie has invalid signature', async () => {
-      const testRequest = new IncomingMessage(mockSocket);
-      testRequest.headers.cookie = fastifyCookie.serialize(
-        HEDGEDOC_SESSION,
-        `s:${sessionId}:fakeSignature`,
-        {},
-      );
-      expect(() => service.extractSessionIdFromRequest(testRequest)).toThrow(Error);
-    });
+      const testRequest = new IncomingMessage(mockSocket)
+      testRequest.headers.cookie = fastifyCookie.serialize(HEDGEDOC_SESSION, `s:${sessionId}:fakeSignature`, {})
+      expect(() => service.extractSessionIdFromRequest(testRequest)).toThrow(Error)
+    })
     it('returns the correct id for session id', () => {
-      const signature = fastifyCookie.sign(sessionId, authConfig.session.secret);
-      const testRequest = new IncomingMessage(mockSocket);
-      testRequest.headers.cookie = fastifyCookie.serialize(HEDGEDOC_SESSION, `s:${signature}`, {});
-      expect(service.extractSessionIdFromRequest(testRequest)).toEqual(sessionId);
-    });
-  });
-});
+      const signature = fastifyCookie.sign(sessionId, authConfig.session.secret)
+      const testRequest = new IncomingMessage(mockSocket)
+      testRequest.headers.cookie = fastifyCookie.serialize(HEDGEDOC_SESSION, `s:${signature}`, {})
+      expect(service.extractSessionIdFromRequest(testRequest)).toEqual(sessionId)
+    })
+  })
+})

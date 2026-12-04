@@ -5,25 +5,26 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { NewNoteButton } from '../../common/new-note-button/new-note-button'
-import { BrandingElement } from './app-bar-elements/branding-element'
-import { HelpDropdown } from './app-bar-elements/help-dropdown/help-dropdown'
-import { UserElement } from './app-bar-elements/user-element'
-import styles from './navbar.module.scss'
+
 import type { PropsWithChildren } from 'react'
 import React from 'react'
 import { Nav, Navbar } from 'react-bootstrap'
-import { cypressId } from '../../../utils/cypress-attribute'
-import { SettingsButton } from '../../landing-layout/navigation/settings-button'
+
 import { useIsLoggedIn } from '../../../hooks/common/use-is-logged-in'
+import { cypressId } from '../../../utils/cypress-attribute'
+import { NewNoteButton } from '../../common/new-note-button/new-note-button'
+import { SettingsButton } from '../../landing-layout/navigation/settings-button'
+import { BrandingElement } from './app-bar-elements/branding-element'
+import { HelpDropdown } from './app-bar-elements/help-dropdown/help-dropdown'
+import { UserElement } from './app-bar-elements/user-element'
+
+import styles from './navbar.module.scss'
 
 export interface BaseAppBarProps {
   additionalContentLeft?: React.ReactNode
 }
 
-/**
- * Renders the base app bar with branding, help, settings user elements.
- */
+/** Renders the base app bar with branding, help, settings user elements. */
 export const BaseAppBar: React.FC<PropsWithChildren<BaseAppBarProps>> = ({ children, additionalContentLeft }) => {
   const loggedIn = useIsLoggedIn()
 

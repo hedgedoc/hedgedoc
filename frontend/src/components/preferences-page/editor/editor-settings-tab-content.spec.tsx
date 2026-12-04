@@ -4,10 +4,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { mockAppState } from '../../../test-utils/mock-app-state'
+import { describe, it, expect, beforeEach, afterEach } from '@jest/globals'
 import { render } from '@testing-library/react'
-import { EditorSettingsTabContent } from './editor-settings-tab-content'
+
+import { mockAppState } from '../../../test-utils/mock-app-state'
 import { mockI18n } from '../../../test-utils/mock-i18n'
+import { EditorSettingsTabContent } from './editor-settings-tab-content'
 
 jest.mock('../../../hooks/common/use-application-state')
 
@@ -30,8 +32,8 @@ describe('EditorSettingsTabContent', () => {
         lineWrapping: false,
         ligatures: false,
         indentWithTabs: false,
-        indentSpaces: 7
-      }
+        indentSpaces: 7,
+      },
     })
     const view = render(<EditorSettingsTabContent />)
     expect(view.container).toMatchSnapshot()
@@ -46,8 +48,8 @@ describe('EditorSettingsTabContent', () => {
         lineWrapping: false,
         ligatures: false,
         indentWithTabs: true,
-        indentSpaces: 7
-      }
+        indentSpaces: 7,
+      },
     })
     const view = render(<EditorSettingsTabContent />)
     expect(view.container).toMatchSnapshot()

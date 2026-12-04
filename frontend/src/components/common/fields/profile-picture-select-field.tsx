@@ -3,16 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React, { useCallback } from 'react'
-import type { CommonFieldProps } from './fields'
 import { Form } from 'react-bootstrap'
 import { Trans } from 'react-i18next'
-import { useAvatarUrl } from '../user-avatar/hooks/use-avatar-url'
+
 import { useFrontendConfig } from '../frontend-config-context/use-frontend-config'
+import { useAvatarUrl } from '../user-avatar/hooks/use-avatar-url'
+import type { CommonFieldProps } from './fields'
 
 export enum ProfilePictureChoice {
   PROVIDER,
-  FALLBACK
+  FALLBACK,
 }
 
 export interface ProfilePictureSelectFieldProps extends CommonFieldProps<ProfilePictureChoice> {
@@ -24,6 +26,7 @@ export interface ProfilePictureSelectFieldProps extends CommonFieldProps<Profile
 
 /**
  * A field to select the profile picture.
+ *
  * @param onChange The callback to call when the value changes.
  * @param pictureUrl The URL of the picture provided by the identity provider.
  * @param username The username of the user.
@@ -33,15 +36,15 @@ export const ProfilePictureSelectField: React.FC<ProfilePictureSelectFieldProps>
   onChange,
   photoUrl,
   username,
-  value
+  value,
 }) => {
   const fallbackUrl = useAvatarUrl(
     {
       username,
       photoUrl,
-      displayName: username
+      displayName: username,
     },
-    true
+    true,
   )
   const profileEditsAllowed = useFrontendConfig().allowProfileEdits
   const onSetProviderPicture = useCallback(() => {

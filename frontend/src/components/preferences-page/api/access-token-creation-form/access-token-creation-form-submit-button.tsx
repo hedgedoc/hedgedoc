@@ -3,14 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { cypressId } from '../../../../utils/cypress-attribute'
+
 import React, { useMemo } from 'react'
 import { Button } from 'react-bootstrap'
 import { Trans } from 'react-i18next'
 
-/**
- * Submit button for creating a new access token.
- */
+import { cypressId } from '../../../../utils/cypress-attribute'
+
+/** Submit button for creating a new access token. */
 export const AccessTokenCreationFormSubmitButton: React.FC<AccessTokenCreationFormFieldProps> = ({ formValues }) => {
   const validFormValues = useMemo(() => {
     return formValues.label.trim() !== '' && formValues.expiryDate.trim() !== ''

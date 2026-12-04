@@ -3,18 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { NodeReplacement } from '../../../components/markdown-renderer/replace-components/component-replacer'
-import {
-  ComponentReplacer,
-  DO_NOT_REPLACE
-} from '../../../components/markdown-renderer/replace-components/component-replacer'
-import { EventEmittingTaskListCheckbox } from './event-emitting-task-list-checkbox'
+
 import type { Element } from 'domhandler'
 import React from 'react'
 
-/**
- * Detects task lists and renders them as checkboxes that execute a callback if clicked.
- */
+import type { NodeReplacement } from '../../../components/markdown-renderer/replace-components/component-replacer'
+import {
+  ComponentReplacer,
+  DO_NOT_REPLACE,
+} from '../../../components/markdown-renderer/replace-components/component-replacer'
+import { EventEmittingTaskListCheckbox } from './event-emitting-task-list-checkbox'
+
+/** Detects task lists and renders them as checkboxes that execute a callback if clicked. */
 export class TaskListReplacer extends ComponentReplacer {
   public replace(node: Element): NodeReplacement {
     if (node.attribs?.class !== 'task-list-item-checkbox') {

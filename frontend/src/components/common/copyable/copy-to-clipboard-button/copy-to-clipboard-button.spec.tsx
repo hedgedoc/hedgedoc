@@ -3,11 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { mockI18n } from '../../../../test-utils/mock-i18n'
-import { CopyToClipboardButton } from './copy-to-clipboard-button'
+
+import { describe, it, expect, beforeAll, afterAll } from '@jest/globals'
+import type { jest as JestTypes } from '@jest/globals'
 import { act, render, screen } from '@testing-library/react'
 import React from 'react'
 import * as uuidModule from 'uuid'
+
+import { mockI18n } from '../../../../test-utils/mock-i18n'
+import { CopyToClipboardButton } from './copy-to-clipboard-button'
 
 jest.mock('uuid')
 
@@ -25,7 +29,7 @@ describe('Copy to clipboard button', () => {
 
   afterAll(() => {
     Object.assign(global.navigator, {
-      clipboard: originalClipboard
+      clipboard: originalClipboard,
     })
     jest.resetAllMocks()
     jest.resetModules()
@@ -44,14 +48,14 @@ describe('Copy to clipboard button', () => {
     expect(view.container).toMatchSnapshot('renders copy button with tooltip')
   }
 
-  const mockClipboard = (copyIsSuccessful: boolean): jest.Mock => {
+  const mockClipboard = (copyIsSuccessful: boolean): JestTypes.Mock => {
     const writeTextToClipboardSpy = jest.fn(() =>
-      copyIsSuccessful ? Promise.resolve() : Promise.reject(new Error('mocked clipboard failed'))
+      copyIsSuccessful ? Promise.resolve() : Promise.reject(new Error('mocked clipboard failed')),
     )
     Object.assign(global.navigator, {
       clipboard: {
-        writeText: writeTextToClipboardSpy
-      }
+        writeText: writeTextToClipboardSpy,
+      },
     })
     return writeTextToClipboardSpy
   }
@@ -70,7 +74,7 @@ describe('Copy to clipboard button', () => {
 
   it("show an error text if clipboard api isn't available", async () => {
     Object.assign(global.navigator, {
-      clipboard: undefined
+      clipboard: undefined,
     })
 
     await expectButtonSnapshot(false)

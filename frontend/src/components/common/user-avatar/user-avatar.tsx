@@ -3,12 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useTranslatedText } from '../../../hooks/common/use-translated-text'
-import styles from './user-avatar.module.scss'
-import React, { useMemo } from 'react'
-import { useAvatarUrl } from './hooks/use-avatar-url'
+
 import type { UserInfoInterface } from '@hedgedoc/commons'
+import React, { useMemo } from 'react'
+
+import { useTranslatedText } from '../../../hooks/common/use-translated-text'
+import { useAvatarUrl } from './hooks/use-avatar-url'
 import type { CommonUserAvatarProps } from './types'
+
+import styles from './user-avatar.module.scss'
 
 interface UserAvatarProps extends CommonUserAvatarProps {
   user: UserInfoInterface
@@ -20,9 +23,9 @@ interface UserAvatarProps extends CommonUserAvatarProps {
  * @param user The user object with the display name and photo.
  * @param size The size in which the user image should be shown.
  * @param additionalClasses Additional CSS classes that will be added to the container.
- * @param showName true when the name should be displayed alongside the image, false otherwise. Defaults to true.
+ * @param showName True when the name should be displayed alongside the image, false otherwise. Defaults to true.
  * @param photoComponent A custom component to use as the user's photo.
- * @param overrideDisplayName Used to override the used display name, for example for setting random guest names
+ * @param overrideDisplayName Used to override the used display name, for example for setting random guest names.
  */
 export const UserAvatar: React.FC<UserAvatarProps> = ({
   size,
@@ -30,7 +33,7 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
   showName = true,
   photoComponent,
   user,
-  overrideDisplayName
+  overrideDisplayName,
 }) => {
   const imageSize = useMemo(() => {
     switch (size) {
@@ -46,25 +49,24 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
   const modifiedUser: UserInfoInterface = useMemo(
     () => ({
       ...user,
-      displayName: overrideDisplayName ?? user.displayName
+      displayName: overrideDisplayName ?? user.displayName,
     }),
-    [user, overrideDisplayName]
+    [user, overrideDisplayName],
   )
 
   const avatarUrl = useAvatarUrl(modifiedUser)
 
   const imageTranslateOptions = useMemo(
     () => ({
-      name: modifiedUser.displayName
+      name: modifiedUser.displayName,
     }),
-    [modifiedUser.displayName]
+    [modifiedUser.displayName],
   )
   const imgDescription = useTranslatedText('common.avatarOf', imageTranslateOptions)
 
   return (
     <span className={'d-inline-flex align-items-center ' + additionalClasses}>
       {photoComponent ?? (
-        // oxlint-disable-next-line @next/next/no-img-element
         <img
           src={avatarUrl}
           className={`rounded ${styles['user-image']}`}

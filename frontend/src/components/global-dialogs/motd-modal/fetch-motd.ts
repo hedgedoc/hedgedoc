@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { defaultConfig } from '../../../api/common/default-config'
 import { isBuildTime } from '../../../utils/test-modes'
 
@@ -16,7 +17,8 @@ export interface MotdApiResponse {
  * If the motd hasn't changed since the last time then the global application state won't be changed.
  * To check if the motd has changed the "last modified" header from the request
  * will be compared to the saved value from the browser's local storage.
- * @return A promise that gets resolved if the motd was fetched successfully.
+ *
+ * @returns A promise that gets resolved if the motd was fetched successfully.
  */
 export const fetchMotd = async (baseUrl: string): Promise<MotdApiResponse | undefined> => {
   if (isBuildTime) {
@@ -26,7 +28,7 @@ export const fetchMotd = async (baseUrl: string): Promise<MotdApiResponse | unde
   const response = await fetch(motdUrl, {
     ...defaultConfig,
     cache: undefined,
-    next: { revalidate: 60 }
+    next: { revalidate: 60 },
   })
 
   if (response.status !== 200) {
@@ -40,6 +42,6 @@ export const fetchMotd = async (baseUrl: string): Promise<MotdApiResponse | unde
 
   return {
     lastModified,
-    motdText: await response.text()
+    motdText: await response.text(),
   }
 }

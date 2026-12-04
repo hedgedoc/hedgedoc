@@ -3,9 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Module } from '@nestjs/common';
 
-import { UsersService } from './users.service';
+import { Module } from '@nestjs/common'
+
+import { UsersService } from './users.service'
 
 @Module({
   imports: [],

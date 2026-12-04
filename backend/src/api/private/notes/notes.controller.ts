@@ -3,8 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { PermissionLevel, PermissionLevelNames } from '@hedgedoc/commons';
-import { SpecialGroup } from '@hedgedoc/database';
+
+import { PermissionLevel, PermissionLevelNames } from '@hedgedoc/commons'
+import { SpecialGroup } from '@hedgedoc/database'
 import {
   BadRequestException,
   Body,
@@ -17,40 +18,41 @@ import {
   Put,
   UseGuards,
   UseInterceptors,
-} from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+} from '@nestjs/common'
+import { ApiTags } from '@nestjs/swagger'
 
-import { SessionGuard } from '../../../auth/session.guard';
-import noteConfiguration, { NoteConfig } from '../../../config/note.config';
-import { ChangeNoteOwnerDto } from '../../../dtos/change-note-owner.dto';
-import { ChangeNoteVisibilityDto } from '../../../dtos/change-note-visibility.dto';
-import { MediaUploadDto } from '../../../dtos/media-upload.dto';
-import { NoteGroupPermissionEntryDto } from '../../../dtos/note-group-permission-entry.dto';
-import { NoteGroupPermissionUpdateDto } from '../../../dtos/note-group-permission-update.dto';
-import { NoteMetadataDto } from '../../../dtos/note-metadata.dto';
-import { NotePermissionsDto } from '../../../dtos/note-permissions.dto';
-import { NoteUserPermissionEntryDto } from '../../../dtos/note-user-permission-entry.dto';
-import { NoteUserPermissionUpdateDto } from '../../../dtos/note-user-permission-update.dto';
-import { NoteDto } from '../../../dtos/note.dto';
-import { NoteMediaDeletionDto } from '../../../dtos/note.media-deletion.dto';
-import { RevisionMetadataDto } from '../../../dtos/revision-metadata.dto';
-import { RevisionDto } from '../../../dtos/revision.dto';
-import { NotInDBError, PermissionError } from '../../../errors/errors';
-import { GroupsService } from '../../../groups/groups.service';
-import { ConsoleLoggerService } from '../../../logger/console-logger.service';
-import { MediaService } from '../../../media/media.service';
-import { NoteService } from '../../../notes/note.service';
-import { PermissionService } from '../../../permissions/permission.service';
-import { PermissionsGuard } from '../../../permissions/permissions.guard';
-import { RequirePermission } from '../../../permissions/require-permission.decorator';
-import { convertEditabilityToPermissionLevel } from '../../../permissions/utils/convert-editability-to-permission-level';
-import { RevisionsService } from '../../../revisions/revisions.service';
-import { UsersService } from '../../../users/users.service';
-import { MarkdownBody } from '../../utils/decorators/markdown-body.decorator';
-import { OpenApi } from '../../utils/decorators/openapi.decorator';
-import { RequestNoteId } from '../../utils/decorators/request-note-id.decorator';
-import { RequestUserId } from '../../utils/decorators/request-user-id.decorator';
-import { GetNoteIdInterceptor } from '../../utils/interceptors/get-note-id.interceptor';
+import { SessionGuard } from '../../../auth/session.guard'
+import { NoteConfig } from '../../../config/note.config'
+import noteConfiguration from '../../../config/note.config'
+import { ChangeNoteOwnerDto } from '../../../dtos/change-note-owner.dto'
+import { ChangeNoteVisibilityDto } from '../../../dtos/change-note-visibility.dto'
+import { MediaUploadDto } from '../../../dtos/media-upload.dto'
+import { NoteGroupPermissionEntryDto } from '../../../dtos/note-group-permission-entry.dto'
+import { NoteGroupPermissionUpdateDto } from '../../../dtos/note-group-permission-update.dto'
+import { NoteMetadataDto } from '../../../dtos/note-metadata.dto'
+import { NotePermissionsDto } from '../../../dtos/note-permissions.dto'
+import { NoteUserPermissionEntryDto } from '../../../dtos/note-user-permission-entry.dto'
+import { NoteUserPermissionUpdateDto } from '../../../dtos/note-user-permission-update.dto'
+import { NoteDto } from '../../../dtos/note.dto'
+import { NoteMediaDeletionDto } from '../../../dtos/note.media-deletion.dto'
+import { RevisionMetadataDto } from '../../../dtos/revision-metadata.dto'
+import { RevisionDto } from '../../../dtos/revision.dto'
+import { NotInDBError, PermissionError } from '../../../errors/errors'
+import { GroupsService } from '../../../groups/groups.service'
+import { ConsoleLoggerService } from '../../../logger/console-logger.service'
+import { MediaService } from '../../../media/media.service'
+import { NoteService } from '../../../notes/note.service'
+import { PermissionService } from '../../../permissions/permission.service'
+import { PermissionsGuard } from '../../../permissions/permissions.guard'
+import { RequirePermission } from '../../../permissions/require-permission.decorator'
+import { convertEditabilityToPermissionLevel } from '../../../permissions/utils/convert-editability-to-permission-level'
+import { RevisionsService } from '../../../revisions/revisions.service'
+import { UsersService } from '../../../users/users.service'
+import { MarkdownBody } from '../../utils/decorators/markdown-body.decorator'
+import { OpenApi } from '../../utils/decorators/openapi.decorator'
+import { RequestNoteId } from '../../utils/decorators/request-note-id.decorator'
+import { RequestUserId } from '../../utils/decorators/request-user-id.decorator'
+import { GetNoteIdInterceptor } from '../../utils/interceptors/get-note-id.interceptor'
 
 @UseGuards(SessionGuard, PermissionsGuard)
 @OpenApi(401, 403, 429)
@@ -68,20 +70,17 @@ export class NotesController {
     @Inject(noteConfiguration.KEY)
     private noteConfig: NoteConfig,
   ) {
-    this.logger.setContext(NotesController.name);
+    this.logger.setContext(NotesController.name)
   }
 
   @Get(':noteAlias')
   @OpenApi(200)
   @RequirePermission(PermissionLevel.READ)
   @UseInterceptors(GetNoteIdInterceptor)
-  async getNote(
-    @RequestNoteId() noteId: number,
-    @RequestUserId() userId: number,
-  ): Promise<NoteDto> {
+  async getNote(@RequestNoteId() noteId: number, @RequestUserId() userId: number): Promise<NoteDto> {
     // We don't await the marking promise to not delay the response
-    void this.noteService.markNoteAsVisited(noteId, userId);
-    return await this.noteService.toNoteDto(noteId);
+    void this.noteService.markNoteAsVisited(noteId, userId)
+    return await this.noteService.toNoteDto(noteId)
   }
 
   @Get(':noteAlias/media')
@@ -89,19 +88,16 @@ export class NotesController {
   @RequirePermission(PermissionLevel.READ)
   @UseInterceptors(GetNoteIdInterceptor)
   async getNotesMedia(@RequestNoteId() noteId: number): Promise<MediaUploadDto[]> {
-    const media = await this.mediaService.getMediaUploadUuidsByNoteId(noteId);
-    return await this.mediaService.getMediaUploadDtosByUuids(media);
+    const media = await this.mediaService.getMediaUploadUuidsByNoteId(noteId)
+    return await this.mediaService.getMediaUploadDtosByUuids(media)
   }
 
   @Post()
   @OpenApi(201, 413)
   @RequirePermission(PermissionLevel.FULL)
-  async createNote(
-    @RequestUserId() userId: number,
-    @MarkdownBody() text: string,
-  ): Promise<NoteDto> {
-    const createdNoteId = await this.noteService.createNote(text, userId);
-    return await this.noteService.toNoteDto(createdNoteId);
+  async createNote(@RequestUserId() userId: number, @MarkdownBody() text: string): Promise<NoteDto> {
+    const createdNoteId = await this.noteService.createNote(text, userId)
+    return await this.noteService.toNoteDto(createdNoteId)
   }
 
   @Post(':newNoteAlias')
@@ -112,8 +108,8 @@ export class NotesController {
     @Param('newNoteAlias') noteAlias: string,
     @MarkdownBody() text: string,
   ): Promise<NoteDto> {
-    const createdNoteId = await this.noteService.createNote(text, userId, noteAlias);
-    return await this.noteService.toNoteDto(createdNoteId);
+    const createdNoteId = await this.noteService.createNote(text, userId, noteAlias)
+    return await this.noteService.toNoteDto(createdNoteId)
   }
 
   @Delete(':noteAlias')
@@ -125,34 +121,34 @@ export class NotesController {
     @RequestNoteId() noteId: number,
     @Body() noteMediaDeletionDto: NoteMediaDeletionDto,
   ): Promise<void> {
-    const isOwner = await this.permissionService.isOwner(userId, noteId);
+    const isOwner = await this.permissionService.isOwner(userId, noteId)
     if (!isOwner) {
-      throw new PermissionError('You do not have the permission to delete this note.');
+      throw new PermissionError('You do not have the permission to delete this note.')
     }
-    const mediaUploads = await this.mediaService.getMediaUploadUuidsByNoteId(noteId);
+    const mediaUploads = await this.mediaService.getMediaUploadUuidsByNoteId(noteId)
     for (const mediaUpload of mediaUploads) {
       if (!noteMediaDeletionDto.keepMedia) {
-        await this.mediaService.deleteFile(mediaUpload);
+        await this.mediaService.deleteFile(mediaUpload)
       } else {
-        await this.mediaService.removeNoteFromMediaUpload(mediaUpload, noteId);
+        await this.mediaService.removeNoteFromMediaUpload(mediaUpload, noteId)
       }
     }
-    await this.noteService.deleteNote(noteId);
-    this.logger.debug(`Successfully deleted ${noteId}`, 'deleteNote');
+    await this.noteService.deleteNote(noteId)
+    this.logger.debug(`Successfully deleted ${noteId}`, 'deleteNote')
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
   @RequirePermission(PermissionLevel.READ)
   @Get(':noteAlias/metadata')
   async getNoteMetadata(@RequestNoteId() noteId: number): Promise<NoteMetadataDto> {
-    return await this.noteService.toNoteMetadataDto(noteId);
+    return await this.noteService.toNoteMetadataDto(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
   @RequirePermission(PermissionLevel.READ)
   @Get(':noteAlias/metadata/permissions')
   async getNotePermissions(@RequestNoteId() noteId: number): Promise<NotePermissionsDto> {
-    return await this.permissionService.getPermissionsDtoForNote(noteId);
+    return await this.permissionService.getPermissionsDtoForNote(noteId)
   }
 
   @Get(':noteAlias/revisions')
@@ -160,7 +156,7 @@ export class NotesController {
   @RequirePermission(PermissionLevel.READ)
   @UseInterceptors(GetNoteIdInterceptor)
   async getNoteRevisions(@RequestNoteId() noteId: number): Promise<RevisionMetadataDto[]> {
-    return await this.revisionsService.getAllRevisionMetadataDto(noteId);
+    return await this.revisionsService.getAllRevisionMetadataDto(noteId)
   }
 
   @Delete(':noteAlias/revisions')
@@ -168,8 +164,8 @@ export class NotesController {
   @RequirePermission(PermissionLevel.FULL)
   @UseInterceptors(GetNoteIdInterceptor)
   async purgeNoteRevisions(@RequestNoteId() noteId: number): Promise<void> {
-    await this.revisionsService.purgeRevisions(noteId);
-    this.logger.debug(`Successfully purged history of note ${noteId}`, 'purgeNoteRevisions');
+    await this.revisionsService.purgeRevisions(noteId)
+    this.logger.debug(`Successfully purged history of note ${noteId}`, 'purgeNoteRevisions')
   }
 
   @Get(':noteAlias/revisions/:revisionUuid')
@@ -180,7 +176,7 @@ export class NotesController {
     @Param('revisionUuid') revisionUuid: string,
     @RequestNoteId() noteId: number,
   ): Promise<RevisionDto> {
-    return await this.revisionsService.getRevisionDto(revisionUuid, noteId);
+    return await this.revisionsService.getRevisionDto(revisionUuid, noteId)
   }
 
   @Put(':noteAlias/metadata/permissions/users/:username')
@@ -192,9 +188,9 @@ export class NotesController {
     @Param('username') username: NoteUserPermissionUpdateDto['username'],
     @Body('canEdit') canEdit: NoteUserPermissionUpdateDto['canEdit'],
   ): Promise<NotePermissionsDto> {
-    const userId = await this.userService.getUserIdByUsername(username);
-    await this.permissionService.setUserPermission(noteId, userId, canEdit);
-    return await this.permissionService.getPermissionsDtoForNote(noteId);
+    const userId = await this.userService.getUserIdByUsername(username)
+    await this.permissionService.setUserPermission(noteId, userId, canEdit)
+    return await this.permissionService.getPermissionsDtoForNote(noteId)
   }
 
   @Delete(':noteAlias/metadata/permissions/users/:username')
@@ -206,14 +202,14 @@ export class NotesController {
     @Param('username') username: NoteUserPermissionEntryDto['username'],
   ): Promise<NotePermissionsDto> {
     try {
-      const userId = await this.userService.getUserIdByUsername(username);
-      await this.permissionService.removeUserPermission(noteId, userId);
-      return await this.permissionService.getPermissionsDtoForNote(noteId);
+      const userId = await this.userService.getUserIdByUsername(username)
+      await this.permissionService.removeUserPermission(noteId, userId)
+      return await this.permissionService.getPermissionsDtoForNote(noteId)
     } catch (e) {
       if (e instanceof NotInDBError) {
-        throw new BadRequestException("Can't remove user from permissions. User not known.");
+        throw new BadRequestException("Can't remove user from permissions. User not known.")
       }
-      throw e;
+      throw e
     }
   }
 
@@ -227,17 +223,17 @@ export class NotesController {
     @Body('canEdit') canEdit: NoteGroupPermissionUpdateDto['canEdit'],
   ): Promise<NotePermissionsDto> {
     if ((groupName as SpecialGroup) === SpecialGroup.EVERYONE) {
-      const maxGuestPermissionLevel = this.noteConfig.permissions.maxGuestLevel;
-      const requestedPermissionLevel = convertEditabilityToPermissionLevel(canEdit);
+      const maxGuestPermissionLevel = this.noteConfig.permissions.maxGuestLevel
+      const requestedPermissionLevel = convertEditabilityToPermissionLevel(canEdit)
       if (requestedPermissionLevel > maxGuestPermissionLevel) {
         throw new BadRequestException(
           `Cannot set permission for guest group to '${PermissionLevelNames[requestedPermissionLevel]}' since this is higher than the maximum allowed permission level.`,
-        );
+        )
       }
     }
-    const groupId = await this.groupService.getGroupIdByName(groupName);
-    await this.permissionService.setGroupPermission(noteId, groupId, canEdit);
-    return await this.permissionService.getPermissionsDtoForNote(noteId);
+    const groupId = await this.groupService.getGroupIdByName(groupName)
+    await this.permissionService.setGroupPermission(noteId, groupId, canEdit)
+    return await this.permissionService.getPermissionsDtoForNote(noteId)
   }
 
   @Delete(':noteAlias/metadata/permissions/groups/:groupName')
@@ -249,9 +245,9 @@ export class NotesController {
     @RequestNoteId() noteId: number,
     @Param('groupName') groupName: NoteGroupPermissionEntryDto['groupName'],
   ): Promise<NotePermissionsDto> {
-    const groupId = await this.groupService.getGroupIdByName(groupName);
-    await this.permissionService.removeGroupPermission(noteId, groupId);
-    return await this.permissionService.getPermissionsDtoForNote(noteId);
+    const groupId = await this.groupService.getGroupIdByName(groupName)
+    await this.permissionService.removeGroupPermission(noteId, groupId)
+    return await this.permissionService.getPermissionsDtoForNote(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -261,9 +257,9 @@ export class NotesController {
     @RequestNoteId() noteId: number,
     @Body() changeNoteOwnerDto: ChangeNoteOwnerDto,
   ): Promise<NotePermissionsDto> {
-    const newOwnerId = await this.userService.getUserIdByUsername(changeNoteOwnerDto.owner);
-    await this.permissionService.changeOwner(noteId, newOwnerId);
-    return await this.permissionService.getPermissionsDtoForNote(noteId);
+    const newOwnerId = await this.userService.getUserIdByUsername(changeNoteOwnerDto.owner)
+    await this.permissionService.changeOwner(noteId, newOwnerId)
+    return await this.permissionService.getPermissionsDtoForNote(noteId)
   }
 
   @UseInterceptors(GetNoteIdInterceptor)
@@ -273,10 +269,7 @@ export class NotesController {
     @RequestNoteId() noteId: number,
     @Body() changeNoteVisibilityDto: ChangeNoteVisibilityDto,
   ): Promise<NotePermissionsDto> {
-    await this.permissionService.changePubliclyVisible(
-      noteId,
-      changeNoteVisibilityDto.publiclyVisible,
-    );
-    return await this.permissionService.getPermissionsDtoForNote(noteId);
+    await this.permissionService.changePubliclyVisible(noteId, changeNoteVisibilityDto.publiclyVisible)
+    return await this.permissionService.getPermissionsDtoForNote(noteId)
   }
 }

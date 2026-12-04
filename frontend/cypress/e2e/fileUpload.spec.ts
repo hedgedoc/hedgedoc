@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 const fakeUuid = '77fdcf1c-35fa-4a65-bdcf-1c35fa8a65d5'
 
 describe('File upload', () => {
@@ -16,15 +17,15 @@ describe('File upload', () => {
       cy.intercept(
         {
           method: 'POST',
-          url: '/api/private/media'
+          url: '/api/private/media',
         },
         {
           statusCode: 201,
           body: {
             uuid: fakeUuid,
-            fileName: 'demo.png'
-          }
-        }
+            fileName: 'demo.png',
+          },
+        },
       )
     })
     it('via button', () => {
@@ -34,9 +35,9 @@ describe('File upload', () => {
         {
           contents: '@demoImage',
           fileName: 'demo.png',
-          mimeType: 'image/png'
+          mimeType: 'image/png',
         },
-        { force: true }
+        { force: true },
       )
       cy.get('.cm-line').contains(`![demo.png](http://127.0.0.1:3001/media/${fakeUuid})`)
     })
@@ -47,8 +48,8 @@ describe('File upload', () => {
         const pasteEvent = {
           clipboardData: {
             files: [Cypress.Blob.base64StringToBlob(image, 'image/png')],
-            getData: () => ''
-          }
+            getData: () => '',
+          },
         }
         cy.get('.cm-content').trigger('paste', pasteEvent)
         cy.get('.cm-line').contains(`![](http://127.0.0.1:3001/media/${fakeUuid})`)
@@ -61,9 +62,9 @@ describe('File upload', () => {
         {
           contents: '@demoImage',
           fileName: 'demo.png',
-          mimeType: 'image/png'
+          mimeType: 'image/png',
         },
-        { action: 'drag-drop', force: true }
+        { action: 'drag-drop', force: true },
       )
       cy.get('.cm-line').contains(`![demo.png](http://127.0.0.1:3001/media/${fakeUuid})`)
     })
@@ -75,20 +76,20 @@ describe('File upload', () => {
       cy.intercept(
         {
           method: 'POST',
-          url: '/api/private/media'
+          url: '/api/private/media',
         },
         {
-          statusCode: 400
-        }
+          statusCode: 400,
+        },
       )
       cy.getByCypressId('toolbar.uploadImage').should('be.visible')
       cy.getByCypressId('toolbar.uploadImage.input').selectFile(
         {
           contents: '@demoImage',
           fileName: 'demo.png',
-          mimeType: 'image/png'
+          mimeType: 'image/png',
         },
-        { force: true }
+        { force: true },
       )
       cy.get('.cm-line').should(($el) => {
         expect($el.text().trim()).equal('')
@@ -101,20 +102,20 @@ describe('File upload', () => {
       cy.intercept(
         {
           method: 'POST',
-          url: '/api/private/media'
+          url: '/api/private/media',
         },
         {
-          statusCode: 413
-        }
+          statusCode: 413,
+        },
       )
       cy.getByCypressId('toolbar.uploadImage').should('be.visible')
       cy.getByCypressId('toolbar.uploadImage.input').selectFile(
         {
           contents: '@demoImage',
           fileName: 'demo.png',
-          mimeType: 'image/png'
+          mimeType: 'image/png',
         },
-        { force: true }
+        { force: true },
       )
       cy.get('.cm-line').should(($el) => {
         expect($el.text().trim()).equal('')
@@ -130,8 +131,8 @@ describe('File upload', () => {
     const pasteEvent: Event = Object.assign(new Event('paste', { bubbles: true, cancelable: true }), {
       clipboardData: {
         files: [],
-        getData: () => testText
-      }
+        getData: () => testText,
+      },
     })
 
     cy.get('.cm-content').trigger('paste', pasteEvent)

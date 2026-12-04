@@ -5,6 +5,7 @@
  */
 
 import { z } from 'zod'
+
 import { RevisionMetadataSchema } from './revision-metadata.dto.js'
 
 export const RevisionSchema = RevisionMetadataSchema.pick({

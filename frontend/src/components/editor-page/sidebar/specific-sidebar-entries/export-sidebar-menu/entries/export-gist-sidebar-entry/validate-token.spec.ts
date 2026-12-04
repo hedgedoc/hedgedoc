@@ -1,10 +1,13 @@
-import { validateToken } from './validate-token'
-
 /*
  * SPDX-FileCopyrightText: 2024 The HedgeDoc developers (see AUTHORS file)
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { describe, it, expect } from '@jest/globals'
+
+import { validateToken } from './validate-token'
+
 describe('GitHub validateToken', () => {
   it('should return true for a valid classic token', () => {
     // token is randomly generated and not real

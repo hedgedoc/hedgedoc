@@ -3,6 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { Fragment, Suspense } from 'react'
+import { ButtonToolbar } from 'react-bootstrap'
+
 import { useMayEdit } from '../../../../hooks/common/use-may-edit'
 import { BoldButton } from './buttons/bold-button'
 import { CheckListButton } from './buttons/check-list-button'
@@ -22,18 +26,15 @@ import { SuperscriptButton } from './buttons/superscript-button'
 import { UnderlineButton } from './buttons/underline-button'
 import { UnorderedListButton } from './buttons/unordered-list-button'
 import { TablePickerButton } from './table-picker/table-picker-button'
-import styles from './tool-bar.module.scss'
 import { ToolbarMenu } from './toolbar-menu'
 import { ToolbarSeparator } from './toolbar-separator'
 import { UploadImageButton } from './upload-image-button/upload-image-button'
-import React, { Fragment, Suspense } from 'react'
-import { ButtonToolbar } from 'react-bootstrap'
+
+import styles from './tool-bar.module.scss'
 
 const EmojiPickerButton = React.lazy(() => import('./emoji-picker/emoji-picker-button'))
 
-/**
- * Renders the toolbar of the editor with buttons for formatting or inserting text.
- */
+/** Renders the toolbar of the editor with buttons for formatting or inserting text. */
 export const ToolBar: React.FC = () => {
   const mayEdit = useMayEdit()
 

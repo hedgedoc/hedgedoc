@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { HttpMethod, respondToMatchingRequest } from '../../../../../handler-utils/respond-to-matching-request'
-import type { NextApiRequest, NextApiResponse } from 'next'
+
 import type { NoteInterface } from '@hedgedoc/commons'
+import type { NextApiRequest, NextApiResponse } from 'next'
+
+import { HttpMethod, respondToMatchingRequest } from '../../../../../handler-utils/respond-to-matching-request'
 
 const handler = (req: NextApiRequest, res: NextApiResponse): void => {
   respondToMatchingRequest<NoteInterface>(HttpMethod.GET, req, res, {
@@ -28,23 +30,23 @@ const handler = (req: NextApiRequest, res: NextApiResponse): void => {
         sharedToUsers: [
           {
             username: 'molly',
-            canEdit: true
-          }
+            canEdit: true,
+          },
         ],
         sharedToGroups: [
           {
             groupName: '_LOGGED_IN',
-            canEdit: true
+            canEdit: true,
           },
           {
             groupName: '_EVERYONE',
-            canEdit: false
-          }
+            canEdit: false,
+          },
         ],
-        publiclyVisible: true
-      }
+        publiclyVisible: true,
+      },
     },
-    editedByAtPosition: []
+    editedByAtPosition: [],
   } as NoteInterface)
 }
 

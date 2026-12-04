@@ -3,6 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { markdown, markdownLanguage } from '@codemirror/lang-markdown'
+import { languages } from '@codemirror/language-data'
+import { lintGutter } from '@codemirror/lint'
+import { oneDark } from '@codemirror/theme-one-dark'
+import ReactCodeMirror from '@uiw/react-codemirror'
+import React, { useCallback, useEffect, useMemo } from 'react'
+import { Lock as IconLock } from 'react-bootstrap-icons'
+
 import { useApplicationState } from '../../../hooks/common/use-application-state'
 import { ORIGIN, useBaseUrl } from '../../../hooks/common/use-base-url'
 import { useMayEdit } from '../../../hooks/common/use-may-edit'
@@ -10,10 +19,11 @@ import { useTranslatedText } from '../../../hooks/common/use-translated-text'
 import { useDarkModeState } from '../../../hooks/dark-mode/use-dark-mode-state'
 import { cypressAttribute, cypressId } from '../../../utils/cypress-attribute'
 import { findLanguageByCodeBlockName } from '../../markdown-renderer/extensions/_base-classes/code-block-markdown-extension/find-language-by-code-block-name'
+import { useUiNotifications } from '../../notifications/ui-notification-boundary'
 import type { ScrollProps } from '../synced-scroll/scroll-props'
-import styles from './extended-codemirror/codemirror.module.scss'
 import { useCodeMirrorAutocompletionsExtension } from './hooks/codemirror-extensions/use-code-mirror-autocompletions-extension'
 import { useCodeMirrorFileInsertExtension } from './hooks/codemirror-extensions/use-code-mirror-file-insert-extension'
+import { useCodeMirrorIndentationExtension } from './hooks/codemirror-extensions/use-code-mirror-indentation-extension'
 import { useCodeMirrorLineWrappingExtension } from './hooks/codemirror-extensions/use-code-mirror-line-wrapping-extension'
 import { useCodeMirrorRemoteCursorsExtension } from './hooks/codemirror-extensions/use-code-mirror-remote-cursor-extensions'
 import { useCodeMirrorScrollWatchExtension } from './hooks/codemirror-extensions/use-code-mirror-scroll-watch-extension'
@@ -26,8 +36,10 @@ import { useDisconnectOnUserLoginStatusChange } from './hooks/use-disconnect-on-
 import { useUpdateCodeMirrorReference } from './hooks/use-update-code-mirror-reference'
 import { useBindYTextToRedux } from './hooks/yjs/use-bind-y-text-to-redux'
 import { useCodeMirrorYjsExtension } from './hooks/yjs/use-code-mirror-yjs-extension'
+import { useOnAliasesUpdated } from './hooks/yjs/use-on-aliases-updated'
 import { useOnMetadataUpdated } from './hooks/yjs/use-on-metadata-updated'
 import { useOnNoteDeleted } from './hooks/yjs/use-on-note-deleted'
+import { useOnPermissionsUpdated } from './hooks/yjs/use-on-permissions-updated'
 import { useRealtimeConnection } from './hooks/yjs/use-realtime-connection'
 import { useRealtimeDoc } from './hooks/yjs/use-realtime-doc'
 import { useReceiveRealtimeUsers } from './hooks/yjs/use-receive-realtime-users'
@@ -36,17 +48,8 @@ import { useYDocSyncClientAdapter } from './hooks/yjs/use-y-doc-sync-client-adap
 import { useLinter } from './linter/linter'
 import { MaxLengthWarning } from './max-length-warning/max-length-warning'
 import { StatusBar } from './status-bar/status-bar'
-import { markdown, markdownLanguage } from '@codemirror/lang-markdown'
-import { languages } from '@codemirror/language-data'
-import { lintGutter } from '@codemirror/lint'
-import { oneDark } from '@codemirror/theme-one-dark'
-import ReactCodeMirror from '@uiw/react-codemirror'
-import React, { useCallback, useEffect, useMemo } from 'react'
-import { useUiNotifications } from '../../notifications/ui-notification-boundary'
-import { Lock as IconLock } from 'react-bootstrap-icons'
-import { useCodeMirrorIndentationExtension } from './hooks/codemirror-extensions/use-code-mirror-indentation-extension'
-import { useOnPermissionsUpdated } from './hooks/yjs/use-on-permissions-updated'
-import { useOnAliasesUpdated } from './hooks/yjs/use-on-aliases-updated'
+
+import styles from './extended-codemirror/codemirror.module.scss'
 
 export type EditorPaneProps = ScrollProps
 
@@ -54,10 +57,11 @@ export type EditorPaneProps = ScrollProps
  * Renders the text editor pane of the editor.
  * The used editor is {@link ReactCodeMirror code mirror}.
  *
+ * @external {ReactCodeMirror} https://npmjs.com/@uiw/react-codemirror
+ *
  * @param scrollState The current {@link ScrollState}
  * @param onScroll The callback to update the {@link ScrollState}
  * @param onMakeScrollSource The callback to request to become the scroll source.
- * @external {ReactCodeMirror} https://npmjs.com/@uiw/react-codemirror
  */
 export const EditorPane: React.FC<EditorPaneProps> = ({ scrollState, onScroll, onMakeScrollSource }) => {
   const { dispatchUiNotification } = useUiNotifications()
@@ -101,7 +105,7 @@ export const EditorPane: React.FC<EditorPaneProps> = ({ scrollState, onScroll, o
       lintGutter(),
       markdown({
         base: markdownLanguage,
-        codeLanguages: (input) => findLanguageByCodeBlockName(languages, input)
+        codeLanguages: (input) => findLanguageByCodeBlockName(languages, input),
       }),
       remoteCursorsExtension,
       lineWrappingExtension,
@@ -113,7 +117,7 @@ export const EditorPane: React.FC<EditorPaneProps> = ({ scrollState, onScroll, o
       updateViewContextExtension,
       yjsExtension,
       spellCheckExtension,
-      indentationExtension
+      indentationExtension,
     ],
     [
       linterExtension,
@@ -127,8 +131,8 @@ export const EditorPane: React.FC<EditorPaneProps> = ({ scrollState, onScroll, o
       yjsExtension,
       spellCheckExtension,
       lineWrappingExtension,
-      indentationExtension
-    ]
+      indentationExtension,
+    ],
   )
 
   useOnImageUploadFromRenderer()
@@ -136,7 +140,7 @@ export const EditorPane: React.FC<EditorPaneProps> = ({ scrollState, onScroll, o
   const ligaturesEnabled = useApplicationState((state) => state.editorConfig.ligatures)
   const codeMirrorClassName = useMemo(
     () => `overflow-hidden ${styles.extendedCodemirror} h-100 ${ligaturesEnabled ? '' : styles['no-ligatures']}`,
-    [ligaturesEnabled]
+    [ligaturesEnabled],
   )
 
   const darkModeActivated = useDarkModeState()
@@ -158,7 +162,7 @@ export const EditorPane: React.FC<EditorPaneProps> = ({ scrollState, onScroll, o
   const verifyUserIsAllowedToType = useCallback(() => {
     if (!userMayEdit) {
       dispatchUiNotification('editor.error.noPermission.title', 'editor.error.noPermission.description', {
-        icon: IconLock
+        icon: IconLock,
       })
     }
   }, [dispatchUiNotification, userMayEdit])

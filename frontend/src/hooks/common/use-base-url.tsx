@@ -3,19 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { baseUrlContext } from '../../components/common/base-url/base-url-context-provider'
+
 import { usePathname } from 'next/navigation'
 import { useContext, useMemo } from 'react'
+
+import { baseUrlContext } from '../../components/common/base-url/base-url-context-provider'
 
 export enum ORIGIN {
   EDITOR,
   RENDERER,
-  CURRENT_PAGE
+  CURRENT_PAGE,
 }
 
-/**
- * Provides the base urls for the editor and the renderer.
- */
+/** Provides the base urls for the editor and the renderer. */
 export const useBaseUrl = (origin = ORIGIN.CURRENT_PAGE): string => {
   const baseUrls = useContext(baseUrlContext)
   if (!baseUrls) {

@@ -4,11 +4,13 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import { describe, it, expect, beforeAll } from '@jest/globals'
 import { render } from '@testing-library/react'
-import { mockI18n } from '../../../test-utils/mock-i18n'
-import { TranslatedApplicationErrorAlert } from './translated-application-error-alert'
 import type { PropsWithChildren } from 'react'
 import React from 'react'
+
+import { mockI18n } from '../../../test-utils/mock-i18n'
+import { TranslatedApplicationErrorAlert } from './translated-application-error-alert'
 
 jest.mock('./application-error-alert', () => ({
   ApplicationErrorAlert: ({ children, ...props }: PropsWithChildren) => (
@@ -18,7 +20,7 @@ jest.mock('./application-error-alert', () => ({
       Children:
       <div>{children}</div>
     </div>
-  )
+  ),
 }))
 
 describe('TranslatedApplicationErrorAlert', () => {

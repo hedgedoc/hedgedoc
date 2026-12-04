@@ -4,10 +4,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { LandingLayout } from '../landing-layout/landing-layout'
+
 import type { PropsWithChildren } from 'react'
 import React from 'react'
 import { Trans, useTranslation } from 'react-i18next'
+
+import { LandingLayout } from '../landing-layout/landing-layout'
 
 export interface CommonErrorPageProps {
   titleI18nKey: string
@@ -24,7 +26,7 @@ export interface CommonErrorPageProps {
 export const CommonErrorPage: React.FC<PropsWithChildren<CommonErrorPageProps>> = ({
   titleI18nKey,
   descriptionI18nKey,
-  children
+  children,
 }) => {
   useTranslation()
 

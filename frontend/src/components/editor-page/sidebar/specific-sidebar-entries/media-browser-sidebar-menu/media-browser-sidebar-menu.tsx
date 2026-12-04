@@ -3,35 +3,37 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { SidebarButton } from '../../sidebar-button/sidebar-button'
-import { SidebarMenu } from '../../sidebar-menu/sidebar-menu'
-import type { SpecificSidebarMenuProps } from '../../types'
-import { DocumentSidebarMenuSelection } from '../../types'
+
+import type { MediaUploadInterface } from '@hedgedoc/commons'
 import React, { Fragment, useCallback, useMemo, useState } from 'react'
 import { ArrowLeft as IconArrowLeft, Images as IconImages } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
 import { useAsync } from 'react-use'
-import { useApplicationState } from '../../../../../hooks/common/use-application-state'
+
 import { getMediaForNote } from '../../../../../api/notes'
+import { useApplicationState } from '../../../../../hooks/common/use-application-state'
 import { AsyncLoadingBoundary } from '../../../../common/async-loading-boundary/async-loading-boundary'
+import { SidebarButton } from '../../sidebar-button/sidebar-button'
+import { SidebarMenu } from '../../sidebar-menu/sidebar-menu'
+import type { SpecificSidebarMenuProps } from '../../types'
+import { DocumentSidebarMenuSelection } from '../../types'
+import { MediaBrowserEmpty } from './media-browser-empty'
 import { MediaEntry } from './media-entry'
 import { MediaEntryDeletionModal } from './media-entry-deletion-modal'
-import { MediaBrowserEmpty } from './media-browser-empty'
-import type { MediaUploadInterface } from '@hedgedoc/commons'
 
 /**
  * Renders the media browser "menu" for the sidebar.
  *
- * @param className Additional class names given to the menu button
- * @param menuId The id of the menu
- * @param onClick The callback, that should be called when the menu button is pressed
- * @param selectedMenuId The currently selected menu id
+ * @param className Additional class names given to the menu button.
+ * @param menuId The id of the menu.
+ * @param onClick The callback, that should be called when the menu button is pressed.
+ * @param selectedMenuId The currently selected menu id.
  */
 export const MediaBrowserSidebarMenu: React.FC<SpecificSidebarMenuProps> = ({
   className,
   menuId,
   onClick,
-  selectedMenuId
+  selectedMenuId,
 }) => {
   useTranslation()
   const noteAlias = useApplicationState((state) => state.noteDetails?.primaryAlias ?? '')

@@ -22,12 +22,12 @@ Cypress.Commands.add('visitHome', () => {
 export enum PAGE_MODE {
   EDITOR = 'n',
   PRESENTATION = 'p',
-  DOCUMENT_READ_ONLY = 's'
+  DOCUMENT_READ_ONLY = 's',
 }
 
 Cypress.Commands.add('visitTestNote', (pageMode: PAGE_MODE = PAGE_MODE.EDITOR, query?: string) => {
   return cy.visit(`/${pageMode}/${testNoteId}${query ? `?${query}` : ''}`, {
     retryOnNetworkFailure: true,
-    retryOnStatusCodeFailure: true
+    retryOnStatusCodeFailure: true,
   })
 })

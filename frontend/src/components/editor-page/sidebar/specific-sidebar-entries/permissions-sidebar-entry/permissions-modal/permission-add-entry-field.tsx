@@ -3,18 +3,20 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useTranslatedText } from '../../../../../../hooks/common/use-translated-text'
-import { UiIcon } from '../../../../../common/icons/ui-icon'
-import type { PermissionDisabledProps } from './permission-disabled.prop'
+
 import React, { useCallback, useState } from 'react'
 import { Button, FormControl, InputGroup } from 'react-bootstrap'
 import { PlusLg as IconPlus } from 'react-bootstrap-icons'
-import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
-import { useUiNotifications } from '../../../../../notifications/ui-notification-boundary'
-import { setUserPermission } from '../../../../../../api/permissions'
-import { setNotePermissionsFromServer } from '../../../../../../redux/note-details/methods'
+
 import { ErrorToI18nKeyMapper } from '../../../../../../api/common/error-to-i18n-key-mapper'
+import { setUserPermission } from '../../../../../../api/permissions'
+import { useApplicationState } from '../../../../../../hooks/common/use-application-state'
 import { useOnInputChange } from '../../../../../../hooks/common/use-on-input-change'
+import { useTranslatedText } from '../../../../../../hooks/common/use-translated-text'
+import { setNotePermissionsFromServer } from '../../../../../../redux/note-details/methods'
+import { UiIcon } from '../../../../../common/icons/ui-icon'
+import { useUiNotifications } from '../../../../../notifications/ui-notification-boundary'
+import type { PermissionDisabledProps } from './permission-disabled.prop'
 
 export interface PermissionAddEntryFieldProps {
   i18nKey: string
@@ -28,7 +30,7 @@ export interface PermissionAddEntryFieldProps {
  */
 export const PermissionAddEntryField: React.FC<PermissionAddEntryFieldProps & PermissionDisabledProps> = ({
   i18nKey,
-  disabled
+  disabled,
 }) => {
   const [newEntryIdentifier, setNewEntryIdentifier] = useState('')
   const onChange = useOnInputChange(setNewEntryIdentifier)

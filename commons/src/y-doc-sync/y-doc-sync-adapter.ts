@@ -3,16 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { MessageTransporter } from '../message-transporters/index.js'
-import { Message, MessageType } from '../message-transporters/message.js'
-import { RealtimeDoc } from './realtime-doc.js'
+
 import EventEmitter2, { type Listener } from 'eventemitter2'
+
+import type { MessageTransporter } from '../message-transporters/index.js'
+import type { Message } from '../message-transporters/message.js'
+import { MessageType } from '../message-transporters/message.js'
+import type { RealtimeDoc } from './realtime-doc.js'
 
 type EventMap = Record<'synced' | 'desynced', () => void>
 
-/**
- * Sends and processes messages that are used to first-synchronize and update a {@link RealtimeDoc y-doc}.
- */
+/** Sends and processes messages that are used to first-synchronize and update a {@link RealtimeDoc y-doc}. */
 export abstract class YDocSyncAdapter {
   public readonly eventEmitter = new EventEmitter2<EventMap>()
 
@@ -41,8 +42,9 @@ export abstract class YDocSyncAdapter {
    * Executes the given callback as soon as the sync adapter has synchronized the y-doc.
    * If the y-doc has already been synchronized then the callback is executed immediately.
    *
-   * @param callback the callback to execute
-   * @return The event listener that waits for the sync event
+   * @param callback The callback to execute.
+   *
+   * @returns The event listener that waits for the sync event
    */
   public doAsSoonAsSynced(callback: () => void): Listener {
     if (this.isSynced()) {

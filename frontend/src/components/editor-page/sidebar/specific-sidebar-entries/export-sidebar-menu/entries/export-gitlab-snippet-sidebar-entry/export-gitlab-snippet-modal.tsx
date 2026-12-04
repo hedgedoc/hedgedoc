@@ -3,26 +3,28 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React, { useCallback, useMemo, useState } from 'react'
-import type { ModalVisibilityProps } from '../../../../../../common/modals/common-modal'
-import { CommonModal } from '../../../../../../common/modals/common-modal'
+import { Button, FormControl, FormGroup, FormLabel, FormText, Modal } from 'react-bootstrap'
+import { Github } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
+
+import { useNoteFilename } from '../../../../../../../hooks/common/use-note-filename'
+import { useNoteMarkdownContent } from '../../../../../../../hooks/common/use-note-markdown-content'
+import { useNoteTitle } from '../../../../../../../hooks/common/use-note-title'
+import { useOnInputChange } from '../../../../../../../hooks/common/use-on-input-change'
 import { useTranslatedText } from '../../../../../../../hooks/common/use-translated-text'
 import { IconGitlab } from '../../../../../../common/icons/additional/icon-gitlab'
-import { useOnInputChange } from '../../../../../../../hooks/common/use-on-input-change'
-import { Button, FormControl, FormGroup, FormLabel, FormText, Modal } from 'react-bootstrap'
 import { ExternalLink } from '../../../../../../common/links/external-link'
-import { useNoteMarkdownContent } from '../../../../../../../hooks/common/use-note-markdown-content'
-import { useNoteFilename } from '../../../../../../../hooks/common/use-note-filename'
+import type { ModalVisibilityProps } from '../../../../../../common/modals/common-modal'
+import { CommonModal } from '../../../../../../common/modals/common-modal'
 import { useUiNotifications } from '../../../../../../notifications/ui-notification-boundary'
 import { createSnippet, GitlabSnippetVisibility } from './create-snippet'
-import { Github } from 'react-bootstrap-icons'
-import { useNoteTitle } from '../../../../../../../hooks/common/use-note-title'
 
 /**
  * Renders the modal for exporting the note content to a GitLab snippet.
  *
- * @param show true to show the modal, false otherwise.
+ * @param show True to show the modal, false otherwise.
  * @param onHide Callback that is fired when the modal is about to be closed.
  */
 export const ExportGitlabSnippetModal: React.FC<ModalVisibilityProps> = ({ show, onHide }) => {
@@ -44,12 +46,12 @@ export const ExportGitlabSnippetModal: React.FC<ModalVisibilityProps> = ({ show,
   const textModalTitle = useTranslatedText('editor.importExport.export.title', { replace: { service: textService } })
   const textTokenLink = useTranslatedText('editor.importExport.service.gitlab.tokenLink')
   const textCreateButton = useTranslatedText('editor.importExport.export.createButton', {
-    replace: { shortName: textShortName }
+    replace: { shortName: textShortName },
   })
   const textNotificationButton = useTranslatedText('editor.importExport.export.notificationSuccessButton', {
     replace: {
-      shortName: textShortName
-    }
+      shortName: textShortName,
+    },
   })
 
   const changeGitlabUrl = useOnInputChange(setGitlabUrl)
@@ -74,12 +76,12 @@ export const ExportGitlabSnippetModal: React.FC<ModalVisibilityProps> = ({ show,
             icon: Github,
             buttons: [{ label: textNotificationButton, onClick: () => window.open(snippetUrl, '_blank') }],
             titleI18nOptions: {
-              replace: { shortName: textShortName }
+              replace: { shortName: textShortName },
             },
             contentI18nOptions: {
-              replace: { service: textService }
-            }
-          }
+              replace: { service: textService },
+            },
+          },
         )
         onHide?.()
       })
@@ -87,8 +89,8 @@ export const ExportGitlabSnippetModal: React.FC<ModalVisibilityProps> = ({ show,
         showErrorNotificationBuilder(
           'editor.importExport.export.notificationErrorTitle',
           { replace: { shortName: textShortName } },
-          true
-        )
+          true,
+        ),
       )
   }, [
     gitlabUrl,
@@ -103,7 +105,7 @@ export const ExportGitlabSnippetModal: React.FC<ModalVisibilityProps> = ({ show,
     dispatchUiNotification,
     textNotificationButton,
     textService,
-    onHide
+    onHide,
   ])
 
   return (

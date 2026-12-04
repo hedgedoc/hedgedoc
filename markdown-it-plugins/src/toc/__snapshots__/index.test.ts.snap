@@ -1,9 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
-/*
- * SPDX-FileCopyrightText: Original: (c) 2018 Fabio Zendhi Nagao / Modifications: (c) 2022 The HedgeDoc developers (see AUTHORS file)
- *
- * SPDX-License-Identifier: MIT
- */
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`toc ignores the levels in the placeholder if not sorted 1`] = `
 "<nav class="table-of-contents"><ol><li><a href="#head-1">Head 1</a><ol><li><a href="#head-2">Head 2</a><ol><li><a href="#head-3">Head 3</a><ol><li><a href="#head-4">Head 4</a></li></ol></li></ol></li></ol></li></ol></nav><h1>Head 1</h1>

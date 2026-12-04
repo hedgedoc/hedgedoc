@@ -3,16 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { PermissionLevel } from '@hedgedoc/commons';
-import { CanActivate, ExecutionContext, forwardRef, Inject, Injectable } from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
 
-import { extractNoteIdFromRequest } from '../api/utils/extract-note-id-from-request';
-import { CompleteRequest } from '../api/utils/request.type';
-import { ConsoleLoggerService } from '../logger/console-logger.service';
-import { NoteService } from '../notes/note.service';
-import { PermissionService } from './permission.service';
-import { PERMISSION_METADATA_KEY } from './require-permission.decorator';
+import { PermissionLevel } from '@hedgedoc/commons'
+import { CanActivate, ExecutionContext } from '@nestjs/common'
+import { forwardRef, Inject, Injectable } from '@nestjs/common'
+import { Reflector } from '@nestjs/core'
+
+import { extractNoteIdFromRequest } from '../api/utils/extract-note-id-from-request'
+import { CompleteRequest } from '../api/utils/request.type'
+import { ConsoleLoggerService } from '../logger/console-logger.service'
+import { NoteService } from '../notes/note.service'
+import { PermissionService } from './permission.service'
+import { PERMISSION_METADATA_KEY } from './require-permission.decorator'
 
 /**
  * This guard protects controller methods from access if the user has not the appropriate permissions.
@@ -33,7 +35,7 @@ export class PermissionsGuard implements CanActivate {
     @Inject(forwardRef(() => NoteService))
     private readonly noteService: NoteService,
   ) {
-    this.logger.setContext(PermissionsGuard.name);
+    this.logger.setContext(PermissionsGuard.name)
   }
 
   /**
@@ -42,54 +44,53 @@ export class PermissionsGuard implements CanActivate {
    * If no noteId can be extracted from the request and the required permission level is FULL
    * (meaning the user wants to create a note), it checks if the user may create a note.
    *
-   * @param context The execution context of the request
+   * @param context The execution context of the request.
+   *
    * @returns A promise that resolves to true if the user has the required permissions, false otherwise
    */
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const requiredAccessLevel = this.extractRequiredPermission(context);
-    const request: CompleteRequest = context.switchToHttp().getRequest();
-    const userId = request.userId;
+    const requiredAccessLevel = this.extractRequiredPermission(context)
+    const request: CompleteRequest = context.switchToHttp().getRequest()
+    const userId = request.userId
     if (userId === undefined) {
       // If the userId is not set, the request is not authenticated
       // This should never happen, as the SessionGuard should have protected this route
-      return false;
+      return false
     }
 
-    const noteId = await extractNoteIdFromRequest(request, this.noteService);
+    const noteId = await extractNoteIdFromRequest(request, this.noteService)
     if (noteId === undefined) {
       if (requiredAccessLevel === PermissionLevel.FULL) {
-        return await this.permissionsService.checkIfUserMayCreateNote(userId);
+        return await this.permissionsService.checkIfUserMayCreateNote(userId)
       } else {
         this.logger.error(
           'Could not find noteId for permission check. This should never happen. If you see this, please open an issue at https://github.com/hedgedoc/hedgedoc/issues',
-        );
-        return false;
+        )
+        return false
       }
     }
 
-    const userPermissionForNote = await this.permissionsService.determinePermission(userId, noteId);
-    return userPermissionForNote >= requiredAccessLevel;
+    const userPermissionForNote = await this.permissionsService.determinePermission(userId, noteId)
+    return userPermissionForNote >= requiredAccessLevel
   }
 
   /**
    * Extracts the required permission level from the metadata of the handler.
    * If no permission level is set, an error is thrown.
    *
-   * @param context The execution context of the request
+   * @param context The execution context of the request.
+   *
    * @returns The required permission level as defined
    */
   private extractRequiredPermission(context: ExecutionContext): PermissionLevel {
-    const requiredPermission = this.reflector.get<PermissionLevel>(
-      PERMISSION_METADATA_KEY,
-      context.getHandler(),
-    );
+    const requiredPermission = this.reflector.get<PermissionLevel>(PERMISSION_METADATA_KEY, context.getHandler())
     // If no requiredPermission are set this is probably an error and this guard should not let the request pass
     if (requiredPermission === undefined) {
       const message =
-        'Could not find requiredPermission metadata. This should never happen. If you see this, please open an issue at https://github.com/hedgedoc/hedgedoc/issues';
-      this.logger.error(message);
-      throw new Error(message);
+        'Could not find requiredPermission metadata. This should never happen. If you see this, please open an issue at https://github.com/hedgedoc/hedgedoc/issues'
+      this.logger.error(message)
+      throw new Error(message)
     }
-    return requiredPermission;
+    return requiredPermission
   }
 }

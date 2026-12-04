@@ -3,10 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { NoteMetadataInterface } from '@hedgedoc/commons'
+import { describe, it, expect } from '@jest/globals'
+
 import { initialState } from '../initial-state'
 import type { NoteDetails } from '../types'
 import { buildStateFromMetadataUpdate } from './build-state-from-metadata-update'
-import type { NoteMetadataInterface } from '@hedgedoc/commons'
 
 describe('build state from server permissions', () => {
   it('creates a new state with the given permissions', () => {
@@ -17,7 +20,7 @@ describe('build state from server permissions', () => {
         owner: null,
         sharedToGroups: [],
         sharedToUsers: [],
-        publiclyVisible: false
+        publiclyVisible: false,
       },
       editedBy: [],
       primaryAlias: 'test-id',
@@ -27,7 +30,7 @@ describe('build state from server permissions', () => {
       title: 'test',
       version: 2,
       createdAt: '2022-09-18T18:51:00.000+02:00',
-      updatedAt: '2022-09-18T18:52:00.000+02:00'
+      updatedAt: '2022-09-18T18:52:00.000+02:00',
     }
     expect(buildStateFromMetadataUpdate(state, metadata)).toStrictEqual({
       ...state,
@@ -36,7 +39,7 @@ describe('build state from server permissions', () => {
         owner: null,
         sharedToGroups: [],
         sharedToUsers: [],
-        publiclyVisible: false
+        publiclyVisible: false,
       },
       editedBy: [],
       primaryAlias: 'test-id',
@@ -44,7 +47,7 @@ describe('build state from server permissions', () => {
       title: 'test',
       version: 2,
       createdAt: '2022-09-18T18:51:00.000+02:00',
-      updatedAt: '2022-09-18T18:52:00.000+02:00'
+      updatedAt: '2022-09-18T18:52:00.000+02:00',
     })
   })
 })

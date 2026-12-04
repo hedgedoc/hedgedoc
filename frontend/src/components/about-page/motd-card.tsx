@@ -5,13 +5,12 @@
  */
 
 import { Card } from 'react-bootstrap'
-import { MotdContent } from '../motd/motd-content'
 import { Trans, useTranslation } from 'react-i18next'
-import { EditorToRendererCommunicatorContextProvider } from '../editor-page/render-context/editor-to-renderer-communicator-context-provider'
 
-/**
- * The card used in the about page, that shows the motd message.
- */
+import { EditorToRendererCommunicatorContextProvider } from '../editor-page/render-context/editor-to-renderer-communicator-context-provider'
+import { MotdContent } from '../motd/motd-content'
+
+/** The card used in the about page, that shows the motd message. */
 export const MotdCard: React.FC = () => {
   useTranslation()
 

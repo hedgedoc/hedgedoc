@@ -3,6 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { useCallback } from 'react'
+
 import { getGlobalState } from '../../../../../redux'
 import { Logger } from '../../../../../utils/logger'
 import { useEditorReceiveHandler } from '../../../../render-page/window-post-message-communicator/hooks/use-editor-receive-handler'
@@ -12,13 +15,13 @@ import { useCodemirrorReferenceContext } from '../../../change-content-context/c
 import type { CursorSelection } from '../../tool-bar/formatters/types/cursor-selection'
 import { useHandleUpload } from '../use-handle-upload'
 import { findRegexMatchInText } from './find-regex-match-in-text'
-import { useCallback } from 'react'
 
 const log = new Logger('useOnImageUpload')
 const imageWithPlaceholderLinkRegex = /!\[([^\]]*)]\(https:\/\/([^)]*)\)/g
 
 /**
- * Receives {@link CommunicationMessageType.IMAGE_UPLOAD image upload events} via iframe communication and processes the attached uploads.
+ * Receives {@link CommunicationMessageType.IMAGE_UPLOAD image upload events} via iframe communication and processes the
+ * attached uploads.
  */
 export const useOnImageUploadFromRenderer = (): void => {
   const [codeMirrorReference] = useCodemirrorReferenceContext()
@@ -47,8 +50,8 @@ export const useOnImageUploadFromRenderer = (): void => {
           })
           .catch((error) => log.error(error))
       },
-      [codeMirrorReference, handleUpload]
-    )
+      [codeMirrorReference, handleUpload],
+    ),
   )
 }
 
@@ -62,12 +65,14 @@ export interface ExtractResult {
  * Calculates the start and end cursor position of the right image placeholder in the current markdown content.
  *
  * @param lineIndex The index of the line to change in the current markdown content.
- * @param replacementIndexInLine If multiple image placeholders are present in the target line then this number describes the index of the wanted placeholder.
- * @return the calculated start and end position or undefined if no position could be determined
+ * @param replacementIndexInLine If multiple image placeholders are present in the target line then this number
+ *   describes the index of the wanted placeholder.
+ *
+ * @returns The calculated start and end position or undefined if no position could be determined
  */
 const findPlaceholderInMarkdownContent = (
   lineIndex: number | undefined,
-  replacementIndexInLine: number | undefined
+  replacementIndexInLine: number | undefined,
 ): ExtractResult => {
   if (lineIndex === undefined) {
     return {}
@@ -87,7 +92,7 @@ const findPlaceholderInMarkdownContent = (
     findImagePlaceholderInLine(
       currentMarkdownContentLines[actualLineIndex],
       lineStartIndex,
-      replacementIndexInLine ?? 0
+      replacementIndexInLine ?? 0,
     ) ?? {}
   )
 }
@@ -95,15 +100,17 @@ const findPlaceholderInMarkdownContent = (
 /**
  * Tries to find the right image placeholder in the given line.
  *
- * @param line The line that should be inspected
- * @param startIndexOfLine The absolute start index of the line in the document
- * @param replacementIndexInLine If multiple image placeholders are present in the target line then this number describes the index of the wanted placeholder.
- * @return the calculated start and end position or undefined if no position could be determined
+ * @param line The line that should be inspected.
+ * @param startIndexOfLine The absolute start index of the line in the document.
+ * @param replacementIndexInLine If multiple image placeholders are present in the target line then this number
+ *   describes the index of the wanted placeholder.
+ *
+ * @returns The calculated start and end position or undefined if no position could be determined
  */
 const findImagePlaceholderInLine = (
   line: string,
   startIndexOfLine: number,
-  replacementIndexInLine = 0
+  replacementIndexInLine = 0,
 ): ExtractResult | undefined => {
   const startOfImageTag = findRegexMatchInText(line, imageWithPlaceholderLinkRegex, replacementIndexInLine)
   if (startOfImageTag === undefined || startOfImageTag.index === undefined) {
@@ -115,9 +122,9 @@ const findImagePlaceholderInLine = (
   return {
     cursorSelection: {
       from,
-      to
+      to,
     },
     alt: startOfImageTag[1],
-    title: startOfImageTag[2]
+    title: startOfImageTag[2],
   }
 }

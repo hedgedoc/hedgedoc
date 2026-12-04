@@ -3,8 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ApiResponse } from './api-response'
+
+import { describe, it, expect } from '@jest/globals'
 import { Mock } from 'ts-mockery'
+
+import { ApiResponse } from './api-response'
 
 describe('ApiResponse', () => {
   it('getResponse returns input response', () => {
@@ -18,7 +21,7 @@ describe('ApiResponse', () => {
       const mockHeaders = new Headers()
       mockHeaders.set('Content-Type', 'text/invalid')
       const mockResponse = Mock.of<Response>({
-        headers: mockHeaders
+        headers: mockHeaders,
       })
       const responseObj = new ApiResponse(mockResponse)
       await expect(responseObj.asParsedJsonObject()).rejects.toThrow('Response body does not seem to be JSON encoded')
@@ -28,13 +31,13 @@ describe('ApiResponse', () => {
       const mockHeaders = new Headers()
       mockHeaders.set('Content-Type', 'application/json')
       const mockBody = {
-        Hedgy: '🦔'
+        Hedgy: '🦔',
       }
       const mockResponse = Mock.of<Response>({
         headers: mockHeaders,
         json(): Promise<typeof mockBody> {
           return Promise.resolve(mockBody)
-        }
+        },
       })
       const responseObj = new ApiResponse(mockResponse)
       await expect(responseObj.asParsedJsonObject()).resolves.toEqual(mockBody)

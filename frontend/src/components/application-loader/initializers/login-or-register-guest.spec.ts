@@ -5,23 +5,25 @@
  */
 
 import { AuthProviderType } from '@hedgedoc/commons'
-import { clearCsrfToken } from '../../../redux/csrf-token/methods'
-import { store } from '../../../redux'
-import { clearUser } from '../../../redux/user/methods'
-import { loginOrRegisterGuest } from './login-or-register-guest'
+import { describe, it, expect, beforeAll, beforeEach, afterAll, jest } from '@jest/globals'
 import { Mock } from 'ts-mockery'
+
+import { store } from '../../../redux'
+import { clearCsrfToken } from '../../../redux/csrf-token/methods'
+import { clearUser } from '../../../redux/user/methods'
 import { LocalStorageKey } from '../../../utils/local-storage-key'
+import { loginOrRegisterGuest } from './login-or-register-guest'
 
 const mockResponses = {
   '/api/private/csrf/token': Mock.of<Response>({
     ok: true,
     status: 200,
-    json: () => Promise.resolve({ token: 'csrf-token' })
+    json: () => Promise.resolve({ token: 'csrf-token' }),
   }),
   '/api/private/auth/guest/register': Mock.of<Response>({
     status: 201,
     headers: Mock.of<Headers>({ get: () => 'application/json' }),
-    json: () => Promise.resolve({ uuid: 'guest-xyz' })
+    json: () => Promise.resolve({ uuid: 'guest-xyz' }),
   }),
   '/api/private/me': Mock.of<Response>({
     status: 200,
@@ -32,9 +34,9 @@ const mockResponses = {
         displayName: 'Guest XYZ',
         photoUrl: null,
         authProvider: AuthProviderType.GUEST,
-        email: null
-      })
-  })
+        email: null,
+      }),
+  }),
 }
 
 describe('loginOrRegisterGuest', () => {
@@ -68,7 +70,7 @@ describe('loginOrRegisterGuest', () => {
       displayName: 'Guest XYZ',
       photoUrl: null,
       authProvider: AuthProviderType.GUEST,
-      email: null
+      email: null,
     })
     const fetchCalls = jest.mocked(global.fetch).mock.calls.map(([url]) => url)
     expect(fetchCalls).toStrictEqual(['/api/private/csrf/token', '/api/private/auth/guest/register', '/api/private/me'])

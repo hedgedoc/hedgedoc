@@ -12,7 +12,7 @@ describe('Delete note', () => {
 
   it('correctly deletes a note', () => {
     cy.intercept('DELETE', `api/private/notes/${testNoteId}`, {
-      statusCode: 204
+      statusCode: 204,
     })
     cy.getByCypressId('sidebar.deleteNote.button').click()
     cy.getByCypressId('sidebar.deleteNote.modal').should('be.visible')
@@ -24,7 +24,7 @@ describe('Delete note', () => {
 
   it('displays an error notification if something goes wrong', () => {
     cy.intercept('DELETE', `api/private/notes/${testNoteId}`, {
-      statusCode: 400
+      statusCode: 400,
     })
     cy.getByCypressId('sidebar.deleteNote.button').click()
     cy.getByCypressId('sidebar.deleteNote.modal').should('be.visible')

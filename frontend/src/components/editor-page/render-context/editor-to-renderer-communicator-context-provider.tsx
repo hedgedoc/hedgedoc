@@ -5,19 +5,23 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ORIGIN, useBaseUrl } from '../../../hooks/common/use-base-url'
-import { EditorToRendererCommunicator } from '../../render-page/window-post-message-communicator/editor-to-renderer-communicator'
+
 import type { PropsWithChildren } from 'react'
 import React, { createContext, useContext, useEffect, useMemo } from 'react'
 import { v4 as uuid } from 'uuid'
 
+import { ORIGIN, useBaseUrl } from '../../../hooks/common/use-base-url'
+import { EditorToRendererCommunicator } from '../../render-page/window-post-message-communicator/editor-to-renderer-communicator'
+
 const EditorToRendererCommunicatorContext = createContext<EditorToRendererCommunicator | undefined>(undefined)
 
 /**
- * Provides the {@link EditorToRendererCommunicator editor to renderer iframe communicator} that is set by a {@link EditorToRendererCommunicatorContextProvider context provider}.
+ * Provides the {@link EditorToRendererCommunicator editor to renderer iframe communicator} that is set by a
+ * {@link EditorToRendererCommunicatorContextProvider context provider}.
  *
- * @return the received communicator
- * @throws {Error} if no communicator was received
+ * @returns The received communicator
+ *
+ * @throws {Error} If no communicator was received
  */
 export const useEditorToRendererCommunicator = (): EditorToRendererCommunicator => {
   const communicatorFromContext = useContext(EditorToRendererCommunicatorContext)
@@ -27,15 +31,13 @@ export const useEditorToRendererCommunicator = (): EditorToRendererCommunicator 
   return communicatorFromContext
 }
 
-/**
- * Provides a {@link EditorToRendererCommunicator editor to renderer communicator} for the child components via Context.
- */
+/** Provides a {@link EditorToRendererCommunicator editor to renderer communicator} for the child components via Context. */
 export const EditorToRendererCommunicatorContextProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const rendererUrl = useBaseUrl(ORIGIN.RENDERER)
 
   const communicator = useMemo<EditorToRendererCommunicator>(
     () => new EditorToRendererCommunicator(uuid(), new URL(rendererUrl).origin),
-    [rendererUrl]
+    [rendererUrl],
   )
 
   useEffect(() => {

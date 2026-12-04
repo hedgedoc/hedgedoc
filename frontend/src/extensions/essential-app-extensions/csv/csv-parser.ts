@@ -7,9 +7,10 @@
 /**
  * Parses a given text as comma separated values (CSV).
  *
- * @param csvText The raw csv text
- * @param csvColumnDelimiter The delimiter for the columns
- * @return the values splitted by rows and columns
+ * @param csvText The raw csv text.
+ * @param csvColumnDelimiter The delimiter for the columns.
+ *
+ * @returns The values splitted by rows and columns
  */
 export const parseCsv = (csvText: string, csvColumnDelimiter: string): string[][] => {
   const rows = csvText.split('\n')
@@ -23,8 +24,9 @@ export const parseCsv = (csvText: string, csvColumnDelimiter: string): string[][
 /**
  * Escapes regex characters in the given string, so it can be used as literal string in another regex.
  *
- * @param unsafe The unescaped string
- * @return The escaped string
+ * @param unsafe The unescaped string.
+ *
+ * @returns The escaped string
  */
 const escapeRegexCharacters = (unsafe: string): string => {
   return unsafe.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

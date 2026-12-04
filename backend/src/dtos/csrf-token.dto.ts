@@ -3,7 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { CsrfTokenSchema } from '@hedgedoc/commons';
-import { createZodDto } from 'nestjs-zod';
+
+import { CsrfTokenSchema } from '@hedgedoc/commons'
+import { createZodDto } from 'nestjs-zod'
 
 export class CsrfTokenDto extends createZodDto(CsrfTokenSchema) {}

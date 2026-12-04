@@ -3,9 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { LocalStorageKey } from '../../../utils/local-storage-key'
+
 import { setDarkModePreference } from '../../../redux/dark-mode/methods'
 import { DarkModePreference } from '../../../redux/dark-mode/types'
+import { LocalStorageKey } from '../../../utils/local-storage-key'
 import { Logger } from '../../../utils/logger'
 
 const logger = new Logger('Dark mode initializer')
@@ -14,7 +15,7 @@ const logger = new Logger('Dark mode initializer')
  * Loads the saved dark mode setting or tries to derive it from the browser settings.
  * The result is saved in the global application state.
  *
- * @return A promise that resolves as soon as the dark mode has been loaded.
+ * @returns A promise that resolves as soon as the dark mode has been loaded.
  */
 export const loadDarkMode = (): Promise<void> => {
   setDarkModePreference(fetchDarkModeFromLocalStorage())
@@ -24,8 +25,8 @@ export const loadDarkMode = (): Promise<void> => {
 /**
  * Tries to read the saved dark mode settings from the browser local storage.
  *
- * @return {@link true} if the local storage has saved that the user prefers dark mode.
- *         {@link false} if the user doesn't prefer dark mode or if the value couldn't be read from local storage.
+ * @returns {@link true} If the local storage has saved that the user prefers dark mode.
+ *   {@link false} if the user doesn't prefer dark mode or if the value couldn't be read from local storage.
  */
 const fetchDarkModeFromLocalStorage = (): DarkModePreference => {
   try {

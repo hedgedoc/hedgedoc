@@ -3,6 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+import { describe, it, expect } from '@jest/globals'
+
 import { parseCsv } from './csv-parser'
 
 describe('test CSV parser', () => {
@@ -11,7 +13,7 @@ describe('test CSV parser', () => {
     const expected = [
       ['A', 'B', 'C'],
       ['D', 'E', 'F'],
-      ['G', 'H', 'I']
+      ['G', 'H', 'I'],
     ]
     expect(parseCsv(input, ';')).toEqual(expected)
   })
@@ -20,7 +22,7 @@ describe('test CSV parser', () => {
     const input = 'A;B;C\n\nG;H;I'
     const expected = [
       ['A', 'B', 'C'],
-      ['G', 'H', 'I']
+      ['G', 'H', 'I'],
     ]
     expect(parseCsv(input, ';')).toEqual(expected)
   })

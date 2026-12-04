@@ -3,16 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useCallback, useState } from 'react'
+
 import { useBooleanState } from '../../../../hooks/common/use-boolean-state'
 import type { ImageDetails } from '../../../render-page/window-post-message-communicator/rendering-message'
 import { useExtensionEventEmitterHandler } from '../../hooks/use-extension-event-emitter'
 import { SHOW_IMAGE_LIGHTBOX_EVENT_NAME } from './event-emitting-proxy-image-frame'
 import { ImageLightboxModal } from './image-lightbox-modal'
-import React, { useCallback, useState } from 'react'
 
-/**
- * Handles messages from the render in the iframe to open a {@link ImageLightboxModal}.
- */
+/** Handles messages from the render in the iframe to open a {@link ImageLightboxModal}. */
 export const CommunicatorImageLightbox: React.FC = () => {
   const [lightboxDetails, setLightboxDetails] = useState<ImageDetails | undefined>(undefined)
   const [modalVisibility, showModal, closeModal] = useBooleanState()
@@ -22,7 +22,7 @@ export const CommunicatorImageLightbox: React.FC = () => {
       setLightboxDetails?.(values)
       showModal()
     },
-    [showModal]
+    [showModal],
   )
 
   useExtensionEventEmitterHandler(SHOW_IMAGE_LIGHTBOX_EVENT_NAME, handler)

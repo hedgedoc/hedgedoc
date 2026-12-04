@@ -3,6 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+import { describe, it, expect } from '@jest/globals'
+
 import { initialState } from '../initial-state'
 import { buildStateFromFirstHeadingUpdate } from './build-state-from-first-heading-update'
 
@@ -12,8 +14,8 @@ jest.mock(
   () =>
     ({
       ...jest.requireActual('@hedgedoc/commons'),
-      generateNoteTitle: () => 'generated title'
-    }) as Record<string, unknown>
+      generateNoteTitle: () => 'generated title',
+    }) as Record<string, unknown>,
 )
 
 describe('build state from first heading update', () => {

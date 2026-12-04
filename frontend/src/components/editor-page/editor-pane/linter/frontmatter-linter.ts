@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { Linter } from './linter'
+
 import type { Diagnostic } from '@codemirror/lint'
 import type { EditorView } from '@codemirror/view'
 import { extractFrontmatter, parseNoteFrontmatter, parseTagsField } from '@hedgedoc/commons'
 import { t } from 'i18next'
+
+import type { Linter } from './linter'
 
 /**
  * Creates a {@link Linter linter} for the yaml frontmatter.
@@ -31,7 +33,7 @@ export class FrontmatterLinter implements Linter {
       return this.createReplaceSingleStringTagsDiagnostic(
         frontmatterParseResult.rawTagsField,
         frontmatterLines,
-        startOfYaml
+        startOfYaml,
       )
     }
     return []
@@ -41,22 +43,22 @@ export class FrontmatterLinter implements Linter {
     startOfYaml: number,
     endOfYaml: number,
     error: Error,
-    severity: 'error' | 'warning'
+    severity: 'error' | 'warning',
   ): Diagnostic[] {
     return [
       {
         from: startOfYaml,
         to: endOfYaml,
         message: error.message,
-        severity: severity
-      }
+        severity: severity,
+      },
     ]
   }
 
   private createReplaceSingleStringTagsDiagnostic(
     rawTags: unknown,
     frontmatterLines: string[],
-    startOfYaml: number
+    startOfYaml: number,
   ): Diagnostic[] {
     const tags = this.parseDeprecatedTags(rawTags)
     const replacedText = `tags:\n- ${tags.join('\n- ')}`
@@ -73,14 +75,14 @@ export class FrontmatterLinter implements Linter {
             name: t('editor.linter.defaultAction'),
             apply: (view: EditorView, from: number, to: number) => {
               view.dispatch({
-                changes: { from, to, insert: replacedText }
+                changes: { from, to, insert: replacedText },
               })
-            }
-          }
+            },
+          },
         ],
         message: t('editor.linter.frontmatter-tags'),
-        severity: 'warning'
-      }
+        severity: 'warning',
+      },
     ]
   }
 

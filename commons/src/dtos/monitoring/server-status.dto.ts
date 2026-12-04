@@ -5,47 +5,29 @@
  */
 
 import { z } from 'zod'
+
 import { ServerVersionSchema } from './server-version.dto.js'
 
 export const ServerStatusSchema = z
   .object({
     serverVersion: ServerVersionSchema,
-    onlineNotes: z
-      .number()
-      .positive()
-      .describe('Number of notes that are currently being worked on'),
-    onlineUsers: z
-      .number()
-      .positive()
-      .describe('Number of user that are currently working on notes'),
+    onlineNotes: z.number().positive().describe('Number of notes that are currently being worked on'),
+    onlineUsers: z.number().positive().describe('Number of user that are currently working on notes'),
     distinctOnlineUsers: z
       .number()
       .positive()
-      .describe(
-        'Number of user that are currently working on notes. Each user only counts only once.',
-      ),
+      .describe('Number of user that are currently working on notes. Each user only counts only once.'),
     notesCount: z.number().positive().describe('Number of notes on the instance'),
     registeredUsers: z.number().positive().describe('Number of user that are currently registered'),
-    onlineRegisteredUsers: z
-      .number()
-      .positive()
-      .describe('Number of user that are currently registered and online'),
+    onlineRegisteredUsers: z.number().positive().describe('Number of user that are currently registered and online'),
     distinctOnlineRegisteredUsers: z
       .number()
       .positive()
-      .describe(
-        'Number of user that are currently registered and online. Each user only counts only once.',
-      ),
+      .describe('Number of user that are currently registered and online. Each user only counts only once.'),
     isConnectionBusy: z.boolean().describe('If the connection is currently busy'),
-    connectionSocketQueueLength: z
-      .number()
-      .positive()
-      .describe('Number of connections in the queue'),
+    connectionSocketQueueLength: z.number().positive().describe('Number of connections in the queue'),
     isDisconnectBusy: z.boolean().describe('If the connection is currently busy'),
-    disconnectSocketQueueLength: z
-      .number()
-      .positive()
-      .describe('Number of disconnections in the queue'),
+    disconnectSocketQueueLength: z.number().positive().describe('Number of disconnections in the queue'),
   })
   .describe('The server status of the HedgeDoc instance.')
 

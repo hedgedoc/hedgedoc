@@ -12,8 +12,9 @@ const TRANSLATIONS_FILE = resolve(import.meta.dirname, '../locales/en.json')
 /**
  * Recursively traverses the given JS object and collects all keys in dot-notation.
  *
- * @param translations {Object} The input object to traverse
+ * @param translations {Object} The input object to traverse.
  * @param prefix {string} The optional prefix to use in front of the current keys, used for recursive calls.
+ *
  * @returns {Set<string>} A set of collected keys in dot-notation
  */
 const collectTranslationKeys = (translations, prefix = '') => {
@@ -37,8 +38,9 @@ const collectTranslationKeys = (translations, prefix = '') => {
  * Extracts the string content from a AST node like a method argument.
  * This also tries to resolve template strings if possible.
  *
- * @param node The AST node
- * @returns {undefined|string} The string content from the given node or undefined if not found
+ * @param node The AST node.
+ *
+ * @returns {undefined | string} The string content from the given node or undefined if not found
  */
 const getStaticString = (node) => {
   if (node?.type === 'Literal' && typeof node.value === 'string') {
@@ -53,8 +55,9 @@ const getStaticString = (node) => {
 /**
  * Returns the i18nKey attribute from <Trans> JSX components for a given AST node.
  *
- * @param node The AST node
- * @returns {string|undefined} Either the attribute value as a string or undefined for non-matching JSX components
+ * @param node The AST node.
+ *
+ * @returns {string | undefined} Either the attribute value as a string or undefined for non-matching JSX components
  */
 const getTransKeyNode = (node) => {
   if (node.name.type !== 'JSXIdentifier' || node.name.name !== 'Trans') {
@@ -62,7 +65,7 @@ const getTransKeyNode = (node) => {
   }
   const attribute = node.attributes.find(
     (candidate) =>
-      candidate.type === 'JSXAttribute' && candidate.name.type === 'JSXIdentifier' && candidate.name.name === 'i18nKey'
+      candidate.type === 'JSXAttribute' && candidate.name.type === 'JSXIdentifier' && candidate.name.name === 'i18nKey',
   )
   if (!attribute?.value) {
     return undefined
@@ -77,12 +80,12 @@ export const translationKeysRule = {
   meta: {
     type: 'problem',
     docs: {
-      description: 'Checks that used translation keys exist in en.json'
+      description: 'Checks that used translation keys exist in en.json',
     },
     schema: [],
     messages: {
-      missing: "Translation key '{{key}}' does not exist in locales/en.json."
-    }
+      missing: "Translation key '{{key}}' does not exist in locales/en.json.",
+    },
   },
   createOnce(context) {
     const validateTranslationKey = (node) => {
@@ -91,7 +94,7 @@ export const translationKeysRule = {
         context.report({
           node,
           messageId: 'missing',
-          data: { key }
+          data: { key },
         })
       }
     }
@@ -110,7 +113,7 @@ export const translationKeysRule = {
         if (translationKeyNode) {
           validateTranslationKey(translationKeyNode)
         }
-      }
+      },
     }
-  }
+  },
 }

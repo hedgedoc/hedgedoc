@@ -4,9 +4,10 @@
  * SPDX-License-Identifier: MIT
  */
 
-import MarkdownIt from 'markdown-it/lib/index.js'
-import { toc } from './plugin.js'
 import { describe, expect, it, jest } from '@jest/globals'
+import MarkdownIt from 'markdown-it/lib/index.js'
+
+import { toc } from './plugin.js'
 
 describe('toc', () => {
   const simpleContent = `
@@ -146,7 +147,7 @@ describe('toc', () => {
     const callback = jest.fn()
     const markdownIt = new MarkdownIt().use(toc, { callback })
     markdownIt.render(simpleContent)
-    expect(callback).toBeCalledWith({
+    expect(callback).toHaveBeenCalledWith({
       children: [
         {
           children: [

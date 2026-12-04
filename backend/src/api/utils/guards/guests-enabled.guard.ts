@@ -3,12 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { PermissionLevel } from '@hedgedoc/commons';
-import { CanActivate, Inject, Injectable } from '@nestjs/common';
 
-import noteConfiguration, { NoteConfig } from '../../../config/note.config';
-import { FeatureDisabledError } from '../../../errors/errors';
-import { ConsoleLoggerService } from '../../../logger/console-logger.service';
+import { PermissionLevel } from '@hedgedoc/commons'
+import { CanActivate } from '@nestjs/common'
+import { Inject, Injectable } from '@nestjs/common'
+
+import { NoteConfig } from '../../../config/note.config'
+import noteConfiguration from '../../../config/note.config'
+import { FeatureDisabledError } from '../../../errors/errors'
+import { ConsoleLoggerService } from '../../../logger/console-logger.service'
 
 @Injectable()
 export class GuestsEnabledGuard implements CanActivate {
@@ -17,17 +20,13 @@ export class GuestsEnabledGuard implements CanActivate {
     @Inject(noteConfiguration.KEY)
     private noteConfig: NoteConfig,
   ) {
-    this.logger.setContext(GuestsEnabledGuard.name);
+    this.logger.setContext(GuestsEnabledGuard.name)
   }
 
   canActivate(): boolean {
     if (this.noteConfig.permissions.maxGuestLevel === PermissionLevel.DENY) {
-      throw new FeatureDisabledError(
-        'Guest usage is disabled',
-        this.logger.getContext(),
-        'canActivate',
-      );
+      throw new FeatureDisabledError('Guest usage is disabled', this.logger.getContext(), 'canActivate')
     }
-    return true;
+    return true
   }
 }

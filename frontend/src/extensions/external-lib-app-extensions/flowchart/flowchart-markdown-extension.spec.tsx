@@ -3,13 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { describe, it, expect, beforeAll, afterAll } from '@jest/globals'
+import { render } from '@testing-library/react'
+import React from 'react'
+
 import type { CodeProps } from '../../../components/markdown-renderer/replace-components/code-block-component-replacer'
 import { TestMarkdownRenderer } from '../../../components/markdown-renderer/test-utils/test-markdown-renderer'
 import { mockI18n } from '../../../test-utils/mock-i18n'
 import * as Flowchart from '../flowchart/flowchart'
 import { FlowchartMarkdownExtension } from './flowchart-markdown-extension'
-import { render } from '@testing-library/react'
-import React from 'react'
 
 jest.mock('../flowchart/flowchart')
 
@@ -36,7 +39,7 @@ describe('Flowchart markdown extensions', () => {
       <TestMarkdownRenderer
         extensions={[new FlowchartMarkdownExtension()]}
         content={'```flow\nst=>start: Start\ne=>end: End\nst->e\n```'}
-      />
+      />,
     )
     expect(view.container).toMatchSnapshot()
   })

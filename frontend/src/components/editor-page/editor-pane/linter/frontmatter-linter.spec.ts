@@ -3,16 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { Diagnostic } from '@codemirror/lint'
+import { describe, it, expect, beforeAll, jest } from '@jest/globals'
+import { t } from 'i18next'
+
 import { mockI18n } from '../../../../test-utils/mock-i18n'
 import { FrontmatterLinter } from './frontmatter-linter'
-import type { Diagnostic } from '@codemirror/lint'
-import { t } from 'i18next'
 import { mockEditorView } from './mock-editor-view'
 
 const testFrontmatterLinter = (
   editorContent: string,
   expectedDiagnostics: Partial<Diagnostic>,
-  expectedReplacement?: string
+  expectedReplacement?: string,
 ): void => {
   const frontmatterLinter = new FrontmatterLinter()
   const editorView = mockEditorView(editorContent)
@@ -26,13 +29,15 @@ const testFrontmatterLinter = (
     expect(calculatedDiagnostics[0].actions).toHaveLength(1)
     expect(calculatedDiagnostics[0].actions?.[0].name).toEqual(t('editor.linter.defaultAction'))
     calculatedDiagnostics[0].actions?.[0].apply(editorView, calculatedDiagnostics[0].from, calculatedDiagnostics[0].to)
-    expect(spy).toHaveBeenCalledWith({
-      changes: {
-        from: calculatedDiagnostics[0].from,
-        to: calculatedDiagnostics[0].to,
-        insert: expectedReplacement
-      }
-    })
+    expect(spy.mock.calls).toContainEqual([
+      {
+        changes: {
+          from: calculatedDiagnostics[0].from,
+          to: calculatedDiagnostics[0].to,
+          insert: expectedReplacement,
+        },
+      },
+    ])
   }
 }
 
@@ -47,9 +52,9 @@ describe('FrontmatterLinter', () => {
         {
           from: 4,
           to: 11,
-          severity: 'warning'
+          severity: 'warning',
         },
-        'tags:\n- a'
+        'tags:\n- a',
       )
     })
     it('(one, but a number)', () => {
@@ -58,9 +63,9 @@ describe('FrontmatterLinter', () => {
         {
           from: 4,
           to: 11,
-          severity: 'warning'
+          severity: 'warning',
         },
-        'tags:\n- 1'
+        'tags:\n- 1',
       )
     })
     it('(multiple)', () => {
@@ -69,9 +74,9 @@ describe('FrontmatterLinter', () => {
         {
           from: 4,
           to: 16,
-          severity: 'warning'
+          severity: 'warning',
         },
-        'tags:\n- 123\n- a'
+        'tags:\n- 123\n- a',
       )
     })
   })
@@ -85,7 +90,7 @@ describe('FrontmatterLinter', () => {
     testFrontmatterLinter('---\n1\n  2: 3\n---', {
       from: 4,
       to: 12,
-      severity: 'error'
+      severity: 'error',
     })
   })
 })

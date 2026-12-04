@@ -3,17 +3,20 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { mockI18n } from '../../../../../test-utils/mock-i18n'
-import { EditorAppBar } from './editor-app-bar'
+
 import type {
   LoginUserInfoInterface,
   NoteGroupPermissionEntryInterface,
-  NoteUserPermissionEntryInterface
+  NoteUserPermissionEntryInterface,
 } from '@hedgedoc/commons'
+import { describe, it, expect, beforeAll, afterAll } from '@jest/globals'
 import { render } from '@testing-library/react'
 import type { PropsWithChildren } from 'react'
 import React from 'react'
+
 import { mockAppState } from '../../../../../test-utils/mock-app-state'
+import { mockI18n } from '../../../../../test-utils/mock-i18n'
+import { EditorAppBar } from './editor-app-bar'
 
 jest.mock('../../../../../components/layout/app-bar/base-app-bar', () => ({
   __esModule: true,
@@ -23,7 +26,7 @@ jest.mock('../../../../../components/layout/app-bar/base-app-bar', () => ({
       <div>{children}</div>
       <span>last part</span>
     </div>
-  )
+  ),
 }))
 jest.mock('../../../../../hooks/common/use-application-state')
 
@@ -35,28 +38,30 @@ const mockedCommonAppState = {
       sharedToGroups: [
         {
           groupName: '_EVERYONE',
-          canEdit: false
-        }
+          canEdit: false,
+        },
       ] as NoteGroupPermissionEntryInterface[],
       sharedToUsers: [] as NoteUserPermissionEntryInterface[],
-      publiclyVisible: false
-    }
+      publiclyVisible: false,
+    },
   },
   user: {
-    username: 'test'
-  } as LoginUserInfoInterface
+    username: 'test',
+  } as LoginUserInfoInterface,
 }
 
 describe('app bar', () => {
   beforeAll(mockI18n)
-  afterAll(() => jest.restoreAllMocks())
+  afterAll(() => {
+    jest.restoreAllMocks()
+  })
 
   it('contains note title when editor is synced', () => {
     mockAppState({
       ...mockedCommonAppState,
       realtimeStatus: {
-        isSynced: true
-      }
+        isSynced: true,
+      },
     })
     const view = render(<EditorAppBar />)
     expect(view.container).toMatchSnapshot()
@@ -66,8 +71,8 @@ describe('app bar', () => {
     mockAppState({
       ...mockedCommonAppState,
       realtimeStatus: {
-        isSynced: false
-      }
+        isSynced: false,
+      },
     })
     const view = render(<EditorAppBar />)
     expect(view.container).toMatchSnapshot()
@@ -77,9 +82,9 @@ describe('app bar', () => {
     mockAppState({
       ...mockedCommonAppState,
       realtimeStatus: {
-        isSynced: true
+        isSynced: true,
       },
-      user: null
+      user: null,
     })
     const view = render(<EditorAppBar />)
     expect(view.container).toMatchSnapshot()

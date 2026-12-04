@@ -20,9 +20,9 @@ Cypress.Commands.add('getByCypressId', (id: string) => {
 Cypress.Commands.add(
   'findByCypressId',
   {
-    prevSubject: 'element'
+    prevSubject: 'element',
   },
   (parent: JQuery<HTMLElement>, id: string) => {
     return cy.wrap(parent).find(`[${CYPRESS_ATTR}="${id}"]`)
-  }
+  },
 )

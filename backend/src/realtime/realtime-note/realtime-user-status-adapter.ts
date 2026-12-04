@@ -3,26 +3,26 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Message, MessageTransporter, MessageType, RealtimeUser } from '@hedgedoc/commons';
-import { Listener } from 'eventemitter2';
 
-export type OtherAdapterCollector = () => RealtimeUserStatusAdapter[];
+import { Message, MessageTransporter, RealtimeUser } from '@hedgedoc/commons'
+import { MessageType } from '@hedgedoc/commons'
+import { Listener } from 'eventemitter2'
 
-/**
- * Saves the current realtime status of a specific client and sends updates of changes to other clients.
- */
+export type OtherAdapterCollector = () => RealtimeUserStatusAdapter[]
+
+/** Saves the current realtime status of a specific client and sends updates of changes to other clients. */
 export class RealtimeUserStatusAdapter {
-  private readonly realtimeUser: RealtimeUser;
+  private readonly realtimeUser: RealtimeUser
 
   /**
    * Creates a new realtime user status adapter.
    *
-   * @param username the username of the user, or null if the user is a guest
-   * @param displayName the display name of the user
-   * @param authorStyle the style index of the author
-   * @param collectOtherAdapters a function that returns all other adapters to send updates to
-   * @param messageTransporter the message transporter to use for sending messages
-   * @param acceptCursorUpdateProvider a function that returns whether cursor updates should be accepted
+   * @param username The username of the user, or null if the user is a guest.
+   * @param displayName The display name of the user.
+   * @param authorStyle The style index of the author.
+   * @param collectOtherAdapters A function that returns all other adapters to send updates to.
+   * @param messageTransporter The message transporter to use for sending messages.
+   * @param acceptCursorUpdateProvider A function that returns whether cursor updates should be accepted.
    */
   constructor(
     private readonly username: string | null,
@@ -32,14 +32,14 @@ export class RealtimeUserStatusAdapter {
     private messageTransporter: MessageTransporter,
     private acceptCursorUpdateProvider: () => boolean,
   ) {
-    this.realtimeUser = this.createInitialRealtimeUserState();
-    this.bindRealtimeUserStateEvents();
+    this.realtimeUser = this.createInitialRealtimeUserState()
+    this.bindRealtimeUserStateEvents()
   }
 
   /**
-   * Returns the current realtime user state
+   * Returns the current realtime user state.
    *
-   * @returns the current realtime user state
+   * @returns The current realtime user state
    */
   private createInitialRealtimeUserState(): RealtimeUser {
     return {
@@ -53,87 +53,85 @@ export class RealtimeUserStatusAdapter {
             from: 0,
             to: 0,
           },
-    };
+    }
   }
 
-  /**
-   * Registers the listeners for the realtime user state events
-   */
+  /** Registers the listeners for the realtime user state events. */
   private bindRealtimeUserStateEvents(): void {
     const transporterMessagesListener = this.messageTransporter.on(
       MessageType.REALTIME_USER_SINGLE_UPDATE,
       (message: Message<MessageType.REALTIME_USER_SINGLE_UPDATE>) => {
-        this.realtimeUser.cursor = this.acceptCursorUpdateProvider() ? message.payload : null;
+        this.realtimeUser.cursor = this.acceptCursorUpdateProvider() ? message.payload : null
         this.collectOtherAdapters()
           .filter((adapter) => adapter !== this)
-          .forEach((adapter) => adapter.sendCompleteStateToClient());
+          .forEach((adapter) => adapter.sendCompleteStateToClient())
       },
       { objectify: true },
-    ) as Listener;
+    ) as Listener
 
     const transporterRequestMessageListener = this.messageTransporter.on(
       MessageType.REALTIME_USER_STATE_REQUEST,
       () => {
-        this.sendCompleteStateToClient();
+        this.sendCompleteStateToClient()
       },
       { objectify: true },
-    ) as Listener;
+    ) as Listener
 
     const clientRemoveListener = this.messageTransporter.on(
       'disconnected',
       () => {
         this.collectOtherAdapters()
           .filter((adapter) => adapter !== this)
-          .forEach((adapter) => adapter.sendCompleteStateToClient());
+          .forEach((adapter) => adapter.sendCompleteStateToClient())
       },
       {
         objectify: true,
       },
-    ) as Listener;
+    ) as Listener
 
     const realtimeUserSetActivityListener = this.messageTransporter.on(
       MessageType.REALTIME_USER_SET_ACTIVITY,
       (message: Message<MessageType.REALTIME_USER_SET_ACTIVITY>) => {
         if (this.realtimeUser.active === message.payload.active) {
-          return;
+          return
         }
-        this.realtimeUser.active = message.payload.active;
+        this.realtimeUser.active = message.payload.active
         this.collectOtherAdapters()
           .filter((adapter) => adapter !== this)
-          .forEach((adapter) => adapter.sendCompleteStateToClient());
+          .forEach((adapter) => adapter.sendCompleteStateToClient())
       },
       { objectify: true },
-    ) as Listener;
+    ) as Listener
 
     this.messageTransporter.on('disconnected', () => {
-      transporterMessagesListener?.off();
-      transporterRequestMessageListener.off();
-      clientRemoveListener.off();
-      realtimeUserSetActivityListener.off();
-    });
+      transporterMessagesListener?.off()
+      transporterRequestMessageListener.off()
+      clientRemoveListener.off()
+      realtimeUserSetActivityListener.off()
+    })
   }
 
   /**
-   * Gets the current real-time user state if the message transporter is ready
+   * Gets the current real-time user state if the message transporter is ready.
    *
-   * @returns the current real-time user state or undefined if the transporter is not ready
+   * @returns The current real-time user state or undefined if the transporter is not ready
    */
   private getSendableState(): RealtimeUser | undefined {
-    return this.messageTransporter.isReady() ? this.realtimeUser : undefined;
+    return this.messageTransporter.isReady() ? this.realtimeUser : undefined
   }
 
   /**
    * Sends the current real-time user state to all other clients
-   * This includes the own user state and the states of all other users
+   * This includes the own user state and the states of all other users.
    */
   public sendCompleteStateToClient(): void {
     if (!this.messageTransporter.isReady()) {
-      return;
+      return
     }
     const realtimeUsers = this.collectOtherAdapters()
       .filter((adapter) => adapter !== this)
       .map((adapter) => adapter.getSendableState())
-      .filter((value) => value !== undefined);
+      .filter((value) => value !== undefined)
 
     this.messageTransporter.sendMessage({
       type: MessageType.REALTIME_USER_STATE_SET,
@@ -144,6 +142,6 @@ export class RealtimeUserStatusAdapter {
           styleIndex: this.realtimeUser.styleIndex,
         },
       },
-    });
+    })
   }
 }

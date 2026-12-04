@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ConfigFactoryKeyHost, registerAs } from '@nestjs/config';
-import { ConfigFactory } from '@nestjs/config/dist/interfaces';
 
-import { DatabaseType } from '../database-type.enum';
-import { DatabaseConfig } from '../database.config';
+import { ConfigFactoryKeyHost } from '@nestjs/config'
+import { registerAs } from '@nestjs/config'
+import { ConfigFactory } from '@nestjs/config/dist/interfaces'
+
+import { DatabaseType } from '../database-type.enum'
+import { DatabaseConfig } from '../database.config'
 
 export function createDefaultMockDatabaseConfig(): DatabaseConfig {
   return {
@@ -21,13 +23,13 @@ export function createDefaultMockDatabaseConfig(): DatabaseConfig {
       enabled: false,
       rejectUnauthorized: true,
     },
-  };
+  }
 }
 
 export function registerDatabaseConfig(
   databaseConfig: DatabaseConfig,
 ): ConfigFactory<DatabaseConfig> & ConfigFactoryKeyHost<DatabaseConfig> {
-  return registerAs('databaseConfig', (): DatabaseConfig => databaseConfig);
+  return registerAs('databaseConfig', (): DatabaseConfig => databaseConfig)
 }
 
-export default registerDatabaseConfig(createDefaultMockDatabaseConfig());
+export default registerDatabaseConfig(createDefaultMockDatabaseConfig())

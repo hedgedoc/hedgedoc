@@ -3,6 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { NoteInterface } from '@hedgedoc/commons'
+import { describe, it, expect, beforeEach, afterEach } from '@jest/globals'
+import type { jest as JestTypes } from '@jest/globals'
+import { render, screen } from '@testing-library/react'
+import { Fragment } from 'react'
+import { Mock } from 'ts-mockery'
+
 import { ApiError } from '../../../api/common/api-error'
 import * as getNoteModule from '../../../api/notes'
 import * as LoadingScreenModule from '../../../components/application-loader/loading-screen/loading-screen'
@@ -12,16 +20,12 @@ import { testId } from '../../../utils/test-id'
 import * as CommonErrorPageModule from '../../error-pages/common-error-page'
 import * as CreateNonExistingNoteHintModule from './create-non-existing-note-hint'
 import { NoteLoadingBoundary } from './note-loading-boundary'
-import { render, screen } from '@testing-library/react'
-import { Fragment } from 'react'
-import { Mock } from 'ts-mockery'
-import type { NoteInterface } from '@hedgedoc/commons'
 
 jest.mock('../../../hooks/common/use-single-string-url-parameter')
 jest.mock('../../../api/notes')
 jest.mock('../../../redux/note-details/methods')
 jest.mock('../../error-pages/common-error-page', () => ({
-  CommonErrorPage: jest.fn()
+  CommonErrorPage: jest.fn(),
 }))
 jest.mock('../../../components/application-loader/loading-screen/loading-screen')
 jest.mock('./create-non-existing-note-hint')
@@ -84,8 +88,8 @@ describe('Note loading boundary', () => {
   }
 
   const mockSetNoteInRedux = (
-    expectedNote: NoteInterface
-  ): jest.Spied<typeof setNoteDataFromServerModule.setNoteDataFromServer> => {
+    expectedNote: NoteInterface,
+  ): JestTypes.Spied<typeof setNoteDataFromServerModule.setNoteDataFromServer> => {
     return jest.spyOn(setNoteDataFromServerModule, 'setNoteDataFromServer').mockImplementation((givenNote) => {
       expect(givenNote).toBe(expectedNote)
     })
@@ -99,7 +103,7 @@ describe('Note loading boundary', () => {
     const view = render(
       <NoteLoadingBoundary noteId={mockedNoteId}>
         <span data-testid={'success'}>success!</span>
-      </NoteLoadingBoundary>
+      </NoteLoadingBoundary>,
     )
     await screen.findByTestId('LoadingScreen')
     await screen.findByTestId('success')
@@ -115,7 +119,7 @@ describe('Note loading boundary', () => {
     const view = render(
       <NoteLoadingBoundary noteId={mockedNoteId}>
         <span data-testid={'success'}>success!</span>
-      </NoteLoadingBoundary>
+      </NoteLoadingBoundary>,
     )
     await screen.findByTestId('LoadingScreen')
     await screen.findByTestId('CommonErrorPage')

@@ -3,13 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useKeyboardShortcuts } from './hooks/use-keyboard-shortcuts'
-import { DividerButtonsShift, SplitDivider } from './split-divider/split-divider'
-import styles from './splitter.module.scss'
+
 import type { MouseEvent, ReactElement, TouchEvent } from 'react'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+
 import { useApplicationState } from '../../../hooks/common/use-application-state'
 import { setEditorSplitPosition } from '../../../redux/editor-config/methods'
+import { useKeyboardShortcuts } from './hooks/use-keyboard-shortcuts'
+import { DividerButtonsShift, SplitDivider } from './split-divider/split-divider'
+
+import styles from './splitter.module.scss'
 
 export interface SplitterProps {
   left?: ReactElement
@@ -20,8 +23,9 @@ export interface SplitterProps {
 /**
  * Checks if the given {@link Event} is a {@link MouseEvent}.
  *
- * @param event the event to check
- * @return {@link true} if the given event is a {@link MouseEvent}
+ * @param event The event to check.
+ *
+ * @returns {@link true} If the given event is a {@link MouseEvent}
  */
 const isMouseEvent = (event: MouseEvent | TouchEvent): event is MouseEvent => {
   return (event as MouseEvent).buttons !== undefined
@@ -34,8 +38,9 @@ const isLeftMouseButtonClicked = (mouseEvent: MouseEvent): boolean => {
 /**
  * Extracts the absolute horizontal position of the mouse or first touch point from the event.
  *
- * @param moveEvent The mouse or touch event that contains a pointer position
- * @return the extracted horizontal position or {@link undefined} if no position could be extracted
+ * @param moveEvent The mouse or touch event that contains a pointer position.
+ *
+ * @returns The extracted horizontal position or {@link undefined} if no position could be extracted
  */
 const extractHorizontalPosition = (moveEvent: MouseEvent | TouchEvent): number | undefined => {
   if (isMouseEvent(moveEvent)) {
@@ -50,10 +55,11 @@ const SNAP_PERCENTAGE = 10
 /**
  * Creates a Left/Right splitter react component.
  *
- * @param additionalContainerClassName css classes that are added to the split container.
- * @param left the react component that should be shown on the left side.
- * @param right the react component that should be shown on the right side.
- * @return the created component
+ * @param additionalContainerClassName Css classes that are added to the split container.
+ * @param left The react component that should be shown on the left side.
+ * @param right The react component that should be shown on the right side.
+ *
+ * @returns The created component
  */
 export const Splitter: React.FC<SplitterProps> = ({ additionalContainerClassName, left, right }) => {
   const relativeSplitValue = useApplicationState((state) => state.editorConfig.splitPosition)
@@ -61,23 +67,17 @@ export const Splitter: React.FC<SplitterProps> = ({ additionalContainerClassName
   const adjustedRelativeSplitValue = useMemo(() => Math.min(100, Math.max(0, relativeSplitValue)), [relativeSplitValue])
   const splitContainer = useRef<HTMLDivElement>(null)
 
-  /**
-   * Starts the splitter resizing.
-   */
+  /** Starts the splitter resizing. */
   const onStartResizing = useCallback(() => {
     setResizingInProgress(true)
   }, [])
 
-  /**
-   * Stops the splitter resizing.
-   */
+  /** Stops the splitter resizing. */
   const onStopResizing = useCallback(() => {
     setResizingInProgress(false)
   }, [])
 
-  /**
-   * Moves the splitter to the left or right side if the relative split value is close to the edges.
-   */
+  /** Moves the splitter to the left or right side if the relative split value is close to the edges. */
   useEffect(() => {
     if (!resizingInProgress) {
       if (relativeSplitValue < SNAP_PERCENTAGE && relativeSplitValue > 0) {
@@ -92,7 +92,7 @@ export const Splitter: React.FC<SplitterProps> = ({ additionalContainerClassName
   /**
    * Recalculates the panel split based on the absolute mouse/touch position.
    *
-   * @param moveEvent is a {@link MouseEvent} or {@link TouchEvent} that got triggered.
+   * @param moveEvent Is a {@link MouseEvent} or {@link TouchEvent} that got triggered.
    */
   const onMove = useCallback((moveEvent: MouseEvent | TouchEvent) => {
     if (!splitContainer.current) {

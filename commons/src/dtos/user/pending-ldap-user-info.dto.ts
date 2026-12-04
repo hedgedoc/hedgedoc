@@ -3,7 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { z } from 'zod'
+
 import { PendingUserInfoSchema } from './pending-user-info.dto.js'
 
 export const PendingLdapUserInfoSchema = PendingUserInfoSchema.merge(

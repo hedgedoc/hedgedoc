@@ -3,9 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { IconButton } from './icon-button'
+
+import { describe, it, expect, jest } from '@jest/globals'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { Heart as IconHeart } from 'react-bootstrap-icons'
+
+import { IconButton } from './icon-button'
 
 describe('IconButton', () => {
   it('renders heart icon', () => {
@@ -16,7 +19,7 @@ describe('IconButton', () => {
     const view = render(
       <IconButton icon={IconHeart} border={true}>
         test with border
-      </IconButton>
+      </IconButton>,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -24,7 +27,7 @@ describe('IconButton', () => {
     const view = render(
       <IconButton icon={IconHeart} className={'testClass'}>
         test with additional className
-      </IconButton>
+      </IconButton>,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -33,7 +36,7 @@ describe('IconButton', () => {
     const view = render(
       <IconButton icon={IconHeart} onClick={onClick}>
         test with onClick
-      </IconButton>
+      </IconButton>,
     )
     expect(view.container).toMatchSnapshot()
     const iconButton = await screen.findByTestId('icon-button')
@@ -41,8 +44,8 @@ describe('IconButton', () => {
       iconButton,
       new MouseEvent('click', {
         bubbles: true,
-        cancelable: true
-      })
+        cancelable: true,
+      }),
     )
     expect(onClick).toHaveBeenCalled()
   })

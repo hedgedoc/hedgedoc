@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { ScrollState } from './scroll-props'
 
 /**
@@ -10,6 +11,7 @@ import type { ScrollState } from './scroll-props'
  *
  * @param lineStartIndexes The list of line start indexes in the content.
  * @param position The position in the content.
+ *
  * @returns The line number of the position in the content.
  */
 const findLineNumberForPosition = (lineStartIndexes: number[], position: number): number => {
@@ -41,12 +43,12 @@ const findLineNumberForPosition = (lineStartIndexes: number[], position: number)
  * This is used by slide sync, where the cursor line selects the active slide.
  * The scrolledPercentage is always 0 because this is not required for slide syncing.
  *
- * @param lineStartIndexes The absolute start positions of all lines in the note
- * @param cursorPosition The local user's cursor position in the note
+ * @param lineStartIndexes The absolute start positions of all lines in the note.
+ * @param cursorPosition The local user's cursor position in the note.
  */
 export const buildCursorLineScrollState = (
   lineStartIndexes: number[],
-  cursorPosition: number | undefined
+  cursorPosition: number | undefined,
 ): ScrollState | null => {
   if (cursorPosition === undefined || lineStartIndexes.length === 0) {
     return null
@@ -54,6 +56,6 @@ export const buildCursorLineScrollState = (
 
   return {
     firstLineInView: findLineNumberForPosition(lineStartIndexes, cursorPosition),
-    scrolledPercentage: 0
+    scrolledPercentage: 0,
   }
 }

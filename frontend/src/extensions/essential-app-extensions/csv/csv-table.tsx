@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useMemo } from 'react'
+
 import { cypressId } from '../../../utils/cypress-attribute'
 import { parseCsv } from './csv-parser'
-import React, { useMemo } from 'react'
 
 export interface CsvTableProps {
   code: string
@@ -18,8 +20,8 @@ export interface CsvTableProps {
 /**
  * Renders a csv table.
  *
- * @param code The csv code
- * @param delimiter The delimiter to be used
+ * @param code The csv code.
+ * @param delimiter The delimiter to be used.
  * @param showHeader If the header should be shown.
  * @param tableRowClassName Additional class name for the rows.
  * @param tableColumnClassNameA Additional class name for the columns.
@@ -29,7 +31,7 @@ export const CsvTable: React.FC<CsvTableProps> = ({
   delimiter,
   showHeader,
   tableRowClassName,
-  tableColumnClassName
+  tableColumnClassName,
 }) => {
   const { rowsWithColumns, headerRow } = useMemo(() => {
     const rowsWithColumns = parseCsv(code.trim(), delimiter)
@@ -63,7 +65,7 @@ export const CsvTable: React.FC<CsvTableProps> = ({
         ))}
       </tbody>
     ),
-    [rowsWithColumns, tableColumnClassName, tableRowClassName]
+    [rowsWithColumns, tableColumnClassName, tableRowClassName],
   )
 
   return (

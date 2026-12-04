@@ -3,17 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useApplicationState } from '../../../../../hooks/common/use-application-state'
-import { resetRealtimeStatus, setRealtimeUsers } from '../../../../../redux/realtime/methods'
+
 import type { MessageTransporter } from '@hedgedoc/commons'
 import { MessageType } from '@hedgedoc/commons'
 import type { Listener } from 'eventemitter2'
 import { useEffect } from 'react'
 
+import { useApplicationState } from '../../../../../hooks/common/use-application-state'
+import { resetRealtimeStatus, setRealtimeUsers } from '../../../../../redux/realtime/methods'
+
 /**
  * Waits for remote cursor updates that are sent from the backend and saves them in the global application state.
  *
- * @param messageTransporter the {@link MessageTransporter} that should be used to receive the remote cursor updates
+ * @param messageTransporter The {@link MessageTransporter} that should be used to receive the remote cursor updates.
  */
 export const useReceiveRealtimeUsers = (messageTransporter: MessageTransporter): void => {
   const isConnected = useApplicationState((state) => state.realtimeStatus.isConnected)
@@ -25,9 +27,9 @@ export const useReceiveRealtimeUsers = (messageTransporter: MessageTransporter):
         setRealtimeUsers(
           message.payload.users,
           message.payload.ownUser.styleIndex,
-          message.payload.ownUser.displayName
+          message.payload.ownUser.displayName,
         ),
-      { objectify: true }
+      { objectify: true },
     ) as Listener
 
     return () => {

@@ -10,70 +10,70 @@ export class ErrorWithContextDetails extends Error {
     public readonly classContext?: string,
     public readonly functionContext?: string,
   ) {
-    super(message);
+    super(message)
   }
 }
 
 export class NotInDBError extends ErrorWithContextDetails {
-  name = 'NotInDBError';
+  name = 'NotInDBError'
 }
 
 export class AlreadyInDBError extends ErrorWithContextDetails {
-  name = 'AlreadyInDBError';
+  name = 'AlreadyInDBError'
 }
 
 export class GenericDBError extends ErrorWithContextDetails {
-  name = 'GenericDBError';
+  name = 'GenericDBError'
 }
 
 export class ForbiddenIdError extends ErrorWithContextDetails {
-  name = 'ForbiddenIdError';
+  name = 'ForbiddenIdError'
 }
 
 export class ClientError extends ErrorWithContextDetails {
-  name = 'ClientError';
+  name = 'ClientError'
 }
 
 export class PermissionError extends ErrorWithContextDetails {
-  name = 'PermissionError';
+  name = 'PermissionError'
 }
 
 export class TokenNotValidError extends ErrorWithContextDetails {
-  name = 'TokenNotValidError';
+  name = 'TokenNotValidError'
 }
 
 export class TooManyTokensError extends ErrorWithContextDetails {
-  name = 'TooManyTokensError';
+  name = 'TooManyTokensError'
 }
 
 export class PermissionsUpdateInconsistentError extends ErrorWithContextDetails {
-  name = 'PermissionsUpdateInconsistentError';
+  name = 'PermissionsUpdateInconsistentError'
 }
 
 export class MediaBackendError extends ErrorWithContextDetails {
-  name = 'MediaBackendError';
+  name = 'MediaBackendError'
 }
 
 export class PrimaryAliasDeletionForbiddenError extends ErrorWithContextDetails {
-  name = 'PrimaryAliasDeletionForbiddenError';
+  name = 'PrimaryAliasDeletionForbiddenError'
 }
 
 export class InvalidCredentialsError extends ErrorWithContextDetails {
-  name = 'InvalidCredentialsError';
+  name = 'InvalidCredentialsError'
 }
 
 export class NoLocalIdentityError extends ErrorWithContextDetails {
-  name = 'NoLocalIdentityError';
+  name = 'NoLocalIdentityError'
 }
 
 export class PasswordTooWeakError extends ErrorWithContextDetails {
-  name = 'PasswordTooWeakError';
+  name = 'PasswordTooWeakError'
 }
 
 export class MaximumDocumentLengthExceededError extends ErrorWithContextDetails {
-  name = 'MaximumDocumentLengthExceededError';
+  name = 'MaximumDocumentLengthExceededError'
 }
 
 export class FeatureDisabledError extends ErrorWithContextDetails {
-  name = 'FeatureDisabledError';
+  name = 'FeatureDisabledError'
 }

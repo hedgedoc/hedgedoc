@@ -3,13 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useFrontendConfig } from '../../components/common/frontend-config-context/use-frontend-config'
+
 import { useMemo } from 'react'
+
+import { useFrontendConfig } from '../../components/common/frontend-config-context/use-frontend-config'
 
 /**
  * Calculates the app title with branding if set.
  *
- * @return The app title with branding.
+ * @returns The app title with branding.
  */
 export const useAppTitle = (): string => {
   const brandingName = useFrontendConfig().branding.name

@@ -3,6 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+import { describe, it, expect } from '@jest/globals'
+
 import { findRegexMatchInText } from './find-regex-match-in-text'
 
 describe('find regex index in line', function () {

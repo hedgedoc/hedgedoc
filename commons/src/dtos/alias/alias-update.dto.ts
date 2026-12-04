@@ -8,9 +8,7 @@ import { z } from 'zod'
 
 export const AliasUpdateSchema = z
   .object({
-    primaryAlias: z
-      .literal(true)
-      .describe('Whether the alias should become the primary alias or not'),
+    primaryAlias: z.literal(true).describe('Whether the alias should become the primary alias or not'),
   })
   .describe('DTO for making one alias primary')
 

@@ -6,6 +6,7 @@
 
 // oxlint-disable jest/valid-title
 import { describe, expect, it } from '@jest/globals'
+
 import { ALIAS_REGEX } from './alias.js'
 
 describe('alias regex', () => {

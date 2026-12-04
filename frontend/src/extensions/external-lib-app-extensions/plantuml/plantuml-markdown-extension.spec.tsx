@@ -3,16 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { TestMarkdownRenderer } from '../../../components/markdown-renderer/test-utils/test-markdown-renderer'
-import { mockI18n } from '../../../test-utils/mock-i18n'
-import { PlantumlMarkdownExtension } from './plantuml-markdown-extension'
+
+import { describe, it, expect, beforeAll } from '@jest/globals'
 import { render } from '@testing-library/react'
 import type { PropsWithChildren } from 'react'
 import React from 'react'
 
+import { TestMarkdownRenderer } from '../../../components/markdown-renderer/test-utils/test-markdown-renderer'
+import { mockI18n } from '../../../test-utils/mock-i18n'
+import { PlantumlMarkdownExtension } from './plantuml-markdown-extension'
+
 jest.mock('../../../components/common/application-error-alert/translated-application-error-alert', () => ({
   TranslatedApplicationErrorAlert: (props: PropsWithChildren) =>
-    `This is a mock for "TranslatedApplicationErrorAlert". Props: ${JSON.stringify(props)}`
+    `This is a mock for "TranslatedApplicationErrorAlert". Props: ${JSON.stringify(props)}`,
 }))
 
 describe('PlantUML markdown extensions', () => {
@@ -25,7 +28,7 @@ describe('PlantUML markdown extensions', () => {
       <TestMarkdownRenderer
         extensions={[new PlantumlMarkdownExtension('https://example.org')]}
         content={'```plantuml\nclass Example\n```'}
-      />
+      />,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -35,7 +38,7 @@ describe('PlantUML markdown extensions', () => {
       <TestMarkdownRenderer
         extensions={[new PlantumlMarkdownExtension(null)]}
         content={'```plantuml\nclass Example\n```'}
-      />
+      />,
     )
     expect(view.container).toMatchSnapshot()
   })

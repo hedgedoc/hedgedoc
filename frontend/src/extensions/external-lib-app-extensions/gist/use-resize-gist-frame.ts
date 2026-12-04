@@ -3,15 +3,18 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useBindPointerMovementEventOnWindow } from '../../../hooks/common/use-bind-pointer-movement-event-on-window'
+
 import type React from 'react'
 import { useCallback, useRef, useState } from 'react'
 
+import { useBindPointerMovementEventOnWindow } from '../../../hooks/common/use-bind-pointer-movement-event-on-window'
+
 /**
- * Determines if the left mouse button is pressed in the given event
+ * Determines if the left mouse button is pressed in the given event.
  *
- * @param mouseEvent the mouse event that should be checked
- * @return {@link true} if the left mouse button is pressed. {@link false} otherwise.
+ * @param mouseEvent The mouse event that should be checked.
+ *
+ * @returns {@link true} If the left mouse button is pressed. {@link false} otherwise.
  */
 const isLeftMouseButtonPressed = (mouseEvent: MouseEvent): boolean => {
   return mouseEvent.buttons === 1
@@ -20,11 +23,12 @@ const isLeftMouseButtonPressed = (mouseEvent: MouseEvent): boolean => {
 /**
  * Extracts the absolute vertical position of the mouse or touch point from the event.
  *
- * @param moveEvent the vertical position of the mouse pointer or the first touch pointer.
- * @return the extracted vertical position.
+ * @param moveEvent The vertical position of the mouse pointer or the first touch pointer.
+ *
+ * @returns The extracted vertical position.
  */
 const extractVerticalPointerPosition = (
-  moveEvent: React.MouseEvent | React.TouchEvent | MouseEvent | TouchEvent
+  moveEvent: React.MouseEvent | React.TouchEvent | MouseEvent | TouchEvent,
 ): number => {
   if (isMouseEvent(moveEvent)) {
     return moveEvent.pageY
@@ -36,8 +40,9 @@ const extractVerticalPointerPosition = (
 /**
  * Checks if the given {@link Event} is a {@link MouseEvent} or a {@link React.MouseEvent}.
  *
- * @param event the event to check
- * @return {@link true} if the given event is a {@link MouseEvent} or a {@link React.MouseEvent}
+ * @param event The event to check.
+ *
+ * @returns {@link true} If the given event is a {@link MouseEvent} or a {@link React.MouseEvent}
  */
 const isMouseEvent = (event: Event | React.UIEvent): event is MouseEvent | React.MouseEvent => {
   return (event as MouseEvent).buttons !== undefined
@@ -49,8 +54,9 @@ export type PointerEventHandler = (event: PointerEvent) => void
 /**
  * Provides logic for resizing a {@link GistFrame gist frame} by dragging an element.
  *
- * @param initialFrameHeight The initial size for the frame
- * @return An array containing the current frame height and function to start the resizing
+ * @param initialFrameHeight The initial size for the frame.
+ *
+ * @returns An array containing the current frame height and function to start the resizing
  */
 export const useResizeGistFrame = (initialFrameHeight: number): [number, PointerEventHandler] => {
   const [frameHeight, setFrameHeight] = useState(initialFrameHeight)

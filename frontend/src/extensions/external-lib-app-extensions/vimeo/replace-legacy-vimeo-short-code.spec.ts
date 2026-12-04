@@ -3,8 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { replaceLegacyVimeoShortCodeMarkdownItPlugin } from './replace-legacy-vimeo-short-code'
+
+import { describe, it, expect, beforeEach } from '@jest/globals'
 import MarkdownIt from 'markdown-it'
+
+import { replaceLegacyVimeoShortCodeMarkdownItPlugin } from './replace-legacy-vimeo-short-code'
 
 describe('Replace legacy youtube short codes', () => {
   let markdownIt: MarkdownIt
@@ -14,7 +17,7 @@ describe('Replace legacy youtube short codes', () => {
       html: false,
       breaks: true,
       langPrefix: '',
-      typographer: true
+      typographer: true,
     })
     markdownIt.use(replaceLegacyVimeoShortCodeMarkdownItPlugin)
   })

@@ -3,15 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useApplicationState } from '../../../../hooks/common/use-application-state'
-import { cypressId } from '../../../../utils/cypress-attribute'
-import { useFrontendConfig } from '../../../common/frontend-config-context/use-frontend-config'
+
 import React, { useMemo } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 
-/**
- * Renders a translated text that shows the number of remaining characters.
- */
+import { useApplicationState } from '../../../../hooks/common/use-application-state'
+import { cypressId } from '../../../../utils/cypress-attribute'
+import { useFrontendConfig } from '../../../common/frontend-config-context/use-frontend-config'
+
+/** Renders a translated text that shows the number of remaining characters. */
 export const RemainingCharactersInfo: React.FC = () => {
   const { t } = useTranslation()
 

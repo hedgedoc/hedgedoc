@@ -9,8 +9,8 @@
 // https://github.com/blog/1375-task-lists-in-gfm-issues-pulls-comments
 // https://github.com/blog/1825-task-lists-in-all-markdown-documents
 
-import MarkdownIt from 'markdown-it/lib/index.js'
-import StateCore from 'markdown-it/lib/rules_core/state_core.js'
+import type MarkdownIt from 'markdown-it/lib/index.js'
+import type StateCore from 'markdown-it/lib/rules_core/state_core.js'
 import Token from 'markdown-it/lib/token.js'
 
 interface TaskListsOptions {

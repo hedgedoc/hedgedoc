@@ -7,9 +7,7 @@ import { MarkdownRendererExtension } from '../../../components/markdown-renderer
 import type { ComponentReplacer } from '../../../components/markdown-renderer/replace-components/component-replacer'
 import { CsvReplacer } from './csv-replacer'
 
-/**
- * Adds support for csv tables to the markdown rendering using code fences with "csv" as language.
- */
+/** Adds support for csv tables to the markdown rendering using code fences with "csv" as language. */
 export class CsvTableMarkdownExtension extends MarkdownRendererExtension {
   public buildReplacers(): ComponentReplacer[] {
     return [new CsvReplacer()]

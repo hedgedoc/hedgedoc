@@ -1,5 +1,5 @@
 {
-  "extends": ["@tsconfig/node24/tsconfig.json"],
+  "extends": ["@tsconfig/node24/tsconfig.json", "../tsconfig.base.json"],
   "compilerOptions": {
     "lib": ["es2023", "ESNext.Array", "ESNext.Collection"],
     "declaration": false,
@@ -10,7 +10,6 @@
     "sourceMap": true,
     "outDir": "./dist",
     "incremental": true,
-    "strict": true,
     "strictPropertyInitialization": false,
     "resolveJsonModule": true,
     "useDefineForClassFields": false,
@@ -18,6 +17,7 @@
     "allowJs": true,
     "module": "esnext",
     "moduleResolution": "bundler",
-    "rewriteRelativeImportExtensions": true
-  }
+    "rewriteRelativeImportExtensions": true,
+  },
+  "exclude": ["./jest.config.cjs", "./dist"]
 }

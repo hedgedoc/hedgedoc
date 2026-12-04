@@ -9,9 +9,10 @@
  * Strips out attributes like HttpOnly, Secure, Path, etc.
  * Header format: Set-Cookie format: "name=value; HttpOnly; Path=/; ..."
  *
- * @param setCookieHeader The full Set-Cookie header value
+ * @param setCookieHeader The full Set-Cookie header value.
+ *
  * @returns Just the name=value part of the cookie
  */
 export function extractCookieValue(setCookieHeader: string): string {
-  return setCookieHeader.split(';')[0];
+  return setCookieHeader.split(';')[0]
 }

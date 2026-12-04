@@ -8,7 +8,8 @@ import { CodeBlockComponentReplacer } from '../../../components/markdown-rendere
 import { MermaidChart } from './mermaid-chart'
 
 /**
- * Adds support for chart rendering using mermaid to the markdown rendering using code fences with "mermaid" as language.
+ * Adds support for chart rendering using mermaid to the markdown rendering using code fences with "mermaid" as
+ * language.
  */
 export class MermaidMarkdownExtension extends CodeBlockMarkdownRendererExtension {
   public buildReplacers(): CodeBlockComponentReplacer[] {

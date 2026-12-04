@@ -3,8 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { replaceBootstrapIconsMarkdownItPlugin } from './replace-bootstrap-icons'
+
+import { describe, it, expect, beforeEach } from '@jest/globals'
 import MarkdownIt from 'markdown-it'
+
+import { replaceBootstrapIconsMarkdownItPlugin } from './replace-bootstrap-icons'
 
 describe('Replace bootstrap icons', () => {
   let markdownIt: MarkdownIt
@@ -14,7 +17,7 @@ describe('Replace bootstrap icons', () => {
       html: false,
       breaks: true,
       langPrefix: '',
-      typographer: true
+      typographer: true,
     })
     markdownIt.use(replaceBootstrapIconsMarkdownItPlugin)
   })

@@ -3,11 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { mockI18n } from '../../../test-utils/mock-i18n'
-import { AbcFrame } from './abc-frame'
+
+import { describe, it, expect, beforeEach, afterEach } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 import type { PropsWithChildren } from 'react'
 import React from 'react'
+
+import { mockI18n } from '../../../test-utils/mock-i18n'
+import { AbcFrame } from './abc-frame'
 
 jest.mock('../../../components/common/application-error-alert/application-error-alert', () => ({
   ApplicationErrorAlert: ({ children, ...props }: PropsWithChildren) => (
@@ -17,7 +20,7 @@ jest.mock('../../../components/common/application-error-alert/application-error-
       Children:
       <div>{children}</div>
     </div>
-  )
+  ),
 }))
 
 describe('AbcFrame', () => {
@@ -62,7 +65,7 @@ describe('AbcFrame', () => {
     jest.mock('abcjs', () => ({
       renderAbc: () => {
         throw new Error('abc is exploded!')
-      }
+      },
     }))
     const element = (
       <AbcFrame

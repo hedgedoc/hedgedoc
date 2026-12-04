@@ -3,10 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ConnectionStateEvent, Message, MessagePayloads, MessageType } from './message.js'
-import { TransportAdapter } from './transport-adapter.js'
+
 import EventEmitter2, { type Listener } from 'eventemitter2'
-import { DisconnectReasonCode } from './disconnect_reason.js'
+
+import type { DisconnectReasonCode } from './disconnect_reason.js'
+import type { Message, MessagePayloads } from './message.js'
+import { ConnectionStateEvent, MessageType } from './message.js'
+import type { TransportAdapter } from './transport-adapter.js'
 
 export type AllEvents = MessageType | ConnectionStateEvent
 
@@ -24,9 +27,7 @@ export enum ConnectionState {
   CONNECTED = 'CONNECTED',
 }
 
-/**
- * Coordinates the sending, receiving and handling of messages for realtime communication.
- */
+/** Coordinates the sending, receiving and handling of messages for realtime communication. */
 export class MessageTransporter extends EventEmitter2<MessageEventPayloadMap> {
   private transportAdapter: TransportAdapter | undefined
   private destroyOnMessageEventHandler: undefined | (() => void)
@@ -40,16 +41,14 @@ export class MessageTransporter extends EventEmitter2<MessageEventPayloadMap> {
   /**
    * Send a message to the other side using the currently set message transporter.
    *
-   * @param content The complete message to send
+   * @param content The complete message to send.
+   *
    * @throws Error if this or the other side are not ready yet and the message is not a READY_ANSWER or READY_REQUEST
    * @throws Error if no transport adapter has been set
    */
   public sendMessage<M extends MessageType>(content: Message<M>): void {
     if (this.transportAdapter === undefined) {
-      console.debug(
-        "Can't send message without transport adapter. Message that couldn't be sent was",
-        content,
-      )
+      console.debug("Can't send message without transport adapter. Message that couldn't be sent was", content)
       return
     }
 
@@ -99,9 +98,7 @@ export class MessageTransporter extends EventEmitter2<MessageEventPayloadMap> {
     if (this.isConnected()) {
       this.onConnected()
     } else {
-      this.destroyOnConnectedEventHandler = websocket.bindOnConnectedEvent(
-        this.onConnected.bind(this),
-      )
+      this.destroyOnConnectedEventHandler = websocket.bindOnConnectedEvent(this.onConnected.bind(this))
     }
   }
 
@@ -158,15 +155,9 @@ export class MessageTransporter extends EventEmitter2<MessageEventPayloadMap> {
   }
 
   private bindWebsocketEvents(transportAdapter: TransportAdapter) {
-    this.destroyOnErrorEventHandler = transportAdapter.bindOnErrorEvent(
-      this.onDisconnecting.bind(this),
-    )
-    this.destroyOnCloseEventHandler = transportAdapter.bindOnCloseEvent(
-      this.onDisconnecting.bind(this),
-    )
-    this.destroyOnMessageEventHandler = transportAdapter.bindOnMessageEvent(
-      this.receiveMessage.bind(this),
-    )
+    this.destroyOnErrorEventHandler = transportAdapter.bindOnErrorEvent(this.onDisconnecting.bind(this))
+    this.destroyOnCloseEventHandler = transportAdapter.bindOnCloseEvent(this.onDisconnecting.bind(this))
+    this.destroyOnMessageEventHandler = transportAdapter.bindOnMessageEvent(this.receiveMessage.bind(this))
   }
 
   protected onConnected(): void {
@@ -187,16 +178,12 @@ export class MessageTransporter extends EventEmitter2<MessageEventPayloadMap> {
     this.emit(ConnectionStateEvent.DISCONNECTED, reason)
   }
 
-  /**
-   * Indicates if the message transporter is connected and can send/receive messages.
-   */
+  /** Indicates if the message transporter is connected and can send/receive messages. */
   public isConnected(): boolean {
     return this.getConnectionState() === ConnectionState.CONNECTED
   }
 
-  /**
-   * Indicates if the message transporter is ready to receives messages.
-   */
+  /** Indicates if the message transporter is ready to receives messages. */
   public isReady(): boolean {
     return this.thisSideReady && this.otherSideReady
   }
@@ -205,8 +192,9 @@ export class MessageTransporter extends EventEmitter2<MessageEventPayloadMap> {
    * Executes the given callback whenever the message transporter receives a ready message.
    * If the messenger has already received a ready message then the callback will be executed immediately.
    *
-   * @param callback The callback to execute when ready
-   * @return The event listener that waits for ready messages
+   * @param callback The callback to execute when ready.
+   *
+   * @returns The event listener that waits for ready messages
    */
   public doAsSoonAsReady(callback: () => void): Listener {
     if (this.isReady()) {
@@ -221,8 +209,9 @@ export class MessageTransporter extends EventEmitter2<MessageEventPayloadMap> {
    * Executes the given callback whenever the message transporter has established a connection.
    * If the messenger is already connected then the callback will be executed immediately.
    *
-   * @param callback The callback to execute when connected
-   * @return The event listener that waits for connection events
+   * @param callback The callback to execute when connected.
+   *
+   * @returns The event listener that waits for connection events
    */
   public doAsSoonAsConnected(callback: () => void): Listener {
     if (this.isConnected()) {

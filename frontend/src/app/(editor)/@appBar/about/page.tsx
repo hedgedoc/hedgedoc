@@ -6,8 +6,9 @@
  */
 
 import React from 'react'
-import { BaseAppBar } from '../../../../components/layout/app-bar/base-app-bar'
 import { Trans, useTranslation } from 'react-i18next'
+
+import { BaseAppBar } from '../../../../components/layout/app-bar/base-app-bar'
 
 export default function AppBar() {
   useTranslation()

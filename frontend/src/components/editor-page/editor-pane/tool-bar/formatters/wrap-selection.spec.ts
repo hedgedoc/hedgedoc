@@ -3,6 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+import { describe, it, expect } from '@jest/globals'
+
 import type { ContentEdits } from './types/changes'
 import { wrapSelection } from './wrap-selection'
 
@@ -10,10 +12,10 @@ describe('wrap selection', () => {
   it(`doesn't modify any line if no to-cursor is present`, () => {
     const actual = wrapSelection(
       {
-        from: 0
+        from: 0,
       },
       'before',
-      'after'
+      'after',
     )
 
     expect(actual).toStrictEqual([[], { from: 0 }])
@@ -23,22 +25,22 @@ describe('wrap selection', () => {
     const actual = wrapSelection(
       {
         from: 0,
-        to: 0
+        to: 0,
       },
       'before',
-      'after'
+      'after',
     )
     const expectedChanges: ContentEdits = [
       {
         from: 0,
         to: 0,
-        insert: 'before'
+        insert: 'before',
       },
       {
         from: 0,
         to: 0,
-        insert: 'after'
-      }
+        insert: 'after',
+      },
     ]
 
     expect(actual).toStrictEqual([expectedChanges, { from: 6 }])
@@ -48,22 +50,22 @@ describe('wrap selection', () => {
     const actual = wrapSelection(
       {
         from: 0,
-        to: 1
+        to: 1,
       },
       'before',
-      'after'
+      'after',
     )
     const expectedChanges: ContentEdits = [
       {
         from: 0,
         to: 0,
-        insert: 'before'
+        insert: 'before',
       },
       {
         from: 1,
         to: 1,
-        insert: 'after'
-      }
+        insert: 'after',
+      },
     ]
 
     expect(actual).toStrictEqual([expectedChanges, { from: 0, to: 12 }])
@@ -73,23 +75,23 @@ describe('wrap selection', () => {
     const actual = wrapSelection(
       {
         from: 0,
-        to: 5
+        to: 5,
       },
       'before',
-      'after'
+      'after',
     )
 
     const expectedChanges: ContentEdits = [
       {
         from: 0,
         to: 0,
-        insert: 'before'
+        insert: 'before',
       },
       {
         from: 5,
         to: 5,
-        insert: 'after'
-      }
+        insert: 'after',
+      },
     ]
 
     expect(actual).toStrictEqual([expectedChanges, { from: 0, to: 16 }])

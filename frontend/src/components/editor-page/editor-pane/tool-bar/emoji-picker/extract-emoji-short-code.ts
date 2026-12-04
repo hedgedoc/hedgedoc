@@ -8,8 +8,9 @@ import type { EmojiClickEventDetail, NativeEmoji } from 'emoji-picker-element/sh
 /**
  * Extracts the first shortcode that is associated with a clicked emoji.
  *
- * @param emoji The click event data from the emoji picker
- * @return The found emoji short code
+ * @param emoji The click event data from the emoji picker.
+ *
+ * @returns The found emoji short code
  */
 export const extractEmojiShortCode = (emoji: EmojiClickEventDetail): string | undefined => {
   if (!emoji.emoji.shortcodes) {

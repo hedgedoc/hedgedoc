@@ -3,15 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { UserInfoInterface } from '@hedgedoc/commons'
-import { HttpMethod, respondToMatchingRequest } from '../../../../../handler-utils/respond-to-matching-request'
 import type { NextApiRequest, NextApiResponse } from 'next'
+
+import { HttpMethod, respondToMatchingRequest } from '../../../../../handler-utils/respond-to-matching-request'
 
 const handler = (req: NextApiRequest, res: NextApiResponse): void => {
   respondToMatchingRequest<UserInfoInterface>(HttpMethod.GET, req, res, {
     username: 'erik',
     displayName: 'Erik',
-    photoUrl: '/public/img/avatar.png'
+    photoUrl: '/public/img/avatar.png',
   })
 }
 

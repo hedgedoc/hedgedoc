@@ -3,10 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { FrontendWebsocketAdapter } from './frontend-websocket-adapter'
+
 import type { Message } from '@hedgedoc/commons'
 import { ConnectionState, DisconnectReasonCode, MessageType } from '@hedgedoc/commons'
+import { describe, it, expect, jest } from '@jest/globals'
 import { Mock } from 'ts-mockery'
+
+import { FrontendWebsocketAdapter } from './frontend-websocket-adapter'
 
 describe('frontend websocket', () => {
   let addEventListenerSpy: jest.Mock
@@ -27,7 +30,7 @@ describe('frontend websocket', () => {
       removeEventListener: removeEventListenerSpy,
       close: closeSpy,
       send: sendSpy,
-      readyState: readyState
+      readyState: readyState,
     })
     adapter = new FrontendWebsocketAdapter(mockedSocket)
   }

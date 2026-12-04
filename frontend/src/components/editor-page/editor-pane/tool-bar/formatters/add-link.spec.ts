@@ -3,6 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { describe, it, expect } from '@jest/globals'
+
 import { addLink } from './add-link'
 import type { ContentEdits } from './types/changes'
 
@@ -14,8 +17,8 @@ describe('add link', () => {
         {
           from: 0,
           to: 0,
-          insert: '[](https://)'
-        }
+          insert: '[](https://)',
+        },
       ]
       expect(actual).toEqual([expectedChanges, { from: 0, to: 12 }])
     })
@@ -26,8 +29,8 @@ describe('add link', () => {
         {
           from: 1,
           to: 1,
-          insert: '[](https://)'
-        }
+          insert: '[](https://)',
+        },
       ]
       expect(actual).toEqual([expectedChanges, { from: 1, to: 13 }])
     })
@@ -38,8 +41,8 @@ describe('add link', () => {
         {
           from: 0,
           to: 0,
-          insert: 'prefix[](https://)'
-        }
+          insert: 'prefix[](https://)',
+        },
       ]
       expect(actual).toEqual([expectedChanges, { from: 0, to: 18 }])
     })
@@ -52,8 +55,8 @@ describe('add link', () => {
         {
           from: 0,
           to: 0,
-          insert: '[](https://)'
-        }
+          insert: '[](https://)',
+        },
       ]
       expect(actual).toEqual([expectedChanges, { from: 1 }])
     })
@@ -64,8 +67,8 @@ describe('add link', () => {
         {
           from: 0,
           to: 0,
-          insert: '![](https://)'
-        }
+          insert: '![](https://)',
+        },
       ]
       expect(actual).toEqual([expectedChanges, { from: 2 }])
     })
@@ -77,16 +80,16 @@ describe('add link', () => {
         'a',
         {
           from: 0,
-          to: 1
+          to: 1,
         },
-        ''
+        '',
       )
       const expectedChanges: ContentEdits = [
         {
           from: 0,
           to: 1,
-          insert: '[a](https://)'
-        }
+          insert: '[a](https://)',
+        },
       ]
       expect(actual).toEqual([expectedChanges, { from: 0, to: 13 }])
     })
@@ -97,8 +100,8 @@ describe('add link', () => {
         {
           from: 1,
           to: 2,
-          insert: '[b](https://)'
-        }
+          insert: '[b](https://)',
+        },
       ]
       expect(actual).toEqual([expectedChanges, { from: 1, to: 14 }])
     })
@@ -109,8 +112,8 @@ describe('add link', () => {
         {
           from: 0,
           to: 1,
-          insert: 'prefix[a](https://)'
-        }
+          insert: 'prefix[a](https://)',
+        },
       ]
       expect(actual).toEqual([expectedChanges, { from: 0, to: 19 }])
     })
@@ -121,8 +124,8 @@ describe('add link', () => {
         {
           from: 0,
           to: 5,
-          insert: '[a\nb\nc](https://)'
-        }
+          insert: '[a\nb\nc](https://)',
+        },
       ]
       expect(actual).toEqual([expectedChanges, { from: 0, to: 17 }])
     })
@@ -134,16 +137,16 @@ describe('add link', () => {
         'https://google.com',
         {
           from: 0,
-          to: 18
+          to: 18,
         },
-        ''
+        '',
       )
       const expectedChanges: ContentEdits = [
         {
           from: 0,
           to: 18,
-          insert: '[](https://google.com)'
-        }
+          insert: '[](https://google.com)',
+        },
       ]
       expect(actual).toEqual([expectedChanges, { from: 0, to: 22 }])
     })
@@ -153,16 +156,16 @@ describe('add link', () => {
         'https://google.com',
         {
           from: 0,
-          to: 18
+          to: 18,
         },
-        'prefix'
+        'prefix',
       )
       const expectedChanges: ContentEdits = [
         {
           from: 0,
           to: 18,
-          insert: 'prefix[](https://google.com)'
-        }
+          insert: 'prefix[](https://google.com)',
+        },
       ]
       expect(actual).toEqual([expectedChanges, { from: 0, to: 28 }])
     })
@@ -173,8 +176,8 @@ describe('add link', () => {
         {
           from: 0,
           to: 22,
-          insert: '[a\nhttps://google.com\nc](https://)'
-        }
+          insert: '[a\nhttps://google.com\nc](https://)',
+        },
       ]
       expect(actual).toEqual([expectedChanges, { from: 0, to: 34 }])
     })

@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { ChangeEvent } from 'react'
 import React from 'react'
 import { Form } from 'react-bootstrap'
+
 import { useTranslatedText } from '../../hooks/common/use-translated-text'
 
 export interface AuthFieldProps {

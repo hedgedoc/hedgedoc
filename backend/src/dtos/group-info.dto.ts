@@ -3,7 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { GroupInfoSchema } from '@hedgedoc/commons';
-import { createZodDto } from 'nestjs-zod';
+
+import { GroupInfoSchema } from '@hedgedoc/commons'
+import { createZodDto } from 'nestjs-zod'
 
 export class GroupInfoDto extends createZodDto(GroupInfoSchema) {}

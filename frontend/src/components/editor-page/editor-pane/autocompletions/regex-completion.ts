@@ -8,9 +8,10 @@ import type { Completion, CompletionContext, CompletionResult } from '@codemirro
 /**
  * Returns a {@link CompletionSource} for a regex-matching autocompletion.
  *
- * @param regexToMatch The regex to match in front of the cursor
- * @param options The options to return
- * @return A function to test and perform the configured completions.
+ * @param regexToMatch The regex to match in front of the cursor.
+ * @param options The options to return.
+ *
+ * @returns A function to test and perform the configured completions.
  */
 export const regexCompletion =
   (regexToMatch: RegExp, options: Completion[]) =>
@@ -21,6 +22,6 @@ export const regexCompletion =
     }
     return {
       from: match.from,
-      options
+      options,
     }
   }

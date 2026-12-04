@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import { headers } from 'next/headers'
 import type { PropsWithChildren } from 'react'
 import React from 'react'
@@ -14,7 +15,7 @@ export interface ExpectedOriginBoundaryProps extends PropsWithChildren {
 /**
  * Determines the host and protocol of the current request by checking the host or x-forwarded-host header.
  *
- * @return the calculated request origin or {@code undefined} if no host header has been found
+ * @returns The calculated request origin or {@code undefined} if no host header has been found
  */
 export const buildOriginFromHeaders = (): string | undefined => {
   const currentHeader = headers()
@@ -28,11 +29,11 @@ export const buildOriginFromHeaders = (): string | undefined => {
 }
 
 /**
- * This boundary lets the given children pass if the current request origin is matching the expected origin for this route.
- * Otherwise, an error message is shown instead.
+ * This boundary lets the given children pass if the current request origin is matching the expected origin for this
+ * route. Otherwise, an error message is shown instead.
  *
- * @param children the children to show if the origin passes
- * @param expectedOrigin The origin that should match the request's origin
+ * @param children The children to show if the origin passes.
+ * @param expectedOrigin The origin that should match the request's origin.
  */
 export const ExpectedOriginBoundary: React.FC<ExpectedOriginBoundaryProps> = ({ children, expectedOrigin }) => {
   const currentOrigin = buildOriginFromHeaders()

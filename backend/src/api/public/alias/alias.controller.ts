@@ -3,7 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { AliasSchema } from '@hedgedoc/commons';
+
+import { AliasSchema } from '@hedgedoc/commons'
 import {
   BadRequestException,
   Body,
@@ -14,19 +15,19 @@ import {
   Put,
   UnauthorizedException,
   UseGuards,
-} from '@nestjs/common';
-import { ApiSecurity, ApiTags } from '@nestjs/swagger';
+} from '@nestjs/common'
+import { ApiSecurity, ApiTags } from '@nestjs/swagger'
 
-import { AliasService } from '../../../alias/alias.service';
-import { AliasCreateDto } from '../../../dtos/alias-create.dto';
-import { AliasUpdateDto } from '../../../dtos/alias-update.dto';
-import { AliasDto } from '../../../dtos/alias.dto';
-import { ConsoleLoggerService } from '../../../logger/console-logger.service';
-import { NoteService } from '../../../notes/note.service';
-import { PermissionService } from '../../../permissions/permission.service';
-import { OpenApi } from '../../utils/decorators/openapi.decorator';
-import { RequestUserId } from '../../utils/decorators/request-user-id.decorator';
-import { ApiTokenGuard } from '../../utils/guards/api-token.guard';
+import { AliasService } from '../../../alias/alias.service'
+import { AliasCreateDto } from '../../../dtos/alias-create.dto'
+import { AliasUpdateDto } from '../../../dtos/alias-update.dto'
+import { AliasDto } from '../../../dtos/alias.dto'
+import { ConsoleLoggerService } from '../../../logger/console-logger.service'
+import { NoteService } from '../../../notes/note.service'
+import { PermissionService } from '../../../permissions/permission.service'
+import { OpenApi } from '../../utils/decorators/openapi.decorator'
+import { RequestUserId } from '../../utils/decorators/request-user-id.decorator'
+import { ApiTokenGuard } from '../../utils/guards/api-token.guard'
 
 @UseGuards(ApiTokenGuard)
 @OpenApi(401, 403, 429)
@@ -40,7 +41,7 @@ export class AliasController {
     private noteService: NoteService,
     private permissionsService: PermissionService,
   ) {
-    this.logger.setContext(AliasController.name);
+    this.logger.setContext(AliasController.name)
   }
 
   @Post()
@@ -52,18 +53,15 @@ export class AliasController {
     },
     404,
   )
-  async addAlias(
-    @RequestUserId() userId: number,
-    @Body() newAliasDto: AliasCreateDto,
-  ): Promise<AliasDto> {
-    const noteId = await this.noteService.getNoteIdByAlias(newAliasDto.noteAlias);
-    const isUserOwner = await this.permissionsService.isOwner(userId, noteId);
+  async addAlias(@RequestUserId() userId: number, @Body() newAliasDto: AliasCreateDto): Promise<AliasDto> {
+    const noteId = await this.noteService.getNoteIdByAlias(newAliasDto.noteAlias)
+    const isUserOwner = await this.permissionsService.isOwner(userId, noteId)
     if (!isUserOwner) {
-      throw new UnauthorizedException('Only the owner of a note can modify its aliases');
+      throw new UnauthorizedException('Only the owner of a note can modify its aliases')
     }
-    await this.aliasService.ensureAliasIsAvailable(newAliasDto.newAlias);
-    await this.aliasService.addAlias(noteId, newAliasDto.newAlias);
-    return this.aliasService.toAliasDto(newAliasDto.newAlias, null);
+    await this.aliasService.ensureAliasIsAvailable(newAliasDto.newAlias)
+    await this.aliasService.addAlias(noteId, newAliasDto.newAlias)
+    return this.aliasService.toAliasDto(newAliasDto.newAlias, null)
   }
 
   @Put(':alias')
@@ -83,14 +81,14 @@ export class AliasController {
     if (!changeAliasDto.primaryAlias) {
       throw new BadRequestException(
         `This endpoint can only set an alias as primary, therefore the field 'primaryAlias' must be set to 'true'.`,
-      );
+      )
     }
-    const noteId = await this.noteService.getNoteIdByAlias(alias);
+    const noteId = await this.noteService.getNoteIdByAlias(alias)
     if (!(await this.permissionsService.isOwner(userId, noteId))) {
-      throw new UnauthorizedException('Reading note denied!');
+      throw new UnauthorizedException('Reading note denied!')
     }
-    await this.aliasService.makeAliasPrimary(noteId, alias);
-    return this.aliasService.toAliasDto(alias, changeAliasDto.primaryAlias);
+    await this.aliasService.makeAliasPrimary(noteId, alias)
+    return this.aliasService.toAliasDto(alias, changeAliasDto.primaryAlias)
   }
 
   @Delete(':alias')
@@ -103,10 +101,10 @@ export class AliasController {
     404,
   )
   async removeAlias(@RequestUserId() user: number, @Param('alias') alias: string): Promise<void> {
-    const note = await this.noteService.getNoteIdByAlias(alias);
+    const note = await this.noteService.getNoteIdByAlias(alias)
     if (!(await this.permissionsService.isOwner(user, note))) {
-      throw new UnauthorizedException('Reading note denied!');
+      throw new UnauthorizedException('Reading note denied!')
     }
-    await this.aliasService.removeAlias(alias);
+    await this.aliasService.removeAlias(alias)
   }
 }

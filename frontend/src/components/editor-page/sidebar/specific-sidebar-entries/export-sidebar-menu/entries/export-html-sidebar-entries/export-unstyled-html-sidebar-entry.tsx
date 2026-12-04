@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React from 'react'
-import { Trans } from 'react-i18next'
 import { FileEarmarkCode as IconFileEarmarkCode } from 'react-bootstrap-icons'
+import { Trans } from 'react-i18next'
+
 import { SidebarButton } from '../../../../sidebar-button/sidebar-button'
 import { useHtmlExportRequest } from './use-html-export-request'
 

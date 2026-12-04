@@ -3,6 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+import { describe, it, expect, beforeAll, afterAll } from '@jest/globals'
+
 import { ApiError } from '../api-error'
 import type { ApiErrorResponse } from '../api-error-response'
 import { PostApiRequestBuilder } from './post-api-request-builder'
@@ -35,7 +37,7 @@ describe('PostApiRequestBuilder', () => {
       expectedHeaders.append('test', 'true')
       expectFetch('/api/private/test', 201, {
         method: 'POST',
-        headers: expectedHeaders
+        headers: expectedHeaders,
       })
       await new PostApiRequestBuilder<string, undefined>('test').withHeader('test', 'true').sendRequest()
     })
@@ -45,7 +47,7 @@ describe('PostApiRequestBuilder', () => {
       expectedHeaders.append('test', 'false')
       expectFetch('/api/private/test', 201, {
         method: 'POST',
-        headers: expectedHeaders
+        headers: expectedHeaders,
       })
       await new PostApiRequestBuilder<string, undefined>('test')
         .withHeader('test', 'true')
@@ -59,7 +61,7 @@ describe('PostApiRequestBuilder', () => {
       expectedHeaders.append('test2', 'false')
       expectFetch('/api/private/test', 201, {
         method: 'POST',
-        headers: expectedHeaders
+        headers: expectedHeaders,
       })
       await new PostApiRequestBuilder<string, undefined>('test')
         .withHeader('test', 'true')
@@ -75,12 +77,12 @@ describe('PostApiRequestBuilder', () => {
     expectFetch('/api/private/test', 201, {
       method: 'POST',
       headers: expectedHeaders,
-      body: '{"test":true,"foo":"bar"}'
+      body: '{"test":true,"foo":"bar"}',
     })
     await new PostApiRequestBuilder('test')
       .withJsonBody({
         test: true,
-        foo: 'bar'
+        foo: 'bar',
       })
       .sendRequest()
   })
@@ -88,7 +90,7 @@ describe('PostApiRequestBuilder', () => {
   it('sendRequest with other body', async () => {
     expectFetch('/api/private/test', 201, {
       method: 'POST',
-      body: 'HedgeDoc'
+      body: 'HedgeDoc',
     })
     await new PostApiRequestBuilder('test').withBody('HedgeDoc').sendRequest()
   })
@@ -97,11 +99,11 @@ describe('PostApiRequestBuilder', () => {
     it('with one option', async () => {
       expectFetch('/api/private/test', 201, {
         method: 'POST',
-        cache: 'force-cache'
+        cache: 'force-cache',
       })
       await new PostApiRequestBuilder<string, undefined>('test')
         .withCustomOptions({
-          cache: 'force-cache'
+          cache: 'force-cache',
         })
         .sendRequest()
     })
@@ -109,14 +111,14 @@ describe('PostApiRequestBuilder', () => {
     it('overriding single option', async () => {
       expectFetch('/api/private/test', 201, {
         method: 'POST',
-        cache: 'no-store'
+        cache: 'no-store',
       })
       await new PostApiRequestBuilder<string, undefined>('test')
         .withCustomOptions({
-          cache: 'force-cache'
+          cache: 'force-cache',
         })
         .withCustomOptions({
-          cache: 'no-store'
+          cache: 'no-store',
         })
         .sendRequest()
     })
@@ -125,12 +127,12 @@ describe('PostApiRequestBuilder', () => {
       expectFetch('/api/private/test', 201, {
         method: 'POST',
         cache: 'force-cache',
-        integrity: 'test'
+        integrity: 'test',
       })
       await new PostApiRequestBuilder<string, undefined>('test')
         .withCustomOptions({
           cache: 'force-cache',
-          integrity: 'test'
+          integrity: 'test',
         })
         .sendRequest()
     })
@@ -146,7 +148,7 @@ describe('PostApiRequestBuilder', () => {
     it('with backend error name and error message', async () => {
       expectFetch('/api/private/test', 400, { method: 'POST' }, {
         message: 'The API has exploded!',
-        name: 'testExplosion'
+        name: 'testExplosion',
       } as ApiErrorResponse)
       const request = new PostApiRequestBuilder<string, string>('test').sendRequest()
       await expect(request).rejects.toEqual(new ApiError(400, 'testExplosion', 'The API has exploded!'))
@@ -155,7 +157,7 @@ describe('PostApiRequestBuilder', () => {
     it('with another status code than 400', async () => {
       expectFetch('/api/private/test', 401, { method: 'POST' }, {
         message: 'The API has exploded!',
-        name: 'testExplosion'
+        name: 'testExplosion',
       } as ApiErrorResponse)
       const request = new PostApiRequestBuilder<string, string>('test').sendRequest()
       await expect(request).rejects.toEqual(new ApiError(401, 'testExplosion', 'The API has exploded!'))

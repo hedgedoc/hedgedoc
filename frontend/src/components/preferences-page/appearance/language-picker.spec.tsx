@@ -3,13 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { mockI18n } from '../../../test-utils/mock-i18n'
-import { LanguagePicker } from './language-picker'
+
+import { describe, it, expect, beforeAll } from '@jest/globals'
 import { fireEvent, render, screen } from '@testing-library/react'
 import i18n from 'i18next'
 
+import { mockI18n } from '../../../test-utils/mock-i18n'
+import { LanguagePicker } from './language-picker'
+
 jest.mock('./available-languages', () => ({
-  availableLanguages: jest.fn(() => ['de', 'en'])
+  availableLanguages: jest.fn(() => ['de', 'en']),
 }))
 
 describe('language picker', () => {

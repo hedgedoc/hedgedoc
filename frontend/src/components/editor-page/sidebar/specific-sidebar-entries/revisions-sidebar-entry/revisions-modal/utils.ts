@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { RevisionInterface, UserInfoInterface } from '@hedgedoc/commons'
+
 import { getUserInfo } from '../../../../../../api/users'
 import { download } from '../../../../../common/download/download'
-import type { RevisionInterface, UserInfoInterface } from '@hedgedoc/commons'
 
 const DISPLAY_MAX_USERS_PER_REVISION = 9
 
@@ -26,8 +28,10 @@ export const downloadRevision = (noteId: string, revision: RevisionInterface | n
  * Fetches user details for the given usernames while returning a maximum of 9 users.
  *
  * @param usernames The list of usernames to fetch.
- * @throws {Error} in case the user-data request failed.
- * @return An array of user details.
+ *
+ * @returns An array of user details.
+ *
+ * @throws {Error} In case the user-data request failed.
  */
 export const getUserDataForRevision = async (usernames: string[]): Promise<UserInfoInterface[]> => {
   const users: UserInfoInterface[] = []

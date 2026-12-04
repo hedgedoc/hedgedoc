@@ -3,8 +3,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useApplicationState } from '../../../../hooks/common/use-application-state'
+
 import { useMemo } from 'react'
+
+import { useApplicationState } from '../../../../hooks/common/use-application-state'
 
 export interface LineBasedPosition {
   line: number
@@ -16,13 +18,11 @@ const calculateLineBasedPosition = (absolutePosition: number, lineStartIndexes: 
   const line = foundLineIndex === -1 ? lineStartIndexes.length - 1 : foundLineIndex - 1
   return {
     line: line,
-    character: absolutePosition - lineStartIndexes[line]
+    character: absolutePosition - lineStartIndexes[line],
   }
 }
 
-/**
- * Returns the line+character based position of the to-cursor, if available.
- */
+/** Returns the line+character based position of the to-cursor, if available. */
 export const useLineBasedToPosition = (): LineBasedPosition | null => {
   const lineStartIndexes = useApplicationState((state) => state.noteDetails?.markdownContent.lineStartIndexes ?? [])
   const selectionTo = useApplicationState((state) => state.noteDetails?.selection.to)
@@ -35,9 +35,7 @@ export const useLineBasedToPosition = (): LineBasedPosition | null => {
   }, [selectionTo, lineStartIndexes])
 }
 
-/**
- * Returns the line+character based position of the from-cursor.
- */
+/** Returns the line+character based position of the from-cursor. */
 export const useLineBasedFromPosition = (): LineBasedPosition => {
   const lineStartIndexes = useApplicationState((state) => state.noteDetails?.markdownContent.lineStartIndexes ?? [])
   const selection = useApplicationState((state) => state.noteDetails?.selection ?? { from: 0 })

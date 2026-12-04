@@ -5,22 +5,22 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { NextPage } from 'next'
-import { Trans, useTranslation } from 'react-i18next'
 import React from 'react'
-import { useIsLoggedIn } from '../../../hooks/common/use-is-logged-in'
-import { RedirectToParamOrExplore } from '../../../components/login-page/redirect-to-param-or-explore'
-import { NewUserCard } from '../../../components/login-page/new-user/new-user-card'
-import { TwoColumnLayout } from '../../../components/layout/two-column-layout'
+import { Trans, useTranslation } from 'react-i18next'
+
+import { CustomBranding } from '../../../components/common/custom-branding/custom-branding'
 import { HedgeDocLogoVertical } from '../../../components/common/hedge-doc-logo/hedge-doc-logo-vertical'
 import { LogoSize } from '../../../components/common/hedge-doc-logo/logo-size'
-import { CustomBranding } from '../../../components/common/custom-branding/custom-branding'
-import { IntroCustomContent } from '../../../components/intro-page/intro-custom-content'
 import { EditorToRendererCommunicatorContextProvider } from '../../../components/editor-page/render-context/editor-to-renderer-communicator-context-provider'
+import { IntroCustomContent } from '../../../components/intro-page/intro-custom-content'
+import { TwoColumnLayout } from '../../../components/layout/two-column-layout'
+import { NewUserCard } from '../../../components/login-page/new-user/new-user-card'
+import { RedirectToParamOrExplore } from '../../../components/login-page/redirect-to-param-or-explore'
+import { useIsLoggedIn } from '../../../hooks/common/use-is-logged-in'
 
-/**
- * Renders the page where users pick a username when they first log in via SSO.
- */
+/** Renders the page where users pick a username when they first log in via SSO. */
 const NewUserPage: NextPage = () => {
   useTranslation()
   const userLoggedIn = useIsLoggedIn()

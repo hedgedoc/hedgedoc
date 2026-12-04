@@ -6,11 +6,10 @@
 
 import React from 'react'
 import { useTranslation, Trans } from 'react-i18next'
+
 import { SignInButton } from '../landing-layout/navigation/sign-in-button'
 
-/**
- * Renders the not logged in message for tabs where authentication is required but not present
- */
+/** Renders the not logged in message for tabs where authentication is required but not present. */
 export const NotLoggedInMessage: React.FC = () => {
   useTranslation()
 

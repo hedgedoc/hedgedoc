@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import styles from './animations.module.scss'
+
 import React, { Fragment, useEffect, useState } from 'react'
 import type { Icon } from 'react-bootstrap-icons'
 import {
@@ -18,8 +18,10 @@ import {
   Person as IconPerson,
   Tag as IconTag,
   TypeBold as IconTypeBold,
-  TypeItalic as IconTypeItalic
+  TypeItalic as IconTypeItalic,
 } from 'react-bootstrap-icons'
+
+import styles from './animations.module.scss'
 
 const elements: Icon[] = [
   IconFileText,
@@ -33,17 +35,18 @@ const elements: Icon[] = [
   IconFile,
   IconKeyboardFill,
   IconGear,
-  IconFonts
+  IconFonts,
 ]
 
 /**
  * Chooses a random icon from a predefined set and renders it.
  *
- * The component uses a static icon in the first rendering and will choose the random icon after that.
- * This is done because if the loading screen is prepared using SSR and then hydrated in the client, the rendered css class isn't the expected one from the SSR. (It's random. d'uh).
- * To avoid this problem the icon will be chosen in an effect because SSR won't run effects.
+ * The component uses a static icon in the first rendering and will choose the random icon after that. This is done
+ * because if the loading screen is prepared using SSR and then hydrated in the client, the rendered css class isn't the
+ * expected one from the SSR. (It's random. d'uh). To avoid this problem the icon will be chosen in an effect because
+ * SSR won't run effects.
  *
- * See https://nextjs.org/docs/messages/react-hydration-error
+ * See https://nextjs.org/docs/messages/react-hydration-error.
  */
 export const RandomIcon: React.FC = () => {
   const [icon, setIcon] = useState<JSX.Element | undefined>()

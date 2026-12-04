@@ -3,6 +3,9 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type MarkdownIt from 'markdown-it'
+
 import { MarkdownRendererExtension } from '../../../components/markdown-renderer/extensions/_base-classes/markdown-renderer-extension'
 import type { NodeProcessor } from '../../../components/markdown-renderer/node-preprocessors/node-processor'
 import type { ComponentReplacer } from '../../../components/markdown-renderer/replace-components/component-replacer'
@@ -10,11 +13,8 @@ import { BlockquoteBorderColorNodePreprocessor } from './blockquote-border-color
 import { BlockquoteColorExtraTagReplacer } from './blockquote-color-extra-tag-replacer'
 import { BlockquoteExtraTagMarkdownItPlugin } from './blockquote-extra-tag-markdown-it-plugin'
 import { BlockquoteExtraTagReplacer } from './blockquote-extra-tag-replacer'
-import type MarkdownIt from 'markdown-it'
 
-/**
- * Adds support for generic blockquote extra tags and blockquote color extra tags.
- */
+/** Adds support for generic blockquote extra tags and blockquote color extra tags. */
 export class BlockquoteExtraTagMarkdownExtension extends MarkdownRendererExtension {
   public static readonly tagName = 'app-blockquote-tag'
 

@@ -3,11 +3,14 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { describe, it, expect } from '@jest/globals'
+import { Element } from 'domhandler'
+import type { ReactElement } from 'react'
+
 import { EventEmittingProxyImageFrame } from './event-emitting-proxy-image-frame'
 import { ProxyImageFrame } from './proxy-image-frame'
 import { ProxyImageReplacer } from './proxy-image-replacer'
-import { Element } from 'domhandler'
-import type { ReactElement } from 'react'
 
 describe('ProxyImageReplacer', () => {
   const replacer = new ProxyImageReplacer()

@@ -11,7 +11,7 @@
  * For each note, there can only be one primary alias.
  */
 export interface Alias {
-  /** The alias as defined by the user. Is unique.  */
+  /** The alias as defined by the user. Is unique. */
   [FieldNameAlias.alias]: string
 
   /** The id of the associated {@link Note}. */

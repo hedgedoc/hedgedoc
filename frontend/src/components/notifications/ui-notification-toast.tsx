@@ -3,18 +3,21 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { cypressId } from '../../utils/cypress-attribute'
-import { Logger } from '../../utils/logger'
-import { UiIcon } from '../common/icons/ui-icon'
-import styles from './notifications.module.scss'
-import type { UiNotification } from './types'
-import { useUiNotifications } from './ui-notification-boundary'
+
 import { DateTime } from 'luxon'
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 import { Button, ProgressBar, Toast } from 'react-bootstrap'
 import { useTranslation } from 'react-i18next'
 import { useEffectOnce, useInterval } from 'react-use'
+
 import { useTranslatedText } from '../../hooks/common/use-translated-text'
+import { cypressId } from '../../utils/cypress-attribute'
+import { Logger } from '../../utils/logger'
+import { UiIcon } from '../common/icons/ui-icon'
+import type { UiNotification } from './types'
+import { useUiNotifications } from './ui-notification-boundary'
+
+import styles from './notifications.module.scss'
 
 const STEPS_PER_SECOND = 10
 const log = new Logger('UiNotificationToast')
@@ -26,7 +29,7 @@ export interface UiNotificationProps {
 /**
  * Renders a single notification.
  *
- * @param notification The notification to render
+ * @param notification The notification to render.
  */
 export const UiNotificationToast: React.FC<UiNotificationProps> = ({ notification }) => {
   const { t } = useTranslation()
@@ -59,7 +62,7 @@ export const UiNotificationToast: React.FC<UiNotificationProps> = ({ notificatio
       setRemainingSteps((lastRemainingSteps) => lastRemainingSteps - 1)
       setFormattedCreatedAtDate(formatCreatedAtDate())
     },
-    !notification.dismissed && remainingSteps > 0 ? 1000 / STEPS_PER_SECOND : null
+    !notification.dismissed && remainingSteps > 0 ? 1000 / STEPS_PER_SECOND : null,
   )
 
   useEffect(() => {
@@ -82,7 +85,7 @@ export const UiNotificationToast: React.FC<UiNotificationProps> = ({ notificatio
           </Button>
         )
       }),
-    [dismissNow, notification.buttons]
+    [dismissNow, notification.buttons],
   )
 
   const contentDom = useMemo(() => {

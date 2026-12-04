@@ -8,6 +8,6 @@ import { useApplicationState } from '../../../../hooks/common/use-application-st
 /**
  * Extracts the ready status of the renderer from the global application state.
  *
- * @return The current ready status of the renderer.
+ * @returns The current ready status of the renderer.
  */
 export const useIsRendererReady = (): boolean => useApplicationState((state) => state.rendererStatus.rendererReady)

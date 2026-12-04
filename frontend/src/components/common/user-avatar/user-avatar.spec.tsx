@@ -3,35 +3,38 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { mockI18n } from '../../../test-utils/mock-i18n'
-import { render } from '@testing-library/react'
-import { UserAvatar } from './user-avatar'
+
 import type { UserInfoInterface } from '@hedgedoc/commons'
+import { describe, it, expect, beforeEach } from '@jest/globals'
+import { render } from '@testing-library/react'
+
+import { mockI18n } from '../../../test-utils/mock-i18n'
+import { UserAvatar } from './user-avatar'
 
 jest.mock('@dicebear/identicon', () => null)
 jest.mock('@dicebear/core', () => ({
   createAvatar: jest.fn(() => ({
-    toDataUri: jest.fn(() => 'data:image/x-other,identicon-mock')
-  }))
+    toDataUri: jest.fn(() => 'data:image/x-other,identicon-mock'),
+  })),
 }))
 
 describe('UserAvatar', () => {
   const user: UserInfoInterface = {
     username: 'boatface',
     displayName: 'Boaty McBoatFace',
-    photoUrl: 'https://example.com/test.png'
+    photoUrl: 'https://example.com/test.png',
   }
 
   const userWithoutPhoto: UserInfoInterface = {
     username: 'pictureless',
     displayName: 'No face user',
-    photoUrl: null
+    photoUrl: null,
   }
 
   const userWithEmptyPhoto: UserInfoInterface = {
     username: 'void',
     displayName: 'Empty',
-    photoUrl: ''
+    photoUrl: '',
   }
 
   beforeEach(async () => {

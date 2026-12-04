@@ -3,17 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useBooleanState } from '../../../hooks/common/use-boolean-state'
-import { UiIcon } from '../../common/icons/ui-icon'
-import { AccountDeletionModal } from './account-deletion-modal'
+
 import React, { Fragment } from 'react'
 import { Button } from 'react-bootstrap'
 import { CloudDownload as IconCloudDownload, Trash as IconTrash } from 'react-bootstrap-icons'
 import { Trans, useTranslation } from 'react-i18next'
 
-/**
- * Preferences section for account data export and account deletion.
- */
+import { useBooleanState } from '../../../hooks/common/use-boolean-state'
+import { UiIcon } from '../../common/icons/ui-icon'
+import { AccountDeletionModal } from './account-deletion-modal'
+
+/** Preferences section for account data export and account deletion. */
 export const AccountActionsSection: React.FC = () => {
   useTranslation()
   const [modalVisibility, showModal, closeModal] = useBooleanState()

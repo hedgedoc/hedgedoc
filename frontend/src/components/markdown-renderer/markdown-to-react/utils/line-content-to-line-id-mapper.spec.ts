@@ -3,6 +3,8 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+import { describe, it, expect, beforeEach } from '@jest/globals'
+
 import { LineContentToLineIdMapper } from './line-content-to-line-id-mapper'
 
 describe('line id mapper', () => {
@@ -17,16 +19,16 @@ describe('line id mapper', () => {
     expect(lineIdMapper.updateLineMapping(['this', 'is', 'Text'])).toEqual([
       {
         line: 'this',
-        id: 1
+        id: 1,
       },
       {
         line: 'is',
-        id: 2
+        id: 2,
       },
       {
         line: 'Text',
-        id: 4
-      }
+        id: 4,
+      },
     ])
   })
 
@@ -35,20 +37,20 @@ describe('line id mapper', () => {
     expect(lineIdMapper.updateLineMapping(['this', 'is', 'more', 'text'])).toEqual([
       {
         line: 'this',
-        id: 1
+        id: 1,
       },
       {
         line: 'is',
-        id: 2
+        id: 2,
       },
       {
         line: 'more',
-        id: 4
+        id: 4,
       },
       {
         line: 'text',
-        id: 3
-      }
+        id: 3,
+      },
     ])
   })
 
@@ -57,16 +59,16 @@ describe('line id mapper', () => {
     expect(lineIdMapper.updateLineMapping(['this', 'is', 'text'])).toEqual([
       {
         line: 'this',
-        id: 1
+        id: 1,
       },
       {
         line: 'is',
-        id: 2
+        id: 2,
       },
       {
         line: 'text',
-        id: 3
-      }
+        id: 3,
+      },
     ])
   })
 
@@ -76,16 +78,16 @@ describe('line id mapper', () => {
     expect(lineIdMapper.updateLineMapping(['this', 'is', 'new'])).toEqual([
       {
         line: 'this',
-        id: 1
+        id: 1,
       },
       {
         line: 'is',
-        id: 2
+        id: 2,
       },
       {
         line: 'new',
-        id: 4
-      }
+        id: 4,
+      },
     ])
   })
 
@@ -94,16 +96,16 @@ describe('line id mapper', () => {
     expect(lineIdMapper.updateLineMapping(['this', 'is', 'new'])).toEqual([
       {
         line: 'this',
-        id: 1
+        id: 1,
       },
       {
         line: 'is',
-        id: 2
+        id: 2,
       },
       {
         line: 'new',
-        id: 4
-      }
+        id: 4,
+      },
     ])
   })
 })

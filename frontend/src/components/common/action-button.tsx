@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import React from 'react'
 import { Button, type ButtonProps } from 'react-bootstrap'
-import { UiIcon } from './icons/ui-icon'
 import { ArrowRepeat } from 'react-bootstrap-icons'
+
+import { UiIcon } from './icons/ui-icon'
 
 export interface ActionButtonProps extends ButtonProps {
   loading?: boolean

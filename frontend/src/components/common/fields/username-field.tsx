@@ -3,10 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useTranslatedText } from '../../../hooks/common/use-translated-text'
-import type { CommonFieldProps } from './fields'
+
 import React from 'react'
 import { Form } from 'react-bootstrap'
+
+import { useTranslatedText } from '../../../hooks/common/use-translated-text'
+import type { CommonFieldProps } from './fields'
 
 export interface UsernameFieldProps extends CommonFieldProps {
   isInvalid?: boolean
@@ -19,8 +21,8 @@ export interface UsernameFieldProps extends CommonFieldProps {
  *
  * @param onChange Callback that is called when the entered username changes.
  * @param value The currently entered username.
- * @param isValid  Is a valid field or not
- * @param isInvalid Adds error style to label
+ * @param isValid Is a valid field or not.
+ * @param isInvalid Adds error style to label.
  */
 export const UsernameField: React.FC<UsernameFieldProps> = ({ onChange, value, isValid, isInvalid, disabled }) => {
   const placeholderText = useTranslatedText('login.auth.username')

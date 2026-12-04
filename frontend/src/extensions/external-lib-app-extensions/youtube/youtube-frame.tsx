@@ -3,15 +3,17 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ClickShield } from '../../../components/markdown-renderer/replace-components/click-shield/click-shield'
-import type { IdProps } from '../../../components/markdown-renderer/replace-components/custom-tag-with-id-component-replacer'
+
 import React from 'react'
 import { Youtube as IconYoutube } from 'react-bootstrap-icons'
 
+import { ClickShield } from '../../../components/markdown-renderer/replace-components/click-shield/click-shield'
+import type { IdProps } from '../../../components/markdown-renderer/replace-components/custom-tag-with-id-component-replacer'
+
 /**
- * Renders a video player embedding for https://youtube.com
+ * Renders a video player embedding for https://youtube.com.
  *
- * @param id The id from the youtube video url
+ * @param id The id from the youtube video url.
  */
 export const YouTubeFrame: React.FC<IdProps> = ({ id }) => {
   return (

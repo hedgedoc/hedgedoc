@@ -3,12 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { TravelerNodeProcessor } from '../../node-preprocessors/traveler-node-processor'
+
 import type { Node } from 'domhandler'
 import { isTag } from 'domhandler'
 
+import { TravelerNodeProcessor } from '../../node-preprocessors/traveler-node-processor'
+
 /**
- * A preprocessor for links. It filters script and data links, converts relative URLs into absolute URLs and fixes jump marks.
+ * A preprocessor for links. It filters script and data links, converts relative URLs into absolute URLs and fixes jump
+ * marks.
  */
 export class AnchorNodePreprocessor extends TravelerNodeProcessor {
   constructor(private baseUrl: string) {
@@ -22,7 +25,6 @@ export class AnchorNodePreprocessor extends TravelerNodeProcessor {
 
     const url = node.attribs.href.trim()
 
-    // oxlint-disable-next-line no-script-url
     if (url.startsWith('data:') || url.startsWith('javascript:') || url.startsWith('vbscript:')) {
       delete node.attribs.href
       return

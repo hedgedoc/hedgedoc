@@ -3,11 +3,13 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { MarkdownRendererExtension } from '../../../components/markdown-renderer/extensions/_base-classes/markdown-renderer-extension'
+
 import type MarkdownIt from 'markdown-it'
 import markdownItContainer from 'markdown-it-container'
 import { escapeHtml } from 'markdown-it/lib/common/utils'
 import type Token from 'markdown-it/lib/token'
+
+import { MarkdownRendererExtension } from '../../../components/markdown-renderer/extensions/_base-classes/markdown-renderer-extension'
 
 /**
  * Adds support for html spoiler tags.
@@ -28,7 +30,7 @@ export class SpoilerMarkdownExtension extends MarkdownRendererExtension {
   public configureMarkdownIt(markdownIt: MarkdownIt): void {
     markdownItContainer(markdownIt, 'spoiler', {
       validate: (params: string) => SpoilerMarkdownExtension.spoilerRegEx.test(params),
-      render: SpoilerMarkdownExtension.renderSpoilerContainer.bind(this)
+      render: SpoilerMarkdownExtension.renderSpoilerContainer.bind(this),
     })
   }
 }

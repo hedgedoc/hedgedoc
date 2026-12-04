@@ -3,9 +3,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { useOnInputChange } from './use-on-input-change'
+
+import { describe, it, expect, jest } from '@jest/globals'
 import { fireEvent, render, screen } from '@testing-library/react'
 import React from 'react'
+
+import { useOnInputChange } from './use-on-input-change'
 
 describe('useOnInputChange', () => {
   it('executes the setter', async () => {

@@ -3,16 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import React, { useRef } from 'react'
+import { useAsync } from 'react-use'
+
+import { TranslatedApplicationErrorAlert } from '../../../components/common/application-error-alert/translated-application-error-alert'
 import { AsyncLoadingBoundary } from '../../../components/common/async-loading-boundary/async-loading-boundary'
 import { WaitSpinner } from '../../../components/common/wait-spinner/wait-spinner'
 import type { CodeProps } from '../../../components/markdown-renderer/replace-components/code-block-component-replacer'
 import { useEffectWithCatch } from '../../../hooks/common/use-effect-with-catch'
 import { cypressId } from '../../../utils/cypress-attribute'
 import { Logger } from '../../../utils/logger'
+
 import styles from './abc.module.scss'
-import React, { useRef } from 'react'
-import { useAsync } from 'react-use'
-import { TranslatedApplicationErrorAlert } from '../../../components/common/application-error-alert/translated-application-error-alert'
 
 const log = new Logger('AbcFrame')
 
@@ -20,6 +23,7 @@ const log = new Logger('AbcFrame')
  * Renders an abc.js note sheet.
  *
  * @param code The code to render.
+ *
  * @see https://www.abcjs.net/
  */
 export const AbcFrame: React.FC<CodeProps> = ({ code }) => {
@@ -28,10 +32,10 @@ export const AbcFrame: React.FC<CodeProps> = ({ code }) => {
   const {
     error: loadingError,
     loading,
-    value: abcLib
+    value: abcLib,
   } = useAsync(async () => {
     try {
-      return import(/* webpackChunkName: "abc.js" */ 'abcjs')
+      return await import(/* webpackChunkName: "abc.js" */ 'abcjs')
     } catch (error) {
       log.error('Error while loading abcjs', error)
       throw error

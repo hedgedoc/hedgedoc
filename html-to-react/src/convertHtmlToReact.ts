@@ -4,11 +4,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+import type { Document } from 'domhandler'
 import { parseDocument } from 'htmlparser2'
+import type { ReactElement } from 'react'
+
+import type { NodeToReactElementTransformer } from './NodeToReactElementTransformer.js'
 import { processNodes } from './processNodes.js'
-import { ReactElement } from 'react'
-import { Document } from 'domhandler'
-import { NodeToReactElementTransformer } from './NodeToReactElementTransformer.js'
 
 export interface ParserOptions {
   decodeEntities?: boolean
@@ -17,16 +18,14 @@ export interface ParserOptions {
 }
 
 /**
- * Parses an HTML string and returns a list of React components generated from it
+ * Parses an HTML string and returns a list of React components generated from it.
  *
- * @param {String} html The HTML to convert into React component
- * @param {Object} options Options to pass
+ * @param {String} html The HTML to convert into React component.
+ * @param {Object} options Options to pass.
+ *
  * @returns {Array} List of top level React elements
  */
-export function convertHtmlToReact(
-  html: string,
-  options?: ParserOptions,
-): (ReactElement | string | null)[] {
+export function convertHtmlToReact(html: string, options?: ParserOptions): (ReactElement | string | null)[] {
   const parsedDocument = parseDocument(html, {
     decodeEntities: options?.decodeEntities ?? true,
   })

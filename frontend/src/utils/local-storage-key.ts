@@ -11,5 +11,5 @@ export enum LocalStorageKey {
   GUEST_UUID = 'hedgedoc-guest-uuid',
   DEBUG_LOGGING = 'hedgedoc-debug-logging',
   CUSTOM_DELAY = 'hedgedoc-custom-delay',
-  LANGUAGE = 'hedgedoc-language'
+  LANGUAGE = 'hedgedoc-language',
 }

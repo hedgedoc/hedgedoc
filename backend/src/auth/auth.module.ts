@@ -3,14 +3,15 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { Module } from '@nestjs/common';
 
-import { SessionModule } from '../sessions/session.module';
-import { UsersModule } from '../users/users.module';
-import { IdentityService } from './identity.service';
-import { LdapService } from './ldap/ldap.service';
-import { LocalService } from './local/local.service';
-import { OidcService } from './oidc/oidc.service';
+import { Module } from '@nestjs/common'
+
+import { SessionModule } from '../sessions/session.module'
+import { UsersModule } from '../users/users.module'
+import { IdentityService } from './identity.service'
+import { LdapService } from './ldap/ldap.service'
+import { LocalService } from './local/local.service'
+import { OidcService } from './oidc/oidc.service'
 
 @Module({
   imports: [UsersModule, SessionModule],

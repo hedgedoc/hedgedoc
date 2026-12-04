@@ -3,14 +3,16 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import type { ApiTokenInterface } from '@hedgedoc/commons'
+import React, { useCallback, useEffect, useMemo, useState, Fragment } from 'react'
+import { ListGroup } from 'react-bootstrap'
+import { Trans, useTranslation } from 'react-i18next'
+
 import { getAccessTokenList } from '../../../api/api-tokens'
 import { useUiNotifications } from '../../notifications/ui-notification-boundary'
 import { AccessTokenCreationForm } from './access-token-creation-form/access-token-creation-form'
 import { AccessTokenListEntry } from './access-token-list-entry'
-import React, { useCallback, useEffect, useMemo, useState, Fragment } from 'react'
-import { ListGroup } from 'react-bootstrap'
-import { Trans, useTranslation } from 'react-i18next'
-import type { ApiTokenInterface } from '@hedgedoc/commons'
 
 export interface AccessTokenUpdateProps {
   onUpdateList: () => void
@@ -18,9 +20,7 @@ export interface AccessTokenUpdateProps {
 
 const ACCESS_TOKEN_LIMIT = 200
 
-/**
- * Preferences section that shows the user's access tokens and allows to manage them.
- */
+/** Preferences section that shows the user's access tokens and allows to manage them. */
 export const AccessTokensSection: React.FC = () => {
   useTranslation()
   const [accessTokens, setAccessTokens] = useState<ApiTokenInterface[]>([])
@@ -43,7 +43,7 @@ export const AccessTokensSection: React.FC = () => {
       accessTokens.map((token) => (
         <AccessTokenListEntry token={token} key={token.keyId} onUpdateList={refreshAccessTokens} />
       )),
-    [accessTokens, refreshAccessTokens]
+    [accessTokens, refreshAccessTokens],
   )
 
   return (

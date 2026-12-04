@@ -3,17 +3,21 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { calculateLineStartIndexes } from './calculate-line-start-indexes'
-import { initialState } from './initial-state'
-import type { NoteDetails } from './types'
+
 import type { FrontmatterExtractionResult, NoteFrontmatter } from '@hedgedoc/commons'
 import { extractFrontmatter, generateNoteTitle, parseNoteFrontmatter } from '@hedgedoc/commons'
 
+import { calculateLineStartIndexes } from './calculate-line-start-indexes'
+import { initialState } from './initial-state'
+import type { NoteDetails } from './types'
+
 /**
  * Copies a {@link NoteDetails} but with another markdown content.
+ *
  * @param state The previous state.
  * @param markdownContent The new note markdown content consisting of the frontmatter and markdown part.
- * @return An updated {@link NoteDetails} state.
+ *
+ * @returns An updated {@link NoteDetails} state.
  */
 export const buildStateFromUpdatedMarkdownContent = (state: NoteDetails, markdownContent: string): NoteDetails => {
   return buildStateFromMarkdownContentAndLines(state, markdownContent, markdownContent.split('\n'))
@@ -21,13 +25,16 @@ export const buildStateFromUpdatedMarkdownContent = (state: NoteDetails, markdow
 
 /**
  * Copies a {@link NoteDetails} but with another markdown content.
+ *
  * @param state The previous state.
- * @param markdownContentLines The new note markdown content as separate lines consisting of the frontmatter and markdown part.
- * @return An updated {@link NoteDetails} state.
+ * @param markdownContentLines The new note markdown content as separate lines consisting of the frontmatter and
+ *   markdown part.
+ *
+ * @returns An updated {@link NoteDetails} state.
  */
 export const buildStateFromUpdatedMarkdownContentLines = (
   state: NoteDetails,
-  markdownContentLines: string[]
+  markdownContentLines: string[],
 ): NoteDetails => {
   return buildStateFromMarkdownContentAndLines(state, markdownContentLines.join('\n'), markdownContentLines)
 }
@@ -35,7 +42,7 @@ export const buildStateFromUpdatedMarkdownContentLines = (
 const buildStateFromMarkdownContentAndLines = (
   state: NoteDetails,
   markdownContent: string,
-  markdownContentLines: string[]
+  markdownContentLines: string[],
 ): NoteDetails => {
   const frontmatterExtraction = extractFrontmatter(markdownContentLines)
   const lineStartIndexes = calculateLineStartIndexes(markdownContentLines)
@@ -46,10 +53,10 @@ const buildStateFromMarkdownContentAndLines = (
         markdownContent: {
           plain: markdownContent,
           lines: markdownContentLines,
-          lineStartIndexes
-        }
+          lineStartIndexes,
+        },
       },
-      frontmatterExtraction
+      frontmatterExtraction,
     )
   } else {
     return {
@@ -57,25 +64,27 @@ const buildStateFromMarkdownContentAndLines = (
       markdownContent: {
         plain: markdownContent,
         lines: markdownContentLines,
-        lineStartIndexes
+        lineStartIndexes,
       },
       startOfContentLineOffset: 0,
       rawFrontmatter: '',
       title: generateNoteTitle(initialState.frontmatter, () => state.firstHeading, state.title),
-      frontmatter: initialState.frontmatter
+      frontmatter: initialState.frontmatter,
     }
   }
 }
 
 /**
  * Builds a {@link NoteDetails} redux state from extracted frontmatter data.
+ *
  * @param state The previous redux state.
  * @param frontmatterExtraction The result of the frontmatter extraction containing the raw data and the line offset.
- * @return An updated {@link NoteDetails} redux state.
+ *
+ * @returns An updated {@link NoteDetails} redux state.
  */
 const buildStateFromFrontmatterUpdate = (
   state: NoteDetails,
-  frontmatterExtraction: FrontmatterExtractionResult
+  frontmatterExtraction: FrontmatterExtractionResult,
 ): NoteDetails => {
   if (frontmatterExtraction.incomplete) {
     frontmatterExtraction.rawText = state.rawFrontmatter
@@ -98,13 +107,13 @@ const parseFrontmatter = (frontmatterExtraction: FrontmatterExtractionResult): N
 const buildStateFromFrontmatter = (
   state: NoteDetails,
   noteFrontmatter: NoteFrontmatter,
-  frontmatterExtraction: FrontmatterExtractionResult
+  frontmatterExtraction: FrontmatterExtractionResult,
 ) => {
   return {
     ...state,
     title: generateNoteTitle(noteFrontmatter, () => state.firstHeading, state.title),
     rawFrontmatter: frontmatterExtraction.rawText,
     frontmatter: noteFrontmatter,
-    startOfContentLineOffset: frontmatterExtraction.lineOffset
+    startOfContentLineOffset: frontmatterExtraction.lineOffset,
   }
 }

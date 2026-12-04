@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { ChangeEvent } from 'react'
 import React, { useCallback } from 'react'
 import { Form } from 'react-bootstrap'
@@ -28,7 +29,7 @@ export const FilterBySearchTerm: React.FC<FilterBySearchTermProps> = ({ value, o
         onChange(searchTerm)
       }
     },
-    [onChange]
+    [onChange],
   )
 
   return (

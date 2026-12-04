@@ -3,12 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import type { DisconnectReasonCode, Message, MessageType, TransportAdapter } from '@hedgedoc/commons'
 import { ConnectionState } from '@hedgedoc/commons'
 
-/**
- * Implements a transport adapter that communicates using a browser websocket.
- */
+/** Implements a transport adapter that communicates using a browser websocket. */
 export class FrontendWebsocketAdapter implements TransportAdapter {
   constructor(private socket: WebSocket) {}
 

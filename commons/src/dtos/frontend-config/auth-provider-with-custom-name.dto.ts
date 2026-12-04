@@ -5,6 +5,7 @@
  */
 
 import { z } from 'zod'
+
 import { AuthProviderType } from '../auth/index.js'
 
 export const AuthProviderWithCustomNameSchema = z
@@ -17,8 +18,6 @@ export const AuthProviderWithCustomNameSchema = z
     providerName: z.string().describe('The name given to the auth provider'),
     theme: z.string().nullable().describe('The theme to apply for the login button.'),
   })
-  .describe(
-    'The configuration for an auth provider with a custom name. So you can have multiple of the same kind.',
-  )
+  .describe('The configuration for an auth provider with a custom name. So you can have multiple of the same kind.')
 
 export type AuthProviderWithCustomNameInterface = z.infer<typeof AuthProviderWithCustomNameSchema>

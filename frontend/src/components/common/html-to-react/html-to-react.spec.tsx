@@ -3,8 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { HtmlToReact } from './html-to-react'
+
+import { describe, it, expect } from '@jest/globals'
 import { render } from '@testing-library/react'
+
+import { HtmlToReact } from './html-to-react'
 
 describe('HTML to React', () => {
   it('renders basic html correctly', () => {
@@ -19,7 +22,7 @@ describe('HTML to React', () => {
 
   it("won't render script links", () => {
     const view = render(
-      <HtmlToReact htmlCode={'<a href="javascript:alert(true)">js</a><a href="vbscript:WScript.Evil">vbs</a>'} />
+      <HtmlToReact htmlCode={'<a href="javascript:alert(true)">js</a><a href="vbscript:WScript.Evil">vbs</a>'} />,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -30,14 +33,14 @@ describe('HTML to React', () => {
         htmlCode={
           '<a href="tel:+1234567890">tel</a><a href="mailto:test@example.com">mailto</a><a href="geo:25.197,55.274">geo</a><a href="xmpp:test">xmpp</a>'
         }
-      />
+      />,
     )
     expect(view.container).toMatchSnapshot()
   })
 
   it('will forward the DomPurify settings', () => {
     const view = render(
-      <HtmlToReact domPurifyConfig={{ ADD_TAGS: ['test-tag'] }} htmlCode={'<test-tag>Test!</test-tag>'} />
+      <HtmlToReact domPurifyConfig={{ ADD_TAGS: ['test-tag'] }} htmlCode={'<test-tag>Test!</test-tag>'} />,
     )
     expect(view.container).toMatchSnapshot()
   })
@@ -57,9 +60,9 @@ describe('HTML to React', () => {
           preprocessNodes: (document) => {
             preprocessNodesVisited = true
             return document
-          }
+          },
         }}
-      />
+      />,
     )
     expect(view.container).toMatchSnapshot()
     expect(preprocessNodesVisited).toBeTruthy()

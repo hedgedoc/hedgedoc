@@ -3,36 +3,37 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+import { NoteType } from '@hedgedoc/commons'
+import React, { useMemo, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { useApplicationState } from '../../hooks/common/use-application-state'
 import { CommunicatorImageLightbox } from '../markdown-renderer/extensions/image/communicator-image-lightbox'
 import { ExtensionEventEmitterProvider } from '../markdown-renderer/hooks/use-extension-event-emitter'
 import { ChangeEditorContentContextProvider } from './change-content-context/codemirror-reference-context'
+import { EditorBar } from './editor-bar/editor-bar'
 import { EditorPane } from './editor-pane/editor-pane'
 import { useComponentsFromAppExtensions } from './editor-pane/hooks/use-components-from-app-extensions'
+import { ToolBar } from './editor-pane/tool-bar/tool-bar'
 import { useNoteAndAppTitle } from './head-meta-properties/use-note-and-app-title'
+import { usePrintIframeKeyboardShortcut } from './hooks/use-print-keyboard-shortcut'
 import { useScrollState } from './hooks/use-scroll-state'
+
+import './print.scss'
 import { useSetScrollSource } from './hooks/use-set-scroll-source'
+import { PrintWarning } from './print-warning/print-warning'
 import { RendererPane } from './renderer-pane/renderer-pane'
 import { Sidebar } from './sidebar/sidebar'
 import { Splitter } from './splitter/splitter'
-import { PrintWarning } from './print-warning/print-warning'
-import React, { useMemo, useRef } from 'react'
-import { useTranslation } from 'react-i18next'
-import './print.scss'
-import { usePrintIframeKeyboardShortcut } from './hooks/use-print-keyboard-shortcut'
-import { NoteType } from '@hedgedoc/commons'
-import { useApplicationState } from '../../hooks/common/use-application-state'
 import { buildCursorLineScrollState } from './synced-scroll/cursor-line-scroll-state'
-import { EditorBar } from './editor-bar/editor-bar'
-import { ToolBar } from './editor-pane/tool-bar/tool-bar'
 
 export enum ScrollSource {
   EDITOR = 'editor',
-  RENDERER = 'renderer'
+  RENDERER = 'renderer',
 }
 
-/**
- * This is the content of the actual editor page.
- */
+/** This is the content of the actual editor page. */
 export const EditorPageContent: React.FC = () => {
   useTranslation()
   usePrintIframeKeyboardShortcut()
@@ -48,7 +49,7 @@ export const EditorPageContent: React.FC = () => {
   const lineStartIndexes = useApplicationState((state) => state.noteDetails?.markdownContent.lineStartIndexes ?? [])
   const cursorScrollState = useMemo(
     () => buildCursorLineScrollState(lineStartIndexes, cursorPosition),
-    [cursorPosition, lineStartIndexes]
+    [cursorPosition, lineStartIndexes],
   )
   const rendererPaneScrollState = useMemo(() => {
     if (noteType !== NoteType.SLIDE) {
@@ -65,7 +66,7 @@ export const EditorPageContent: React.FC = () => {
         onMakeScrollSource={setEditorToScrollSource}
       />
     ),
-    [onEditorScroll, editorScrollState, setEditorToScrollSource]
+    [onEditorScroll, editorScrollState, setEditorToScrollSource],
   )
 
   const rightPane = useMemo(
@@ -77,7 +78,7 @@ export const EditorPageContent: React.FC = () => {
         scrollState={rendererPaneScrollState}
       />
     ),
-    [onMarkdownRendererScroll, rendererPaneScrollState, setRendererToScrollSource]
+    [onMarkdownRendererScroll, rendererPaneScrollState, setRendererToScrollSource],
   )
 
   const editorExtensionComponents = useComponentsFromAppExtensions()

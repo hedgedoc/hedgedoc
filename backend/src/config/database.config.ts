@@ -3,34 +3,31 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { registerAs } from '@nestjs/config';
-import type { Knex } from 'knex';
-import { types as pgTypes } from 'pg';
-import type { ConnectionOptions } from 'tls';
-import z from 'zod';
 
-import { DatabaseType } from './database-type.enum';
-import {
-  parseOptionalBoolean,
-  parseOptionalNumber,
-  printConfigErrorAndExit,
-  readOptionalFileContents,
-} from './utils';
-import { buildErrorMessage, extractDescriptionFromZodIssue } from './zod-error-message';
-import { checkDatabaseHealthWithRawConnection } from '../database/utils/healthcheck';
+import { ConnectionOptions } from 'tls'
+
+import { registerAs } from '@nestjs/config'
+import { Knex } from 'knex'
+import { types as pgTypes } from 'pg'
+import z from 'zod'
+
+import { checkDatabaseHealthWithRawConnection } from '../database/utils/healthcheck'
+import { DatabaseType } from './database-type.enum'
+import { parseOptionalBoolean, parseOptionalNumber, printConfigErrorAndExit, readOptionalFileContents } from './utils'
+import { buildErrorMessage, extractDescriptionFromZodIssue } from './zod-error-message'
 
 // Knex.js ships with incomplete TypeScript types regarding the validate option
 // for connection pools. Therefore, we need to manually define them here.
 // We use a connection pool to ensure reconnection to the database when the
 // connection was lost in between.
 interface KnexPoolConfigWithValidate extends Knex.PoolConfig {
-  validate?: (resource: { query: (sql: string) => Promise<unknown> }) => boolean | Promise<boolean>;
+  validate?: (resource: { query: (sql: string) => Promise<unknown> }) => boolean | Promise<boolean>
 }
 interface KnexConfigWithPoolConfig extends Knex.Config {
-  pool?: KnexPoolConfigWithValidate;
+  pool?: KnexPoolConfigWithValidate
 }
 
-const tlsVersionEnum = z.enum(['TLSv1.2', 'TLSv1.3']);
+const tlsVersionEnum = z.enum(['TLSv1.2', 'TLSv1.3'])
 
 const dbTlsSchema = z
   .object({
@@ -51,14 +48,14 @@ const dbTlsSchema = z
         message: 'TLS min version must be less than or equal to TLS max version',
         path: ['minVersion'],
         input: config,
-      });
+      })
     }
-  });
+  })
 
 const sqliteDbSchema = z.object({
   type: z.literal(DatabaseType.SQLITE).describe('HD_DATABASE_TYPE'),
   name: z.string().describe('HD_DATABASE_NAME'),
-});
+})
 
 const postgresDbSchema = z.object({
   type: z.literal(DatabaseType.POSTGRES).describe('HD_DATABASE_TYPE'),
@@ -68,7 +65,7 @@ const postgresDbSchema = z.object({
   host: z.string().describe('HD_DATABASE_HOST'),
   port: z.number().positive().max(65535).default(5432).describe('HD_DATABASE_PORT'),
   tls: dbTlsSchema.optional(),
-});
+})
 
 const mariaDbSchema = z.object({
   type: z.literal(DatabaseType.MARIADB).describe('HD_DATABASE_TYPE'),
@@ -78,15 +75,15 @@ const mariaDbSchema = z.object({
   host: z.string().describe('HD_DATABASE_HOST'),
   port: z.number().positive().max(65535).default(3306).describe('HD_DATABASE_PORT'),
   tls: dbTlsSchema.optional(),
-});
+})
 
-const dbSchema = z.discriminatedUnion('type', [sqliteDbSchema, mariaDbSchema, postgresDbSchema]);
+const dbSchema = z.discriminatedUnion('type', [sqliteDbSchema, mariaDbSchema, postgresDbSchema])
 
-export type DatabaseTlsConfig = z.infer<typeof dbTlsSchema>;
-export type SqliteDatabaseConfig = z.infer<typeof sqliteDbSchema>;
-export type PostgresDatabaseConfig = z.infer<typeof postgresDbSchema>;
-export type MariadbDatabaseConfig = z.infer<typeof mariaDbSchema>;
-export type DatabaseConfig = z.infer<typeof dbSchema>;
+export type DatabaseTlsConfig = z.infer<typeof dbTlsSchema>
+export type SqliteDatabaseConfig = z.infer<typeof sqliteDbSchema>
+export type PostgresDatabaseConfig = z.infer<typeof postgresDbSchema>
+export type MariadbDatabaseConfig = z.infer<typeof mariaDbSchema>
+export type DatabaseConfig = z.infer<typeof dbSchema>
 
 export default registerAs('databaseConfig', () => {
   const databaseConfig = dbSchema.safeParse({
@@ -107,28 +104,27 @@ export default registerAs('databaseConfig', () => {
       maxVersion: process.env.HD_DATABASE_TLS_MAX_VERSION,
       passphrase: process.env.HD_DATABASE_TLS_PASSPHRASE,
     },
-  });
+  })
   if (databaseConfig.error) {
     const errorMessages = databaseConfig.error.issues.map((issue) =>
       extractDescriptionFromZodIssue(issue, 'HD_DATABASE'),
-    );
-    const errorMessage = buildErrorMessage(errorMessages);
-    return printConfigErrorAndExit(errorMessage);
+    )
+    const errorMessage = buildErrorMessage(errorMessages)
+    return printConfigErrorAndExit(errorMessage)
   }
-  return databaseConfig.data;
-});
+  return databaseConfig.data
+})
 
 /**
  * Builds the TLS connection options for PostgreSQL from the TLS config.
  *
- * @param tlsConfig The TLS configuration
+ * @param tlsConfig The TLS configuration.
+ *
  * @returns The TLS connection options or undefined if TLS is not enabled
  */
-function buildPostgresTlsOptions(
-  tlsConfig: DatabaseTlsConfig | undefined,
-): ConnectionOptions | undefined {
+function buildPostgresTlsOptions(tlsConfig: DatabaseTlsConfig | undefined): ConnectionOptions | undefined {
   if (!tlsConfig?.enabled) {
-    return undefined;
+    return undefined
   }
   return {
     ca: readOptionalFileContents(tlsConfig.caPath),
@@ -139,22 +135,21 @@ function buildPostgresTlsOptions(
     minVersion: tlsConfig.minVersion,
     maxVersion: tlsConfig.maxVersion,
     passphrase: tlsConfig.passphrase,
-  };
+  }
 }
 
 /**
  * Builds the TLS connection options for MariaDB from the TLS config.
  *
- * @param tlsConfig The TLS configuration
+ * @param tlsConfig The TLS configuration.
+ *
  * @returns The MariaDB TLS configuration object or undefined if TLS is not enabled
  */
 function buildMariaDbTlsOptions(
   tlsConfig: DatabaseTlsConfig | undefined,
-):
-  | { ca?: string; cert?: string; key?: string; rejectUnauthorized: boolean; cipher?: string }
-  | undefined {
+): { ca?: string; cert?: string; key?: string; rejectUnauthorized: boolean; cipher?: string } | undefined {
   if (!tlsConfig?.enabled) {
-    return undefined;
+    return undefined
   }
   return {
     ca: readOptionalFileContents(tlsConfig.caPath),
@@ -162,7 +157,7 @@ function buildMariaDbTlsOptions(
     key: readOptionalFileContents(tlsConfig.keyPath),
     rejectUnauthorized: tlsConfig.rejectUnauthorized,
     cipher: tlsConfig.ciphers,
-  };
+  }
 }
 
 export function getKnexConfig(databaseConfig: DatabaseConfig): Knex.Config {
@@ -174,12 +169,12 @@ export function getKnexConfig(databaseConfig: DatabaseConfig): Knex.Config {
           filename: databaseConfig.name,
         },
         useNullAsDefault: true,
-      };
+      }
     case DatabaseType.POSTGRES:
       // If we don't set the type parsers for TIMESTAMP and TIMESTAMPTZ, pg would return JSDate objects here
       // This is not what we want, so we set them to the string representation of the timestamp
-      pgTypes.setTypeParser(pgTypes.builtins.TIMESTAMP, (value: string) => value);
-      pgTypes.setTypeParser(pgTypes.builtins.TIMESTAMPTZ, (value: string) => value);
+      pgTypes.setTypeParser(pgTypes.builtins.TIMESTAMP, (value: string) => value)
+      pgTypes.setTypeParser(pgTypes.builtins.TIMESTAMPTZ, (value: string) => value)
       return {
         client: 'pg',
         connection: {
@@ -198,7 +193,7 @@ export function getKnexConfig(databaseConfig: DatabaseConfig): Knex.Config {
           idleTimeoutMillis: 30000,
           validate: checkDatabaseHealthWithRawConnection,
         },
-      } as KnexConfigWithPoolConfig;
+      } as KnexConfigWithPoolConfig
     case DatabaseType.MARIADB:
       return {
         client: 'mysql2',
@@ -219,6 +214,6 @@ export function getKnexConfig(databaseConfig: DatabaseConfig): Knex.Config {
           idleTimeoutMillis: 30000,
           validate: checkDatabaseHealthWithRawConnection,
         },
-      } as KnexConfigWithPoolConfig;
+      } as KnexConfigWithPoolConfig
   }
 }

@@ -7,9 +7,7 @@ import { MarkdownRendererExtension } from '../../../components/markdown-renderer
 import type { ComponentReplacer } from '../../../components/markdown-renderer/replace-components/component-replacer'
 import { IframeCapsuleReplacer } from './iframe-capsule-replacer'
 
-/**
- * Adds a replacer that capsules iframes in a click shield.
- */
+/** Adds a replacer that capsules iframes in a click shield. */
 export class IframeCapsuleMarkdownExtension extends MarkdownRendererExtension {
   public buildReplacers(): ComponentReplacer[] {
     return [new IframeCapsuleReplacer()]
