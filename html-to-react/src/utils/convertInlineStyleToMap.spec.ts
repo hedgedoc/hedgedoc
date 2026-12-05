@@ -13,6 +13,21 @@ describe('convertInlineStyleToMap', () => {
     expect(styleObject.display).toEqual('flex')
     expect(styleObject.flexFlow).toEqual('row')
   })
+  it('should not split on a ; inside an unquoted url()', () => {
+    const styleObject = convertInlineStyleToMap(
+      'background-image: url(data:image/png;base64,iVBORw0KGgo=); color: red',
+    )
+    expect(Object.keys(styleObject)).toHaveLength(2)
+    expect(styleObject.backgroundImage).toEqual('url(data:image/png;base64,iVBORw0KGgo=)')
+    expect(styleObject.color).toEqual('red')
+  })
+  it('should not split on a ; inside nested parentheses', () => {
+    const styleObject = convertInlineStyleToMap(
+      'background: image-set(url(data:image/png;base64,abc)); color: blue',
+    )
+    expect(styleObject.background).toEqual('image-set(url(data:image/png;base64,abc))')
+    expect(styleObject.color).toEqual('blue')
+  })
   it('should not split on a ; in string', () => {
     const styleObject = convertInlineStyleToMap(
       "background-image: url('data:image/svg+xml;base64,...');",
