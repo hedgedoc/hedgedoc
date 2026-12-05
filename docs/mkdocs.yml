@@ -15,6 +15,7 @@ nav:
       - 'Community Installation Methods': setup/community.md
   - Guides:
       - 'Production Ready': guides/production-ready.md
+      - 'Manage Local Users': guides/manage-users.md
       - 'Reverse Proxy': guides/reverse-proxy.md
       - Authentication:
           - LDAP: guides/auth/ldap-ad.md

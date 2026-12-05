@@ -24,6 +24,8 @@ We strongly recommend you use a different database than SQLite for your producti
 
 You should configure a production ready user backend. This can either be via LDAP, SAML or OAuth2 or you use one of HedgeDoc preset configurations for e.g. GitHub. Our username / password system works, but lacks many functionalities you probably want like two-factor-auth or self-service password resets. 
 
+If you use local accounts, see how to [manage users from the command line](manage-users.md).
+
 ## Guest Users
 
 When HegdeDoc was first written the internet was a different place. Back then allow anonymous usage of a service like HedgeDoc seemed like a cool idea.

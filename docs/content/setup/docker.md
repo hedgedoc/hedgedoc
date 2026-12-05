@@ -48,6 +48,7 @@ volumes:
 After executing `docker-compose up`, HedgeDoc should be available at [http://localhost:3000](http://localhost:3000).  
 You can now continue to configure your container with environment variables.
 Check out [the configuration docs](../configuration.md) for more details.
+To create or manage local accounts, see the [user management guide](../guides/manage-users.md).
 
 ## File Permissions
 
