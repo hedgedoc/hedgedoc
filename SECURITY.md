@@ -30,6 +30,13 @@ documentation [available by GitHub][github_report_docs].
 > template used by [GitHub's] security researchers from the GitHub Security
 > Lab, which is available on the [github/securitylab
 > repository][best_practice]."
+> We recommend to utilise CVSS4.0 for scoring and consider that any requirement
+> for a configuration set to a certain value, to be configured in a certain way
+> to be handled as "Attack Requirements (AT)" "Present (P)".
+> If the attack only results in crash of HedgeDoc due to resource exhaust or
+> can be detected by our health check command, consider filing a bug or even
+> better a merge request with specific guidelines on the resource conditions
+> instead of filing a security report.
 
 We'll get back to you as soon as possible. You can expect an answer within
 3 days, in rare cases within a month. If you don't get a reply within a month,
