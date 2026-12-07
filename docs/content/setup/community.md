@@ -77,12 +77,6 @@ using the button below. This will run the official Docker image from [quay.io](h
 
 [![Deploy on Pethost](https://pethost.dev/button.svg)](https://pethost.dev/templates/hedgedoc/)
 
-### Weeny.Cloud
-
-Deploy HedgeDoc with PostgreSQL on a Weeny.Cloud VM. The deployment includes a private HTTPS address and an initial local account. New account registration starts closed.
-
-[![Deploy on Weeny.Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/hedgedoc)
-
 ### SelfPrivacy
 
 HedgeDoc is available as a 1-click install on [SelfPrivacy](https://selfprivacy.org/). SelfPrivacy app allows you to set up self-hosted services on your automatically configured and managed NixOS-based server. Because HedgeDoc is officialy supported by SelfPrivacy, all you need to do is add it from the Services catalog on the Services page.
@@ -90,6 +84,12 @@ HedgeDoc is available as a 1-click install on [SelfPrivacy](https://selfprivacy.
 The source code of the module can be found [here](https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config/src/branch/flakes/sp-modules/hedgedoc).
 
 [Install SelfPrivacy](https://selfprivacy.org/download/)
+
+### Weeny.Cloud
+
+Deploy HedgeDoc with PostgreSQL on a Weeny.Cloud VM. The deployment includes a private HTTPS address and an initial local account. New account registration starts closed.
+
+[![Deploy on Weeny.Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/hedgedoc)
 
 ## Distribution Packages
 
