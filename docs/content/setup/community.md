@@ -89,7 +89,7 @@ The source code of the module can be found [here](https://git.selfprivacy.org/Se
 
 Deploy HedgeDoc with PostgreSQL on a Weeny.Cloud VM. The deployment includes a private HTTPS address and an initial local account. New account registration starts closed.
 
-[![Deploy on Weeny.Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/hedgedoc)
+[![Deploy on Weeny.Cloud](../images/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/hedgedoc)
 
 ## Distribution Packages
 
