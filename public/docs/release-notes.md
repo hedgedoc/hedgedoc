@@ -1,5 +1,11 @@
 # Release Notes
 
+## <i class="fa fa-tag"></i> Unreleased <i class="fa fa-calendar-o"></i> TBD
+
+### Bugfixes
+
+- Fixed realtime sockets that disconnect while the note id is looked up staying in the note forever, which kept the note loaded and leaked memory
+
 ## <i class="fa fa-tag"></i> 1.12.3 <i class="fa fa-calendar-o"></i> 2026-11-27
 
 This release should fix the bugs in the withdrawn releases 1.12.1 and 1.12.2 by repairing the database.
