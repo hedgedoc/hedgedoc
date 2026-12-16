@@ -7,6 +7,12 @@
   width: 12rem;
   container-type: inline-size;
   overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: text;
 }
 
 .alias-text {
@@ -20,7 +26,8 @@
     animation: scroll-alias 5s linear infinite alternate;
   }
 
-  .alias-container:hover .alias-text {
+  .alias-container:hover .alias-text,
+  .alias-container:focus-visible .alias-text {
     animation-play-state: paused;
   }
 }
