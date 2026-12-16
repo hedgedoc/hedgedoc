@@ -40,7 +40,7 @@ describe('AliasesListEntry', () => {
     })
     const view = render(<AliasesListEntry alias={'mock-alias-primary'} />)
     expect(view.container).toMatchSnapshot()
-    const button = await screen.findByTestId('aliasButtonRemove')
+    const button = await screen.findByTitle('editor.aliases.removeAlias')
     expect(button).toBeDisabled()
     await act<void>(() => {
       button.click()
@@ -62,7 +62,7 @@ describe('AliasesListEntry', () => {
     })
     const view = render(<AliasesListEntry alias={'mock-alias-other'} />)
     expect(view.container).toMatchSnapshot()
-    const buttonRemove = await screen.findByTestId('aliasButtonRemove')
+    const buttonRemove = await screen.findByTitle('editor.aliases.removeAlias')
     await act<void>(() => {
       buttonRemove.click()
     })
@@ -76,7 +76,7 @@ describe('AliasesListEntry', () => {
     })
     const view = render(<AliasesListEntry alias={'mock-alias-other'} />)
     expect(view.container).toMatchSnapshot()
-    const buttonMakePrimary = await screen.findByTestId('aliasButtonMakePrimary')
+    const buttonMakePrimary = await screen.findByTitle('editor.aliases.makePrimary')
     await act<void>(() => {
       buttonMakePrimary.click()
     })
@@ -98,7 +98,7 @@ describe('AliasesListEntry', () => {
     })
     const view = render(<AliasesListEntry alias={'mock-alias-primary'} />)
     expect(view.container).toMatchSnapshot()
-    const buttonRemove = await screen.findByTestId('aliasButtonRemove')
+    const buttonRemove = await screen.findByTitle('editor.aliases.removeAlias')
     expect(buttonRemove).toBeDisabled()
   })
 })

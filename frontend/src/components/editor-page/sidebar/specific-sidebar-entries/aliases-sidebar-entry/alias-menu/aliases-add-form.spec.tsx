@@ -36,7 +36,7 @@ describe('AliasesAddForm', () => {
     })
     view = render(<AliasesAddForm />)
     input = await screen.findByTestId('addAliasInput')
-    button = await screen.findByTestId('addAliasButton')
+    button = await screen.findByTitle('editor.aliases.addAlias')
   })
 
   afterAll(() => {
@@ -63,7 +63,7 @@ describe('AliasesAddForm', () => {
     input = await screen.findByTestId('addAliasInput')
     await testEvent.type(input, ' ')
     expect(input).toHaveClass('is-invalid')
-    button = await screen.findByTestId('addAliasButton')
+    button = await screen.findByTitle('editor.aliases.addAlias')
     expect(button).toBeDisabled()
   })
 })

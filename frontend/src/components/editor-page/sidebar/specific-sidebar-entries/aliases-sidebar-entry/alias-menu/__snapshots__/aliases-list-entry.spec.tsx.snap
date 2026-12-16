@@ -3,27 +3,33 @@
 exports[`AliasesListEntry allows primary alias not to be deleted 1`] = `
 <div>
   <li
-    class="list-group-item d-flex flex-row justify-content-between align-items-center"
+    class="d-flex flex-row justify-content-between align-items-center my-1"
   >
-    <div>
-      mock-alias-primary
-      <span
-        class="ms-2 badge bg-secondary"
-        data-testid="aliasPrimaryBadge"
-        title="editor.aliases.isPrimary"
+    <button
+      class="alias-container"
+      type="button"
+    >
+      <div
+        class="alias-text"
+        title="mock-alias-primary"
       >
-        editor.aliases.primaryLabel
-      </span>
-    </div>
+        mock-alias-primary
+      </div>
+    </button>
     <div>
+      BootstrapIconMock_StarFill
       <button
-        class="btn btn-danger"
-        data-testid="aliasButtonRemove"
+        class="btn-icon d-inline-flex align-items-stretch p-1 btn btn-danger"
+        data-testid="icon-button"
         disabled=""
         title="editor.aliases.removeAlias"
         type="button"
       >
-        BootstrapIconMock_X
+        <span
+          class="icon-part"
+        >
+          BootstrapIconMock_X
+        </span>
       </button>
     </div>
   </li>
@@ -33,27 +39,33 @@ exports[`AliasesListEntry allows primary alias not to be deleted 1`] = `
 exports[`AliasesListEntry disables remove button if not owner 1`] = `
 <div>
   <li
-    class="list-group-item d-flex flex-row justify-content-between align-items-center"
+    class="d-flex flex-row justify-content-between align-items-center my-1"
   >
-    <div>
-      mock-alias-primary
-      <span
-        class="ms-2 badge bg-secondary"
-        data-testid="aliasPrimaryBadge"
-        title="editor.aliases.isPrimary"
+    <button
+      class="alias-container"
+      type="button"
+    >
+      <div
+        class="alias-text"
+        title="mock-alias-primary"
       >
-        editor.aliases.primaryLabel
-      </span>
-    </div>
+        mock-alias-primary
+      </div>
+    </button>
     <div>
+      BootstrapIconMock_StarFill
       <button
-        class="btn btn-danger"
-        data-testid="aliasButtonRemove"
+        class="btn-icon d-inline-flex align-items-stretch p-1 btn btn-danger"
+        data-testid="icon-button"
         disabled=""
         title="editor.aliases.removeAlias"
         type="button"
       >
-        BootstrapIconMock_X
+        <span
+          class="icon-part"
+        >
+          BootstrapIconMock_X
+        </span>
       </button>
     </div>
   </li>
@@ -63,27 +75,43 @@ exports[`AliasesListEntry disables remove button if not owner 1`] = `
 exports[`AliasesListEntry marks alias as primary if non-primary 1`] = `
 <div>
   <li
-    class="list-group-item d-flex flex-row justify-content-between align-items-center"
+    class="d-flex flex-row justify-content-between align-items-center my-1"
   >
-    <div>
-      mock-alias-other
-    </div>
+    <button
+      class="alias-container"
+      type="button"
+    >
+      <div
+        class="alias-text"
+        title="mock-alias-other"
+      >
+        mock-alias-other
+      </div>
+    </button>
     <div>
       <button
-        class="me-2 btn btn-secondary"
-        data-testid="aliasButtonMakePrimary"
+        class="btn-icon d-inline-flex align-items-stretch p-1 mx-1 btn btn-secondary"
+        data-testid="icon-button"
         title="editor.aliases.makePrimary"
         type="button"
       >
-        BootstrapIconMock_Star
+        <span
+          class="icon-part"
+        >
+          BootstrapIconMock_Star
+        </span>
       </button>
       <button
-        class="btn btn-danger"
-        data-testid="aliasButtonRemove"
+        class="btn-icon d-inline-flex align-items-stretch p-1 btn btn-danger"
+        data-testid="icon-button"
         title="editor.aliases.removeAlias"
         type="button"
       >
-        BootstrapIconMock_X
+        <span
+          class="icon-part"
+        >
+          BootstrapIconMock_X
+        </span>
       </button>
     </div>
   </li>
@@ -93,27 +121,43 @@ exports[`AliasesListEntry marks alias as primary if non-primary 1`] = `
 exports[`AliasesListEntry removes alias if non-primary 1`] = `
 <div>
   <li
-    class="list-group-item d-flex flex-row justify-content-between align-items-center"
+    class="d-flex flex-row justify-content-between align-items-center my-1"
   >
-    <div>
-      mock-alias-other
-    </div>
+    <button
+      class="alias-container"
+      type="button"
+    >
+      <div
+        class="alias-text"
+        title="mock-alias-other"
+      >
+        mock-alias-other
+      </div>
+    </button>
     <div>
       <button
-        class="me-2 btn btn-secondary"
-        data-testid="aliasButtonMakePrimary"
+        class="btn-icon d-inline-flex align-items-stretch p-1 mx-1 btn btn-secondary"
+        data-testid="icon-button"
         title="editor.aliases.makePrimary"
         type="button"
       >
-        BootstrapIconMock_Star
+        <span
+          class="icon-part"
+        >
+          BootstrapIconMock_Star
+        </span>
       </button>
       <button
-        class="btn btn-danger"
-        data-testid="aliasButtonRemove"
+        class="btn-icon d-inline-flex align-items-stretch p-1 btn btn-danger"
+        data-testid="icon-button"
         title="editor.aliases.removeAlias"
         type="button"
       >
-        BootstrapIconMock_X
+        <span
+          class="icon-part"
+        >
+          BootstrapIconMock_X
+        </span>
       </button>
     </div>
   </li>
@@ -123,27 +167,43 @@ exports[`AliasesListEntry removes alias if non-primary 1`] = `
 exports[`AliasesListEntry renders an AliasesListEntry that is not primary 1`] = `
 <div>
   <li
-    class="list-group-item d-flex flex-row justify-content-between align-items-center"
+    class="d-flex flex-row justify-content-between align-items-center my-1"
   >
-    <div>
-      mock-alias-other
-    </div>
+    <button
+      class="alias-container"
+      type="button"
+    >
+      <div
+        class="alias-text"
+        title="mock-alias-other"
+      >
+        mock-alias-other
+      </div>
+    </button>
     <div>
       <button
-        class="me-2 btn btn-secondary"
-        data-testid="aliasButtonMakePrimary"
+        class="btn-icon d-inline-flex align-items-stretch p-1 mx-1 btn btn-secondary"
+        data-testid="icon-button"
         title="editor.aliases.makePrimary"
         type="button"
       >
-        BootstrapIconMock_Star
+        <span
+          class="icon-part"
+        >
+          BootstrapIconMock_Star
+        </span>
       </button>
       <button
-        class="btn btn-danger"
-        data-testid="aliasButtonRemove"
+        class="btn-icon d-inline-flex align-items-stretch p-1 btn btn-danger"
+        data-testid="icon-button"
         title="editor.aliases.removeAlias"
         type="button"
       >
-        BootstrapIconMock_X
+        <span
+          class="icon-part"
+        >
+          BootstrapIconMock_X
+        </span>
       </button>
     </div>
   </li>
@@ -153,27 +213,33 @@ exports[`AliasesListEntry renders an AliasesListEntry that is not primary 1`] = 
 exports[`AliasesListEntry renders an AliasesListEntry that is primary 1`] = `
 <div>
   <li
-    class="list-group-item d-flex flex-row justify-content-between align-items-center"
+    class="d-flex flex-row justify-content-between align-items-center my-1"
   >
-    <div>
-      test-primary
-      <span
-        class="ms-2 badge bg-secondary"
-        data-testid="aliasPrimaryBadge"
-        title="editor.aliases.isPrimary"
+    <button
+      class="alias-container"
+      type="button"
+    >
+      <div
+        class="alias-text"
+        title="test-primary"
       >
-        editor.aliases.primaryLabel
-      </span>
-    </div>
+        test-primary
+      </div>
+    </button>
     <div>
+      BootstrapIconMock_StarFill
       <button
-        class="btn btn-danger"
-        data-testid="aliasButtonRemove"
+        class="btn-icon d-inline-flex align-items-stretch p-1 btn btn-danger"
+        data-testid="icon-button"
         disabled=""
         title="editor.aliases.removeAlias"
         type="button"
       >
-        BootstrapIconMock_X
+        <span
+          class="icon-part"
+        >
+          BootstrapIconMock_X
+        </span>
       </button>
     </div>
   </li>
