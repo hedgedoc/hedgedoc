@@ -4,11 +4,35 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 .alias-container {
-  max-width: 12rem;
+  width: 12rem;
+  container-type: inline-size;
+  overflow: hidden;
 }
 
 .alias-text {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .alias-text {
+    width: max-content;
+    white-space: nowrap;
+    animation: scroll-alias 5s linear infinite alternate;
+  }
+
+  .alias-container:hover .alias-text {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes scroll-alias {
+  0%,
+  10% {
+    transform: translateX(0);
+  }
+
+  90%,
+  100% {
+    transform: translateX(min(0px, 100cqi - 100%));
+  }
 }
