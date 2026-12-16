@@ -8,19 +8,24 @@ import type { PropsWithChildren } from 'react'
 import React from 'react'
 
 import { concatCssClasses } from '../../../../utils/concat-css-classes'
-import type { SidebarMenuProps } from '../types'
 
 import styles from './sidebar-menu.module.scss'
+
+export interface SidebarMenuProps {
+  expand?: boolean
+  topLevel?: boolean
+}
 
 /**
  * Renders a sidebar menu.
  *
  * @param children The children in the menu.
  * @param expand If the menu is extended (and the children are shown) or not.
+ * @param topLevel If the menu is a top level menu and not a submenu.
  */
-export const SidebarMenu: React.FC<PropsWithChildren<SidebarMenuProps>> = ({ children, expand }) => {
+export const SidebarMenu: React.FC<PropsWithChildren<SidebarMenuProps>> = ({ children, expand, topLevel = true }) => {
   return (
-    <div className={concatCssClasses(styles.menu, { [styles['show']]: expand })}>
+    <div className={concatCssClasses(styles.menu, { [styles['show']]: expand, [styles['topLevel']]: topLevel })}>
       <div className={`d-flex flex-column`}>{children}</div>
     </div>
   )
