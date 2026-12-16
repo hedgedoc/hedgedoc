@@ -48,7 +48,7 @@ export const ImportGitlabSnippetSidebarEntry: React.FC<ImportMenuProps> = ({ sel
         onClick={onClickHandler}>
         <Trans i18nKey={'editor.importExport.service.gitlab.name'} />
       </SidebarButton>
-      <SidebarMenu expand={expand}>
+      <SidebarMenu expand={expand} topLevel={false}>
         <ImportFromRemoteMenu
           onImportFinished={onClickHandler}
           icon={IconGitlab}

@@ -38,7 +38,7 @@ export const ImportGistSidebarEntry: React.FC<ImportMenuProps> = ({ selectedMenu
         onClick={onClickHandler}>
         <Trans i18nKey={'editor.importExport.service.gist.name'} />
       </SidebarButton>
-      <SidebarMenu expand={expand}>
+      <SidebarMenu expand={expand} topLevel={false}>
         <ImportFromRemoteMenu
           onImportFinished={onClickHandler}
           icon={IconGithub}

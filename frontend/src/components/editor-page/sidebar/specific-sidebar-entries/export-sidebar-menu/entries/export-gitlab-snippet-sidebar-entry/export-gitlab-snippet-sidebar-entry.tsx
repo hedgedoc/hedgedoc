@@ -33,7 +33,7 @@ export const ExportGitlabSnippetSidebarEntry: React.FC<ExportMenuProps> = ({ men
         onClick={onClickHandler}>
         <Trans i18nKey={'editor.importExport.service.gitlab.name'} />
       </SidebarButton>
-      <SidebarMenu expand={expand}>
+      <SidebarMenu expand={expand} topLevel={false}>
         <ExportGitlabSnippetMenu onExportFinished={onClickHandler} />
       </SidebarMenu>
     </Fragment>

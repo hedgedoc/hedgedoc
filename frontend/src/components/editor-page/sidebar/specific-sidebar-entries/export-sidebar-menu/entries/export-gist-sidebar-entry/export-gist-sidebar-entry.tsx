@@ -33,7 +33,7 @@ export const ExportGistSidebarEntry: React.FC<ExportMenuProps> = ({ menuId, sele
         onClick={onClickHandler}>
         <Trans i18nKey={'editor.importExport.service.gist.name'} />
       </SidebarButton>
-      <SidebarMenu expand={expand}>
+      <SidebarMenu expand={expand} topLevel={false}>
         <ExportGistMenu onExportFinished={onClickHandler} />
       </SidebarMenu>
     </Fragment>

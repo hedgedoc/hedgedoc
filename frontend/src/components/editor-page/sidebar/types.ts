@@ -24,10 +24,6 @@ export interface SidebarEntryProps extends PropsWithDataCypressId {
   disabled?: boolean
 }
 
-export interface SidebarMenuProps {
-  expand?: boolean
-}
-
 export enum DocumentSidebarMenuSelection {
   NONE,
   USERS_ONLINE,
