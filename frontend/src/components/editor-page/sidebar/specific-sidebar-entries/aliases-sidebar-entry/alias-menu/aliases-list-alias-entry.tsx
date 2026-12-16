@@ -15,21 +15,16 @@ export interface AliasesListAliasEntryInterface {
 }
 
 export const AliasesListAliasEntry: React.FC<AliasesListAliasEntryInterface> = ({ alias }) => {
-  const div = useRef<HTMLDivElement>(null)
-  const [copyToClipboard, overlayElement] = useCopyOverlay(div, alias)
+  const button = useRef<HTMLButtonElement>(null)
+  const [copyToClipboard, overlayElement] = useCopyOverlay(button, alias)
 
   return (
     <Fragment>
-      <div
-        role='listitem'
-        className={styles['alias-container']}
-        ref={div}
-        onClick={copyToClipboard}
-        onKeyDown={copyToClipboard}>
+      <button type='button' className={styles['alias-container']} ref={button} onClick={copyToClipboard}>
         <div className={styles['alias-text']} title={alias}>
           {alias}
         </div>
-      </div>
+      </button>
       {overlayElement}
     </Fragment>
   )
