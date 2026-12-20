@@ -59,6 +59,9 @@ like and allow people to make an informed decision about using HedgeDoc.
 If you have any further questions, feel free to reach out to the
 [community chat][community_chat] or the mentioned contacts above.
 
+To proof that you read this guideline, please include the code `igel-leistung`
+in your report. If you don't include it, we'll refer you to this police.
+
 [repo]: https://github.com/hedgedoc/hedgedoc
 [report]: https://github.com/hedgedoc/hedgedoc/security/advisories/new
 [github_report_docs]: https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing/privately-reporting-a-security-vulnerability#privately-reporting-a-security-vulnerability
