@@ -27,10 +27,11 @@ identity_providers:
         # and formats it correctly for YAML using msquote and mindent.
         key: {{ secret "/run/secrets/authelia_oidc_private_key.pem" | mindent 10 "|" | msquote }}
         
-    access_token_lifespan: 1h
-    authorize_code_lifespan: 1m
-    id_token_lifespan: 1h
-    refresh_token_lifespan: 90m
+    lifespans:
+      access_token: '1h'
+      authorize_code: '1m'
+      id_token: '1h'
+      refresh_token: '90m'
     enable_client_debug_messages: false
     
     clients:
@@ -61,11 +62,11 @@ identity_providers:
           - fragment
         token_endpoint_auth_method: 'client_secret_post'
 ```
-(Note: As of Authelia v4.38.0+, issuer_private_key was deprecated and replaced by jwks. The configuration above uses Authelia's templating engine to securely load the private key and HMAC secret from external Docker secrets files, avoiding plaintext keys in your YAML).
+(Note: As of Authelia v4.38.0+, `issuer_private_key` was deprecated and replaced by `jwks`. The configuration above uses Authelia's templating engine to securely load the private key and HMAC secret from external Docker secrets files, avoiding plaintext keys in your YAML. For the `{{ secret ... }}` templates to be evaluated, you must enable Authelia's `template` config filter by setting the `X_AUTHELIA_CONFIG_FILTERS=template` environment variable on the Authelia container, as described in Authelia's [templating documentation](https://www.authelia.com/reference/guides/templating/).)
 
 4. Restart Authelia to apply to new configuration and check for any errors in the log.
 
-5. In the `docker-compose.yml` of HedgeDoc add the following environment variables (you can choose different attributes for e.g. the display name - all available attributes you can find in the [scope definitions](https://www.authelia.com/docs/configuration/identity-providers/oidc.html#scope-definitions)):
+5. In the `docker-compose.yml` of HedgeDoc add the following environment variables (you can choose different attributes for e.g. the display name - all available attributes you can find in the [OpenID Connect clients documentation](https://www.authelia.com/configuration/identity-providers/openid-connect/clients/)):
 ```yaml
 - CMD_URL_ADDPORT=false
 - CMD_PROTOCOL_USESSL=true
