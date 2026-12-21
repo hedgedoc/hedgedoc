@@ -32,7 +32,7 @@ identity_providers:
       authorize_code: '1m'
       id_token: '1h'
       refresh_token: '90m'
-      enable_client_debug_messages: false
+    enable_client_debug_messages: false
     
     clients:
       - client_id: '<random client id>'
