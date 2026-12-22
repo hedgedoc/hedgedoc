@@ -149,7 +149,7 @@
     "react-test-renderer": "18.3.1",
     "ts-loader": "9.6.2",
     "ts-mockery": "1.2.0",
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "user-agent-data-types": "0.4.3"
   }
 }
