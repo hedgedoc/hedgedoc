@@ -111,7 +111,7 @@
   },
   "devDependencies": {
     "@jest/types": "30.5.0",
-    "@types/markdown-it": "13.0.8",
+    "@types/markdown-it": "13.0.9",
     "jest": "30.5.0",
     "markdown-it": "13.0.2",
     "ts-jest": "29.4.12",
