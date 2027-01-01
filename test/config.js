@@ -59,6 +59,19 @@ describe('Config', function () {
     assert.strictEqual(dbURL, 'sqlite:///:memory:')
   })
 
+  it('keeps the default socket.io buffer size for the default document length', function () {
+    const { maxHttpBufferSize } = loadConfig({ CMD_CONFIG_FILE: emptyConfigFile })
+    assert.strictEqual(maxHttpBufferSize, 1000000)
+  })
+
+  it('derives the socket.io buffer size from a raised document length', function () {
+    const { maxHttpBufferSize } = loadConfig({
+      CMD_CONFIG_FILE: emptyConfigFile,
+      CMD_DOCUMENT_MAX_LENGTH: '2000000'
+    })
+    assert.strictEqual(maxHttpBufferSize, 16000000)
+  })
+
   it('still reads a legacy lowercase setting from the config file', function () {
     const legacyConfigFile = path.join(tempDir, 'legacy.json')
     fs.writeFileSync(legacyConfigFile, JSON.stringify({ test: { dburl: 'mysql://user:pass@localhost:3306/db' } }))
